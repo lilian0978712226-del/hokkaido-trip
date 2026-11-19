@@ -1,0 +1,33 @@
+/* v10 小圖示與擺飾 */
+.cute-ic-wrap.lead{margin:0 5px 0 0;vertical-align:-3.5px}
+.cute-ic-wrap .cute-ic{width:17px;height:17px}
+button:active .cute-ic,a:active .cute-ic{animation:icWig .35s}
+@keyframes icWig{30%{transform:rotate(-12deg) scale(1.15)}70%{transform:rotate(8deg)}}
+.section h2{position:relative}
+.section h2 .jp-deco{order:99;flex:0 0 34px;width:34px;height:34px;margin-left:6px;display:block;transform-origin:50% 90%;animation:jpSway 4.2s ease-in-out infinite;cursor:pointer}
+.section h2 .jp-deco svg{width:100%;height:100%;display:block;overflow:visible}
+.section h2 .jp-deco.hop{animation:jpHop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes jpSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-1px)}}
+@keyframes jpHop{40%{transform:translateY(-10px) rotate(-8deg) scale(1.1)}}
+.mk-paw{transform-box:fill-box;transform-origin:0 100%;animation:mkWave 1.6s ease-in-out infinite}
+@keyframes mkWave{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}}
+@media(prefers-reduced-motion:reduce){.section h2 .jp-deco,.mk-paw{animation:none}}
+.food-card.shop .shop-walk:before,.food-card.shop .shop-walk:after{display:none!important;content:none!important}
+.fp-btn.pri{background:#FBE1EA!important;color:var(--ink)!important}
+.fp-btn .cute-ic{width:20px;height:20px}
+.fp-btn .cute-ic-wrap.lead{vertical-align:-4px;margin-right:6px}
+.fp-tip{animation:fpTipIn .25s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%;pointer-events:none}
+@keyframes fpTipIn{from{transform:scale(.4);opacity:0}}
+.fp-ring{animation:fpRing 1s ease-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes fpRing{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+#fpMap svg{cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* 主圖：依時間換天色 */
+.hero-art svg [data-l]{transition:opacity 1.2s}
+.hero-art.tod-day svg [data-l],.hero-art.tod-noon svg [data-l],.hero-art.tod-pm svg [data-l]{display:none}
+.hero-art.tod-dawn svg [data-l]{opacity:.35!important}
+.hero-art.tod-day .hg-tw,.hero-art.tod-noon .hg-tw,.hero-art.tod-pm .hg-tw,.hero-art.tod-eve .hg-tw{display:none}
+.hero-art.tod-day #hgWins,.hero-art.tod-noon #hgWins,.hero-art.tod-pm #hgWins{fill:#8F86A0}
+.hero-art.tod-day .hg-win,.hero-art.tod-noon .hg-win,.hero-art.tod-pm .hg-win{fill:#C3CCD8;animation:none}
+.hero-art.tod-day #hgTramW,.hero-art.tod-noon #hgTramW,.hero-art.tod-pm #hgTramW{fill:#DCEBF5}
+.hero-art .cover-stamp{cursor:pointer}
+.tod-label{position:absolute;left:12px;bottom:10px;z-index:3;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.85);border:1.4px solid var(--ink);border-radius:999px;padding:2px 9px;color:var(--ink);pointer-events:none}
