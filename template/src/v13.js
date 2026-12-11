@@ -515,8 +515,8 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    if((day.walkLegs||[]).includes(j-1))return;
    const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
    const b=document.createElement('button');b.type='button';b.className='pk-chip'+(isWarn(L)?' warn':'');b.dataset.pk=name;
-   b.innerHTML='<b>P</b>';b.setAttribute('aria-label',(isWarn(L)?'不能停車：':'停車場：')+L[0].n);b.title=L[0].n;
-   const h=ev.querySelector('h4');if(h)h.appendChild(b);else tags.appendChild(b);
+   b.innerHTML='<b>P</b><span>停車</span>';b.classList.add('smallbtn');b.setAttribute('aria-label',(isWarn(L)?'不能停車：':'停車場：')+L[0].n);b.title=L[0].n;
+   const acts=ev.querySelector('.event-actions');const nav=acts&&acts.querySelector('[data-map-place]');if(nav)nav.after(b);else if(acts)acts.prepend(b);else tags.appendChild(b);
   });
  }
  document.addEventListener('click',e=>{const c=e.target.closest('.pk-chip');if(c){e.preventDefault();e.stopPropagation();open(c.dataset.pk);}},true);
