@@ -24,8 +24,6 @@
   const box=document.createElement('div');box.className='bk-box';
   box.innerHTML=`${standalone?'':`<div class="bk-tip"><b>${IC.home}先把網站加到主畫面</b><span>Safari 下方「分享」→「加入主畫面」。加了之後資料比較不會被 iPhone 自動清掉，打開也像 App 一樣。</span></div>`}
    <div class="bk-grid">
-    <button type="button" class="bk-btn" id="hkSync">${IC.sync}一鍵同步給<span class="pn"></span></button>
-    <button type="button" class="bk-btn" id="hkIcs">${IC.cal}匯入手機行事曆</button>
     <button type="button" class="bk-btn" id="hkBackup">${IC.save}備份全部資料</button>
     <button type="button" class="bk-btn" id="hkRestore">${IC.load}還原備份</button>
    </div>

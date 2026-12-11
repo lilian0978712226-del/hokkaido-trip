@@ -402,3 +402,12 @@ html body .em-mine .em-row{display:grid!important;grid-template-columns:1fr 1.3f
 html body .em-mine label{display:block!important;font-size:12.5px!important;margin:0 0 8px!important;color:#8E7A6C!important}
 html body .em-mine input{display:block!important;width:100%!important;min-height:40px!important;margin-top:3px!important;padding:6px 12px!important;font-size:16px!important;border-radius:12px!important;box-sizing:border-box!important}
 html body .em-mine .em-call:empty{display:none!important}
+/* 小遊戲視窗：關閉改成右上角叉叉 */
+html body .g-panel{position:relative!important}
+html body .g-panel>.cs-btns:has(> .g-x:only-child){position:absolute!important;top:10px!important;right:10px!important;margin:0!important;padding:0!important;z-index:3!important;display:block!important}
+html body .g-panel .g-x{width:40px!important;height:40px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#FFFDF9!important;border:2px solid #5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .g-panel .g-x::before{content:"×";font-size:26px;line-height:1;color:#4A3B34;font-weight:700;transform:translateY(-1px)}
+html body .g-panel>.cs-btns:has(> .g-x:only-child) ~ *{}
+html body .g-panel h3{padding:0 44px!important}
+html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font-weight:800!important;color:#C0675B!important;font-size:13px!important}
+html body .ra-h:first-child{margin-top:0!important}

@@ -666,7 +666,11 @@ function updateTripWidgets(dayIndex=current){const n=japanParts();const clock=$(
  const d=days[dayIndex],events=d.events||[],nowM=Number(n.hour)*60+Number(n.minute);let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
  const localDate=japanDateKey();const selectedIsFuture=localDate<d.date;const selectedIsPast=localDate>d.date;if(selectedIsFuture){upcoming=events.length?{e:events[0],m:(+events[0][0].slice(0,2))*60+(+events[0][0].slice(3,5))}:null;}else if(selectedIsPast){upcoming=null;}
  $('#nextStop').textContent=upcoming?upcoming.e[1]:(selectedIsPast?'這天的行程已結束':'今日行程已結束');let nextText='可查看其他日期的行程。';if(upcoming&&selectedIsFuture){const daysUntil=Math.round((Date.parse(d.date+'T00:00:00Z')-Date.parse(localDate+'T00:00:00Z'))/86400000);nextText=`預定 ${upcoming.e[0]}｜距離行程日期 ${daysUntil} 天（日本日期）`;}else if(upcoming){nextText=`預定 ${upcoming.e[0]}｜${Math.max(0,upcoming.m-nowM)} 分鐘後（依日本時間）`;}$('#nextStopTime').textContent=nextText;
- const keyWords=['航班','租車','纜車','遊船','旭山動物園','Snow World','企鵝','還車','機場'];const important=events.filter(e=>keyWords.some(k=>(e[1]+' '+e[2]).includes(k)));$('#importantReminders').innerHTML=important.length?important.map(e=>`<li><b>${e[0]}｜${esc(e[1])}</b>：${esc(e[2]||'請確認當日公告。')}</li>`).join(''):'<li>今天沒有偵測到航班、租車、纜車或指定活動等關鍵行程；仍請查看完整行程。</li>';
+ {const today=japanDateKey(),pre=(typeof preAlerts!=='undefined'&&today<'2027-02-10')?preAlerts.filter(x=>x[0]>=today):[],md=s=>{const [y,m,dd]=s.split('-');return (+m)+'/'+(+dd);};
+ const list=(typeof dayAlerts!=='undefined'&&dayAlerts[dayIndex])||[];
+ let html='';if(pre.length)html+='<li class="ra-h">出發前要做的事</li>'+pre.map(x=>`<li><b>${md(x[0])}</b>　${esc(x[1])}</li>`).join('')+`<li class="ra-h">D${dayIndex+1}（${md(d.date)}）當天要注意</li>`;
+ html+=list.length?list.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>今天沒有特別要注意的事。</li>';
+ $('#importantReminders').innerHTML=html;}
  $('#scheduleAlertText').textContent=upcoming?`下一站預定 ${upcoming.e[0]}。請依行程時間出發，雪地路況請額外預留緩衝；此提醒僅在網站開啟時更新，不會背景推播。`:'行程時間已過或今日行程結束；實際安排以當日行程及現場公告為準。';
 }
 function jpStamp(){return new Date().toLocaleString('zh-TW',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}

@@ -162,7 +162,7 @@
    <text x="180" y="696" font-size="11.5" text-anchor="middle" fill="${ink}" opacity=".8" letter-spacing="2">北海道雪日記・${f.t.slice(5).replace('-','/')}・明天再來抽</text>
    </g></svg>`;}
  function slip(f){return `<div class="omi-slip omi-slip2 lv-${f.lv}" role="img" aria-label="${esc(`第${f.no}番 ${f.lv}：${f.msg}。宜：${f.yi[0]}；忌：${f.ji}；幸運小物：${f.lu}`)}">${slipSVG(f)}<p class="omi-msg2">${esc(f.msg)}</p></div>`;}
- function after(f){return `<div class="omi-acts"><button type="button" class="omi-share">把籤分享出去</button>${f.lv==='凶'?'<button type="button" class="omi-tie">把籤綁起來</button>':''}</div>`;}
+ function after(f){return f.lv==='凶'?`<div class="omi-acts"><button type="button" class="omi-tie">把籤綁起來</button></div>`:'';}
  function party(st){if(RM)return;const fx=document.createElement('div');fx.className='omi-fx';fx.setAttribute('aria-hidden','true');
   fx.innerHTML='<i class="ray"></i>'+Array.from({length:26},(_,k)=>`<span class="pt" style="left:${(k*37)%100}%;--d:${(k%7)*.12}s;--x:${(k%5-2)*24}px;--s:${.7+(k%4)*.15}"></span>`).join('')+Array.from({length:10},(_,k)=>`<em style="left:${8+k*9}%;top:${18+(k*23)%50}%;--d:${(k%5)*.18}s">✦</em>`).join('');
   st.appendChild(fx);setTimeout(()=>fx.remove(),4200);
@@ -170,7 +170,7 @@
   if(navigator.vibrate)navigator.vibrate([30,40,30]);}
  function show(f,anim){const st=sh.querySelector('.omi-stage');if(!st)return;st.innerHTML=slip(f)+after(f);const s=st.querySelector('.omi-slip');
   if(anim){s.classList.add('unfold');if(f.lv==='大吉'){s.classList.add('gold');party(st);}}
-  st.querySelector('.omi-share').addEventListener('click',()=>shareOmi(f));
+  const _sb=st.querySelector('.omi-share');if(_sb)_sb.addEventListener('click',()=>shareOmi(f));
   const tie=st.querySelector('.omi-tie');
   const tiedView=animT=>{const w=document.createElement('div');w.className='omi-rope'+(animT&&!RM?' anim':'');w.innerHTML='<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M6 30Q150 60 294 30" fill="none" stroke="#B98A5A" stroke-width="4" stroke-linecap="round"/><path d="M8 34Q150 64 292 34" fill="none" stroke="#D9B98A" stroke-width="1.5" stroke-dasharray="4 5"/><g class="knot" transform="translate(150 45)"><path d="M-7 -6c5 4 9 4 14 0M-7 6c5-4 9-4 14 0" stroke="#5B4B43" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="-6" y="0" width="12" height="62" rx="2.5" fill="#FFFDF6" stroke="#5B4B43" stroke-width="2.2"/><text x="0" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#7E8FA3">凶</text><path d="M-3 30h6M-3 38h6M-3 46h6" stroke="#D8CBC0" stroke-width="1.4"/></g><g fill="#F7B6C6"><circle cx="70" cy="44" r="4"/><circle cx="230" cy="44" r="4"/></g></svg><p>籤綁好了，厄運退散！明天一定大吉 ✨</p>';s.replaceWith(w);if(tie)tie.remove();};
   if(f.tied){tiedView(false);return;}
@@ -465,7 +465,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.g-close'))close();});
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  b.addEventListener('click',()=>{
-  sh.innerHTML=`<div class="cs-panel g-panel berry-panel" role="dialog" aria-modal="true" aria-label="住宿附近的草莓超市"><h3><span class="bp-ic">${BERRY}</span>住宿附近的草莓超市</h3><p class="bp-tip">標籤寫「いちご」就是草莓。2 月是日本草莓季，超市都買得到。吃之前用水沖一下；新鮮水果不能帶回台灣。</p>${L.map(x=>`<section class="bp-hotel"><h4>${esc(x.hotel)}<small>${esc(x.when)}</small></h4>${x.note?`<p class="bp-note">${esc(x.note)}</p>`:''}${x.shops.map(s=>`<div class="bp-shop"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span><span class="bp-meta">${esc(s[2])}・${esc(s[3])}</span><span class="bp-why">${esc(s[4])}</span></div><a class="smallbtn" href="${G(s[5])}" target="_blank" rel="noopener">導航</a></div>`).join('')}</section>`).join('')}<button type="button" class="smallbtn g-close">關閉</button></div>`;
+  sh.innerHTML=`<div class="cs-panel g-panel berry-panel" role="dialog" aria-modal="true" aria-label="住宿附近的草莓超市"><h3><span class="bp-ic">${BERRY}</span>住宿附近的草莓超市</h3><p class="bp-tip">標籤寫「いちご」就是草莓。2 月是日本草莓季，超市都買得到。吃之前用水沖一下；新鮮水果不能帶回台灣。</p>${L.map(x=>`<section class="bp-hotel"><h4>${esc(x.hotel)}<small>${esc(x.when)}</small></h4>${x.note?`<p class="bp-note">${esc(x.note)}</p>`:''}${x.shops.map(s=>`<div class="bp-shop"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span><span class="bp-meta">${esc(s[2])}・${esc(s[3])}</span><span class="bp-why">${esc(s[4])}</span></div><a class="smallbtn" href="${G(s[5])}" target="_blank" rel="noopener">導航</a></div>`).join('')}</section>`).join('')}<div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`;
   sh.hidden=false;document.body.classList.add('cs-open');});
 })();
 /* ===== 日文溝通卡：六格選單（點一格，下面打開那一類） ===== */
