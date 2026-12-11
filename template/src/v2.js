@@ -297,7 +297,7 @@
     <p class="lg-hint">⚠️ 第一次使用前：${esc(S.b)}的手機要到 ⚙️ 設定把「名字 1」改成自己的名字、「名字 2」填你的名字，誰付錢才不會對調。</p>
    </details>
    <details class="fold lg-set"><summary><span>⚙️ 設定</span><i>展開</i></summary>
-    <label>匯率：1 日圓 ＝ ? 台幣<input id="lgRate" inputmode="decimal" value="${S.rate}"></label>
+    <label>匯率：1 日圓 ＝ ? 台幣（每天自動更新${S.rateDay?`，${+S.rateDay.slice(5,7)}/${+S.rateDay.slice(8)} 更新`:""}）<input id="lgRate" inputmode="decimal" value="${S.rate}"></label>
     <div class="lg-row"><label>名字 1<input id="lgNA" value="${esc(S.a)}"></label><label>名字 2<input id="lgNB" value="${esc(S.b)}"></label></div>
     <button type="button" class="smallbtn" id="lgSaveSet">儲存設定</button>
     <button type="button" class="smallbtn lg-clear" id="lgClear">清除全部紀錄</button>
@@ -371,6 +371,25 @@
   });
   if(typeof showDay==='function'){const p2=showDay;window.showDay=showDay=function(i){const r=p2.apply(this,arguments);try{const a=$q('#lgAmt');if(!a||(!a.value&&document.activeElement!==a))renderLedger()}catch(e){}return r;};}
  }
+
+ /* ---------- 5b. 匯率每天自動更新（台灣日期換天就抓一次；抓不到就沿用上次） ---------- */
+ (function autoRate(){
+  const twDay=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  if(S.rateDay===twDay())return;
+  const srcs=[
+   ['https://open.er-api.com/v6/latest/JPY',j=>j&&j.rates&&j.rates.TWD],
+   ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json',j=>j&&j.jpy&&j.jpy.twd],
+   ['https://latest.currency-api.pages.dev/v1/currencies/jpy.json',j=>j&&j.jpy&&j.jpy.twd]];
+  const tryAt=i=>{if(i>=srcs.length||!navigator.onLine)return;
+   const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ac&&ac.abort(),8000);
+   fetch(srcs[i][0],{cache:'no-store',signal:ac&&ac.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{clearTimeout(tm);const r=+srcs[i][1](j);
+    if(!(r>0.1&&r<0.5))return Promise.reject();
+    S=Object.assign(S,load(SK,{}));S.rate=Math.round(r*10000)/10000;S.rateDay=twDay();save(SK,S);
+    try{const a=$q('#lgAmt');if(host&&(!a||(!a.value&&document.activeElement!==a)))renderLedger();}catch(e){}
+    document.dispatchEvent(new CustomEvent('hk-rate'));
+   }).catch(()=>{clearTimeout(tm);tryAt(i+1);});};
+  tryAt(0);
+ })();
 
  /* ---------- 6. 頂部選單亮到哪：用 IntersectionObserver，不在每次捲動時運算 ---------- */
  const links=[...document.querySelectorAll('.top-nav a')];

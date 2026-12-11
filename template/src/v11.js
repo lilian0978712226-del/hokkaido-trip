@@ -97,7 +97,8 @@
  }
 
  /* ---------- 3. 日圓計算機 ---------- */
- const rate=()=>{try{const r=+JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}').rate;return r>0?r:0.21}catch(e){return 0.21}};
+ const rset=()=>{try{return JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}')}catch(e){return {}}};const rate=()=>{const r=+rset().rate;return r>0?r:0.21};
+ const rday=()=>{const d=rset().rateDay;return d?`${+d.slice(5,7)}/${+d.slice(8)} 的匯率`:'匯率';};
  const fab=document.createElement('button');fab.type='button';fab.className='yen-fab';fab.setAttribute('aria-label','日圓台幣計算機');
  fab.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#F6D98B" stroke="#5B4B43" stroke-width="2.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#D9A94F" stroke-width="1.4"/><path d="M15.4 13.2 20 19.4l4.6-6.2M20 19.4v7.2M16.4 20.6h7.2M16.4 23.8h7.2" fill="none" stroke="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  document.body.appendChild(fab);
@@ -115,7 +116,8 @@
  const val=()=>{const e=expr.replace(/[+\-×÷−]$/,'');return Math.round(calc(e)*100)/100;};
  const draw=()=>{const v=val(),r=rate();$('#yenExpr').textContent=/[+×÷−]/.test(expr)?expr:' ';$('#yenIn').textContent=(toNT?'¥ ':'NT$ ')+v.toLocaleString();
   $('#yenOut').textContent=toNT?`≈ NT$ ${(v*r).toLocaleString(undefined,{maximumFractionDigits:0})}`:`≈ ¥ ${(v/r).toLocaleString(undefined,{maximumFractionDigits:0})}`;
-  $('#yenRate').textContent=`匯率 1 日圓 ≈ ${r} 台幣（可在記帳設定改）`;$('#yenSwap').textContent=toNT?'¥ → NT$':'NT$ → ¥';};
+  $('#yenRate').textContent=`${rday()}：1 日圓 ≈ ${r} 台幣`;$('#yenSwap').textContent=toNT?'¥ → NT$':'NT$ → ¥';};
+ document.addEventListener('hk-rate',()=>{if(!cs.hidden)draw();});
  fab.addEventListener('click',()=>{cs.hidden=false;document.body.classList.add('cs-open');draw();});
  cs.addEventListener('click',e=>{
   if(e.target===cs){cs.hidden=true;document.body.classList.remove('cs-open');return;}
