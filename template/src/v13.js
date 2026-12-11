@@ -507,7 +507,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`;
   sh.hidden=false;document.body.classList.add('cs-open');
  }
- function add(){
+ let add=function(){
   document.querySelectorAll('.event[data-k]:not(.custom-ev)').forEach(ev=>{
    if(ev.querySelector('.pk-chip'))return;
    const [d,j]=ev.dataset.k.split('-').map(Number);const day=days[d];if(!day||!day.events[j]||!j)return;
@@ -519,6 +519,19 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    const acts=ev.querySelector('.event-actions');const nav=acts&&acts.querySelector('[data-map-place]');if(nav)nav.after(b);else if(acts)acts.prepend(b);else tags.appendChild(b);
   });
  }
+ /* 每張卡的按鈕排成固定 5 格：導航｜停車｜複製｜備註｜完成，沒有的留空，位置永遠一樣 */
+ function tidy(){
+  document.querySelectorAll('#dayCard .event-actions').forEach(a=>{
+   if(a.dataset.tidy==='1'&&a.children.length===5)return;
+   const pick=sel=>a.querySelector(':scope > '+sel);
+   const slots=[pick('[data-map-place]'),pick('.pk-chip'),pick('[data-copy-place]'),pick('.note'),pick('label')];
+   a.querySelectorAll(':scope > .act-ph').forEach(x=>x.remove());
+   slots.forEach(el=>{if(el)a.appendChild(el);else{const ph=document.createElement('span');ph.className='act-ph';ph.setAttribute('aria-hidden','true');a.appendChild(ph);}});
+   a.querySelectorAll(':scope > *').forEach(el=>{if(!el.classList.contains('act-ph')&&!slots.includes(el))a.appendChild(el);});
+   a.dataset.tidy='1';
+  });
+ }
+ const _add=add;add=function(){_add();tidy();};
  document.addEventListener('click',e=>{const c=e.target.closest('.pk-chip');if(c){e.preventDefault();e.stopPropagation();open(c.dataset.pk);}},true);
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{add()}catch(e){}return r;};}
  const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(()=>{try{add()}catch(e){}},60);});
