@@ -413,15 +413,12 @@ html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font
 html body .ra-h:first-child{margin-top:0!important}
 html body #prepList .ck-h{margin:14px 2px 4px!important;padding:3px 12px!important;display:inline-block!important;border-radius:999px!important;background:#F6D9CF!important;color:#8A4A40!important;font-weight:800!important;font-size:13px!important}
 html body #prepList .ck-h:first-child{margin-top:4px!important}
-/* 停車場小標籤 */
-html body .pk-chip{display:flex!important;align-items:flex-start!important;gap:6px!important;width:100%!important;margin:6px 0 0!important;padding:5px 10px 5px 6px!important;border-radius:10px!important;background:#EEF3FA!important;border:1.5px solid #B9CCE4!important;color:#3F5F86!important;font-size:12.5px!important;line-height:1.4!important;text-decoration:none!important;font-weight:600!important}
-html body .pk-chip b{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;border-radius:6px!important;background:#5B7FB0!important;color:#fff!important;font-size:12px!important;font-weight:900!important;margin-top:0!important}
-html body .pk-chip span::after{content:" ›";font-weight:900}
+/* 停車場小標籤：跟「Booking 已訂好」一樣的小膠囊 */
+html body .pk-chip{display:inline-flex!important;align-items:center!important;gap:5px!important;width:auto!important;margin:0!important;padding:3px 10px 3px 4px!important;border-radius:999px!important;background:#EEF3FA!important;border:1.5px solid #B9CCE4!important;color:#3F5F86!important;font:inherit!important;font-size:12.5px!important;font-weight:700!important;line-height:1.3!important;cursor:pointer!important;white-space:nowrap!important;box-shadow:none!important;min-height:0!important}
+html body .pk-chip b{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#5B7FB0!important;color:#fff!important;font-size:11px!important;font-weight:900!important}
 html body .pk-chip.warn{background:#FFF3E6!important;border-color:#F0C9A0!important;color:#9A5A22!important}
 html body .pk-chip.warn b{background:#D98A4A!important}
-html body .pk-chip{font-family:inherit!important;cursor:pointer!important;text-align:left!important}
-html body .pk-chip span::after{content:""!important}
-html body .pk-chip em{font-style:normal!important;margin-left:6px!important;padding:0 6px!important;border-radius:999px!important;background:#fff!important;color:#5B7FB0!important;font-size:11px!important;white-space:nowrap!important}
+html body #dayCard .tags.tags:has(.pk-chip.pk-chip){display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
 html body .pk-panel .pk-for{text-align:center!important;margin:-4px 0 10px!important;color:#8E7A6C!important;font-size:13px!important}
 html body .pk-opt{display:flex!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;margin:0 0 8px!important;border-radius:14px!important;background:#F4F7FB!important;border:1.5px solid #D3DFEE!important}
 html body .pk-opt.warn{background:#FFF3E6!important;border-color:#F0C9A0!important}

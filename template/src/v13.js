@@ -515,7 +515,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    if((day.walkLegs||[]).includes(j-1))return;
    const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
    const b=document.createElement('button');b.type='button';b.className='pk-chip'+(isWarn(L)?' warn':'');b.dataset.pk=name;
-   b.innerHTML=`<b>P</b><span>${esc(L[0].n.replace(/^⚠️\s*/,'⚠️ '))}${L.length>1?`<em>＋${L.length-1} 個選擇</em>`:''}</span>`;
+   b.innerHTML=`<b>P</b><span>${isWarn(L)?'不能停車':'停車場'}${L.length>1?`・${L.length} 個`:''}</span>`;b.setAttribute('aria-label','停車場：'+L[0].n);
    (tags.classList.contains('tags')?tags:tags.parentElement).appendChild(b);
   });
  }
