@@ -519,14 +519,14 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    const acts=ev.querySelector('.event-actions');const nav=acts&&acts.querySelector('[data-map-place]');if(nav)nav.after(b);else if(acts)acts.prepend(b);else tags.appendChild(b);
   });
  }
- /* 每張卡的按鈕排成固定 5 格：導航｜停車｜複製｜備註｜完成，沒有的留空，位置永遠一樣 */
+ /* 每張卡的按鈕固定順序：導航｜停車｜複製｜備註｜完成，有幾顆就平均分滿一整排 */
  function tidy(){
   document.querySelectorAll('#dayCard .event-actions').forEach(a=>{
-   if(a.dataset.tidy==='1'&&a.children.length===5)return;
+   if(a.dataset.tidy==='1')return;
    const pick=sel=>a.querySelector(':scope > '+sel);
    const slots=[pick('[data-map-place]'),pick('.pk-chip'),pick('[data-copy-place]'),pick('.note'),pick('label')];
    a.querySelectorAll(':scope > .act-ph').forEach(x=>x.remove());
-   slots.forEach(el=>{if(el)a.appendChild(el);else{const ph=document.createElement('span');ph.className='act-ph';ph.setAttribute('aria-hidden','true');a.appendChild(ph);}});
+   slots.forEach(el=>{if(el)a.appendChild(el);});
    a.querySelectorAll(':scope > *').forEach(el=>{if(!el.classList.contains('act-ph')&&!slots.includes(el))a.appendChild(el);});
    a.dataset.tidy='1';
   });
