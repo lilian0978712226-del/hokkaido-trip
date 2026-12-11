@@ -25,7 +25,7 @@
   mark();
  }
  /* 3. 清單全部完成動畫 */
- const LISTS={prepList:'出發前待辦',bagList:'行李清單',entryTaxList:'出國前確認'};
+ const LISTS={prepList:'出國前確認',bagList:'行李清單',entryTaxList:'出國前確認'};
  const full={};
  const isFull=id=>{const ins=[...document.querySelectorAll('#'+id+' input[type=checkbox]')];return ins.length>0&&ins.every(x=>x.checked);};
  Object.keys(LISTS).forEach(id=>full[id]=isFull(id));

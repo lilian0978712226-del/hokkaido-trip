@@ -68,7 +68,7 @@ rep('<h2 id="todaySectionTitle"><span class="deco">📍</span> 今日行程</h2>
 rep('<h2>❄️ 貼心備註</h2>', '<h2>' + ic('i-note') + '貼心備註</h2>')
 rep('<h2>🌤️ 天氣與雪況</h2>', '<h2>' + ic('i-weather') + '天氣與雪況</h2>')
 rep('<h2>🧭 今日旅行小幫手</h2>', '<h2>' + ic('i-compass') + '今日旅行小幫手</h2>')
-rep('<h2>☑️ 出發前待辦 </h2>', '<h2>' + ic('i-letter') + '出發前待辦</h2>')
+rep('<h2>☑️ 出發前待辦 </h2>', '<h2>' + ic('i-letter') + '出國前確認</h2>')
 rep('<h2>🧳 行李清單 </h2>', '<h2>' + ic('i-suitcase') + '行李清單</h2>')
 rep('<h2>🏨 住宿資訊</h2>', '<h2>' + ic('i-onsen') + '住宿資訊</h2>')
 rep('<h2>📌 重要資訊</h2>', '<h2>' + ic('i-car') + '重要資訊・租車</h2>')
