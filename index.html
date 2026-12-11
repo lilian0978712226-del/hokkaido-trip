@@ -2181,6 +2181,15 @@ html body .em-mine .em-row{display:grid!important;grid-template-columns:1fr 1.3f
 html body .em-mine label{display:block!important;font-size:12.5px!important;margin:0 0 8px!important;color:#8E7A6C!important}
 html body .em-mine input{display:block!important;width:100%!important;min-height:40px!important;margin-top:3px!important;padding:6px 12px!important;font-size:16px!important;border-radius:12px!important;box-sizing:border-box!important}
 html body .em-mine .em-call:empty{display:none!important}
+/* 小遊戲視窗：關閉改成右上角叉叉 */
+html body .g-panel{position:relative!important}
+html body .g-panel>.cs-btns:has(> .g-x:only-child){position:absolute!important;top:10px!important;right:10px!important;margin:0!important;padding:0!important;z-index:3!important;display:block!important}
+html body .g-panel .g-x{width:40px!important;height:40px!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;line-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#FFFDF9!important;border:2px solid #5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .g-panel .g-x::before{content:"×";font-size:26px;line-height:1;color:#4A3B34;font-weight:700;transform:translateY(-1px)}
+html body .g-panel>.cs-btns:has(> .g-x:only-child) ~ *{}
+html body .g-panel h3{padding:0 44px!important}
+html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font-weight:800!important;color:#C0675B!important;font-size:13px!important}
+html body .ra-h:first-child{margin-top:0!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2540,6 +2549,27 @@ const days=[{"date":"2027-02-10","label":"札幌・抵達與燒肉","route":"台
 const userNotes={"0-1":"【落地第一件事：打開 eSIM】\n① 飛機落地後，到 iPhone「設定」→「行動服務」。\n② 點日本的 eSIM（CDJapan）→ 打開「開啟此號碼」和「數據漫遊」。\n③ 「行動數據」改選這張 eSIM。\n④ 台灣的門號把「數據漫遊」關掉，避免被收漫遊費。\n右上角出現日本電信訊號就能上網了。\n\n【租車接駁重點】\n① 國際線 2F 入境後，走 2F 連絡通道往國內線（約 240 公尺、步行約 3–5 分鐘）。\n② 到國內線 1F，找出口 3 附近的 Nippon 櫃檯。\n③ 辦理後搭免費接駁車約 10–15 分鐘到營業所。","0-2":"【Nippon 租車預約】\n• 預約編號：G34218\n• 方案：General Rate\n• 取車：2027/02/10 17:30（抵達航班 JX318）\n• 還車：2027/02/17 19:00（回程航班 JX319）\n• 取車地點電話：New Chitose Airport 050-1712-2970\n※ 取車超過預約時間 1 小時未聯絡，預約可能被取消；航班延誤請先打電話。","0-3":"買羽絨外套跟發熱衣。","0-4":"訂房：Booking。","0-5":"【德壽燒肉】先訂位！\n建議點：\n1. 稀有部位三種拼盤「極」¥3,190\n2. 特選和牛沙朗燒涮 ¥4,070\n3. 熟成厚切鹽味牛舌 ¥2,090\n4. 醃製橫膈膜肉 ¥2,640\n兩人可以點熟成厚切牛舌＋稀有部位三種拼盤，價格以當日菜單為準。","0-6":"大通雪祭點燈到 22:00（大通公園西 3 丁目）。","1-1":"【滝野すずらん丘陵公園】\n停車場：https://maps.app.goo.gl/bz5X2GJTpSga9iEa9\n出發前確認 Snow World 當日開放與雪上設施。","1-3":"【炸豬排 檍】\n訂位（-）\n營業 11:00–15:00\n點：11 號的里肌豬排套餐","1-5":"【藻岩山纜車】\n出發前先確定纜車有沒有開，順便看日落是幾點。\n官網：https://mt-moiwa.jp/\nKKday 先訂票可以快速上山：\nhttps://www.kkday.com/zh-tw/product/147580","1-7":"【Masajin】訂位（-）\n建議點：\n• 階梯綜合肉盤（2 人份）¥3,740 必點\n• 羊排 ¥1,380\n• 羊舌 ¥1,050\n• 奶油馬鈴薯 ¥550\n• 小飯 × 2 ¥440\n• 蔬菜盤 ¥630\n五項合計（兩人）約 ¥7,350。","2-1":"【小樽｜鱗友朝市螃蟹採購】\n採購目標：松葉蟹＋毛蟹\n\n① 中沖水產（中沖水産）\n• 電話：0134-33-8584\n• 備註：螃蟹專門店，優先詢問毛蟹、松葉蟹及當日價格。\n\n② 山崎水產（やまざき水産）\n• 公司：有限会社カネショウ\n• 電話：0134-29-0305\n• FAX：0134-29-4888\n• 備註：另一家海產店，可比較螃蟹價格及品質。\n\n🛒 想購買的螃蟹\n• 毛蟹｜日文：毛ガニ（けがに）\n• 松葉蟹｜日文：松葉ガニ（まつばがに）","2-2":"【小樽水族館】\n現場買票比較便宜 ¥1,300\n企鵝散步時間：\n第一場 11:30～11:40\n第二場 12:40～12:50\n第三場 13:30～13:40\n第四場 14:40～14:50","2-4":"【茶和】\n要點：抹茶冰淇淋和熱抹茶拿鐵。","2-7":"【六花亭】\n必買：\n• 葡萄奶油夾心餅乾\n• 藍莓餅乾","2-8":"【北菓樓 小樽本館】\n必買：\n• 北之夢泡芙／夢不思議泡芙\n• 冰淇淋\n• 年輪蛋糕\n• 小樽洋菓子\n• 紅茶巧克力夾心餅乾","2-9":"【蒸汽鐘】運作與報時特色：\n• 每 15 分鐘：會自動噴出白色蒸汽，並吹奏一段簡單悅耳的旋律（例如西敏寺鐘聲）。\n• 整點報時：汽笛聲會更加響亮，演奏的樂曲時間也更長，頂部會伴隨較大量的蒸汽噴發。\n這座青銅製的蒸汽鐘是 1977 年由加拿大溫哥華的鐘錶名匠所製作（與溫哥華煤氣鎮的蒸汽鐘是同款姐妹鐘）。","2-10":"【遊船＋點燈】\n船班 10:00–18:30（30 分鐘一班／一趟約 40 分鐘）\n盡量在 15:30–16:00 搭完船\n再逛 30 分鐘至 1 小時等點燈","3-1":"買御朱印和御守！","3-2":"【北海道神宮】\n參拜＋拍雪景＋吃神宮限定甜點＋買御守\n神社與神宮的差異是：神社祭祀神明，神宮祭祀日本皇室。\n• 六花亭（吃判官燒＋熱茶）\n• 神宮茶屋（烤福餅＋冰淇淋）\n去抽御神籤\n\n【神宮必吃甜點：這兩間不要搞混！】\n① 六花亭 神宮茶屋店（日文：六花亭 神宮茶屋店）\n• 判官さま（判官大人）\n• 蕎麥粉製作的外皮，包紅豆餡\n• 現烤熱騰騰，外層微酥、裡面Q軟\n• 有熱茶可以搭配\n② 神宮茶屋（另一間｜日文：神宮茶屋）\n• 福かしわ（福柏餅乾）\n• 現烤福餅\n• 北海道牛乳霜淇淋\n• 有座位可以休息\n如果你想吃北海道牛乳冰淇淋，這間也要留意。","3-3":"蝦湯咖哩＋天婦羅","3-5":"吊椅門票 ¥1,000","3-6":"【白い恋人パーク】\n【原創鐵盒造型磁鐵】1,320 日圓\n【36 枚入原創鐵盒】4,116 日圓\n【54 枚入原創鐵盒】5,844 日圓\n只需前往「Photo Shop Memento」向店員說明想製作原創鐵盒，並出示手機中想使用的照片即可。","4-1":"起司吐司必點！牛奶！冰淇淋！","4-3":"白金觀光中心前公共停車場。","4-4":"【白鬚瀑布】\n白金觀光中心前公共停車場\n它跟一般瀑布不太一樣，不是從高處河道直接流下來，而是地下水從岩石縫隙湧出，形成一道道白色水流，往下落入美瑛川。","5-1":"【旭山動物園】\n營業時間 10:30–15:30\n可以先訂票比較快入場\n企鵝散步：\n第一場 11:00\n第二場 14:30","7-4":"【支笏湖冰濤祭】\n2027 年 1/30～2/23，10:00～20:00\n點燈 16:30～20:00\n2/17 是平日：門票 ¥1,000（週末 ¥3,000）\n停車場冬季免費\n\n⚠️ 目前 13:42 到、15:22 就去 KOKO STAY，會看不到 16:30 的點燈。\n想看點燈要把時間往後調（還車 19:00 前要完成）。","7-6":"【還車】19:00 前一定要完成還車（預約 G34218）。\n16:34 抵達，保留辦手續的時間，不要壓線。","6-2":"【有珠山纜車】\n先看即時影像再去：https://usuzan.hokkaido.jp/tw/\n• 票價：¥2,000\n• 營業時間：9:00～16:00\n• 上山末班：15:45\n• 約每 15 分鐘一班，單程約 6 分鐘\n• 從山頂站步行約 7 分鐘，就能到環形展望步道「USU360」","6-4":"【Lake Hill Farm】\n冬季營業 9:00–17:00，全年無休。\n牛奶派和冰淇淋！","6-1":"【白老牛 天野ファミリーファーム】\n營業 11:00–15:00（L.O. 14:30）、16:00–20:00｜週三公休（2/16 是週二，有開）\n10:33 到會早到約半小時，可以晚一點從旭川出發，或在白老休息一下。\nTabelog 可以網路訂位。"};
 /* 點到點路程（分鐘），來源：Funliday 行程截圖；key 為「上一站→下一站」，反方向同一段也適用 */
 const legMin={"大通雪祭點燈（大通公園西 3 丁目）→一蘭拉麵 札幌薄野店": 12, "Hotel Amanek Asahikawa→白老牛（Amano Family Farm）": 153, "白老牛（Amano Family Farm）→有珠山纜車": 52, "有珠山纜車→洞爺湖（Toyako Onsen）": 10, "洞爺湖（Toyako Onsen）→Lake Hill Farm": 10, "Lake Hill Farm→SAIRO 展望台": 3, "SAIRO 展望台→第一瀧本館（Dai-ichi Takimotokan）": 55, "新千歲機場→Nippon 租車（新千歲空港營業所）": 9, "Hotel Vista Sapporo Odori→大通雪祭點燈（大通公園西 3 丁目）": 10, "大通雪祭點燈（大通公園西 3 丁目）→德壽燒肉（焼肉徳寿 しんら亭）": 9, "德壽燒肉（焼肉徳寿 しんら亭）→Hotel Vista Sapporo Odori": 2, "Hotel Vista Sapporo Odori→一蘭拉麵 札幌薄野店": 1, "Hotel Vista Sapporo Odori→滝野すずらん丘陵公園 Snow World": 39, "Hotel Vista Sapporo Odori→炸豬排 檍（Aoki）札幌大通店": 2, "炸豬排 檍（Aoki）札幌大通店→藻岩山だんご 南 24 条店": 14, "藻岩山だんご 南 24 条店→藻岩山纜車山麓駅入口": 3, "藻岩山纜車山麓駅入口→Hotel Vista Sapporo Odori": 15, "Hotel Vista Sapporo Odori→成吉思汗烤羊肉（Masajin Susukino Main）": 2, "成吉思汗烤羊肉（Masajin Susukino Main）→Parfaiteria Pal": 6, "Hotel Vista Sapporo Odori→鱗友朝市": 49, "鱗友朝市→小樽水族館": 7, "小樽水族館→小樽停車場": 11, "小樽停車場→茶和 小樽店": 10, "茶和 小樽店→小樽 MIFFY PORT TOWN": 1, "小樽 MIFFY PORT TOWN→Ika Taro Honpo いか太郎本舗（魷魚）": 1, "Ika Taro Honpo いか太郎本舗（魷魚）→SNOOPY 茶屋 小樽店": 1, "小樽 MIFFY PORT TOWN→SNOOPY 茶屋 小樽店": 1, "SNOOPY 茶屋 小樽店→六花亭": 1, "六花亭→北菓樓（小樽本館）": 1, "北菓樓（小樽本館）→蒸汽鐘（小樽音樂盒堂 堺町店）": 8, "蒸汽鐘（小樽音樂盒堂 堺町店）→小樽運河遊船＋點燈": 12, "小樽運河遊船＋點燈→小樽停車場": 6, "小樽停車場→牛排丼飯（cafe BaaL）": 4, "牛排丼飯（cafe BaaL）→Hotel Vista Sapporo Odori": 49, "Hotel Vista Sapporo Odori→海鮮爐端燒・燒鳥 Shinobure 薄野店": 2, "Hotel Vista Sapporo Odori→札幌諏訪神社": 12, "札幌諏訪神社→北海道神宮": 19, "北海道神宮→奧芝商店湯咖哩（Okushiba Shoten）": 10, "奧芝商店湯咖哩（Okushiba Shoten）→大倉山駐車場": 5, "大倉山駐車場→大倉山展望台坐吊椅（大倉山展望台）": 2, "大倉山展望台坐吊椅（大倉山展望台）→白い恋人パーク": 16, "白い恋人パーク→Enikaitamochi": 23, "Enikaitamochi→Hotel Vista Sapporo Odori": 8, "Hotel Vista Sapporo Odori→威士忌老爺爺招牌（Nikka Whisky Sign）": 5, "威士忌老爺爺招牌（Nikka Whisky Sign）→可麗餅（円山牛乳販売店 丸井今井店）": 11, "可麗餅（円山牛乳販売店 丸井今井店）→狸小路商店街（Tanukikoji Shopping Street）": 4, "狸小路商店街（Tanukikoji Shopping Street）→牛肉涮涮鍋・壽喜燒專門店 禪": 2, "牛肉涮涮鍋・壽喜燒專門店 禪→Hotel Vista Sapporo Odori": 9, "Hotel Vista Sapporo Odori→美瑛放牧酪農場（美瑛ファーム）": 148, "美瑛放牧酪農場（美瑛ファーム）→美瑛聖誕樹（Christmas Tree）": 10, "美瑛聖誕樹（Christmas Tree）→白鬚瀑布公共停車場": 27, "白鬚瀑布公共停車場→白鬚瀑布": 2, "白鬚瀑布→青池": 4, "青池→麵包超人專賣店": 47, "麵包超人專賣店→森林精靈露台": 27, "森林精靈露台→Hotel Amanek Asahikawa": 73, "Hotel Amanek Asahikawa→大阪燒＋文字燒（月島もんじゃ こてつ イオンモール旭川駅前）": 5, "Hotel Amanek Asahikawa→旭川市旭山動物園": 25, "旭川市旭山動物園→Hotel Amanek Asahikawa": 27, "Hotel Amanek Asahikawa→居酒屋 天金": 7, "第一瀧本館→登別地獄谷": 2, "登別地獄谷→海膽丼飯（Maruhira）": 12, "海膽丼飯（Maruhira）→山線鐵橋": 53, "山線鐵橋→支笏湖 16:30 點燈": 14, "支笏湖 16:30 點燈→KOKO STAY 千歲": 39, "KOKO STAY 千歲→Nippon 租車（新千歲空港營業所）": 11, "Nippon 租車（新千歲空港營業所）→KOKO STAY 千歲": 12, "KOKO STAY 千歲→新千歲機場": 12, "台中國際機場→新千歲機場": 220, "新千歲機場→台中國際機場": 295, "Nippon 租車（新千歲空港營業所）→UNIQLO 札幌三越店": 50, "UNIQLO 札幌三越店→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 5, "Daiichi 超市 すすきの店（COCONO 地下 2 樓）→Hotel Vista Sapporo Odori": 3, "藻岩山纜車山麓駅入口→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 15, "Parfaiteria Pal→Hotel Vista Sapporo Odori": 8, "Ika Taro Honpo いか太郎本舗（魷魚）→六花亭": 1, "牛排丼飯（cafe BaaL）→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 49, "Enikaitamochi→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 8, "大阪燒＋文字燒（月島もんじゃ こてつ イオンモール旭川駅前）→AEON 旭川站前（1 樓超市）": 1, "AEON 旭川站前（1 樓超市）→Hotel Amanek Asahikawa": 5, "居酒屋 天金→北のエース フィール旭川店（地下 1 樓）": 7, "北のエース フィール旭川店（地下 1 樓）→Hotel Amanek Asahikawa": 1, "UNIQLO 札幌三越店→Hotel Vista Sapporo Odori": 5};
+
+/* 今天的重要事項：每天要特別注意的事（出發前另外顯示出發前要做的事） */
+const preAlerts=[
+ ['2026-12-14','運河遊船（2/12）約 60 天前開放網路預約，以官網為準'],
+ ['2027-01-10','還沒訂的先訂：德壽燒肉、禪（看「訂位・買票清單」）'],
+ ['2027-01-25','網站開始出現每天的天氣預報'],
+ ['2027-02-09','晚上在台灣用 Wi‑Fi 安裝 eSIM（先不開數據漫遊）'],
+ ['2027-02-09','兩人的 Visit Japan Web QR Code 都打開確認一次'],
+ ['2027-02-10','08:20 到台中機場，JX318 10:20 起飛']
+];
+const dayAlerts=[
+ ['落地後先打開 eSIM（新千歲機場的備註有步驟）','入境排人工櫃檯，請海關貼入境貼紙（取車和退稅都要用）','17:30 取車：兩人都帶護照、台灣駕照正本、日文譯本','UNIQLO 三越店 20:00 關門，19:26 到只有約 30 分鐘','雪祭點燈到 22:00，21:41 到只剩約 20 分鐘'],
+ ['出門前查 Snow World 今天有沒有開','炸豬排 檍 營業到 15:00，14:11 到不要再晚','藻岩山纜車先查有沒有開、日落幾點'],
+ ['07:00 出發，早上路面容易結冰，開慢一點','運河遊船要先上網預約，盡量 15:30–16:00 搭完','雪燈之路 17:00 才點燈，目前 16:25 就離開小樽'],
+ ['禪 21:23 晚餐：今天週六，一定要先訂位','大倉山吊椅風大可能停駛，出發前看官網'],
+ ['今天退房，長途開車到美瑛約 2.5 小時，雪天預留時間','晚上住旭川 Amanek'],
+ ['旭山動物園冬天 10:30–15:30（15:00 最後入園）','企鵝散步往年是 11:00 和 14:30 兩場，積雪不夠會取消','天金只能打電話訂：請飯店櫃台幫忙（日文卡「請飯店訂餐廳」）'],
+ ['今天退房，07:00 出發，到白老約 2.5 小時','有珠山纜車上山末班 15:45'],
+ ['還車 19:00 前要完成，還車前先加滿油','支笏湖點燈 16:30 開始，目前 15:22 就離開','還完車叫計程車回 KOKO STAY（GO app）'],
+ ['14:00 前到報到櫃台，JX319 16:00 起飛','免稅商品先給海關確認再託運，不要放進託運行李','退房前檢查房間有沒有東西忘了帶']
+];
 const prep=[
 '護照效期確認，拍照備份資料頁','兩人日文駕照譯本＋台灣駕照正本','租車確認：4WD、雪胎、ETC 卡','旅平險＋不便險，保單存手機','兩人填好 Visit Japan Web，QR Code 能打開','2/9 在台灣用 Wi‑Fi 安裝 eSIM（先不開數據漫遊）','下載離線地圖','信用卡開海外刷卡，換一些日圓現金','行動電源放隨身行李，不託運','訂單、機票、保單截圖存手機','護照英文名跟機票、訂房一致','出發前一週確認水族館、遊船、纜車、Snow World 有開'
 ];
@@ -2671,7 +2701,11 @@ function updateTripWidgets(dayIndex=current){const n=japanParts();const clock=$(
  const d=days[dayIndex],events=d.events||[],nowM=Number(n.hour)*60+Number(n.minute);let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
  const localDate=japanDateKey();const selectedIsFuture=localDate<d.date;const selectedIsPast=localDate>d.date;if(selectedIsFuture){upcoming=events.length?{e:events[0],m:(+events[0][0].slice(0,2))*60+(+events[0][0].slice(3,5))}:null;}else if(selectedIsPast){upcoming=null;}
  $('#nextStop').textContent=upcoming?upcoming.e[1]:(selectedIsPast?'這天的行程已結束':'今日行程已結束');let nextText='可查看其他日期的行程。';if(upcoming&&selectedIsFuture){const daysUntil=Math.round((Date.parse(d.date+'T00:00:00Z')-Date.parse(localDate+'T00:00:00Z'))/86400000);nextText=`預定 ${upcoming.e[0]}｜距離行程日期 ${daysUntil} 天（日本日期）`;}else if(upcoming){nextText=`預定 ${upcoming.e[0]}｜${Math.max(0,upcoming.m-nowM)} 分鐘後（依日本時間）`;}$('#nextStopTime').textContent=nextText;
- const keyWords=['航班','租車','纜車','遊船','旭山動物園','Snow World','企鵝','還車','機場'];const important=events.filter(e=>keyWords.some(k=>(e[1]+' '+e[2]).includes(k)));$('#importantReminders').innerHTML=important.length?important.map(e=>`<li><b>${e[0]}｜${esc(e[1])}</b>：${esc(e[2]||'請確認當日公告。')}</li>`).join(''):'<li>今天沒有偵測到航班、租車、纜車或指定活動等關鍵行程；仍請查看完整行程。</li>';
+ {const today=japanDateKey(),pre=(typeof preAlerts!=='undefined'&&today<'2027-02-10')?preAlerts.filter(x=>x[0]>=today):[],md=s=>{const [y,m,dd]=s.split('-');return (+m)+'/'+(+dd);};
+ const list=(typeof dayAlerts!=='undefined'&&dayAlerts[dayIndex])||[];
+ let html='';if(pre.length)html+='<li class="ra-h">出發前要做的事</li>'+pre.map(x=>`<li><b>${md(x[0])}</b>　${esc(x[1])}</li>`).join('')+`<li class="ra-h">D${dayIndex+1}（${md(d.date)}）當天要注意</li>`;
+ html+=list.length?list.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>今天沒有特別要注意的事。</li>';
+ $('#importantReminders').innerHTML=html;}
  $('#scheduleAlertText').textContent=upcoming?`下一站預定 ${upcoming.e[0]}。請依行程時間出發，雪地路況請額外預留緩衝；此提醒僅在網站開啟時更新，不會背景推播。`:'行程時間已過或今日行程結束；實際安排以當日行程及現場公告為準。';
 }
 function jpStamp(){return new Date().toLocaleString('zh-TW',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
@@ -4162,8 +4196,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const box=document.createElement('div');box.className='bk-box';
   box.innerHTML=`${standalone?'':`<div class="bk-tip"><b>${IC.home}先把網站加到主畫面</b><span>Safari 下方「分享」→「加入主畫面」。加了之後資料比較不會被 iPhone 自動清掉，打開也像 App 一樣。</span></div>`}
    <div class="bk-grid">
-    <button type="button" class="bk-btn" id="hkSync">${IC.sync}一鍵同步給<span class="pn"></span></button>
-    <button type="button" class="bk-btn" id="hkIcs">${IC.cal}匯入手機行事曆</button>
     <button type="button" class="bk-btn" id="hkBackup">${IC.save}備份全部資料</button>
     <button type="button" class="bk-btn" id="hkRestore">${IC.load}還原備份</button>
    </div>
@@ -4844,7 +4876,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    <text x="180" y="696" font-size="11.5" text-anchor="middle" fill="${ink}" opacity=".8" letter-spacing="2">北海道雪日記・${f.t.slice(5).replace('-','/')}・明天再來抽</text>
    </g></svg>`;}
  function slip(f){return `<div class="omi-slip omi-slip2 lv-${f.lv}" role="img" aria-label="${esc(`第${f.no}番 ${f.lv}：${f.msg}。宜：${f.yi[0]}；忌：${f.ji}；幸運小物：${f.lu}`)}">${slipSVG(f)}<p class="omi-msg2">${esc(f.msg)}</p></div>`;}
- function after(f){return `<div class="omi-acts"><button type="button" class="omi-share">把籤分享出去</button>${f.lv==='凶'?'<button type="button" class="omi-tie">把籤綁起來</button>':''}</div>`;}
+ function after(f){return f.lv==='凶'?`<div class="omi-acts"><button type="button" class="omi-tie">把籤綁起來</button></div>`:'';}
  function party(st){if(RM)return;const fx=document.createElement('div');fx.className='omi-fx';fx.setAttribute('aria-hidden','true');
   fx.innerHTML='<i class="ray"></i>'+Array.from({length:26},(_,k)=>`<span class="pt" style="left:${(k*37)%100}%;--d:${(k%7)*.12}s;--x:${(k%5-2)*24}px;--s:${.7+(k%4)*.15}"></span>`).join('')+Array.from({length:10},(_,k)=>`<em style="left:${8+k*9}%;top:${18+(k*23)%50}%;--d:${(k%5)*.18}s">✦</em>`).join('');
   st.appendChild(fx);setTimeout(()=>fx.remove(),4200);
@@ -4852,7 +4884,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   if(navigator.vibrate)navigator.vibrate([30,40,30]);}
  function show(f,anim){const st=sh.querySelector('.omi-stage');if(!st)return;st.innerHTML=slip(f)+after(f);const s=st.querySelector('.omi-slip');
   if(anim){s.classList.add('unfold');if(f.lv==='大吉'){s.classList.add('gold');party(st);}}
-  st.querySelector('.omi-share').addEventListener('click',()=>shareOmi(f));
+  const _sb=st.querySelector('.omi-share');if(_sb)_sb.addEventListener('click',()=>shareOmi(f));
   const tie=st.querySelector('.omi-tie');
   const tiedView=animT=>{const w=document.createElement('div');w.className='omi-rope'+(animT&&!RM?' anim':'');w.innerHTML='<svg viewBox="0 0 300 120" aria-hidden="true"><path d="M6 30Q150 60 294 30" fill="none" stroke="#B98A5A" stroke-width="4" stroke-linecap="round"/><path d="M8 34Q150 64 292 34" fill="none" stroke="#D9B98A" stroke-width="1.5" stroke-dasharray="4 5"/><g class="knot" transform="translate(150 45)"><path d="M-7 -6c5 4 9 4 14 0M-7 6c5-4 9-4 14 0" stroke="#5B4B43" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="-6" y="0" width="12" height="62" rx="2.5" fill="#FFFDF6" stroke="#5B4B43" stroke-width="2.2"/><text x="0" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#7E8FA3">凶</text><path d="M-3 30h6M-3 38h6M-3 46h6" stroke="#D8CBC0" stroke-width="1.4"/></g><g fill="#F7B6C6"><circle cx="70" cy="44" r="4"/><circle cx="230" cy="44" r="4"/></g></svg><p>籤綁好了，厄運退散！明天一定大吉 ✨</p>';s.replaceWith(w);if(tie)tie.remove();};
   if(f.tied){tiedView(false);return;}
@@ -5147,7 +5179,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.g-close'))close();});
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  b.addEventListener('click',()=>{
-  sh.innerHTML=`<div class="cs-panel g-panel berry-panel" role="dialog" aria-modal="true" aria-label="住宿附近的草莓超市"><h3><span class="bp-ic">${BERRY}</span>住宿附近的草莓超市</h3><p class="bp-tip">標籤寫「いちご」就是草莓。2 月是日本草莓季，超市都買得到。吃之前用水沖一下；新鮮水果不能帶回台灣。</p>${L.map(x=>`<section class="bp-hotel"><h4>${esc(x.hotel)}<small>${esc(x.when)}</small></h4>${x.note?`<p class="bp-note">${esc(x.note)}</p>`:''}${x.shops.map(s=>`<div class="bp-shop"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span><span class="bp-meta">${esc(s[2])}・${esc(s[3])}</span><span class="bp-why">${esc(s[4])}</span></div><a class="smallbtn" href="${G(s[5])}" target="_blank" rel="noopener">導航</a></div>`).join('')}</section>`).join('')}<button type="button" class="smallbtn g-close">關閉</button></div>`;
+  sh.innerHTML=`<div class="cs-panel g-panel berry-panel" role="dialog" aria-modal="true" aria-label="住宿附近的草莓超市"><h3><span class="bp-ic">${BERRY}</span>住宿附近的草莓超市</h3><p class="bp-tip">標籤寫「いちご」就是草莓。2 月是日本草莓季，超市都買得到。吃之前用水沖一下；新鮮水果不能帶回台灣。</p>${L.map(x=>`<section class="bp-hotel"><h4>${esc(x.hotel)}<small>${esc(x.when)}</small></h4>${x.note?`<p class="bp-note">${esc(x.note)}</p>`:''}${x.shops.map(s=>`<div class="bp-shop"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span><span class="bp-meta">${esc(s[2])}・${esc(s[3])}</span><span class="bp-why">${esc(s[4])}</span></div><a class="smallbtn" href="${G(s[5])}" target="_blank" rel="noopener">導航</a></div>`).join('')}</section>`).join('')}<div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`;
   sh.hidden=false;document.body.classList.add('cs-open');});
 })();
 /* ===== 日文溝通卡：六格選單（點一格，下面打開那一類） ===== */
