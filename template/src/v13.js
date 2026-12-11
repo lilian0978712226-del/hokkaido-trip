@@ -491,23 +491,35 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,50));else setTimeout(build,50);
 })();
-/* ===== 停車場小標籤：開車到的站，標籤列多一個 🅿️，點了直接導航到停車場 ===== */
+/* ===== 停車場：開車到的站多一個 P 標籤，點開看 1–3 個停車選擇 ===== */
 (function(){
  if(typeof parking==='undefined'||typeof days==='undefined')return;
  const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const url=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ const isWarn=l=>/⚠️/.test(l[0].n);
+ function open(name){
+  const L=parking[name];if(!L)return;
+  let sh=document.getElementById('pkSheet');if(!sh){sh=document.createElement('div');sh.id='pkSheet';sh.className='cs-sheet';document.body.appendChild(sh);
+   sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.g-x')){sh.hidden=true;document.body.classList.remove('cs-open');}});}
+  sh.innerHTML=`<div class="cs-panel g-panel pk-panel" role="dialog" aria-modal="true" aria-label="停車場"><h3>停車場</h3><p class="pk-for">${esc(name)}</p>
+   ${L.map((o,k)=>`<div class="pk-opt${/⚠️/.test(o.n)?' warn':''}"><div class="pk-l"><span class="pk-no">${/⚠️/.test(o.n)?'!':k===0&&L.length>1?'推薦':k+1}</span><b>${esc(o.n)}</b>${o.t?`<small>${esc(o.t)}</small>`:''}</div><a class="smallbtn" href="${url(o.q)}" target="_blank" rel="noopener">導航</a></div>`).join('')}
+   ${L.some(o=>/附近/.test(o.n))?'':`<a class="pk-more" href="${url(name.replace(/（.*?）/g,'')+' 駐車場')}" target="_blank" rel="noopener">都滿了？看附近其他停車場 ›</a>`}
+   <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`;
+  sh.hidden=false;document.body.classList.add('cs-open');
+ }
  function add(){
   document.querySelectorAll('.event[data-k]:not(.custom-ev)').forEach(ev=>{
    if(ev.querySelector('.pk-chip'))return;
    const [d,j]=ev.dataset.k.split('-').map(Number);const day=days[d];if(!day||!day.events[j]||!j)return;
-   const name=day.events[j][1],prev=day.events[j-1][1],p=parking[name];if(!p||prev===name)return;
-   if((day.walkLegs||[]).includes(j-1))return; /* 走路到的站不用停車 */
+   const name=day.events[j][1],prev=day.events[j-1][1],L=parking[name];if(!L||prev===name)return;
+   if((day.walkLegs||[]).includes(j-1))return;
    const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
-   const a=document.createElement('a');a.className='pk-chip'+(/⚠️/.test(p.f)?' warn':'');a.href=url(p.q);a.target='_blank';a.rel='noopener';
-   a.innerHTML=`<b>P</b><span>${esc(p.f)}</span>`;a.setAttribute('aria-label','停車場導航：'+p.f);
-   (tags.classList.contains('tags')?tags:tags.parentElement).appendChild(a);
+   const b=document.createElement('button');b.type='button';b.className='pk-chip'+(isWarn(L)?' warn':'');b.dataset.pk=name;
+   b.innerHTML=`<b>P</b><span>${esc(L[0].n.replace(/^⚠️\s*/,'⚠️ '))}${L.length>1?`<em>＋${L.length-1} 個選擇</em>`:''}</span>`;
+   (tags.classList.contains('tags')?tags:tags.parentElement).appendChild(b);
   });
  }
+ document.addEventListener('click',e=>{const c=e.target.closest('.pk-chip');if(c){e.preventDefault();e.stopPropagation();open(c.dataset.pk);}},true);
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{add()}catch(e){}return r;};}
  const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(()=>{try{add()}catch(e){}},60);});
  const it=document.getElementById('itinerary');if(it)mo.observe(it,{childList:true,subtree:true});

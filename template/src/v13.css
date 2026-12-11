@@ -419,3 +419,16 @@ html body .pk-chip b{flex:none!important;display:inline-flex!important;align-ite
 html body .pk-chip span::after{content:" ›";font-weight:900}
 html body .pk-chip.warn{background:#FFF3E6!important;border-color:#F0C9A0!important;color:#9A5A22!important}
 html body .pk-chip.warn b{background:#D98A4A!important}
+html body .pk-chip{font-family:inherit!important;cursor:pointer!important;text-align:left!important}
+html body .pk-chip span::after{content:""!important}
+html body .pk-chip em{font-style:normal!important;margin-left:6px!important;padding:0 6px!important;border-radius:999px!important;background:#fff!important;color:#5B7FB0!important;font-size:11px!important;white-space:nowrap!important}
+html body .pk-panel .pk-for{text-align:center!important;margin:-4px 0 10px!important;color:#8E7A6C!important;font-size:13px!important}
+html body .pk-opt{display:flex!important;align-items:center!important;gap:10px!important;padding:10px 12px!important;margin:0 0 8px!important;border-radius:14px!important;background:#F4F7FB!important;border:1.5px solid #D3DFEE!important}
+html body .pk-opt.warn{background:#FFF3E6!important;border-color:#F0C9A0!important}
+html body .pk-opt .pk-l{flex:1!important;min-width:0!important}
+html body .pk-opt b{display:block!important;font-size:14.5px!important;color:#3D3029!important;line-height:1.35!important}
+html body .pk-opt small{display:block!important;font-size:12.5px!important;color:#7A6A60!important;margin-top:2px!important;line-height:1.45!important}
+html body .pk-no{display:inline-block!important;margin-bottom:3px!important;padding:0 8px!important;border-radius:999px!important;background:#5B7FB0!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
+html body .pk-opt.warn .pk-no{background:#D98A4A!important}
+html body .pk-more{display:block!important;text-align:center!important;margin:6px 0 2px!important;font-size:13px!important;color:#5B7FB0!important;font-weight:700!important}
+html body #dayCard .tags.tags:has(.pk-chip.pk-chip){display:flex!important;flex-wrap:wrap!important}
