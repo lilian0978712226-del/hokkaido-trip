@@ -491,3 +491,25 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,50));else setTimeout(build,50);
 })();
+/* ===== 停車場小標籤：開車到的站，標籤列多一個 🅿️，點了直接導航到停車場 ===== */
+(function(){
+ if(typeof parking==='undefined'||typeof days==='undefined')return;
+ const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const url=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ function add(){
+  document.querySelectorAll('.event[data-k]:not(.custom-ev)').forEach(ev=>{
+   if(ev.querySelector('.pk-chip'))return;
+   const [d,j]=ev.dataset.k.split('-').map(Number);const day=days[d];if(!day||!day.events[j]||!j)return;
+   const name=day.events[j][1],prev=day.events[j-1][1],p=parking[name];if(!p||prev===name)return;
+   if((day.walkLegs||[]).includes(j-1))return; /* 走路到的站不用停車 */
+   const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
+   const a=document.createElement('a');a.className='pk-chip'+(/⚠️/.test(p.f)?' warn':'');a.href=url(p.q);a.target='_blank';a.rel='noopener';
+   a.innerHTML=`<b>P</b><span>${esc(p.f)}</span>`;a.setAttribute('aria-label','停車場導航：'+p.f);
+   (tags.classList.contains('tags')?tags:tags.parentElement).appendChild(a);
+  });
+ }
+ if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{add()}catch(e){}return r;};}
+ const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(()=>{try{add()}catch(e){}},60);});
+ const it=document.getElementById('itinerary');if(it)mo.observe(it,{childList:true,subtree:true});
+ setTimeout(add,300);
+})();

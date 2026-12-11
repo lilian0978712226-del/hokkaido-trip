@@ -413,3 +413,9 @@ html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font
 html body .ra-h:first-child{margin-top:0!important}
 html body #prepList .ck-h{margin:14px 2px 4px!important;padding:3px 12px!important;display:inline-block!important;border-radius:999px!important;background:#F6D9CF!important;color:#8A4A40!important;font-weight:800!important;font-size:13px!important}
 html body #prepList .ck-h:first-child{margin-top:4px!important}
+/* 停車場小標籤 */
+html body .pk-chip{display:flex!important;align-items:flex-start!important;gap:6px!important;width:100%!important;margin:6px 0 0!important;padding:5px 10px 5px 6px!important;border-radius:10px!important;background:#EEF3FA!important;border:1.5px solid #B9CCE4!important;color:#3F5F86!important;font-size:12.5px!important;line-height:1.4!important;text-decoration:none!important;font-weight:600!important}
+html body .pk-chip b{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;border-radius:6px!important;background:#5B7FB0!important;color:#fff!important;font-size:12px!important;font-weight:900!important;margin-top:0!important}
+html body .pk-chip span::after{content:" ›";font-weight:900}
+html body .pk-chip.warn{background:#FFF3E6!important;border-color:#F0C9A0!important;color:#9A5A22!important}
+html body .pk-chip.warn b{background:#D98A4A!important}

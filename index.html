@@ -2192,6 +2192,12 @@ html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font
 html body .ra-h:first-child{margin-top:0!important}
 html body #prepList .ck-h{margin:14px 2px 4px!important;padding:3px 12px!important;display:inline-block!important;border-radius:999px!important;background:#F6D9CF!important;color:#8A4A40!important;font-weight:800!important;font-size:13px!important}
 html body #prepList .ck-h:first-child{margin-top:4px!important}
+/* 停車場小標籤 */
+html body .pk-chip{display:flex!important;align-items:flex-start!important;gap:6px!important;width:100%!important;margin:6px 0 0!important;padding:5px 10px 5px 6px!important;border-radius:10px!important;background:#EEF3FA!important;border:1.5px solid #B9CCE4!important;color:#3F5F86!important;font-size:12.5px!important;line-height:1.4!important;text-decoration:none!important;font-weight:600!important}
+html body .pk-chip b{flex:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;border-radius:6px!important;background:#5B7FB0!important;color:#fff!important;font-size:12px!important;font-weight:900!important;margin-top:0!important}
+html body .pk-chip span::after{content:" ›";font-weight:900}
+html body .pk-chip.warn{background:#FFF3E6!important;border-color:#F0C9A0!important;color:#9A5A22!important}
+html body .pk-chip.warn b{background:#D98A4A!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2566,12 +2572,42 @@ const dayAlerts=[
  ['出門前查 Snow World 今天有沒有開','炸豬排 檍 營業到 15:00，14:11 到不要再晚','藻岩山纜車先查有沒有開、日落幾點'],
  ['07:00 出發，早上路面容易結冰，開慢一點','運河遊船要先上網預約，盡量 15:30–16:00 搭完','雪燈之路 17:00 才點燈，目前 16:25 就離開小樽'],
  ['禪 21:23 晚餐：今天週六，一定要先訂位','大倉山吊椅風大可能停駛，出發前看官網'],
- ['今天退房，長途開車到美瑛約 2.5 小時，雪天預留時間','晚上住旭川 Amanek'],
+ ['今天退房，長途開車到美瑛約 2.5 小時，雪天預留時間','聖誕樹周邊冬天常禁止車輛進入、不能路邊停車，看現場告示','晚上住旭川 Amanek，停隔壁 D-Parking（¥1,000／24 小時）'],
  ['旭山動物園冬天 10:30–15:30（15:00 最後入園）','企鵝散步往年是 11:00 和 14:30 兩場，積雪不夠會取消','天金只能打電話訂：請飯店櫃台幫忙（日文卡「請飯店訂餐廳」）'],
  ['今天退房，07:00 出發，到白老約 2.5 小時','有珠山纜車上山末班 15:45'],
  ['還車 19:00 前要完成，還車前先加滿油','支笏湖點燈 16:30 開始，目前 15:22 就離開','還完車叫計程車回 KOKO STAY（GO app）'],
  ['14:00 前到報到櫃台，JX319 16:00 起飛','免稅商品先給海關確認再託運，不要放進託運行李','退房前檢查房間有沒有東西忘了帶']
 ];
+
+/* 停車場：開車到的站顯示「🅿️」小標籤，點了直接導航到停車場。f＝費用與提醒；沒查到確定資訊的只給「附近停車場」搜尋 */
+const parking={
+ "UNIQLO 札幌三越店":{q:"札幌三越 駐車場",f:"附近停車場（市中心多是計時收費）"},
+ "Hotel Vista Sapporo Odori":{q:"ホテルビスタ札幌大通",f:"飯店提携停車場約 ¥1,300–1,500／晚，先開到飯店門口問櫃台"},
+ "藻岩山纜車山麓駅入口":{q:"タイムズ札幌もいわ山ロープウェイ山麓駐車場",f:"山麓駅旁 Times 停車場"},
+ "鱗友朝市":{q:"鱗友朝市 駐車場",f:"附近停車場"},
+ "小樽水族館":{q:"おたる水族館 駐車場",f:"冬季營業期間停車免費"},
+ "札幌諏訪神社":{q:"札幌諏訪神社 駐車場",f:"附近停車場"},
+ "北海道神宮":{q:"タイムズ北海道神宮 北一条駐車場",f:"北一條停車場（離神宮最近），2 小時 ¥500"},
+ "奧芝商店湯咖哩（Okushiba Shoten）":{q:"奥芝商店 おくしばぁちゃん 駐車場",f:"附近停車場"},
+ "白い恋人パーク":{q:"白い恋人パーク 駐車場",f:"附近停車場"},
+ "Enikaitamochi":{q:"えにかいたもち 札幌 駐車場",f:"附近停車場"},
+ "美瑛放牧酪農場（美瑛ファーム）":{q:"美瑛放牧酪農場 駐車場",f:"附近停車場"},
+ "美瑛聖誕樹（Christmas Tree）":{q:"クリスマスツリーの木 美瑛",f:"⚠️ 冬天周邊小路常改成行人專用、車子不能開進去，不能路邊停車；以現場告示為準"},
+ "青池":{q:"白金青い池 駐車場",f:"青池停車場 ¥500（冬天 8:00–21:30）"},
+ "麵包超人專賣店":{q:"アンパンマンショップ ふらの 駐車場",f:"附近停車場"},
+ "森林精靈露台":{q:"新富良野プリンスホテル 駐車場",f:"停新富良野王子飯店停車場（免費），走過去約 3 分"},
+ "Hotel Amanek Asahikawa":{q:"D-Parking 旭川駅前",f:"隔壁 D-Parking 旭川駅前，24 小時 ¥1,000，3 樓直通飯店大廳"},
+ "旭川市旭山動物園":{q:"旭山動物園 東門駐車場",f:"動物園停車場免費（正門、東門都有）"},
+ "白老牛（Amano Family Farm）":{q:"天野ファミリーファーム 白老 駐車場",f:"附近停車場"},
+ "有珠山纜車":{q:"有珠山ロープウェイ 駐車場",f:"纜車停車場 12–3 月免費"},
+ "洞爺湖（Toyako Onsen）":{q:"洞爺湖温泉 駐車場",f:"附近停車場"},
+ "第一瀧本館（Dai-ichi Takimotokan）":{q:"第一滝本館 駐車場",f:"住宿停車場，到了問櫃台"},
+ "登別地獄谷":{q:"登別地獄谷 駐車場",f:"地獄谷停車場 ¥500；瀧本館就在旁邊，也可以把車留在飯店走過去（先問櫃台）"},
+ "海膽丼飯（Maruhira）":{q:"肴 雲丹まるひら",f:"店家有停車場"},
+ "山線鐵橋":{q:"支笏湖温泉 駐車場",f:"支笏湖溫泉停車場（冬天免費），走到鐵橋約 5 分；支笏湖也停同一個"},
+ "支笏湖 16:30 點燈":{q:"支笏湖温泉 駐車場",f:"冰濤祭期間停車場冬季免費"},
+ "KOKO STAY 千歲":{q:"KOKO STAY 千歳",f:"住宿者免費停車"}
+};
 const prep=[
 '#現在就可以做','護照效期確認，拍照備份資料頁','護照英文名跟機票、訂房一致','辦好兩人的日文駕照譯本（監理站）','租車確認：4WD、雪胎、ETC 卡','旅平險＋不便險，保單存手機','信用卡開海外刷卡，換一些日圓現金','下載離線地圖','藥品保留原包裝、不要拆散分裝；處方藥帶藥袋或英文處方（1 個月份量內不用申請）','感冒、鼻塞藥看成分：含「偽麻黃鹼 Pseudoephedrine」的先問藥師能不能帶去日本','行動電源：每人最多 2 顆、外殼看得到容量、只能放隨身包；機上不能用，也不能放頭上的行李櫃','#出發前一週','出發前一週確認水族館、遊船、纜車、Snow World 有開','兩人填好 Visit Japan Web，QR Code 能打開','訂單、機票、保單截圖存手機','#2/9 出發前一天','2/9 在台灣用 Wi‑Fi 安裝 eSIM（先不開數據漫遊）','手機、行動電源充飽電（飛機上全程不能用行動電源、也不能幫它充電）','隨身的液體（保養品、牙膏等）每瓶 100ml 以下，裝進透明夾鏈袋'
 ];
@@ -5229,5 +5265,27 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(build,50));else setTimeout(build,50);
+})();
+/* ===== 停車場小標籤：開車到的站，標籤列多一個 🅿️，點了直接導航到停車場 ===== */
+(function(){
+ if(typeof parking==='undefined'||typeof days==='undefined')return;
+ const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const url=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+ function add(){
+  document.querySelectorAll('.event[data-k]:not(.custom-ev)').forEach(ev=>{
+   if(ev.querySelector('.pk-chip'))return;
+   const [d,j]=ev.dataset.k.split('-').map(Number);const day=days[d];if(!day||!day.events[j]||!j)return;
+   const name=day.events[j][1],prev=day.events[j-1][1],p=parking[name];if(!p||prev===name)return;
+   if((day.walkLegs||[]).includes(j-1))return; /* 走路到的站不用停車 */
+   const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
+   const a=document.createElement('a');a.className='pk-chip'+(/⚠️/.test(p.f)?' warn':'');a.href=url(p.q);a.target='_blank';a.rel='noopener';
+   a.innerHTML=`<b>P</b><span>${esc(p.f)}</span>`;a.setAttribute('aria-label','停車場導航：'+p.f);
+   (tags.classList.contains('tags')?tags:tags.parentElement).appendChild(a);
+  });
+ }
+ if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{add()}catch(e){}return r;};}
+ const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(()=>{try{add()}catch(e){}},60);});
+ const it=document.getElementById('itinerary');if(it)mo.observe(it,{childList:true,subtree:true});
+ setTimeout(add,300);
 })();
 </script></body></html>
