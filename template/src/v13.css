@@ -459,3 +459,8 @@ html body #dayCard .event-actions .pk-chip.smallbtn span{transform:none!importan
 html body #dayCard .event-actions > .note::before{margin:0!important}
 html body #dayCard .event-actions > *{grid-column:auto!important;grid-row:auto!important}
 html body #dayCard .event-actions > .pk-chip.smallbtn{border-radius:14px!important}
+/* 按鈕有幾顆就平均分滿一排，不留空格 */
+html body #dayCard .event-actions{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+html body #dayCard .event-actions > *{flex:1 1 0!important;max-width:none!important}
+html body #dayCard .event-actions > .pk-chip.pk-chip.smallbtn{width:auto!important;height:auto!important;flex:1 1 0!important;min-width:0!important}
+html body #dayCard .event-actions.event-actions > .smallbtn.smallbtn{min-width:0!important;flex:1 1 0!important;width:auto!important;padding-left:0!important;padding-right:0!important}
