@@ -15,7 +15,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(timeout(net,15000).catch(()=>caches.match(key).then(m=>m||net)));
   return;
  }
- if(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(u.hostname)){
+ if((u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com|cdn\.jsdelivr\.net/.test(u.hostname))&&!/currency-api/.test(u.pathname)){
   e.respondWith(caches.open(V).then(c=>c.match(r).then(hit=>{const net=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque'))c.put(r,res.clone());return res;}).catch(()=>hit);return hit||net;})));
  }
 });

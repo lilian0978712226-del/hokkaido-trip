@@ -3109,7 +3109,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
     <p class="lg-hint">⚠️ 第一次使用前：${esc(S.b)}的手機要到 ⚙️ 設定把「名字 1」改成自己的名字、「名字 2」填你的名字，誰付錢才不會對調。</p>
    </details>
    <details class="fold lg-set"><summary><span>⚙️ 設定</span><i>展開</i></summary>
-    <label>匯率：1 日圓 ＝ ? 台幣<input id="lgRate" inputmode="decimal" value="${S.rate}"></label>
+    <label>匯率：1 日圓 ＝ ? 台幣（每天自動更新${S.rateDay?`，${+S.rateDay.slice(5,7)}/${+S.rateDay.slice(8)} 更新`:""}）<input id="lgRate" inputmode="decimal" value="${S.rate}"></label>
     <div class="lg-row"><label>名字 1<input id="lgNA" value="${esc(S.a)}"></label><label>名字 2<input id="lgNB" value="${esc(S.b)}"></label></div>
     <button type="button" class="smallbtn" id="lgSaveSet">儲存設定</button>
     <button type="button" class="smallbtn lg-clear" id="lgClear">清除全部紀錄</button>
@@ -3183,6 +3183,25 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   });
   if(typeof showDay==='function'){const p2=showDay;window.showDay=showDay=function(i){const r=p2.apply(this,arguments);try{const a=$q('#lgAmt');if(!a||(!a.value&&document.activeElement!==a))renderLedger()}catch(e){}return r;};}
  }
+
+ /* ---------- 5b. 匯率每天自動更新（台灣日期換天就抓一次；抓不到就沿用上次） ---------- */
+ (function autoRate(){
+  const twDay=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+  if(S.rateDay===twDay())return;
+  const srcs=[
+   ['https://open.er-api.com/v6/latest/JPY',j=>j&&j.rates&&j.rates.TWD],
+   ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/jpy.json',j=>j&&j.jpy&&j.jpy.twd],
+   ['https://latest.currency-api.pages.dev/v1/currencies/jpy.json',j=>j&&j.jpy&&j.jpy.twd]];
+  const tryAt=i=>{if(i>=srcs.length||!navigator.onLine)return;
+   const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ac&&ac.abort(),8000);
+   fetch(srcs[i][0],{cache:'no-store',signal:ac&&ac.signal}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{clearTimeout(tm);const r=+srcs[i][1](j);
+    if(!(r>0.1&&r<0.5))return Promise.reject();
+    S=Object.assign(S,load(SK,{}));S.rate=Math.round(r*10000)/10000;S.rateDay=twDay();save(SK,S);
+    try{const a=$q('#lgAmt');if(host&&(!a||(!a.value&&document.activeElement!==a)))renderLedger();}catch(e){}
+    document.dispatchEvent(new CustomEvent('hk-rate'));
+   }).catch(()=>{clearTimeout(tm);tryAt(i+1);});};
+  tryAt(0);
+ })();
 
  /* ---------- 6. 頂部選單亮到哪：用 IntersectionObserver，不在每次捲動時運算 ---------- */
  const links=[...document.querySelectorAll('.top-nav a')];
@@ -4273,7 +4292,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  }
 
  /* ---------- 3. 日圓計算機 ---------- */
- const rate=()=>{try{const r=+JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}').rate;return r>0?r:0.21}catch(e){return 0.21}};
+ const rset=()=>{try{return JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}')}catch(e){return {}}};const rate=()=>{const r=+rset().rate;return r>0?r:0.21};
+ const rday=()=>{const d=rset().rateDay;return d?`${+d.slice(5,7)}/${+d.slice(8)} 的匯率`:'匯率';};
  const fab=document.createElement('button');fab.type='button';fab.className='yen-fab';fab.setAttribute('aria-label','日圓台幣計算機');
  fab.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#F6D98B" stroke="#5B4B43" stroke-width="2.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#D9A94F" stroke-width="1.4"/><path d="M15.4 13.2 20 19.4l4.6-6.2M20 19.4v7.2M16.4 20.6h7.2M16.4 23.8h7.2" fill="none" stroke="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  document.body.appendChild(fab);
@@ -4291,7 +4311,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const val=()=>{const e=expr.replace(/[+\-×÷−]$/,'');return Math.round(calc(e)*100)/100;};
  const draw=()=>{const v=val(),r=rate();$('#yenExpr').textContent=/[+×÷−]/.test(expr)?expr:' ';$('#yenIn').textContent=(toNT?'¥ ':'NT$ ')+v.toLocaleString();
   $('#yenOut').textContent=toNT?`≈ NT$ ${(v*r).toLocaleString(undefined,{maximumFractionDigits:0})}`:`≈ ¥ ${(v/r).toLocaleString(undefined,{maximumFractionDigits:0})}`;
-  $('#yenRate').textContent=`匯率 1 日圓 ≈ ${r} 台幣（可在記帳設定改）`;$('#yenSwap').textContent=toNT?'¥ → NT$':'NT$ → ¥';};
+  $('#yenRate').textContent=`${rday()}：1 日圓 ≈ ${r} 台幣`;$('#yenSwap').textContent=toNT?'¥ → NT$':'NT$ → ¥';};
+ document.addEventListener('hk-rate',()=>{if(!cs.hidden)draw();});
  fab.addEventListener('click',()=>{cs.hidden=false;document.body.classList.add('cs-open');draw();});
  cs.addEventListener('click',e=>{
   if(e.target===cs){cs.hidden=true;document.body.classList.remove('cs-open');return;}
