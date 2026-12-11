@@ -484,6 +484,12 @@ localStorage.setItem('hk-mig-d1air','1');}catch(e){}})();
 for(let j=7;j<40;j++){const k='event-0-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);if(j>7)localStorage.setItem('event-0-'+(j-1),v);}
 ['hk-adjust-v1','hk-rate-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const [d,j]=k.split('-').map(Number);if(d===0&&j>=7){if(j===7)return;r['0-'+(j-1)]=o[k];}else r[k]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
 localStorage.setItem('hk-mig-d1hotel','1');}catch(e){}})();
+/* 停車場站併進目的地：D3 刪第 3、11 站，D4 刪第 4 站，D5 刪第 3 站（完成、評價、調整跟著移） */
+(function(){try{if(localStorage.getItem('hk-mig-park1'))return;const RM={2:[3,11],3:[4],4:[3]};
+const nj=(d,j)=>{const r=RM[d];if(!r)return j;if(r.includes(j))return -1;return j-r.filter(x=>x<j).length;};
+for(const d in RM){const vals=[];for(let j=0;j<40;j++){const k='event-'+d+'-'+j,v=localStorage.getItem(k);if(v!=null){vals.push([j,v]);localStorage.removeItem(k);}}vals.forEach(([j,v])=>{const n=nj(+d,j);if(n>=0)localStorage.setItem('event-'+d+'-'+n,v);});}
+['hk-adjust-v1','hk-rate-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const [d,j]=k.split('-').map(Number);const n=nj(d,j);if(n>=0)r[d+'-'+n]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
+localStorage.setItem('hk-mig-park1','1');}catch(e){}})();
 /* D9 合併新千歲機場兩站：第 8 天第 2 站刪除 */
 (function(){try{if(localStorage.getItem('hk-mig-d9air'))return;
 for(let j=2;j<20;j++){const k='event-8-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);if(j>2)localStorage.setItem('event-8-'+(j-1),v);}
