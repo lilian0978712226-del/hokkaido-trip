@@ -2214,6 +2214,17 @@ html body .pk-chip b{width:22px!important;height:22px!important;border-radius:6p
 html body .pk-chip.warn{background:none!important}
 html body #dayCard h4 .pk-chip{display:inline-flex!important;vertical-align:middle!important;margin:-3px 0 0 6px!important;width:22px!important;height:22px!important}
 html body #dayCard h4 .pk-chip b{width:20px!important;height:20px!important;font-size:12px!important}
+/* 停車：跟導航同一排的小按鈕，位置固定在導航後面 */
+html body #dayCard .event-actions .pk-chip.smallbtn{width:auto!important;height:auto!important;margin:0!important;background:#EAF1FA!important;color:#2F4E78!important;line-height:inherit!important}
+html body #dayCard .event-actions .pk-chip.smallbtn span{line-height:1!important;display:inline-block!important}
+html body #dayCard .event-actions .pk-chip.smallbtn b{width:22px!important;height:22px!important;border-radius:6px!important;font-size:13px!important;background:#5B7FB0!important;color:#fff!important;box-shadow:none!important}
+html body #dayCard .event-actions .pk-chip.smallbtn.warn{background:#FFF1E3!important;color:#9A5A22!important}
+html body #dayCard .event-actions .pk-chip.smallbtn.warn b{background:#D98A4A!important}
+/* 右上角的調整按鈕不要壓到字：標題和說明右邊留位置 */
+html body #dayCard .event > div:nth-child(2) > h4,html body #dayCard .event > div:nth-child(2) > p:first-of-type{padding-right:40px!important}
+html body #dayCard .event-actions .pk-chip.smallbtn{border:1px solid #5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;padding:3px 10px 3px 6px!important;gap:5px!important;font-size:12.5px!important;font-weight:700!important;border-radius:999px!important}
+html body #dayCard .event-actions .pk-chip.smallbtn b{width:18px!important;height:18px!important;font-size:11px!important;border-radius:5px!important}
+html body #dayCard .event-actions .pk-chip.smallbtn span{transform:translateY(2px)!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -5318,8 +5329,8 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
    if((day.walkLegs||[]).includes(j-1))return;
    const tags=ev.querySelector('.tags')||ev.querySelector('h4');if(!tags)return;
    const b=document.createElement('button');b.type='button';b.className='pk-chip'+(isWarn(L)?' warn':'');b.dataset.pk=name;
-   b.innerHTML='<b>P</b>';b.setAttribute('aria-label',(isWarn(L)?'不能停車：':'停車場：')+L[0].n);b.title=L[0].n;
-   const h=ev.querySelector('h4');if(h)h.appendChild(b);else tags.appendChild(b);
+   b.innerHTML='<b>P</b><span>停車</span>';b.classList.add('smallbtn');b.setAttribute('aria-label',(isWarn(L)?'不能停車：':'停車場：')+L[0].n);b.title=L[0].n;
+   const acts=ev.querySelector('.event-actions');const nav=acts&&acts.querySelector('[data-map-place]');if(nav)nav.after(b);else if(acts)acts.prepend(b);else tags.appendChild(b);
   });
  }
  document.addEventListener('click',e=>{const c=e.target.closest('.pk-chip');if(c){e.preventDefault();e.stopPropagation();open(c.dataset.pk);}},true);
