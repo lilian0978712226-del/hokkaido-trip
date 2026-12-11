@@ -411,3 +411,5 @@ html body .g-panel>.cs-btns:has(> .g-x:only-child) ~ *{}
 html body .g-panel h3{padding:0 44px!important}
 html body .ra-h{list-style:none!important;margin:10px 0 4px -18px!important;font-weight:800!important;color:#C0675B!important;font-size:13px!important}
 html body .ra-h:first-child{margin-top:0!important}
+html body #prepList .ck-h{margin:14px 2px 4px!important;padding:3px 12px!important;display:inline-block!important;border-radius:999px!important;background:#F6D9CF!important;color:#8A4A40!important;font-weight:800!important;font-size:13px!important}
+html body #prepList .ck-h:first-child{margin-top:4px!important}
