@@ -78,7 +78,7 @@
   ['kotetsu',/こてつ/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'商場裡的店，可不可以訂以官網為準'}],
   ['tenkin',/天金/,{lv:'walk',txt:'只能電話訂・現場候位'}],
   ['moiwa',/藻岩山纜車/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'備註有 KKday 連結，先買可以快速上山'}],
-  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],tip:'官網 otaru.cc 60 天前開放，傍晚班次熱門'}],
+  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網',when:'2/12 16:00・2 人',note:'電子票在 Gmail'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
   ['asahiyama',/旭山動物園/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'¥1,000，網路票出示 QR 碼入園'}],
   ['okushiba',/奧芝|奥芝/,{lv:'walk',txt:'不能訂・現場排隊'}],
   ['ichiran',/一蘭/,{lv:'walk',txt:'不用訂・現場排隊'}],
