@@ -2284,6 +2284,16 @@ html body .em-mine .em-card strong{font-size:18px!important;overflow-wrap:anywhe
 html body .tag.late{background:#FDECE6!important;color:#B4533A!important;border:1px solid #F0C2B4!important;font-weight:700!important;white-space:normal!important}
 html body .leg-unk{background:#F2EEF6!important;color:#7D6A90!important}
 html body #dayCard .tags.tags .tag.late.late.late.late{display:inline-flex!important}
+
+/* 大整理：重複的入口拿掉 */
+html body .home-shortcuts,html body #home > .muted{display:none!important}
+html body #trip-tools .info-grid .mini:has(#nextStop){display:none!important}
+html body #trip-tools .info-grid{grid-template-columns:1fr!important}
+/* 記帳選取：實心珊瑚色＋白勾，不用粉紅愛心 */
+html body .lg-seg button.on,html body .lg-seg button.on.on{background:#D9907A!important;color:#fff!important;font-weight:800!important}
+html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:'✓ '!important;color:#fff!important}
+html body .leg .leg-n{display:none!important}
+html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -3447,7 +3457,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  ];
  const sec=document.createElement('div');
  sec.innerHTML=`<section class="section" id="phrases"><h2>${ic('i-note')}日文溝通卡</h2>
-   <p class="muted ph-tip">點一下卡片就會放大給店員看，🔊 可以直接唸出來</p>
+   
    <button type="button" class="ph-hotel" id="phHotel"></button>
    ${PH.map(([cat,list],i)=>`<details class="fold ph-cat"><summary><span>${cat}</span><i>展開</i></summary><div class="ph-list">${list.map(card).join('')}</div></details>`).join('')}
   </section>
@@ -3529,9 +3539,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   return (((T-lngH+9)%24+24)%24)*60;
  }
  const LIGHTS=[
-  [{e:'❄️',n:'雪祭點燈到',t:'22:00'}],
+  [],
   [{e:'🚠',n:'藻岩山纜車上山末班',t:'21:30'},{e:'❄️',n:'雪祭最後一天・點燈到',t:'22:00'}],
-  [{e:'🕯️',n:'雪燈之路（2/6–2/13）',t:'17:00'},{e:'🏮',n:'運河倉庫點燈到',t:'22:30'}],
+  [],
   [],[],[],[],
   [{e:'✨',n:'冰濤祭點燈（到 20:00）',t:'16:30'}],
   []
@@ -3579,7 +3589,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const EV=d=>window.hkEvents?window.hkEvents(d):days[d].events;
  function renderNext(){
   const st=tripState(),n=nowJP();let d,j,head,sub='';
-  if(st==='before'){d=0;j=0;head='出發第一站';sub=`${days[0].date.slice(5).replace('-','/')} 出發後，這裡會自動顯示下一站`;}
+  if(st==='before'){d=0;j=0;head='出發第一站';sub=`${days[0].date.slice(5).replace('-','/')} ${(EV(0)[0]||[''])[0]}`;}
   else if(st==='after'){nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;return;}
   else{
    d=todayDayIndex();const ev=EV(d);
@@ -3812,7 +3822,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   </svg>`;
  }
  const fp=document.createElement('section');fp.className='section';fp.id='footprints';
- fp.innerHTML=`<h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-compass"></use></svg>點亮北海道</h2><div class="card fp-card"><div class="fp-top"><b id="fpNum">0</b><span id="fpOf">/ 0</span><em id="fpPct">0%</em></div><div class="fp-bar"><i id="fpBar"></i></div><div class="fp-map" id="fpMap"></div><p class="fp-hint">按「完成」小星星就會亮起來 ✦ 點星星或小圓章看是哪裡</p><div class="fp-acts"><button type="button" class="fp-btn" id="fpAdd"><span class="cute-ic-wrap lead"><svg class="cute-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#FBE1EA" stroke="#5B4B43" stroke-width="1.5"/><path d="M10 6.4v7.2M6.4 10h7.2" stroke="#5B4B43" stroke-width="1.8" stroke-linecap="round"/></svg></span>新增行程</button><button type="button" class="fp-btn pri" id="fpSave"><span class="cute-ic-wrap lead"><svg class="cute-ic cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.4h3.2l1.6-2.4h6l1.6 2.4h3.2a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8v-7.6a1.8 1.8 0 0 1 1.8-1.8Z" fill="#fff" stroke="#5B4B43" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="3.6" fill="#CFE1F2" stroke="#5B4B43" stroke-width="1.6"/><circle cx="10.9" cy="12.6" r="1" fill="#fff"/><circle cx="17.6" cy="10.8" r=".9" fill="#F4A9A0"/><path d="M5 10.6h1.8" stroke="#F4A9A0" stroke-width="1.6" stroke-linecap="round"/></svg></span>存圖分享</button></div></div>`;
+ fp.innerHTML=`<h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-compass"></use></svg>點亮北海道</h2><div class="card fp-card"><div class="fp-top"><b id="fpNum">0</b><span id="fpOf">/ 0</span><em id="fpPct">0%</em></div><div class="fp-bar"><i id="fpBar"></i></div><div class="fp-map" id="fpMap"></div><div class="fp-acts"><button type="button" class="fp-btn pri" id="fpSave"><span class="cute-ic-wrap lead"><svg class="cute-ic cam" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 8.4h3.2l1.6-2.4h6l1.6 2.4h3.2a1.8 1.8 0 0 1 1.8 1.8v7.6a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8v-7.6a1.8 1.8 0 0 1 1.8-1.8Z" fill="#fff" stroke="#5B4B43" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.6" r="3.6" fill="#CFE1F2" stroke="#5B4B43" stroke-width="1.6"/><circle cx="10.9" cy="12.6" r="1" fill="#fff"/><circle cx="17.6" cy="10.8" r=".9" fill="#F4A9A0"/><path d="M5 10.6h1.8" stroke="#F4A9A0" stroke-width="1.6" stroke-linecap="round"/></svg></span>存圖分享</button></div></div>`;
  const anchor=$('#food-book')||$('#stay');if(anchor)anchor.insertAdjacentElement('beforebegin',fp);
  const topn=$('.top-nav');if(topn){const a=topn.querySelector('a[href="#food-book"]');if(a&&!topn.querySelector('a[href="#footprints"]')){const x=document.createElement('a');x.href='#footprints';x.textContent='地圖';a.insertAdjacentElement('beforebegin',x);}}
  let lastDone=-1;
@@ -3840,7 +3850,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   svg.insertAdjacentHTML('beforeend',`<g class="fp-tip"><path d="M${(ax-3.4).toFixed(1)} ${(ty+0.6).toFixed(1)}L${ax.toFixed(1)} ${(ty+4.6).toFixed(1)}L${(ax+3.4).toFixed(1)} ${(ty+0.6).toFixed(1)}Z" fill="${bg}" stroke="${ed}" stroke-width="1" stroke-linejoin="round"/><rect x="${(tx-w/2-6).toFixed(1)}" y="${(ty-14).toFixed(1)}" width="${(w+12).toFixed(1)}" height="15" rx="7.5" fill="${bg}" stroke="${ed}" stroke-width="1"/><path d="M${(ax-3.4).toFixed(1)} ${(ty+0.4).toFixed(1)}H${(ax+3.4).toFixed(1)}" stroke="${bg}" stroke-width="1.6"/><path transform="translate(${(tx-w/2+1.4).toFixed(1)} ${(ty-6.5).toFixed(1)}) scale(.62)" d="M0 -4.2 L1.25 -1.35 L4.1 -1.25 L1.9 0.65 L2.6 3.5 L0 1.85 L-2.6 3.5 L-1.9 0.65 L-4.1 -1.25 L-1.25 -1.35Z" fill="${lit?'#FFC94D':'#fff'}" stroke="${ed}" stroke-width="1"/><text x="${(tx+3.5).toFixed(1)}" y="${(ty-3.6).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#5B4B43">${esc3(label.length>17?label.slice(0,16)+'…':label)}</text></g>`);
   clearTimeout(window.__fpTipT);window.__fpTipT=setTimeout(()=>svg.querySelectorAll('.fp-tip,.fp-ring').forEach(x=>x.remove()),2600);
  });
- $('#fpAdd').addEventListener('click',()=>openSheet(typeof current==='number'?current:0));
+ {const fa=document.getElementById('fpAdd');if(fa)fa.addEventListener('click',()=>openSheet(typeof current==='number'?current:0));}
  $('#fpSave').addEventListener('click',async()=>{
   try{const blob=new Blob([svg(stops(),true)],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);
    const img=new Image();img.src=url;await img.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=1598;cv.getContext('2d').drawImage(img,0,0,1080,1598);URL.revokeObjectURL(url);
@@ -3852,7 +3862,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
 
  /* ---------- 緊急電話收合 ---------- */
  const eg=$('#emergency .em-grid');
- if(eg&&!eg.closest('details')){const n=eg.querySelectorAll('.em-card').length;const d=document.createElement('details');d.className='fold em-fold2';d.innerHTML=`<summary><span>📞 緊急電話（${n} 支，點了可以直接撥）</span><i>展開</i></summary>`;eg.parentNode.insertBefore(d,eg);d.appendChild(eg);}
+ if(eg&&!eg.closest('details')){const n=eg.querySelectorAll('.em-card').length;const d=document.createElement('details');d.className='fold em-fold2';d.innerHTML=`<summary><span>📞 緊急電話</span><i>展開</i></summary>`;eg.parentNode.insertBefore(d,eg);d.appendChild(eg);}
  /* ---------- 保險收合 ---------- */
  const em=$('.em-mine');
  if(em&&!em.closest('details')){const h=em.querySelector('h3');const d=document.createElement('details');d.className='fold em-fold';d.innerHTML=`<summary><span>🛡️ 旅平險資料</span><i>展開</i></summary>`;em.parentNode.insertBefore(d,em);d.appendChild(em);if(h)h.remove();}
@@ -4010,7 +4020,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
     if(n){const prev=sorted[n-1],a=nameOf(prev),b=nameOf(el),walk=me?me.mode==='walk':false;
      const lg=me&&me.leg;const lm=lg?lg.m:0;const fly=/機場/.test(a)&&/機場/.test(b);
      const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
-     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`<span class="leg-n">↓ ${esc4(b)}</span>${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
+     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
     dc.insertBefore(el,bar);
    });
   }
@@ -4035,7 +4045,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  }
  function syncBar(dc){
   const old=dc.querySelector('.adj-sync');if(old)old.remove();
-  const n=Object.values(OV).filter(o=>!o.r).length+CSget().length;if(!n)return;
+  return;
   const bar=dc.querySelector('.cs-addbar');const html=`<div class="adj-sync"><button type="button" class="adj-share">📤 傳給${esc4(partner())}（${n}）</button></div>`;
   if(bar)bar.insertAdjacentHTML('beforeend',html);else dc.insertAdjacentHTML('beforeend',html);
  }
@@ -4401,12 +4411,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const tools=$('#trip-tools .card')||$('#trip-tools');
  if(tools){
   const box=document.createElement('div');box.className='bk-box';
-  box.innerHTML=`${standalone?'':`<div class="bk-tip"><b>${IC.home}先把網站加到主畫面</b><span>Safari 下方「分享」→「加入主畫面」。加了之後資料比較不會被 iPhone 自動清掉，打開也像 App 一樣。</span></div>`}
+  box.innerHTML=`
    <div class="bk-grid">
     <button type="button" class="bk-btn" id="hkBackup">${IC.save}備份全部資料</button>
     <button type="button" class="bk-btn" id="hkRestore">${IC.load}還原備份</button>
    </div>
-   <p class="bk-note">備份包含記帳、打勾、行程調整、評價和設定。換手機或怕資料不見時用。</p>
+   
    <input type="file" id="hkRestoreFile" accept=".json,application/json,text/plain" hidden>`;
   tools.appendChild(box);
   const setPN=()=>box.querySelectorAll('.pn').forEach(x=>x.textContent=partner());setPN();
@@ -4724,14 +4734,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  // lv：must 建議先訂、can 可以訂、walk 不用訂（只顯示提示）
  const BOOK=[
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['masajin',/Masajin/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['aoki',/檍/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'人氣排隊店，可不可以訂座以官網為準'}],
-  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['zen',/禪|禅/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
+  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
+  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
   ['kotetsu',/こてつ/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'商場裡的店，可不可以訂以官網為準'}],
-  ['moiwa',/藻岩山纜車/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'備註有 KKday 連結，先買可以快速上山'}],
-  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網',when:'2/12 16:00・2 人',note:'電子票在 Gmail'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
-  ['asahiyama',/旭山動物園/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'¥1,000，網路票出示 QR 碼入園'}],
+  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 
  const APC={'Booking':['B','#7FA6D6'],'Agoda':['A','#C9A0C4'],'Trip.com':['T','#6FB3CF'],'Hotels.com':['H','#D99A9A'],'樂天':['樂','#D98C8C'],'Jalan':['J','#E2A86B'],
@@ -4788,7 +4794,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    if(tags)tags.insertAdjacentHTML('beforeend',html);
    else{const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin','<div class="tags">'+html+'</div>');}
    const o=r.lv!=='walk'&&st(id);
-   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[String(o.when||'').replace(/\d{1,2}[:：]\d{2}/,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,''),o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
+   if(o&&o.ref){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[o.ref?'編號 '+o.ref:''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
   });
   bar();
  }
@@ -4838,7 +4844,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const R=rows(),left=R.filter(x=>!x.o),done=R.filter(x=>x.o);
   const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}${x.mine?'<em class="bk-mine">自己加的</em>':''}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
   open(`<div class="cs-panel bk-list" role="dialog" aria-modal="true" aria-label="訂位・買票清單"><h3>訂位・買票清單</h3>
-   ${[['餐廳',x=>(x.c.w||'訂位')==='訂位'],['纜車・遊船・動物園',x=>(x.c.w||'訂位')!=='訂位']].map(([t,f])=>{const a=R.filter(f);if(!a.length)return '';const n=a.filter(x=>!x.o).length;
+   ${[['餐廳',x=>(x.c.w||'訂位')==='訂位'],['門票・遊船',x=>(x.c.w||'訂位')!=='訂位']].map(([t,f])=>{const a=R.filter(f);if(!a.length)return '';const n=a.filter(x=>!x.o).length;
      return `<p class="bk-lab">${t}<small>${n?`還有 ${n} 個沒訂`:'全部訂好 ✓'}</small></p>${a.filter(x=>!x.o).concat(a.filter(x=>x.o)).map(row).join('')}`;}).join('')}
    <p class="bk-foot">點一下就跳到那天的行程。</p>
    <div class="cs-btns"><button type="button" class="bk-x">關閉</button></div></div>`);
@@ -5011,7 +5017,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const yi1=pk(yiPool);let yi2=pk(yiPool),k=0;while(yi2===yi1&&k++<9)yi2=pk(yiPool);
   return {t,no:1+Math.floor(r()*99),lv:lv[0],msg:pk(lv[2]),yi:[yi1,yi2],ji:pk(jiPool),lu:pk(base.lu||OD.d[0].lu),day:i};}
  const NUM='〇一二三四五六七八九';const kanji=n=>n<10?NUM[n]:(n<20?'十'+(n%10?NUM[n%10]:''):NUM[Math.floor(n/10)]+'十'+(n%10?NUM[n%10]:''));
- function omiSub(){const o=get(OK,{})[jpDate()];badge('gOmiSub',o?(o.tied?'綁好':o.lv):'NEW');}
+ function omiSub(){const o=get(OK,{})[jpDate()];badge('gOmiSub',o?(o.tied?'綁好':o.lv):'');}
  /* 籤紙：紅色版畫風（雪丸＋格紋＋運勢直書＋五格小籤） */
  const POEM={'大吉':[['雪落北國福滿門','蟹肥湯暖好時辰','今朝萬事皆如意','吃到撐也不心疼'],['白雪紛飛映笑顏','企鵝列隊來相迎','一路順風皆大吉','好運滿滿到天明']],
   '中吉':[['慢行雪路莫心急','轉角自有好風景','熱湯一碗暖心頭','小小幸福隨身行'],['市場海鮮正當時','運河燈影映雙人','莫問前路有多遠','有吃有玩就是福']],

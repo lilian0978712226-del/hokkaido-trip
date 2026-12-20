@@ -39,9 +39,9 @@
   return (((T-lngH+9)%24+24)%24)*60;
  }
  const LIGHTS=[
-  [{e:'❄️',n:'雪祭點燈到',t:'22:00'}],
+  [],
   [{e:'🚠',n:'藻岩山纜車上山末班',t:'21:30'},{e:'❄️',n:'雪祭最後一天・點燈到',t:'22:00'}],
-  [{e:'🕯️',n:'雪燈之路（2/6–2/13）',t:'17:00'},{e:'🏮',n:'運河倉庫點燈到',t:'22:30'}],
+  [],
   [],[],[],[],
   [{e:'✨',n:'冰濤祭點燈（到 20:00）',t:'16:30'}],
   []
@@ -89,7 +89,7 @@
  const EV=d=>window.hkEvents?window.hkEvents(d):days[d].events;
  function renderNext(){
   const st=tripState(),n=nowJP();let d,j,head,sub='';
-  if(st==='before'){d=0;j=0;head='出發第一站';sub=`${days[0].date.slice(5).replace('-','/')} 出發後，這裡會自動顯示下一站`;}
+  if(st==='before'){d=0;j=0;head='出發第一站';sub=`${days[0].date.slice(5).replace('-','/')} ${(EV(0)[0]||[''])[0]}`;}
   else if(st==='after'){nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;return;}
   else{
    d=todayDayIndex();const ev=EV(d);

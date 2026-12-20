@@ -505,3 +505,13 @@ html body .em-mine .em-card strong{font-size:18px!important;overflow-wrap:anywhe
 html body .tag.late{background:#FDECE6!important;color:#B4533A!important;border:1px solid #F0C2B4!important;font-weight:700!important;white-space:normal!important}
 html body .leg-unk{background:#F2EEF6!important;color:#7D6A90!important}
 html body #dayCard .tags.tags .tag.late.late.late.late{display:inline-flex!important}
+
+/* 大整理：重複的入口拿掉 */
+html body .home-shortcuts,html body #home > .muted{display:none!important}
+html body #trip-tools .info-grid .mini:has(#nextStop){display:none!important}
+html body #trip-tools .info-grid{grid-template-columns:1fr!important}
+/* 記帳選取：實心珊瑚色＋白勾，不用粉紅愛心 */
+html body .lg-seg button.on,html body .lg-seg button.on.on{background:#D9907A!important;color:#fff!important;font-weight:800!important}
+html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:'✓ '!important;color:#fff!important}
+html body .leg .leg-n{display:none!important}
+html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}

@@ -65,14 +65,10 @@
  // lv：must 建議先訂、can 可以訂、walk 不用訂（只顯示提示）
  const BOOK=[
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['masajin',/Masajin/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['aoki',/檍/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'人氣排隊店，可不可以訂座以官網為準'}],
-  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['zen',/禪|禅/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
+  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
+  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
   ['kotetsu',/こてつ/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'商場裡的店，可不可以訂以官網為準'}],
-  ['moiwa',/藻岩山纜車/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'備註有 KKday 連結，先買可以快速上山'}],
-  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網',when:'2/12 16:00・2 人',note:'電子票在 Gmail'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
-  ['asahiyama',/旭山動物園/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'¥1,000，網路票出示 QR 碼入園'}],
+  ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 
  const APC={'Booking':['B','#7FA6D6'],'Agoda':['A','#C9A0C4'],'Trip.com':['T','#6FB3CF'],'Hotels.com':['H','#D99A9A'],'樂天':['樂','#D98C8C'],'Jalan':['J','#E2A86B'],
@@ -129,7 +125,7 @@
    if(tags)tags.insertAdjacentHTML('beforeend',html);
    else{const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin','<div class="tags">'+html+'</div>');}
    const o=r.lv!=='walk'&&st(id);
-   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[String(o.when||'').replace(/\d{1,2}[:：]\d{2}/,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,''),o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
+   if(o&&o.ref){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[o.ref?'編號 '+o.ref:''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
   });
   bar();
  }
@@ -179,7 +175,7 @@
   const R=rows(),left=R.filter(x=>!x.o),done=R.filter(x=>x.o);
   const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}${x.mine?'<em class="bk-mine">自己加的</em>':''}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
   open(`<div class="cs-panel bk-list" role="dialog" aria-modal="true" aria-label="訂位・買票清單"><h3>訂位・買票清單</h3>
-   ${[['餐廳',x=>(x.c.w||'訂位')==='訂位'],['纜車・遊船・動物園',x=>(x.c.w||'訂位')!=='訂位']].map(([t,f])=>{const a=R.filter(f);if(!a.length)return '';const n=a.filter(x=>!x.o).length;
+   ${[['餐廳',x=>(x.c.w||'訂位')==='訂位'],['門票・遊船',x=>(x.c.w||'訂位')!=='訂位']].map(([t,f])=>{const a=R.filter(f);if(!a.length)return '';const n=a.filter(x=>!x.o).length;
      return `<p class="bk-lab">${t}<small>${n?`還有 ${n} 個沒訂`:'全部訂好 ✓'}</small></p>${a.filter(x=>!x.o).concat(a.filter(x=>x.o)).map(row).join('')}`;}).join('')}
    <p class="bk-foot">點一下就跳到那天的行程。</p>
    <div class="cs-btns"><button type="button" class="bk-x">關閉</button></div></div>`);

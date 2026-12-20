@@ -50,7 +50,7 @@
  ];
  const sec=document.createElement('div');
  sec.innerHTML=`<section class="section" id="phrases"><h2>${ic('i-note')}日文溝通卡</h2>
-   <p class="muted ph-tip">點一下卡片就會放大給店員看，🔊 可以直接唸出來</p>
+   
    <button type="button" class="ph-hotel" id="phHotel"></button>
    ${PH.map(([cat,list],i)=>`<details class="fold ph-cat"><summary><span>${cat}</span><i>展開</i></summary><div class="ph-list">${list.map(card).join('')}</div></details>`).join('')}
   </section>

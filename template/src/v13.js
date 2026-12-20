@@ -80,7 +80,7 @@
   const yi1=pk(yiPool);let yi2=pk(yiPool),k=0;while(yi2===yi1&&k++<9)yi2=pk(yiPool);
   return {t,no:1+Math.floor(r()*99),lv:lv[0],msg:pk(lv[2]),yi:[yi1,yi2],ji:pk(jiPool),lu:pk(base.lu||OD.d[0].lu),day:i};}
  const NUM='〇一二三四五六七八九';const kanji=n=>n<10?NUM[n]:(n<20?'十'+(n%10?NUM[n%10]:''):NUM[Math.floor(n/10)]+'十'+(n%10?NUM[n%10]:''));
- function omiSub(){const o=get(OK,{})[jpDate()];badge('gOmiSub',o?(o.tied?'綁好':o.lv):'NEW');}
+ function omiSub(){const o=get(OK,{})[jpDate()];badge('gOmiSub',o?(o.tied?'綁好':o.lv):'');}
  /* 籤紙：紅色版畫風（雪丸＋格紋＋運勢直書＋五格小籤） */
  const POEM={'大吉':[['雪落北國福滿門','蟹肥湯暖好時辰','今朝萬事皆如意','吃到撐也不心疼'],['白雪紛飛映笑顏','企鵝列隊來相迎','一路順風皆大吉','好運滿滿到天明']],
   '中吉':[['慢行雪路莫心急','轉角自有好風景','熱湯一碗暖心頭','小小幸福隨身行'],['市場海鮮正當時','運河燈影映雙人','莫問前路有多遠','有吃有玩就是福']],
