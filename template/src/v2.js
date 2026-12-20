@@ -30,6 +30,7 @@
   'Nippon Rent-A-Car New Chitose Airport':'ニッポンレンタカー 新千歳空港営業所',
   'UNIQLO 札幌店':'ユニクロ 札幌三越店',
   'Hotel Vista Sapporo Odori':'Hotel Vista Sapporo Odori',
+  '天婦羅（風土.はなれ）':'大衆天ぷらtoかすそば風土.はなれ 札幌',
   '麵包（どんぐり 大通店）':'どんぐり 大通店 札幌',
   '大通周邊':'大通公園 札幌',
   '滝野すずらん丘陵公園 Snow World':'滝野すずらん丘陵公園',
