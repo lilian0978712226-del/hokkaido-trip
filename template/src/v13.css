@@ -517,3 +517,46 @@ html body .lg-seg button::after,html body .lg-seg button.on::after{content:none!
 html body .leg .leg-n{display:none!important}
 html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
 html body #todayBtn[hidden]{display:none!important}
+
+/* ===== 奶油黃主色：取代原本的深橘紅 ===== */
+:root,html body{--coral:#F6D978!important;--coral2:#FDF3CF!important}
+html body .today-return-btn{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .daytab.active,html body .itinerary-primary .daytab.active{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .tag.must{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .event-actions input[type="checkbox"]:checked{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .care-day-heading b{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .care-note-day{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .pass-top{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .tax-num{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .tax-arrow{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .bottomnav button:first-child{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .top-nav a.on{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lg-chip.on{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lg-add{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lg-opt .lg-seg button.on{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .em-card strong{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .ns-in small{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .ns-btns .ns-go{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lt-chip em{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .fp-stat b{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .fp-city.part{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important;border-color:#5B4B43!important}
+html body .fp-city.full{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body #dayCard .lt-n em{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .cs-btns .cs-save{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .fp-top b{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .fp-bar i{background:#F6D978!important;background-image:none!important}
+html body .fp-btn.pri{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lg-sum > div:first-child b{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .lg-amt .lg-add{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .wxp-temp strong{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .wxh-top small{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .yen-out{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body #dayCard .rt-btn.r3 small{color:#9A7420!important;-webkit-text-fill-color:#9A7420!important}
+html body .pass .pass-top{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .g-sheet .g-go,html body .ac-card .ac-ok{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .ga-did.on2{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .omi-slip li b{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .pig-bars i{background:#F6D978!important;background-image:none!important}
+html body .fun-badge{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .ne-save{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
+html body .lg-opt .lg-seg button.on,html body .lg-seg button.on,html body .lg-seg button.on.on{background:#FCE9A8!important}
