@@ -588,3 +588,7 @@ html body div.food-book{padding-top:0!important;margin-top:4px!important}
 html body .mini.rent-no input{display:block;width:100%;box-sizing:border-box;margin:4px 0 2px;padding:6px 10px;border:1.5px dashed #D9C4B5;border-radius:12px;background:#FFF9F4;font:inherit;font-size:20px;font-weight:700;color:#5B4B43;letter-spacing:.5px}
 html body .mini.rent-no input:not(:placeholder-shown){border-style:solid;border-color:transparent;background:transparent;padding-left:0}
 html body .mini.rent-no input::placeholder{font-size:16px;font-weight:600;color:#B9A797}
+
+html body .food-card .shop-sign{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1.2!important;gap:1px!important}
+html body .food-card .shop-sign .sg-a{white-space:nowrap!important;font-size:.88em!important;letter-spacing:-.3px!important}
+html body .food-card .shop-sign .sg-b{white-space:nowrap!important;font-size:.8em!important;font-weight:600!important;opacity:.85}
