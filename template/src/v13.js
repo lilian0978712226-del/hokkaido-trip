@@ -603,3 +603,13 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
 /* 租車預約編號：只存在手機 */
 (function(){const el=document.getElementById('rentNo');if(!el)return;const K='hk-rent-no-v1';try{el.value=localStorage.getItem(K)||''}catch(e){}
 el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}catch(e){}});})();
+
+/* 版面順序：旅途中最常用的放上面，出發前／偶爾用的放下面 */
+(function(){
+ const ORDER=['home','weather','itinerary','ledger','stay','essentials','phrases','emergency','arrival-tax','food-book','checklists','trip-tools','footprints'];
+ const main=document.querySelector('main');if(!main)return;
+ const foot=main.querySelector('.footer')||null;
+ ORDER.forEach(id=>{const s=document.getElementById(id);if(s&&s.parentNode===main)main.insertBefore(s,foot);});
+ const NAV=['#itinerary','#weather','#ledger','#stay','#essentials','#phrases','#emergency','#arrival-tax','#flights','#food-book','#checklists','#footprints'];
+ const nav=document.querySelector('.top-nav');if(nav){NAV.forEach(h=>{const a=nav.querySelector('a[href="'+h+'"]');if(a)nav.appendChild(a);});}
+})();
