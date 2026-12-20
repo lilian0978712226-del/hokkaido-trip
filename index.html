@@ -2374,6 +2374,15 @@ html body .food-card .shop-sign .sg-b{white-space:nowrap!important;font-size:.8e
 html body #trip-tools .info-grid{display:none!important}
 html body .top-nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 86%,transparent)!important;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 86%,transparent)!important;padding-left:8px!important}
 html body .footer{padding:18px 76px 120px!important;text-align:center!important;line-height:1.6!important}
+
+html body .footer{position:relative!important;padding:24px 0 96px!important;margin:24px 0 0!important;overflow:hidden!important;font-size:0!important;line-height:0!important;height:auto!important}
+html body .footer svg{position:relative;z-index:2;width:78px!important;height:70px!important;margin:0 auto!important;animation:ftBob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+html body .footer .ft-ground{position:absolute;left:50%;top:92px;width:120px;height:14px;margin-left:-60px;border-radius:50%;background:#EEF3F8;border:2px solid #E2E8EF;z-index:1}
+html body .footer .ft-s{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;border:1.5px solid #D9E3EC;animation:ftSnow 5s linear infinite;opacity:0}
+html body .footer .s1{left:32%;animation-delay:0s}html body .footer .s2{left:44%;animation-delay:1.2s;width:6px;height:6px}html body .footer .s3{left:58%;animation-delay:2.3s}html body .footer .s4{left:66%;animation-delay:3.4s;width:6px;height:6px}html body .footer .s5{left:38%;animation-delay:4.1s;width:5px;height:5px}
+@keyframes ftBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(4deg)}}
+@keyframes ftSnow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(14px,110px);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body .footer svg,html body .footer .ft-s{animation:none!important}html body .footer .ft-s{display:none}}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2700,7 +2709,7 @@ html body .footer{padding:18px 76px 120px!important;text-align:center!important;
 </div>
 
 </section>
-<div class="footer"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg>❄️ 用北海道的雪、海鮮和甜點，收藏一趟可愛的冬日旅行 🍦</div>
+<div class="footer"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg><i class="ft-s s1"></i><i class="ft-s s2"></i><i class="ft-s s3"></i><i class="ft-s s4"></i><i class="ft-s s5"></i><b class="ft-ground"></b></div>
 </main>
 <nav class="bottomnav"><button onclick="jumpToday()">📍 今天</button><button onclick="document.getElementById('weather').scrollIntoView()">🌤️ 天氣</button><button onclick="document.getElementById('itinerary').scrollIntoView()">🗓️ 行程</button><button onclick="document.getElementById('ledger').scrollIntoView()">💰 記帳</button><button onclick="document.getElementById('arrival-tax').scrollIntoView()">🛍️ 退稅</button></nav>
 <div class="toast" id="toast">已複製</div>
