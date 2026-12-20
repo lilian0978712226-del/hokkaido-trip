@@ -4747,7 +4747,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
-  ['kotetsu',/こてつ/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'商場裡的店，可不可以訂以官網為準'}],
   ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 
@@ -4845,6 +4844,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  function rows(){return BOOK.filter(b=>b[2].lv!=='walk').map(b=>{const f=firstOf(b);return f?{id:b[0],c:b[2],f,o:st(b[0])}:null;}).filter(Boolean).concat(mine())
   .sort((a,b)=>a.f.d-b.f.d||String(a.f.t).localeCompare(String(b.f.t)));}
  function bar(){
+  {const old=$('.bk-bar');if(old)old.remove();}return;
   const host=$('#tabs');if(!host)return;let el=$('.bk-bar');
   if(!el){el=document.createElement('button');el.type='button';el.className='bk-bar';host.parentNode.insertBefore(el,host);}
   const R=rows(),left=R.filter(x=>!x.o),must=left.filter(x=>x.c.lv==='must').length;
