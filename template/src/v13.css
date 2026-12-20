@@ -604,3 +604,7 @@ html body .footer .s1{left:32%;animation-delay:0s}html body .footer .s2{left:44%
 @keyframes ftBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(4deg)}}
 @keyframes ftSnow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(14px,110px);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body .footer svg,html body .footer .ft-s{animation:none!important}html body .footer .ft-s{display:none}}
+html body #itinerary .imp-panel{padding:0!important;border:0!important;background:none!important;margin:0 0 12px!important}
+html body #itinerary .imp-panel>b{display:none!important}
+html body #itinerary .imp-panel details.fold{margin:0!important}
+html body #checklists .bk-moved{margin-top:14px!important}

@@ -2383,6 +2383,10 @@ html body .footer .s1{left:32%;animation-delay:0s}html body .footer .s2{left:44%
 @keyframes ftBob{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-6px) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-4px) rotate(4deg)}}
 @keyframes ftSnow{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(14px,110px);opacity:0}}
 @media (prefers-reduced-motion:reduce){html body .footer svg,html body .footer .ft-s{animation:none!important}html body .footer .ft-s{display:none}}
+html body #itinerary .imp-panel{padding:0!important;border:0!important;background:none!important;margin:0 0 12px!important}
+html body #itinerary .imp-panel>b{display:none!important}
+html body #itinerary .imp-panel details.fold{margin:0!important}
+html body #checklists .bk-moved{margin-top:14px!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2773,20 +2777,8 @@ const userNotes={"6-6": "【已訂房】2/16（二）住 1 晚・2 人\n• 東�
 const legMin={"炸豬排 檍（Aoki）札幌大通店→Hotel Vista Sapporo Odori": 2, "Hotel Vista Sapporo Odori→藻岩山だんご 南 24 条店": 14, "旭川市旭山動物園→クラークホースガーデン（騎馬）": 9, "クラークホースガーデン（騎馬）→Hotel Amanek Asahikawa": 29, "小樽水族館→茶和 小樽店": 21, "小樽運河遊船＋點燈→牛排丼飯（cafe BaaL）": 10, "奧芝商店湯咖哩（Okushiba Shoten）→大倉山展望台坐吊椅（大倉山展望台）": 7, "美瑛聖誕樹（Christmas Tree）→白鬚瀑布": 29, "大通雪祭點燈（大通公園西 3 丁目）→天婦羅（風土.はなれ）": 12, "天婦羅（風土.はなれ）→一蘭拉麵 札幌薄野店": 3, "Hotel Amanek Asahikawa→白老牛（Amano Family Farm）": 153, "白老牛（Amano Family Farm）→有珠山纜車": 52, "有珠山纜車→洞爺湖（Toyako Onsen）": 10, "洞爺湖（Toyako Onsen）→牧場冰淇淋（Lake Hill Farm）": 10, "牧場冰淇淋（Lake Hill Farm）→SAIRO 展望台": 3, "SAIRO 展望台→第一瀧本館（Dai-ichi Takimotokan）": 55, "新千歲機場→Nippon 租車（新千歲空港營業所）": 9, "Hotel Vista Sapporo Odori→大通雪祭點燈（大通公園西 3 丁目）": 10, "可麗餅（円山牛乳販売店 丸井今井店）→麵包（どんぐり 大通店）": 3, "麵包（どんぐり 大通店）→狸小路商店街（Tanukikoji Shopping Street）": 8, "Hotel Vista Sapporo Odori→麵包（どんぐり 大通店）": 8, "Hotel Vista Sapporo Odori→一蘭拉麵 札幌薄野店": 1, "Hotel Vista Sapporo Odori→滝野すずらん丘陵公園 Snow World": 39, "Hotel Vista Sapporo Odori→炸豬排 檍（Aoki）札幌大通店": 2, "炸豬排 檍（Aoki）札幌大通店→藻岩山だんご 南 24 条店": 14, "藻岩山だんご 南 24 条店→藻岩山纜車山麓駅入口": 3, "藻岩山纜車山麓駅入口→Hotel Vista Sapporo Odori": 15, "Hotel Vista Sapporo Odori→成吉思汗烤羊肉（Masajin Susukino Main）": 2, "成吉思汗烤羊肉（Masajin Susukino Main）→夜聖代（Parfaiteria Pal）": 6, "Hotel Vista Sapporo Odori→鱗友朝市": 49, "鱗友朝市→小樽水族館": 7, "小樽水族館→小樽停車場": 11, "小樽停車場→茶和 小樽店": 10, "茶和 小樽店→米飛兔商店（小樽 MIFFY PORT TOWN）": 1, "米飛兔商店（小樽 MIFFY PORT TOWN）→魷魚伴手禮（いか太郎本舗）": 1, "魷魚伴手禮（いか太郎本舗）→SNOOPY 茶屋 小樽店": 1, "米飛兔商店（小樽 MIFFY PORT TOWN）→SNOOPY 茶屋 小樽店": 1, "SNOOPY 茶屋 小樽店→六花亭": 1, "六花亭→北菓樓（小樽本館）": 1, "北菓樓（小樽本館）→蒸汽鐘（小樽音樂盒堂 堺町店）": 8, "蒸汽鐘（小樽音樂盒堂 堺町店）→小樽運河遊船＋點燈": 12, "小樽運河遊船＋點燈→小樽停車場": 6, "小樽停車場→牛排丼飯（cafe BaaL）": 4, "牛排丼飯（cafe BaaL）→Hotel Vista Sapporo Odori": 49, "Hotel Vista Sapporo Odori→海鮮爐端燒・燒鳥 Shinobure 薄野店": 2, "Hotel Vista Sapporo Odori→札幌諏訪神社": 12, "札幌諏訪神社→北海道神宮": 19, "北海道神宮→奧芝商店湯咖哩（Okushiba Shoten）": 10, "奧芝商店湯咖哩（Okushiba Shoten）→大倉山駐車場": 5, "大倉山駐車場→大倉山展望台坐吊椅（大倉山展望台）": 2, "大倉山展望台坐吊椅（大倉山展望台）→白色戀人公園（白い恋人パーク）": 16, "白色戀人公園（白い恋人パーク）→草莓大福・糰子（Enikaitamochi）": 23, "草莓大福・糰子（Enikaitamochi）→Hotel Vista Sapporo Odori": 8, "Hotel Vista Sapporo Odori→威士忌老爺爺招牌（Nikka Whisky Sign）": 5, "威士忌老爺爺招牌（Nikka Whisky Sign）→可麗餅（円山牛乳販売店 丸井今井店）": 11, "可麗餅（円山牛乳販売店 丸井今井店）→狸小路商店街（Tanukikoji Shopping Street）": 4, "狸小路商店街（Tanukikoji Shopping Street）→牛肉涮涮鍋・壽喜燒專門店 禪": 2, "牛肉涮涮鍋・壽喜燒專門店 禪→Hotel Vista Sapporo Odori": 9, "Hotel Vista Sapporo Odori→美瑛放牧酪農場（美瑛ファーム）": 148, "美瑛放牧酪農場（美瑛ファーム）→美瑛聖誕樹（Christmas Tree）": 10, "美瑛聖誕樹（Christmas Tree）→白鬚瀑布公共停車場": 27, "白鬚瀑布公共停車場→白鬚瀑布": 2, "白鬚瀑布→青池": 4, "青池→麵包超人專賣店": 47, "麵包超人專賣店→森林精靈露台": 27, "森林精靈露台→Hotel Amanek Asahikawa": 73, "Hotel Amanek Asahikawa→豬排（あさひ川井泉 2条店）": 6, "豬排（あさひ川井泉 2条店）→Hotel Amanek Asahikawa": 6, "Hotel Amanek Asahikawa→旭川市旭山動物園": 24, "旭川市旭山動物園→Hotel Amanek Asahikawa": 27, "Hotel Amanek Asahikawa→居酒屋 天金": 7, "第一瀧本館（Dai-ichi Takimotokan）→登別地獄谷": 2, "登別地獄谷→海膽丼飯（Maruhira）": 12, "海膽丼飯（Maruhira）→山線鐵橋": 53, "山線鐵橋→支笏湖冰濤祭": 14, "支笏湖冰濤祭→KOKO STAY 千歲": 39, "KOKO STAY 千歲→Nippon 租車（新千歲空港營業所）": 11, "Nippon 租車（新千歲空港營業所）→KOKO STAY 千歲": 12, "KOKO STAY 千歲→新千歲機場": 12, "台中國際機場→新千歲機場": 220, "新千歲機場→台中國際機場": 295, "Nippon 租車（新千歲空港營業所）→UNIQLO 札幌三越店": 50, "UNIQLO 札幌三越店→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 5, "Daiichi 超市 すすきの店（COCONO 地下 2 樓）→Hotel Vista Sapporo Odori": 3, "藻岩山纜車山麓駅入口→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 15, "夜聖代（Parfaiteria Pal）→Hotel Vista Sapporo Odori": 8, "魷魚伴手禮（いか太郎本舗）→六花亭": 1, "牛排丼飯（cafe BaaL）→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 49, "草莓大福・糰子（Enikaitamochi）→Daiichi 超市 すすきの店（COCONO 地下 2 樓）": 8, "豬排（あさひ川井泉 2条店）→AEON 旭川站前（1 樓超市）": 1, "AEON 旭川站前（1 樓超市）→Hotel Amanek Asahikawa": 5, "居酒屋 天金→北のエース フィール旭川店（地下 1 樓）": 7, "北のエース フィール旭川店（地下 1 樓）→Hotel Amanek Asahikawa": 1, "UNIQLO 札幌三越店→Hotel Vista Sapporo Odori": 5};
 
 /* 今天的重要事項：每天要特別注意的事（出發前另外顯示出發前要做的事） */
-const preAlerts=[
- ['2027-02-09','eSIM（兩張都要）：在 CDJapan 申請啟用 → 連 Wi‑Fi 掃 QR code 安裝 → 用 Safari 開信裡連結裝 APN 描述檔。裝好後線路先關著，落地再開']
-];
-const dayAlerts=[
- ['落地後先打開 eSIM（新千歲機場的備註有步驟）','入境排人工櫃檯，請海關貼入境貼紙（取車和退稅都要用）','取車：兩人都帶護照、台灣駕照正本、日文譯本','UNIQLO 三越店 20:00 關門'],
- ['出門前查 Snow World 和藻岩山纜車今天有沒有開'],
- [],
- ['大倉山吊椅風大可能停駛，出發前看官網'],
- [],
- ['天金只能打電話訂：請飯店櫃台幫忙（日文卡）'],
- [],
- ['還車前先加滿油','還完車叫計程車回 KOKO STAY（GO app）'],
- ['免稅商品先給海關確認再託運']
-];
+const preAlerts=[["2027-02-09", "兩張 eSIM：CDJapan 申請啟用 → 掃 QR 安裝 → 裝 APN；線路先關，落地再開"]];
+const dayAlerts=[["入境走人工櫃台，請海關貼入境貼紙", "取車帶：護照、台灣駕照正本、日文譯本"], ["出門前查 Snow World、藻岩山纜車有沒有開"], [], ["大倉山吊椅風大會停駛，出發前看官網"], [], ["天金請飯店櫃台幫忙打電話訂位"], [], ["還車前加滿油", "還車後叫計程車回飯店（GO app）"], ["免稅品先給海關看，再託運"]];
 
 /* 停車場：開車到的站顯示「P」小標籤，點開看 1–3 個停車選擇（第一個最推薦），每個都能直接導航。
    n＝名稱 q＝Google 地圖搜尋字 t＝說明（費用、走多遠）。查不到確定資料的，只放「附近停車場」搜尋。 */
@@ -5695,5 +5687,18 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  ORDER.forEach(id=>{const s=document.getElementById(id);if(s&&s.parentNode===main)main.insertBefore(s,foot);});
  const NAV=['#itinerary','#weather','#ledger','#stay','#essentials','#phrases','#emergency','#arrival-tax','#flights','#food-book','#checklists','#footprints'];
  const nav=document.querySelector('.top-nav');if(nav){NAV.forEach(h=>{const a=nav.querySelector('a[href="'+h+'"]');if(a)nav.appendChild(a);});}
+})();
+
+/* 「這天要注意」移到今日行程上面；備份移到清單；拿掉旅行小幫手 */
+(function(){
+ const ir=document.getElementById('importantReminders');const panel=ir&&ir.closest('.alert-panel');
+ const dc=document.getElementById('dayCard');
+ if(panel&&dc){panel.classList.add('imp-panel');dc.parentNode.insertBefore(panel,dc);
+  const sm=panel.querySelector('summary');if(sm){const w=document.createTreeWalker(sm,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/今天的重要事項/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('今天的重要事項','這天要注意');}
+  const upd=()=>{const real=[...ir.querySelectorAll('li')].filter(li=>!li.classList.contains('ra-h')&&!/今天沒有特別要注意/.test(li.textContent));panel.style.display=real.length?'':'none';};
+  upd();new MutationObserver(upd).observe(ir,{childList:true,subtree:true});}
+ const bk=document.querySelector('#trip-tools .bk-box');const cl=document.getElementById('checklists');
+ if(bk&&cl){bk.classList.add('bk-moved');cl.appendChild(bk);}
+ const tt=document.getElementById('trip-tools');if(tt)tt.style.display='none';
 })();
 </script></body></html>

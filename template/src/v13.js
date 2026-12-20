@@ -613,3 +613,16 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  const NAV=['#itinerary','#weather','#ledger','#stay','#essentials','#phrases','#emergency','#arrival-tax','#flights','#food-book','#checklists','#footprints'];
  const nav=document.querySelector('.top-nav');if(nav){NAV.forEach(h=>{const a=nav.querySelector('a[href="'+h+'"]');if(a)nav.appendChild(a);});}
 })();
+
+/* 「這天要注意」移到今日行程上面；備份移到清單；拿掉旅行小幫手 */
+(function(){
+ const ir=document.getElementById('importantReminders');const panel=ir&&ir.closest('.alert-panel');
+ const dc=document.getElementById('dayCard');
+ if(panel&&dc){panel.classList.add('imp-panel');dc.parentNode.insertBefore(panel,dc);
+  const sm=panel.querySelector('summary');if(sm){const w=document.createTreeWalker(sm,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/今天的重要事項/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('今天的重要事項','這天要注意');}
+  const upd=()=>{const real=[...ir.querySelectorAll('li')].filter(li=>!li.classList.contains('ra-h')&&!/今天沒有特別要注意/.test(li.textContent));panel.style.display=real.length?'':'none';};
+  upd();new MutationObserver(upd).observe(ir,{childList:true,subtree:true});}
+ const bk=document.querySelector('#trip-tools .bk-box');const cl=document.getElementById('checklists');
+ if(bk&&cl){bk.classList.add('bk-moved');cl.appendChild(bk);}
+ const tt=document.getElementById('trip-tools');if(tt)tt.style.display='none';
+})();
