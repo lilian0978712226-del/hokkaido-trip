@@ -584,3 +584,7 @@ html body #footprints .fp-acts .fp-btn{width:100%!important;margin:0!important;m
 /* 美食街：標題和店面之間不要空一大塊 */
 html body #food-book>p.muted:empty{display:none!important}
 html body div.food-book{padding-top:0!important;margin-top:4px!important}
+
+html body .mini.rent-no input{display:block;width:100%;box-sizing:border-box;margin:4px 0 2px;padding:6px 10px;border:1.5px dashed #D9C4B5;border-radius:12px;background:#FFF9F4;font:inherit;font-size:20px;font-weight:700;color:#5B4B43;letter-spacing:.5px}
+html body .mini.rent-no input:not(:placeholder-shown){border-style:solid;border-color:transparent;background:transparent;padding-left:0}
+html body .mini.rent-no input::placeholder{font-size:16px;font-weight:600;color:#B9A797}

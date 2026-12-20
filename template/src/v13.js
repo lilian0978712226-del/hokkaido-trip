@@ -599,3 +599,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  run();setTimeout(run,600);
  if('MutationObserver' in window){let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{try{run()}catch(e){}busy=false;});});['tabs','tabsBottom'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true});});setTimeout(()=>{const el=document.getElementById('tabsBottom');if(el)mo.observe(el,{childList:true,subtree:true});run();},1200);}
 })();
+
+/* 租車預約編號：只存在手機 */
+(function(){const el=document.getElementById('rentNo');if(!el)return;const K='hk-rent-no-v1';try{el.value=localStorage.getItem(K)||''}catch(e){}
+el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}catch(e){}});})();
