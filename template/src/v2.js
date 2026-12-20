@@ -240,7 +240,9 @@
  const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('手機儲存空間暫時無法保存')}};
  const DK='hk-ledger-del-v1';let DEL=load(DK,[]);
- let L=load(LK,[]),S=Object.assign({budget:0,rate:0.21,a:'我',b:'陳肥肥'},load(SK,{}));if(S.b==='旅伴'){S.b='陳肥肥';save(SK,S);}
+ let L=load(LK,[]),S=Object.assign({budget:0,rate:0.21,a:'00',b:'陳肥肥'},load(SK,{}));if(S.b==='旅伴'){S.b='陳肥肥';save(SK,S);}
+  /* 兩支手機名字統一：名字 1＝00、名字 2＝陳肥肥（陳肥肥的手機若之前把自己設成名字 1，帳目誰付的會一起對調） */
+  if(S.a!=='00'||S.b!=='陳肥肥'){const flip=S.a==='陳肥肥'||/^(00|我)$/.test(S.b);if(flip)L=L.map(e=>Object.assign({},e,{payer:e.payer==='a'?'b':'a'}));S.a='00';S.b='陳肥肥';save(SK,S);if(flip)save(LK,L);}
  /* 出發前已付的大筆費用：只自動放一次；刪掉的不會再回來 */
  (function(){const FK='hk-ledger-seed-v1';if(localStorage.getItem(FK))return;
   const P=S.a==='陳肥肥'?'b':'a';const has=new Set(L.map(e=>e.t).concat(DEL));
@@ -294,7 +296,6 @@
    <details class="fold lg-sync"><summary><span>🔄 和${esc(S.b)}合併帳本</span><i>展開</i></summary>
     <ol class="lg-steps"><li>兩個人各自在自己手機記帳就好。</li><li>按下面按鈕，把連結用 LINE 傳給${esc(S.b)}。</li><li>${esc(S.b)}點開連結 → 按「合併」，兩邊的帳就合在一起了。對方也傳一次給你，兩支手機就一模一樣。</li></ol>
     <button type="button" class="lg-add lg-share" id="lgShare">📤 傳送我的帳本</button>
-    <p class="lg-hint">⚠️ 第一次使用前：${esc(S.b)}的手機要到 ⚙️ 設定把「名字 1」改成自己的名字、「名字 2」填你的名字，誰付錢才不會對調。</p>
    </details>
    <details class="fold lg-set"><summary><span>⚙️ 設定</span><i>展開</i></summary>
     <label>匯率：1 日圓 ＝ ? 台幣（每天自動更新${S.rateDay?`，${+S.rateDay.slice(5,7)}/${+S.rateDay.slice(8)} 更新`:""}）<input id="lgRate" inputmode="decimal" value="${S.rate}"></label>
@@ -313,7 +314,7 @@
    if(t.id==='lgCur'){cur=cur==='JPY'?'TWD':'JPY';t.textContent=cur==='JPY'?'¥':'NT$';return;}
    const d=t.closest('[data-del]');if(d){if(confirmDel(d)){L=L.filter(e=>String(e.t)!==d.dataset.del);DEL.push(+d.dataset.del);save(DK,DEL);save(LK,L);renderLedger();openList();}return;}
    if(t.id==='lgCopy'){copyText(L.map(e=>{const c=CATS.find(x=>x[0]===e.cat)||CATS[5];return `${e.day<0?'出發前':'D'+(e.day+1)}\t${c[2]}\t${e.note||''}\t${e.cur==='TWD'?'NT$':'¥'}${e.amt}\t${e.payer==='a'?S.a:S.b}付${e.shared?'(平分)':''}`}).join('\n'));return;}
-   if(t.id==='lgSaveSet'){S.rate=+$q('#lgRate').value||S.rate;S.budget=0;S.a=$q('#lgNA').value.trim()||'我';S.b=$q('#lgNB').value.trim()||'陳肥肥';save(SK,S);renderLedger();toast('設定已儲存');return;}
+   if(t.id==='lgSaveSet'){S.rate=+$q('#lgRate').value||S.rate;S.budget=0;S.a=$q('#lgNA').value.trim()||'00';S.b=$q('#lgNB').value.trim()||'陳肥肥';save(SK,S);renderLedger();toast('設定已儲存');return;}
    if(t.id==='lgClear'){if(t.dataset.sure){DEL=DEL.concat(L.map(e=>e.t));save(DK,DEL);L=[];save(LK,L);renderLedger();toast('已清除全部紀錄');}else{t.dataset.sure='1';t.textContent='再按一次確認清除';setTimeout(()=>{t.textContent='清除全部紀錄';delete t.dataset.sure},3000);}return;}
   });
   function confirmDel(btn){if(btn.dataset.sure)return true;btn.dataset.sure='1';btn.textContent='刪?';btn.classList.add('sure');setTimeout(()=>{if(btn.isConnected){btn.textContent='×';btn.classList.remove('sure');delete btn.dataset.sure}},2500);return false;}
@@ -346,8 +347,7 @@
    history.replaceState(null,'',location.pathname+location.search);
    let o;try{o=await unpack(m[1]);}catch(e){toast('合併連結讀取失敗，請對方重新傳一次');return;}
    const [na,nb]=o.n||['',''];
-   if(na===S.a){toast(`兩支手機的「名字 1」都是「${S.a}」，請對方先到 ⚙️ 設定改成自己的名字再傳一次`);return;}
-   const swap=p=>p==='a'?'b':'a';
+      const swap=p=>p==='a'?'b':'a';
    const mapP=p=>{const name=p==='a'?na:nb;if(name===S.a)return'a';if(name===S.b)return'b';return swap(p);};
    const del=new Set(DEL.concat(o.d||[]));
    const have=new Set(L.map(e=>e.t));

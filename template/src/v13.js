@@ -364,7 +364,7 @@
  const SMK='hk-pig-smash-v1';
  const lastDay=()=>D.length?D[D.length-1].date:'9999';
  const canSmash=()=>jpDate()>=lastDay()||window.__hkPigPreview;
- function pigData(){const L=get('hk-ledger-v1',[])||[],S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21,A=S.a||'我',B=S.b||'陳肥肥';
+ function pigData(){const L=get('hk-ledger-v1',[])||[],S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21,A=S.a||'00',B=S.b||'陳肥肥';
   const J=e=>e.cur==='JPY'?+e.amt||0:(+e.amt||0)/rate;
   const CAT={food:['🍜','餐飲'],move:['🚗','交通'],shop:['🛍️','購物'],stay:['🏨','住宿'],ticket:['🎟️','門票'],other:['✨','其他']};
   const tot=L.reduce((a,e)=>a+J(e),0);

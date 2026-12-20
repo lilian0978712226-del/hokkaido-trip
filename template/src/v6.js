@@ -59,7 +59,7 @@
    <div class="card em-mine"><h3>🛡️ 旅平險資料</h3>
     <div class="em-row"><label>保險公司<input data-em="ins" placeholder="例：富邦"></label>
     <label>24 小時救援電話<input data-em="instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
-    <div class="em-row"><label>我的保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
+    <div class="em-row"><label>00 的保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
     <label>陳肥肥的保單號碼<input data-em="bpol" inputmode="text" placeholder="打電話時會問"></label></div>
     <div class="em-call" id="emInsCall"></div>
    </div>
