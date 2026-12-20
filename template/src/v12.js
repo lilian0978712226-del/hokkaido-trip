@@ -69,6 +69,7 @@
   ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
   ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
   ['maruhira',/Maruhira/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog'],tip:'AutoReserve 可以網路申請預約；週一公休，2/17 週三有開，11:00–15:00'}],
+  ['horse',/ホースガーデン/,{lv:'must',w:'預約',apps:['官網'],def:{app:'官網'},tip:'2/15 13:30 冬のBコース・2 人；確認信在 Gmail'}],
   ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 

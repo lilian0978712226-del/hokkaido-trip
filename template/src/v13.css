@@ -560,3 +560,4 @@ html body .pig-bars i{background:#F6D978!important;background-image:none!importa
 html body .fun-badge{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
 html body .ne-save{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
 html body .lg-opt .lg-seg button.on,html body .lg-seg button.on,html body .lg-seg button.on.on{background:#FCE9A8!important}
+html body #dayCard .tags.tags:has(.bk-chip){display:flex!important;flex-wrap:wrap!important;gap:6px!important}

@@ -467,6 +467,7 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <div class="toast" id="toast">已複製</div>
 <div class="modal-backdrop" id="noteModal" onclick="if(event.target===this)closeNote()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">❄️ 貼心備註</h3><button class="modal-close" onclick="closeNote()">×</button></div><div class="note-body" id="modalBody"></div></div></div>
 <script>/* D1 合併台中機場兩站：第 0 天第 1 站刪除，之後的站號往前一格（完成、評價、調整都跟著移） */
+(function(){try{if(localStorage.getItem('hk-mig-horse1'))return;for(let j=4;j>=2;j--){const a='event-5-'+j,v=localStorage.getItem(a);if(v!=null){localStorage.setItem('event-5-'+(j+1),v);localStorage.removeItem(a);}}const E=JSON.parse(localStorage.getItem('hk-note-edit-v1')||'{}'),N={};Object.keys(E).forEach(k=>{const m=k.match(/^5-(\d+)$/);N[m&&+m[1]>=2?'5-'+(+m[1]+1):k]=E[k];});localStorage.setItem('hk-note-edit-v1',JSON.stringify(N));localStorage.setItem('hk-mig-horse1','1');}catch(e){}})();
 (function(){try{if(localStorage.getItem('hk-mig-ika1'))return;
  const cs=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]');localStorage.setItem('hk-custom-stops-v1',JSON.stringify(cs.filter(c=>!/Ika Taro|いか太郎|魷魚/.test(c.n||''))));
  const mv=(K)=>{for(let j=13;j>=5;j--){const a=K(j),b=K(j+1),v=localStorage.getItem(a);if(v!=null){localStorage.setItem(b,v);localStorage.removeItem(a);}}};mv(j=>'event-2-'+j);
