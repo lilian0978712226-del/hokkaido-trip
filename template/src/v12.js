@@ -80,6 +80,7 @@
   if(a==='電話')return '<svg class="bk-ap" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="#9CC3A8"/><path d="M7 5.2c.5 0 1.6 2 1.6 2.4s-.9.9-.9 1.3c.3 1 1.4 2.1 2.4 2.4.4 0 .9-.9 1.3-.9s2.4 1.1 2.4 1.6c0 .9-1.1 1.8-2 1.8-3.1 0-6.6-3.5-6.6-6.6 0-.9.9-2 1.8-2Z" fill="#fff"/></svg>';
   const c=APC[a];if(!c)return '';return `<svg class="bk-ap" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="${c[1]}"/><text x="10" y="14.2" text-anchor="middle" font-size="${c[0].length>1?8:11.5}" font-weight="900" fill="#fff" font-family="inherit">${c[0]}</text></svg>`;};
  const ALLAPPS=['其他'];
+ const HOTELS=[[/Hotel Vista/,'Booking'],[/Amanek/,'Booking'],[/第一瀧本館/,'官網'],[/KOKO STAY/,'Trip.com']];
  const BK='hk-booked-v2';let BKD=get(BK,{});
  const NAMES=[['Hot Pepper',/hot\s*pepper|ホットペッパー/i],['Tabelog',/tabelog|食べログ/i],['Toreta',/toreta/i],['ぐるなび',/ぐるなび|gurunavi/i],['Google 地圖',/google/i],['KKday',/kkday/i],['Klook',/klook/i]];
  function norm(o){if(!o||o.off)return o;if(!o.app||o.app==='其他'){for(const [n,r] of NAMES){if(r.test(o.note||'')){o.app=n;o.note=String(o.note).replace(r,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,'');break;}}}return o;}
@@ -117,6 +118,10 @@
   const dc=$('#dayCard');if(!dc)return;
   dc.querySelectorAll('.event').forEach(ev=>{
    ev.querySelectorAll('.bk-chip,.bk-info').forEach(x=>x.remove());
+   const k0=keyOf(ev);const mm=k0&&k0.match(/^event-(\d+)-(\d+)$/);
+   if(mm){const i=+mm[1],j=+mm[2],n=days[i].events[j][1];const H=HOTELS.find(h=>h[0].test(n));
+    if(H){let first=null;for(let a=0;a<days.length&&!first;a++)for(let b=0;b<days[a].events.length;b++){if(H[0].test(days[a].events[b][1])){first=[a,b];break;}}
+     if(first&&first[0]===i&&first[1]===j){const html=`<span class="bk-chip on bk-static">${appIc(H[1])}<span>${esc(H[1])} 訂房</span></span>`;const tags=ev.querySelector('.tags');if(tags)tags.insertAdjacentHTML('beforeend',html);else{const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin','<div class="tags">'+html+'</div>');}}}}
    const k=keyOf(ev);if(!k)return;let id=null,r=null;
    const m=k.match(/^event-(\d+)-(\d+)$/);
    if(m){const i=+m[1],j=+m[2],n=days[i].events[j][1];const R=ruleFor(n);if(!R)return;const f=firstOf(R);
