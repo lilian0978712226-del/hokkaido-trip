@@ -65,7 +65,7 @@
  const sh=document.createElement('div');sh.className='cs-sheet';sh.hidden=true;
  sh.innerHTML=`<div class="cs-panel" role="dialog" aria-modal="true" aria-labelledby="csTitle"><h3 id="csTitle">✏️ 新增行程</h3>
   <label>哪一天<select id="csDay">${days.map((d,i)=>`<option value="${i}">D${i+1}・${d.date.slice(5).replace('-','/')} ${esc3(d.label.split('・')[0])}</option>`).join('')}</select></label>
-  <label>幾點<input id="csTime" type="time" value="12:00"></label>
+  <label>大概幾點（排順序用，實際時間會自動算）<input id="csTime" type="time" value="12:00"></label><label>停留多久<select id="csStay"><option value="15">15 分</option><option value="30" selected>30 分</option><option value="45">45 分</option><option value="60">1 小時</option><option value="90">1.5 小時</option><option value="120">2 小時</option><option value="180">3 小時</option></select></label>
   <label>貼 Google 地圖連結（選填）<input id="csUrl" inputmode="url" placeholder="在 Google 地圖按「分享」→ 複製，貼這裡" enterkeyhint="done"></label><p class="cs-hint" id="csUrlHint">貼上後會自動帶入店名，導航也會直接開這個地點。</p><label>去哪裡（店名或地點）<input id="csName" placeholder="例：二条市場 大磯" enterkeyhint="done"></label>
   <p class="cs-lab">這站是什麼？（點一個）</p><div class="cs-icons" id="csIcons">${[['📍','景點'],['🍜','吃飯'],['🍰','甜點'],['🛍️','逛街'],['🎁','伴手禮']].map(([x,l],k)=>`<button type="button" data-ic="${x}" class="${k?'':'on'}" aria-pressed="${k?'false':'true'}">${l}</button>`).join('')}</div>
   <p class="cs-lab">從上一站怎麼過去？</p><div class="cs-icons cs-mode" id="csMode"><button type="button" data-m="walk">🚶 走路</button><button type="button" data-m="drive">🚗 開車</button></div><label>備註（選填）<input id="csNote" placeholder="例：排隊很久就換這家"></label>
@@ -87,7 +87,7 @@
  $('#csMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m);});
  $('#csTime').addEventListener('change',()=>{if(!editId)setMode(guessMode(+$('#csDay').value,$('#csTime').value));});
  let editId=null;const setIc=x=>{const keep=x==='🍓';if(keep)x='🍜';if(x==='🍣')x='🍜';if(x==='☕')x='🍰';if(x==='📸'||x==='♨️')x='📍';ic=keep?'🍓':x;$('#csIcons').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.ic===x);b.setAttribute('aria-pressed',b.dataset.ic===x);});};
- function openSheet(d,c){editId=c?c.id:null;$('#csTitle').textContent=c?'✏️ 編輯行程':'✏️ 新增行程';sh.querySelector('.cs-save').textContent=c?'儲存':'加進行程';$('#csDay').value=c?c.d:d;fillRep();$('#csName').value=c?c.n:'';$('#csNote').value=c?(c.p||''):'';$('#csUrl').value=c?(c.u||''):'';setMode(c&&c.m?c.m:guessMode(c?c.d:d,c?c.t:$('#csTime').value));$('#csUrlHint').textContent='貼上後會自動帶入店名，導航也會直接開這個地點。';setIc(c?(c.ic||'📍'):'📍');if(c){$('#csRep').value=c.rep;$('#csTime').value=c.t;}else{const ev=days[d].events;$('#csTime').value=ev.length?ev[Math.floor(ev.length/2)][0]:'12:00';}sh.hidden=false;document.body.classList.add('cs-open');setTimeout(()=>$('#csName').focus(),60);}
+ function openSheet(d,c){editId=c?c.id:null;{const st=document.getElementById('csStay');if(st)st.value=String(c&&c.s||30);}$('#csTitle').textContent=c?'✏️ 編輯行程':'✏️ 新增行程';sh.querySelector('.cs-save').textContent=c?'儲存':'加進行程';$('#csDay').value=c?c.d:d;fillRep();$('#csName').value=c?c.n:'';$('#csNote').value=c?(c.p||''):'';$('#csUrl').value=c?(c.u||''):'';setMode(c&&c.m?c.m:guessMode(c?c.d:d,c?c.t:$('#csTime').value));$('#csUrlHint').textContent='貼上後會自動帶入店名，導航也會直接開這個地點。';setIc(c?(c.ic||'📍'):'📍');if(c){$('#csRep').value=c.rep;$('#csTime').value=c.t;}else{const ev=days[d].events;$('#csTime').value=ev.length?ev[Math.floor(ev.length/2)][0]:'12:00';}sh.hidden=false;document.body.classList.add('cs-open');setTimeout(()=>$('#csName').focus(),60);}
  function closeSheet(){sh.hidden=true;document.body.classList.remove('cs-open');}
  sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('.cs-cancel'))closeSheet();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)closeSheet();});
@@ -96,7 +96,7 @@
   const d=+$('#csDay').value,rep=+$('#csRep').value;
   CS=CS.filter(c=>!(rep>=0&&c.d===d&&c.rep===rep&&c.id!==editId));
   const u=(($('#csUrl').value.match(/https?:\/\/\S+/)||[])[0])||'';
-  const item={id:editId||Date.now().toString(36),d,t:$('#csTime').value||'12:00',n,p:$('#csNote').value.trim(),ic,rep,u,m:mode};{const old=editId&&CS.find(c=>c.id===editId);if(old&&old.tag)item.tag=old.tag;}
+  const item={id:editId||Date.now().toString(36),d,t:$('#csTime').value||'12:00',n,p:$('#csNote').value.trim(),ic,rep,u,m:mode,s:+($('#csStay').value||30)};{const old=editId&&CS.find(c=>c.id===editId);if(old&&old.tag)item.tag=old.tag;}
   const at=editId?CS.findIndex(c=>c.id===editId):-1;if(at>=0)CS[at]=item;else CS.push(item);
   const wasEdit=!!editId;save(CS);closeSheet();refresh(d);toast(wasEdit?'已更新 ✨':rep>=0?'已換成新的一站 ✨':'已加進行程 ✨');
  });

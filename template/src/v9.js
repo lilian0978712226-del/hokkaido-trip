@@ -21,7 +21,59 @@
   CSget().filter(c=>c.d===d).forEach(c=>out.push({k:'c',id:c.id,t:c.t,n:c.n,c}));
   return out.sort((a,b)=>toMin(a.t)-toMin(b.t)||(a.k==='o'&&b.k==='o'?(a.i-b.i)||(a.j-b.j):0));
  }
- window.hkEvents=d=>listFor(d).map(x=>x.k==='o'?[x.t,x.e[1],x.e[2],x.e[3]]:[x.t,x.c.n,x.c.p||'自己加的行程',x.c.ic||'📍']);
+
+ /* ===== 自動排時間：每站「停留時間＋路程」往後推；訂好的餐廳、航班、運河、自己改過的時間固定 ===== */
+ const ORIG=days.map(d=>d.events.map(e=>e[0]));
+ const LK='hk-leg-est-v1';let EST={};try{EST=JSON.parse(localStorage.getItem(LK)||'{}')}catch(e){}
+ const saveEST=()=>{try{localStorage.setItem(LK,JSON.stringify(EST))}catch(e){}};
+ const legKnown=(a,b)=>{if(a===b)return {m:0};const lm=typeof legMin!=='undefined'&&(legMin[a+'→'+b]||legMin[b+'→'+a]);if(lm)return {m:lm};
+  const e=EST[a+'→'+b]||EST[b+'→'+a];if(e&&e.m!=null)return {m:e.m,est:1};return null;};
+ const STAY=days.map((d,i)=>d.events.map((e,j)=>{if(j===d.events.length-1)return 30;const l=legKnown(e[1],d.events[j+1][1]);
+  return Math.max(0,toMin(ORIG[i][j+1])-toMin(ORIG[i][j])-(l?l.m:0));}));
+ const FIXRX=/機場|運河遊船/;
+ const stayOf=(i,j)=>{const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
+ const fixed=x=>{if(x.k==='o'){const o=live(x.i+'-'+x.j);if(o&&o.t)return true;if(FIXRX.test(x.n))return true;return !!(window.hkFixed&&window.hkFixed.has(x.i+'-'+x.j));}return false;};
+ const modeOf=(d,anc,x)=>{if(x.k==='c')return x.c.m==='walk'?'walk':'drive';const WL=new Set(days[d].walkLegs||[]);return anc>=0&&WL.has(anc)?'walk':'drive';};
+ function plan(d){
+  const L=listFor(d);let dep=0,anc=-1;
+  return L.map((x,n)=>{let t=toMin(x.t),late=0,unk=false,leg=null,mode='drive';
+   if(n){const p=L[n-1];if(p.k==='o'&&p.i===d)anc=p.j;mode=modeOf(d,anc,x);leg=legKnown(p.n,x.n);
+    if(leg){const arr=dep+leg.m;if(fixed(x))late=arr-t;else t=arr;}
+    else{unk=true;want(p,x,mode);}}
+   const stay=x.k==='o'?stayOf(x.i,x.j):(x.c.s!=null?+x.c.s:30);dep=t+stay;
+   return Object.assign({},x,{t:fromMin(t),late:late>5?late:0,unk,leg,mode,fix:fixed(x)});});
+ }
+ window.hkPlan=plan;
+ /* 沒有路程資料的段落：有網路時用免費地圖服務估算（不含雪況塞車） */
+ const pend=new Set();let q=Promise.resolve(),rd=null;
+ const redrawSoon=()=>{clearTimeout(rd);rd=setTimeout(()=>{try{showDay(current);if(window.hkRenderNext)window.hkRenderNext();}catch(e){}},400);};
+ const coordFromUrl=u=>{const m=String(u||'').match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||String(u||'').match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||String(u||'').match(/[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/);return m?{la:+m[1],lo:+m[2]}:null;};
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ function geo(x){
+  if(x.k==='c'){const c=coordFromUrl(x.c.u);if(c)return Promise.resolve(c);}
+  const name=x.n,key='@'+name;if(EST[key])return Promise.resolve(EST[key].none?null:EST[key]);
+  const qs=(typeof mapPlaces!=='undefined'&&mapPlaces[name])||String(name).replace(/（.*?）|\(.*?\)/g,'').trim()+' 北海道';
+  const job=q.then(async()=>{if(EST[key])return EST[key].none?null:EST[key];await sleep(1100);
+   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=jp&accept-language=ja&q='+encodeURIComponent(qs));
+   const j=await r.json();const v=j&&j[0]?{la:+j[0].lat,lo:+j[0].lon}:{none:1,ts:Date.now()};EST[key]=v;saveEST();return v.none?null:v;});
+  q=job.catch(()=>{});return job;
+ }
+ const hav=(A,B)=>{const R=6371,r=Math.PI/180,dl=(B.la-A.la)*r,dn=(B.lo-A.lo)*r;const h=Math.sin(dl/2)**2+Math.cos(A.la*r)*Math.cos(B.la*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));};
+ function want(p,x,mode){
+  const key=p.n+'→'+x.n,old=EST[key];if(pend.has(key)||!navigator.onLine)return;
+  if(old&&old.fail&&Date.now()-old.fail<864e5)return;
+  pend.add(key);
+  (async()=>{try{const A=await geo(p),B=await geo(x);
+    if(!A||!B){EST[key]={m:null,fail:Date.now()};saveEST();return;}
+    const km=hav(A,B);let m;
+    if(mode==='walk'){m=Math.max(1,Math.round(km*1.3/4.5*60));}
+    else{try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${A.lo},${A.la};${B.lo},${B.la}?overview=false`);const j=await r.json();
+      m=j.routes&&j.routes[0]?Math.max(1,Math.round(j.routes[0].duration/60*1.15)):null;}catch(e){m=null;}
+     if(m==null)m=Math.max(2,Math.round(km*1.4/35*60));}
+    EST[key]={m,ts:Date.now()};saveEST();redrawSoon();
+   }catch(e){}finally{pend.delete(key);}})();
+ }
+ window.hkEvents=d=>plan(d).map(x=>x.k==='o'?[x.t,x.e[1],x.e[2],x.e[3]]:[x.t,x.c.n,x.c.p||'自己加的行程',x.c.ic||'📍']);
 
  /* 先把每一天的原始卡片存起來，移到別天時拿來用 */
  const CACHE={};
@@ -54,16 +106,22 @@
     el.insertAdjacentHTML('beforeend',`<button type="button" class="adj-corner" data-adj="${key}" aria-label="調整這一站的順序、日期或時間"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15.5V5.5M8 5.5 5 8.6M8 5.5l3 3.1M16 8.5v10M16 18.5l-3-3.1M16 18.5l3-3.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);}
   });
   if(true){
-   const tm=el=>toMin((el.querySelector('.time')||{}).textContent||'0');
-   const sorted=evs.map((el,n)=>({el,n,t:tm(el)})).sort((a,b)=>a.t-b.t||a.n-b.n).map(x=>x.el);
+   const P=plan(i),kOf=el=>el.dataset.k?'o:'+el.dataset.k:'c:'+el.dataset.cid,pk=x=>x.k==='o'?'o:'+x.i+'-'+x.j:'c:'+x.id;
+   const byK=new Map(P.map((x,n)=>[pk(x),Object.assign({n},x)]));
+   const sorted=evs.slice().sort((a,b)=>{const A=byK.get(kOf(a)),B=byK.get(kOf(b));return (A?A.n:999)-(B?B.n:999);});
    dc.querySelectorAll('.leg').forEach(x=>x.remove());
    const bar=dc.querySelector('.cs-addbar');
-   /* 每段路線：自己加的那站也有；步行或開車沿用原本那一段；顯示隔多久 */
-   const WL=new Set(days[i].walkLegs||[]);let anc=-1;const anchor=sorted.map(el=>{const k=el.dataset.k;if(k){const [a,b]=k.split('-').map(Number);if(a===i)anc=b;}return anc;});
    sorted.forEach((el,n)=>{
-    if(n){const prev=sorted[n-1],a=nameOf(prev),b=nameOf(el),cm=c=>{const x=c.dataset.cid&&CSget().find(y=>y.id===c.dataset.cid);return x&&x.m;},walk=cm(el)?cm(el)==='walk':anchor[n-1]>=0&&WL.has(anchor[n-1]);const gap=tm(el)-tm(prev);
-     const same=a===b;const lm=(typeof legMin!=='undefined'&&(legMin[a+'→'+b]||legMin[b+'→'+a]))||0;const gs=lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${/機場/.test(a)&&/機場/.test(b)?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}</span>`:same?'<span class="leg-gap">同一地點</span>':'';
-     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`<span class="leg-n">↓ ${esc4(b)}</span>${gs}${/機場/.test(a)&&/機場/.test(b)?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
+    const me=byK.get(kOf(el));
+    if(me){const tt=el.querySelector('.time');if(tt)tt.textContent=me.t;
+     el.querySelectorAll('.tag.late').forEach(x=>x.remove());
+     const warn=me.late?`照前面的行程會晚到約 ${me.late} 分`:(/Nippon 租車/.test(me.n)&&/還車/.test((me.e||[])[2]||'')&&toMin(me.t)>19*60?'會超過 19:00 還車時間':'');
+     if(warn){let tags=el.querySelector('.tags');if(!tags){const h=el.querySelector('h4');if(h){h.insertAdjacentHTML('afterend','<div class="tags"></div>');tags=el.querySelector('.tags');}}
+      if(tags){tags.insertAdjacentHTML('afterbegin',`<span class="tag late">⚠️ ${warn}</span>`);tags.style.display='flex';}}}
+    if(n){const prev=sorted[n-1],a=nameOf(prev),b=nameOf(el),walk=me?me.mode==='walk':false;
+     const lg=me&&me.leg;const lm=lg?lg.m:0;const fly=/機場/.test(a)&&/機場/.test(b);
+     const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
+     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`<span class="leg-n">↓ ${esc4(b)}</span>${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
     dc.insertBefore(el,bar);
    });
   }
@@ -76,7 +134,7 @@
  function mark(el,t,why){
   const tt=el.querySelector('.time');if(tt)tt.textContent=t;
   el.classList.add('ev-adj');
-  const tags=el.querySelector('.tags');if(tags&&!tags.querySelector('.tag.adj'))tags.insertAdjacentHTML('beforeend',`<span class="tag mine adj">${why||'已調整'}</span>`);
+  if(!why)return;const tags=el.querySelector('.tags');if(tags&&!tags.querySelector('.tag.adj'))tags.insertAdjacentHTML('beforeend',`<span class="tag mine adj">${why}</span>`);
   if(tags)tags.style.display='flex';
  }
  function delBar(dc,i){

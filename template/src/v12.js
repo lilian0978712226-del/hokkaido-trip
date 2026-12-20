@@ -89,13 +89,13 @@
  /* 訂好的餐廳：時間自動改成訂位時間（不加「已調整」標記） */
  const ORIGT={};
  function applyTimes(){
-  const O=get('hk-adjust-v1',{});
+  const O=get('hk-adjust-v1',{});const FX=window.hkFixed=new Set();
   BOOK.forEach(b=>{if((b[2].w||'訂位')!=='訂位')return;
    for(let i=0;i<days.length;i++)for(let j=0;j<days[i].events.length;j++){if(!b[1].test(days[i].events[j][1]))continue;
     const k=i+'-'+j;if(ORIGT[k]==null)ORIGT[k]=days[i].events[j][0];
     const o=st(b[0]),m=o&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);
     const live=O[k]&&!O[k].r;
-    days[i].events[j][0]=(m&&!live)?m[1].padStart(2,'0')+':'+m[2]:ORIGT[k];return;}
+    days[i].events[j][0]=(m&&!live)?m[1].padStart(2,'0')+':'+m[2]:ORIGT[k];if(m&&!live)FX.add(k);return;}
   });
   let CS=[];try{CS=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]')}catch(e){}let ch=false;
   CS.forEach(c=>{const o=BKD['c:cstop-'+c.id];const m=o&&!o.off&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);if(m){const t=m[1].padStart(2,'0')+':'+m[2];if(c.t!==t){c.t=t;ch=true;}}});

@@ -398,7 +398,7 @@ html body #phrases .ph-panel>details{margin:0!important}
 html body #phrases .ph-panel>details[hidden]{display:none!important}
 /* 保險資料：精簡 */
 html body .em-mine{padding:12px 14px!important}
-html body .em-mine .em-row{display:grid!important;grid-template-columns:1fr 1.3fr!important;gap:8px!important}
+html body .em-mine .em-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
 html body .em-mine label{display:block!important;font-size:12.5px!important;margin:0 0 8px!important;color:#8E7A6C!important}
 html body .em-mine input{display:block!important;width:100%!important;min-height:40px!important;margin-top:3px!important;padding:6px 12px!important;font-size:16px!important;border-radius:12px!important;box-sizing:border-box!important}
 html body .em-mine .em-call:empty{display:none!important}
@@ -501,3 +501,7 @@ html body .em-who{margin:0 0 6px!important;font-weight:800;font-size:14px;color:
 html body .em-mine .em-call{display:grid!important;gap:10px!important}
 html body .em-mine .em-card{height:auto!important;min-height:0!important;overflow:visible!important}
 html body .em-mine .em-card strong{font-size:18px!important;overflow-wrap:anywhere}
+
+html body .tag.late{background:#FDECE6!important;color:#B4533A!important;border:1px solid #F0C2B4!important;font-weight:700!important;white-space:normal!important}
+html body .leg-unk{background:#F2EEF6!important;color:#7D6A90!important}
+html body #dayCard .tags.tags .tag.late.late.late.late{display:inline-flex!important}
