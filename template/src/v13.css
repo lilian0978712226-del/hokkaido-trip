@@ -561,3 +561,7 @@ html body .fun-badge{background:#FCE9A8!important;background-image:none!importan
 html body .ne-save{background:#FCE9A8!important;background-image:none!important;color:#5B4B43!important;-webkit-text-fill-color:#5B4B43!important}
 html body .lg-opt .lg-seg button.on,html body .lg-seg button.on,html body .lg-seg button.on.on{background:#FCE9A8!important}
 html body #dayCard .tags.tags:has(.bk-chip){display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+
+html body .em-mine .em-row.em-pol{grid-template-columns:1fr!important}
+html body .em-mine .em-pol input{font-size:15px!important;letter-spacing:0!important}
+html body .em-mine .em-card .em-polno{display:block;font-size:12.5px!important;color:#5B4B43!important;word-break:break-all}

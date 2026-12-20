@@ -59,7 +59,7 @@
    <div class="card em-mine"><h3>🛡️ 旅平險資料</h3>
     <div class="em-row"><label>保險公司<input data-em="ins" placeholder="例：富邦"></label>
     <label>24 小時救援電話<input data-em="instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
-    <div class="em-row"><label>00 的保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
+    <div class="em-row em-pol"><label>00 的保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
     <label>陳肥肥的保單號碼<input data-em="bpol" inputmode="text" placeholder="打電話時會問"></label></div>
     <div class="em-call" id="emInsCall"></div>
    </div>
@@ -84,7 +84,7 @@
  upH();if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{upH()}catch(e){}return r;};}
  /* my info */
  const MK='hk-emergency-mine-v1';let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
- const callBtn=()=>{const t=(M.instel||'').trim();$('#emInsCall').innerHTML=t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${(M.ins||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small></div></a>`:'';};
+ const callBtn=()=>{const t=(M.instel||'').trim();$('#emInsCall').innerHTML=t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${(M.ins||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small>${[['pol','00'],['bpol','陳肥肥']].filter(([k])=>(M[k]||'').trim()).map(([k,w])=>`<small class="em-polno">${w} 保單：${(M[k]||'').trim().replace(/</g,'&lt;')}</small>`).join('')}</div></a>`:'';};
  document.querySelectorAll('[data-em]').forEach(el=>{el.value=M[el.dataset.em]||'';el.addEventListener('input',()=>{M[el.dataset.em]=el.value;try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}callBtn();});});
  callBtn();
  /* nav */
