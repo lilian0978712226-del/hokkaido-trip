@@ -2263,6 +2263,9 @@ html body:has(#noteModal.open) .yen-fab{display:none!important}
 html body .bk-lab small{margin-left:8px;font-size:12px;font-weight:600;color:#9a8a80}
 html body .ne-photo{padding:10px 12px 4px;background:#fff;white-space:normal}
 html body .ne-photo figure{margin:0!important}
+
+html body #dayCard .bk-info{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:6px 0 8px!important;padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.3!important;text-align:left!important;justify-content:flex-start!important}
+html body #dayCard .bk-info span{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#FFF6DA;border:1px solid #EEDDA8;color:#7A6340;font-weight:700;white-space:nowrap;letter-spacing:0;word-spacing:0}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2368,7 +2371,7 @@ html body .ne-photo figure{margin:0!important}
 <symbol id="f-softcream" viewBox="0 0 64 64"><g stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 34l10 26 10-26Z" fill="#EBC08E"/><path d="M25 40l12 6m-10 2 8 4" stroke-width="1.8"/><path d="M20 34c-4 0-5-6 0-7-3-4 1-9 6-8 0-5 6-7 9-4 4-3 9 0 8 4 5 1 6 7 1 8 4 2 2 7-2 7Z" fill="#fff"/><path d="M32 8c1 3 0 6-3 7" fill="none"/></g><circle cx="28" cy="27" r="1.6" fill="#5B4B43"/><circle cx="37" cy="27" r="1.6" fill="#5B4B43"/><ellipse cx="25" cy="30" rx="2.4" ry="1.4" fill="#F2D3D6"/><ellipse cx="40" cy="30" rx="2.4" ry="1.4" fill="#F2D3D6"/></symbol>
 </defs></svg>
 <header class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg><span>北海道雪日記</span></div><nav class="top-nav" aria-label="快速跳轉"><a href="#itinerary">行程</a><a href="#ledger">記帳</a><a href="#flights">航班</a><a href="#weather">天氣</a><a href="#food-book">美食</a><a href="#stay">住宿</a><a href="#essentials">租車</a><a href="#checklists">清單</a><a href="#arrival-tax">退稅</a></nav></header>
-<main class="wrap"><section class="section itinerary-primary" id="itinerary"><h2 id="todaySectionTitle"><span class="deco">📍</span> 今日行程</h2><p class="today-intro" id="todayIntro">自動依日本當地日期顯示當天行程；出發前顯示 D1，旅途中每日切換 D1～D9，結束後顯示 D9。也可手動選擇其他日期。</p><button class="today-return-btn" id="todayBtn" onclick="jumpToday()" type="button">↻ 回到日本今天的行程</button><div aria-label="切換旅行日期" class="tabs" id="tabs"></div><div class="card today-day-card" id="dayCard"></div><p class="muted itinerary-footnote">每段「查看開車車程」會用前一站與下一站建立 Google Maps 路線；雪季請依即時路況預留緩衝。</p><p class="official-season-note">冬季活動提醒：旭山動物園企鵝散步依積雪與園方公告實施；小樽雪燈之路 2027 年是 2/6～2/13，點燈約 17:00–21:00（以官網為準）。D3 2/12 在期間內，但目前 16:25 就離開小樽，會錯過點燈。</p></section><section class="section care-notes-section" id="care-notes"><div class="section-heading"><div><span class="eyebrow">TRAVEL NOTES</span><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-note"></use></svg>貼心備註</h2><p>把你整理過的重點集中在這裡，依照 D1～D9 分類查閱。</p></div></div><div id="careNotesContent"></div></section>
+<main class="wrap"><section class="section itinerary-primary" id="itinerary"><h2 id="todaySectionTitle"><span class="deco">📍</span> 今日行程</h2><p class="today-intro" id="todayIntro">自動依日本當地日期顯示當天行程；出發前顯示 D1，旅途中每日切換 D1～D9，結束後顯示 D9。也可手動選擇其他日期。</p><button class="today-return-btn" id="todayBtn" onclick="jumpToday()" type="button">↻ 回到日本今天的行程</button><div aria-label="切換旅行日期" class="tabs" id="tabs"></div><div class="card today-day-card" id="dayCard"></div><p class="muted itinerary-footnote">每段「查看開車車程」會用前一站與下一站建立 Google Maps 路線；雪季請依即時路況預留緩衝。</p></section><section class="section care-notes-section" id="care-notes"><div class="section-heading"><div><span class="eyebrow">TRAVEL NOTES</span><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-note"></use></svg>貼心備註</h2><p>把你整理過的重點集中在這裡，依照 D1～D9 分類查閱。</p></div></div><div id="careNotesContent"></div></section>
 <section class="hero" id="home"><div class="eyebrow">HOKKAIDO WINTER JOURNAL</div><h1>北海道大暴吃</h1><p>2027.02.10 — 02.18　｜　9 天 8 夜・雙人自駕</p><div class="hero-dates" aria-hidden="true"><span>2027.02.10－02.18 ・ 9天8夜雙人旅行</span></div>
 <div aria-label="北海道冬季藍調時刻繪本插畫：雪中的時計台、すすきの燈牌前駛過積雪的路面電車、雙面時鐘路燈、小樽蒸汽鐘冒著蒸氣、戴雪帽的自動販賣機、雪做的招財貓達摩，雪丸拖著行李箱站在雪地上" class="hero-art hokkaido-hero-art storybook-cover tod-night" id="heroArt" role="img">
 <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -3499,7 +3502,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   [/白い恋人/,'10:00','16:30','10:00–18:00，有料區最後入館 16:30'],
   [/旭山動物園/,'10:30','15:00','冬季 10:30–15:30，最後入園 15:00'],
   [/有珠山纜車/,'09:00','16:00','冬季約 9:00–16:00'],
-  [/大通雪祭/,'','22:00','雪祭 2/4–2/11，點燈到 22:00']
+
  ];
  const findH=(name,day)=>HOURS.find(h=>h[0].test(name)&&(h[4]==null||h[4]===day));
 
@@ -4671,6 +4674,24 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const c=APC[a];if(!c)return '';return `<svg class="bk-ap" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="${c[1]}"/><text x="10" y="14.2" text-anchor="middle" font-size="${c[0].length>1?8:11.5}" font-weight="900" fill="#fff" font-family="inherit">${c[0]}</text></svg>`;};
  const ALLAPPS=['其他'];
  const BK='hk-booked-v2';let BKD=get(BK,{});
+ const NAMES=[['Hot Pepper',/hot\s*pepper|ホットペッパー/i],['Tabelog',/tabelog|食べログ/i],['Toreta',/toreta/i],['ぐるなび',/ぐるなび|gurunavi/i],['Google 地圖',/google/i],['KKday',/kkday/i],['Klook',/klook/i]];
+ function norm(o){if(!o||o.off)return o;if(!o.app||o.app==='其他'){for(const [n,r] of NAMES){if(r.test(o.note||'')){o.app=n;o.note=String(o.note).replace(r,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,'');break;}}}return o;}
+ Object.keys(BKD).forEach(k=>norm(BKD[k]));put(BK,BKD);
+ /* 訂好的餐廳：時間自動改成訂位時間（不加「已調整」標記） */
+ const ORIGT={};
+ function applyTimes(){
+  const O=get('hk-adjust-v1',{});
+  BOOK.forEach(b=>{if((b[2].w||'訂位')!=='訂位')return;
+   for(let i=0;i<days.length;i++)for(let j=0;j<days[i].events.length;j++){if(!b[1].test(days[i].events[j][1]))continue;
+    const k=i+'-'+j;if(ORIGT[k]==null)ORIGT[k]=days[i].events[j][0];
+    const o=st(b[0]),m=o&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);
+    const live=O[k]&&!O[k].r;
+    days[i].events[j][0]=(m&&!live)?m[1].padStart(2,'0')+':'+m[2]:ORIGT[k];return;}
+  });
+  let CS=[];try{CS=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]')}catch(e){}let ch=false;
+  CS.forEach(c=>{const o=BKD['c:cstop-'+c.id];const m=o&&!o.off&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);if(m){const t=m[1].padStart(2,'0')+':'+m[2];if(c.t!==t){c.t=t;ch=true;}}});
+  if(ch){if(window.hkCS)window.hkCS.set(CS);else try{localStorage.setItem('hk-custom-stops-v1',JSON.stringify(CS))}catch(e){}}
+ }
  const st=id=>{const r=BOOK.find(b=>b[0]===id),o=BKD[id];if(o&&o.off)return null;if(o)return o;return r&&r[2].def?Object.assign({},r[2].def):null;};
  const ov=()=>get('hk-adjust-v1',{});
  function firstOf(rule){const O=ov();for(let i=0;i<days.length;i++)for(let j=0;j<days[i].events.length;j++){
@@ -4699,7 +4720,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    if(tags)tags.insertAdjacentHTML('beforeend',html);
    else{const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin','<div class="tags">'+html+'</div>');}
    const o=r.lv!=='walk'&&st(id);
-   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[o.when,o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(esc).join('　・　')}</p>`);}
+   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[String(o.when||'').replace(/\d{1,2}[:：]\d{2}/,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,''),o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
   });
   bar();
  }
@@ -4728,7 +4749,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   if(e.target.closest('.cs-cancel')){if(cur&&st(cur)){BKD[cur]={off:1};put(BK,BKD);books();}close();return;}
   if(e.target.closest('.bk-save')){const ap=sh.querySelector('[data-app].on');
    BKD[cur]={app:ap?ap.dataset.app:'',when:($('#bkWhen').value||'').trim(),ref:($('#bkRef').value||'').trim(),note:($('#bkNote').value||'').trim(),at:Date.now()};
-   put(BK,BKD);close();books();const nb=document.querySelector(`.bk-chip[data-bk="${CSS.escape(cur)}"]`);if(nb&&!RM)nb.classList.add('pop');toast('記好了 ✓');}
+   norm(BKD[cur]);put(BK,BKD);close();applyTimes();if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);else books();const nb=document.querySelector(`.bk-chip[data-bk="${CSS.escape(cur)}"]`);if(nb&&!RM)nb.classList.add('pop');toast('記好了 ✓');}
  });
  document.addEventListener('click',e=>{const b=e.target.closest('button.bk-chip');if(b){e.preventDefault();edit(b.dataset.bk);return;}
   if(e.target.closest('.bk-bar')){e.preventDefault();list();}});
@@ -4760,7 +4781,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    if(ev){ev.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});ev.classList.add('bk-flash');setTimeout(()=>ev.classList.remove('bk-flash'),1600);}},80);
  }
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{books()}catch(e){console.warn(e)}return r;};}
- try{books()}catch(e){console.warn(e)}
+ try{applyTimes();if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);else books();}catch(e){console.warn(e)}
 })();
 /* ===== v12b：請飯店幫忙訂餐廳（自己填的日文卡） ===== */
 (function(){
@@ -5395,7 +5416,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
   const body=document.getElementById('modalBody');const E=get();
   if(key&&E[key]){body.classList.remove('rich');body.textContent=E[key];}
   if(key==='2-9'){const f=document.querySelector('#care-note-2-9 figure');if(f)body.insertAdjacentHTML('beforeend','<div class="ne-photo">'+f.outerHTML+'</div>');}
-  bar.innerHTML=key&&userNotes[key]!=null?`<button type="button" class="ne-edit">✏️ 修改備註</button>${E[key]?'<span class="ne-tag">已修改過</span>':''}`:'';
+  bar.innerHTML=key&&userNotes[key]!=null?`<button type="button" class="ne-edit">✏️ 修改備註</button>`:'';
  }
  const o=openNote;
  window.openNote=openNote=function(t,enc){title=t;o(t,enc);view();};

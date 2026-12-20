@@ -83,6 +83,24 @@
   const c=APC[a];if(!c)return '';return `<svg class="bk-ap" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5.5" fill="${c[1]}"/><text x="10" y="14.2" text-anchor="middle" font-size="${c[0].length>1?8:11.5}" font-weight="900" fill="#fff" font-family="inherit">${c[0]}</text></svg>`;};
  const ALLAPPS=['其他'];
  const BK='hk-booked-v2';let BKD=get(BK,{});
+ const NAMES=[['Hot Pepper',/hot\s*pepper|ホットペッパー/i],['Tabelog',/tabelog|食べログ/i],['Toreta',/toreta/i],['ぐるなび',/ぐるなび|gurunavi/i],['Google 地圖',/google/i],['KKday',/kkday/i],['Klook',/klook/i]];
+ function norm(o){if(!o||o.off)return o;if(!o.app||o.app==='其他'){for(const [n,r] of NAMES){if(r.test(o.note||'')){o.app=n;o.note=String(o.note).replace(r,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,'');break;}}}return o;}
+ Object.keys(BKD).forEach(k=>norm(BKD[k]));put(BK,BKD);
+ /* 訂好的餐廳：時間自動改成訂位時間（不加「已調整」標記） */
+ const ORIGT={};
+ function applyTimes(){
+  const O=get('hk-adjust-v1',{});
+  BOOK.forEach(b=>{if((b[2].w||'訂位')!=='訂位')return;
+   for(let i=0;i<days.length;i++)for(let j=0;j<days[i].events.length;j++){if(!b[1].test(days[i].events[j][1]))continue;
+    const k=i+'-'+j;if(ORIGT[k]==null)ORIGT[k]=days[i].events[j][0];
+    const o=st(b[0]),m=o&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);
+    const live=O[k]&&!O[k].r;
+    days[i].events[j][0]=(m&&!live)?m[1].padStart(2,'0')+':'+m[2]:ORIGT[k];return;}
+  });
+  let CS=[];try{CS=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]')}catch(e){}let ch=false;
+  CS.forEach(c=>{const o=BKD['c:cstop-'+c.id];const m=o&&!o.off&&String(o.when||'').match(/(\d{1,2})[:：](\d{2})/);if(m){const t=m[1].padStart(2,'0')+':'+m[2];if(c.t!==t){c.t=t;ch=true;}}});
+  if(ch){if(window.hkCS)window.hkCS.set(CS);else try{localStorage.setItem('hk-custom-stops-v1',JSON.stringify(CS))}catch(e){}}
+ }
  const st=id=>{const r=BOOK.find(b=>b[0]===id),o=BKD[id];if(o&&o.off)return null;if(o)return o;return r&&r[2].def?Object.assign({},r[2].def):null;};
  const ov=()=>get('hk-adjust-v1',{});
  function firstOf(rule){const O=ov();for(let i=0;i<days.length;i++)for(let j=0;j<days[i].events.length;j++){
@@ -111,7 +129,7 @@
    if(tags)tags.insertAdjacentHTML('beforeend',html);
    else{const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin','<div class="tags">'+html+'</div>');}
    const o=r.lv!=='walk'&&st(id);
-   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[o.when,o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(esc).join('　・　')}</p>`);}
+   if(o&&(o.ref||o.when||o.note)){const a=ev.querySelector('.event-actions');if(a)a.insertAdjacentHTML('beforebegin',`<p class="bk-info">${[String(o.when||'').replace(/\d{1,2}[:：]\d{2}/,'').replace(/^[\s・,，、]+|[\s・,，、]+$/g,''),o.ref?'編號 '+o.ref:'',o.note].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</p>`);}
   });
   bar();
  }
@@ -140,7 +158,7 @@
   if(e.target.closest('.cs-cancel')){if(cur&&st(cur)){BKD[cur]={off:1};put(BK,BKD);books();}close();return;}
   if(e.target.closest('.bk-save')){const ap=sh.querySelector('[data-app].on');
    BKD[cur]={app:ap?ap.dataset.app:'',when:($('#bkWhen').value||'').trim(),ref:($('#bkRef').value||'').trim(),note:($('#bkNote').value||'').trim(),at:Date.now()};
-   put(BK,BKD);close();books();const nb=document.querySelector(`.bk-chip[data-bk="${CSS.escape(cur)}"]`);if(nb&&!RM)nb.classList.add('pop');toast('記好了 ✓');}
+   norm(BKD[cur]);put(BK,BKD);close();applyTimes();if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);else books();const nb=document.querySelector(`.bk-chip[data-bk="${CSS.escape(cur)}"]`);if(nb&&!RM)nb.classList.add('pop');toast('記好了 ✓');}
  });
  document.addEventListener('click',e=>{const b=e.target.closest('button.bk-chip');if(b){e.preventDefault();edit(b.dataset.bk);return;}
   if(e.target.closest('.bk-bar')){e.preventDefault();list();}});
@@ -172,7 +190,7 @@
    if(ev){ev.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});ev.classList.add('bk-flash');setTimeout(()=>ev.classList.remove('bk-flash'),1600);}},80);
  }
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{books()}catch(e){console.warn(e)}return r;};}
- try{books()}catch(e){console.warn(e)}
+ try{applyTimes();if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);else books();}catch(e){console.warn(e)}
 })();
 /* ===== v12b：請飯店幫忙訂餐廳（自己填的日文卡） ===== */
 (function(){
