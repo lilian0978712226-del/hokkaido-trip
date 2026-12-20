@@ -44,7 +44,7 @@ rep("<button onclick=\"document.getElementById('care-notes').scrollIntoView()\">
 # final itinerary data (confirmed Funliday plan)
 a0=h.index('const days=');b0=h.index('const prep=')
 h=h[:a0]+F('data.js').read_text(encoding='utf-8')+h[b0:]
-h=h.replace("['德壽','焼肉','成吉思汗','Parfaiteria','鱗友','六花亭','LeTAO','北菓樓','Cafe BAAL','湯咖哩','可麗餅','Maruhira','居酒屋','牛乳','牧場']","['德壽','焼肉','一蘭','檍','だんご','成吉思汗','Parfaiteria','鱗友','茶和','六花亭','北菓樓','BaaL','Shinobure','湯咖哩','Enikaitamochi','可麗餅','禪','牧場','酪農場','文字燒','天金','白老牛','Lake Hill','海膽']")
+h=h.replace("['德壽','焼肉','成吉思汗','Parfaiteria','鱗友','六花亭','LeTAO','北菓樓','Cafe BAAL','湯咖哩','可麗餅','Maruhira','居酒屋','牛乳','牧場']","['德壽','焼肉','一蘭','檍','井泉','だんご','成吉思汗','Parfaiteria','鱗友','茶和','六花亭','北菓樓','BaaL','Shinobure','湯咖哩','Enikaitamochi','可麗餅','禪','牧場','酪農場','文字燒','天金','白老牛','Lake Hill','海膽']")
 h=h.replace("['小樽水族館','美瑛聖誕樹','白鬚瀑布','青池','小樽運河遊船','旭川市旭山動物園','藻岩山纜車','北海道神宮','滝野すずらん丘陵公園 Snow World']","['小樽水族館','美瑛聖誕樹','白鬚瀑布','青池','小樽運河遊船','旭川市旭山動物園','藻岩山纜車','北海道神宮','滝野すずらん丘陵公園 Snow World','大通雪祭','鱗友朝市','有珠山纜車','登別地獄谷','森林精靈露台']")
 h=h.replace("e[1].includes('飯店')||e[1].includes('館')&&e[1].includes('瀧本')?'住宿'","/Hotel|STAY|飯店/.test(e[1])||e[1].includes('館')&&e[1].includes('瀧本')?'住宿'")
 h=h.replace("i===0&&j===0||e[1].includes('機場')?'交通／航班'","i===0&&j===0||e[1].includes('機場')||e[1].includes('租車')?'交通／航班'")
