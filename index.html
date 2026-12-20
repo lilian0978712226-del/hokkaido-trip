@@ -2387,6 +2387,15 @@ html body #itinerary .imp-panel{padding:0!important;border:0!important;backgroun
 html body #itinerary .imp-panel>b{display:none!important}
 html body #itinerary .imp-panel details.fold{margin:0!important}
 html body #checklists .bk-moved{margin-top:14px!important}
+
+html body .footer .ft-s{display:none!important}
+html body .footer .ft-h{position:absolute;top:56px;left:50%;width:18px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C4 12.4 1.5 9.6 1.5 6.3A4.2 4.2 0 0 1 10 4a4.2 4.2 0 0 1 8.5 2.3c0 3.3-2.5 6.1-8.5 10.2Z' fill='%23F4A5B5' stroke='%235B4B43' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;z-index:3;animation:ftHeart 3.6s ease-out infinite}
+html body .footer .h1{margin-left:22px;animation-delay:.2s}html body .footer .h2{margin-left:-36px;animation-delay:1.4s;width:14px;height:12px}html body .footer .h3{margin-left:30px;animation-delay:2.6s;width:12px;height:11px}
+@keyframes ftHeart{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}60%{transform:translate(6px,-34px) scale(1)}100%{transform:translate(-4px,-58px) scale(1.05);opacity:0}}
+html body .footer svg{cursor:pointer}
+html body .footer.jump svg{animation:ftJump .6s ease-out!important}
+@keyframes ftJump{0%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){html body .footer .ft-h{animation:none!important;display:none!important}}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2713,7 +2722,7 @@ html body #checklists .bk-moved{margin-top:14px!important}
 </div>
 
 </section>
-<div class="footer"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg><i class="ft-s s1"></i><i class="ft-s s2"></i><i class="ft-s s3"></i><i class="ft-s s4"></i><i class="ft-s s5"></i><b class="ft-ground"></b></div>
+<div class="footer"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg><i class="ft-h h1"></i><i class="ft-h h2"></i><i class="ft-h h3"></i><b class="ft-ground"></b></div>
 </main>
 <nav class="bottomnav"><button onclick="jumpToday()">📍 今天</button><button onclick="document.getElementById('weather').scrollIntoView()">🌤️ 天氣</button><button onclick="document.getElementById('itinerary').scrollIntoView()">🗓️ 行程</button><button onclick="document.getElementById('ledger').scrollIntoView()">💰 記帳</button><button onclick="document.getElementById('arrival-tax').scrollIntoView()">🛍️ 退稅</button></nav>
 <div class="toast" id="toast">已複製</div>
@@ -2778,7 +2787,7 @@ const legMin={"炸豬排 檍（Aoki）札幌大通店→Hotel Vista Sapporo Odor
 
 /* 今天的重要事項：每天要特別注意的事（出發前另外顯示出發前要做的事） */
 const preAlerts=[["2027-02-09", "兩張 eSIM：CDJapan 申請啟用 → 掃 QR 安裝 → 裝 APN；線路先關，落地再開"]];
-const dayAlerts=[["入境走人工櫃台，請海關貼入境貼紙", "取車帶：護照、台灣駕照正本、日文譯本"], ["出門前查 Snow World、藻岩山纜車有沒有開"], [], ["大倉山吊椅風大會停駛，出發前看官網"], [], ["天金請飯店櫃台幫忙打電話訂位"], [], ["還車前加滿油", "還車後叫計程車回飯店（GO app）"], ["免稅品先給海關看，再託運"]];
+const dayAlerts=[["入境走人工櫃台，請海關貼入境貼紙", "取車帶：護照、台灣駕照正本、日文譯本"], ["出門前查 Snow World、藻岩山纜車有沒有開"], [], ["大倉山吊椅風大會停駛，出發前看官網"], [], [], [], ["還車前加滿油", "還車後叫計程車回飯店（GO app）"], []];
 
 /* 停車場：開車到的站顯示「P」小標籤，點開看 1–3 個停車選擇（第一個最推薦），每個都能直接導航。
    n＝名稱 q＝Google 地圖搜尋字 t＝說明（費用、走多遠）。查不到確定資料的，只放「附近停車場」搜尋。 */
@@ -4999,13 +5008,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
 (function(){
  const sec=document.getElementById('phrases');if(!sec)return;
  const K='hk-askbook-v1';let v;try{v=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
- v=v||{name:'居酒屋 天金',tel:'0166-22-3953',date:'2027-02-15',time:'17:00',n:'2',flex:'60'};
+ if(v&&v.name==='居酒屋 天金')v=null;v=v||{name:'',tel:'',date:'',time:'',n:'2',flex:'60'};
  const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const WD='日月火水木金土',WZ='日一二三四五六';
  const box=document.createElement('details');box.className='fold ph-cat ab-box';
  box.innerHTML=`<summary><span>🍽️ 請飯店幫我訂餐廳（自己填）</span><i>展開</i></summary><div class="ab-form">
-  <label>餐廳名稱<input id="abName" placeholder="例：居酒屋 天金" value="${esc(v.name)}"></label>
-  <label>餐廳電話（選填，有寫櫃台比較好打）<input id="abTel" inputmode="tel" placeholder="例：0166-22-3953" value="${esc(v.tel)}"></label>
+  <label>餐廳名稱<input id="abName" placeholder="例：店名" value="${esc(v.name)}"></label>
+  <label>餐廳電話（選填，有寫櫃台比較好打）<input id="abTel" inputmode="tel" placeholder="例：011-123-4567" value="${esc(v.tel)}"></label>
   <div class="ab-row"><label>日期<input id="abDate" type="date" value="${esc(v.date)}"></label><label>時間<input id="abTime" type="time" step="900" value="${esc(v.time)}"></label></div>
   <div class="ab-row"><label>人數<select id="abN">${[1,2,3,4,5,6].map(n=>`<option${String(n)===String(v.n)?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>滿了的話<select id="abFlex"><option value="0"${v.flex==='0'?' selected':''}>只要這個時間</option><option value="30"${v.flex==='30'?' selected':''}>前後 30 分都可以</option><option value="60"${v.flex==='60'?' selected':''}>之後 1 小時內都可以</option></select></label></div>
@@ -5701,4 +5710,7 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  if(bk&&cl){bk.classList.add('bk-moved');cl.appendChild(bk);}
  const tt=document.getElementById('trip-tools');if(tt)tt.style.display='none';
 })();
+
+/* 最下面的小雪人：點一下會跳 */
+(function(){const f=document.querySelector('.footer');if(!f)return;f.addEventListener('click',()=>{f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump');setTimeout(()=>f.classList.remove('jump'),650);});})();
 </script></body></html>

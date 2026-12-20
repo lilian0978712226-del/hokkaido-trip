@@ -608,3 +608,12 @@ html body #itinerary .imp-panel{padding:0!important;border:0!important;backgroun
 html body #itinerary .imp-panel>b{display:none!important}
 html body #itinerary .imp-panel details.fold{margin:0!important}
 html body #checklists .bk-moved{margin-top:14px!important}
+
+html body .footer .ft-s{display:none!important}
+html body .footer .ft-h{position:absolute;top:56px;left:50%;width:18px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M10 16.5C4 12.4 1.5 9.6 1.5 6.3A4.2 4.2 0 0 1 10 4a4.2 4.2 0 0 1 8.5 2.3c0 3.3-2.5 6.1-8.5 10.2Z' fill='%23F4A5B5' stroke='%234A3B33' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;z-index:3;animation:ftHeart 3.6s ease-out infinite}
+html body .footer .h1{margin-left:22px;animation-delay:.2s}html body .footer .h2{margin-left:-36px;animation-delay:1.4s;width:14px;height:12px}html body .footer .h3{margin-left:30px;animation-delay:2.6s;width:12px;height:11px}
+@keyframes ftHeart{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}60%{transform:translate(6px,-34px) scale(1)}100%{transform:translate(-4px,-58px) scale(1.05);opacity:0}}
+html body .footer svg{cursor:pointer}
+html body .footer.jump svg{animation:ftJump .6s ease-out!important}
+@keyframes ftJump{0%{transform:translateY(0)}35%{transform:translateY(-18px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){html body .footer .ft-h{animation:none!important;display:none!important}}

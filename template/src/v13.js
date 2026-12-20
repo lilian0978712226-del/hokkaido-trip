@@ -626,3 +626,6 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  if(bk&&cl){bk.classList.add('bk-moved');cl.appendChild(bk);}
  const tt=document.getElementById('trip-tools');if(tt)tt.style.display='none';
 })();
+
+/* 最下面的小雪人：點一下會跳 */
+(function(){const f=document.querySelector('.footer');if(!f)return;f.addEventListener('click',()=>{f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump');setTimeout(()=>f.classList.remove('jump'),650);});})();

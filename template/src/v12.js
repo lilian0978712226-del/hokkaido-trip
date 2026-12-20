@@ -201,13 +201,13 @@
 (function(){
  const sec=document.getElementById('phrases');if(!sec)return;
  const K='hk-askbook-v1';let v;try{v=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
- v=v||{name:'居酒屋 天金',tel:'0166-22-3953',date:'2027-02-15',time:'17:00',n:'2',flex:'60'};
+ if(v&&v.name==='居酒屋 天金')v=null;v=v||{name:'',tel:'',date:'',time:'',n:'2',flex:'60'};
  const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const WD='日月火水木金土',WZ='日一二三四五六';
  const box=document.createElement('details');box.className='fold ph-cat ab-box';
  box.innerHTML=`<summary><span>🍽️ 請飯店幫我訂餐廳（自己填）</span><i>展開</i></summary><div class="ab-form">
-  <label>餐廳名稱<input id="abName" placeholder="例：居酒屋 天金" value="${esc(v.name)}"></label>
-  <label>餐廳電話（選填，有寫櫃台比較好打）<input id="abTel" inputmode="tel" placeholder="例：0166-22-3953" value="${esc(v.tel)}"></label>
+  <label>餐廳名稱<input id="abName" placeholder="例：店名" value="${esc(v.name)}"></label>
+  <label>餐廳電話（選填，有寫櫃台比較好打）<input id="abTel" inputmode="tel" placeholder="例：011-123-4567" value="${esc(v.tel)}"></label>
   <div class="ab-row"><label>日期<input id="abDate" type="date" value="${esc(v.date)}"></label><label>時間<input id="abTime" type="time" step="900" value="${esc(v.time)}"></label></div>
   <div class="ab-row"><label>人數<select id="abN">${[1,2,3,4,5,6].map(n=>`<option${String(n)===String(v.n)?' selected':''}>${n}</option>`).join('')}</select></label>
   <label>滿了的話<select id="abFlex"><option value="0"${v.flex==='0'?' selected':''}>只要這個時間</option><option value="30"${v.flex==='30'?' selected':''}>前後 30 分都可以</option><option value="60"${v.flex==='60'?' selected':''}>之後 1 小時內都可以</option></select></label></div>
