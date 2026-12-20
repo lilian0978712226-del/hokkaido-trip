@@ -516,3 +516,4 @@ html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:'
 html body .leg .leg-n{display:none!important}
 html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
 html body #todayBtn[hidden]{display:none!important}
+html body #tabsBottom{display:none!important}
