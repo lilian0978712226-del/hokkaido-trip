@@ -629,3 +629,8 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 
 /* 最下面的小雪人：點一下會跳 */
 (function(){const f=document.querySelector('.footer');if(!f)return;f.addEventListener('click',()=>{f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump');setTimeout(()=>f.classList.remove('jump'),650);});})();
+
+/* 小雪人說話：點一下換一句 */
+(function(){const f=document.querySelector('.footer'),s=document.getElementById('ftSay');if(!f||!s)return;
+ const L=['旅途愉快！','多吃一點～','記得帶暖暖包','いってらっしゃい！','雪地慢慢開','草莓吃了沒？','拍照拍好拍滿','北海道我來了！'];let i=0;
+ f.addEventListener('click',()=>{i=(i+1)%L.length;s.textContent=L[i];s.style.animation='none';void s.offsetWidth;s.style.animation='';});})();
