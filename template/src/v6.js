@@ -56,9 +56,10 @@
   </section>
   <section class="section" id="emergency"><h2>${ic('i-compass')}緊急資訊</h2>
    <div class="em-grid">${EM.map(([e,n,t,d])=>`<a class="em-card" href="tel:${t.replace(/[^\d+#]/g,'').replace('#','%23')}"><span class="em-ic">${e}</span><div><b>${n}</b><strong>${t}</strong><small>${d}</small></div></a>`).join('')}</div>
-   <div class="card em-mine"><h3>🛡️ 旅平險資料</h3><div class="em-row"><label>保險公司<input data-em="ins" placeholder="例：富邦"></label>
-    <label>24 小時救援電話<input data-em="instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
-    <label>保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
+   <div class="card em-mine"><h3>🛡️ 旅平險資料</h3>
+    ${[['','我'],['b','陳肥肥']].map(([p,who])=>`<div class="em-person"><p class="em-who">${who}</p><div class="em-row"><label>保險公司<input data-em="${p}ins" placeholder="例：富邦"></label>
+    <label>24 小時救援電話<input data-em="${p}instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
+    <label>保單號碼<input data-em="${p}pol" inputmode="text" placeholder="打電話時會問"></label></div>`).join('')}
     <div class="em-call" id="emInsCall"></div>
    </div>
   </section>`;
@@ -82,7 +83,7 @@
  upH();if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{upH()}catch(e){}return r;};}
  /* my info */
  const MK='hk-emergency-mine-v1';let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
- const callBtn=()=>{const t=(M.instel||'').trim();$('#emInsCall').innerHTML=t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${(M.ins||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small></div></a>`:'';};
+ const callBtn=()=>{$('#emInsCall').innerHTML=[['','我'],['b','陳肥肥']].map(([p,who])=>{const t=(M[p+'instel']||'').trim();return t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${who}・${(M[p+'ins']||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small></div></a>`:'';}).join('');};
  document.querySelectorAll('[data-em]').forEach(el=>{el.value=M[el.dataset.em]||'';el.addEventListener('input',()=>{M[el.dataset.em]=el.value;try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}callBtn();});});
  callBtn();
  /* nav */

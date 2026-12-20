@@ -2266,6 +2266,20 @@ html body .ne-photo figure{margin:0!important}
 
 html body #dayCard .bk-info{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:6px 0 8px!important;padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:1.3!important;text-align:left!important;justify-content:flex-start!important}
 html body #dayCard .bk-info span{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#FFF6DA;border:1px solid #EEDDA8;color:#7A6340;font-weight:700;white-space:nowrap;letter-spacing:0;word-spacing:0}
+
+/* 退稅 Wi-Fi 框：字不超出 */
+html body .wifi-tip{overflow-wrap:anywhere!important;word-break:break-word!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body .wifi-tip b{font-size:14px!important;word-break:normal!important;overflow-wrap:normal!important}
+html body .tax-step-body{min-width:0!important}
+/* 退稅連結：分開排 */
+html body .tax-links{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin-top:14px!important}
+html body .tax-links>.smallbtn{margin:0!important}
+/* 旅平險兩人 */
+html body .em-person{border:1.5px dashed #E5DAD0;border-radius:14px;padding:10px 12px 2px;margin:0 0 10px}
+html body .em-who{margin:0 0 6px!important;font-weight:800;font-size:14px;color:#5B4B43}
+html body .em-mine .em-call{display:grid!important;gap:10px!important}
+html body .em-mine .em-card{height:auto!important;min-height:0!important;overflow:visible!important}
+html body .em-mine .em-card strong{font-size:18px!important;overflow-wrap:anywhere}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2565,7 +2579,7 @@ html body #dayCard .bk-info span{display:inline-flex;align-items:center;padding:
 <div class="tax-arrow">↓</div>
 <article class="tax-step"><div class="tax-num">2</div><div class="tax-step-body"><b>到機場｜免稅品先別託運</b><p>帶在身上，上<b>國際線 3F 出發大廳</b>。</p></div><div class="tax-visual">✈️<small>國際線 3F</small></div></article>
 <div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>海關確認｜手機最快</b><p>連 Wi‑Fi 開 Visit Japan Web 按確認，或到機台掃護照。</p><p class="rt-tip wifi-tip">Wi‑Fi：<b>Customs_WiFi_For_TaxRefund</b>　密碼：<b>jcustoms</b><br>VJW 的護照和入境貼紙照片，入境後先在飯店上傳好。</p><p class="rt-tip">🟢 綠燈：收進行李去託運<br>🔴 紅燈：帶<b>全部</b>免稅品去海關查驗區</p></div><div class="tax-visual">📱<small>VJW</small></div></article>
+<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>海關確認｜手機最快</b><p>連 Wi‑Fi 開 Visit Japan Web 按確認，或到機台掃護照。</p><p class="rt-tip wifi-tip">Wi‑Fi 名稱<br><b>Customs_<wbr>WiFi_<wbr>For_<wbr>TaxRefund</b><br>密碼　<b>jcustoms</b><br>VJW 的護照和入境貼紙照片，入境後先在飯店上傳好。</p><p class="rt-tip">🟢 綠燈：收進行李去託運<br>🔴 紅燈：帶<b>全部</b>免稅品去海關查驗區</p></div><div class="tax-visual">📱<small>VJW</small></div></article>
 <div class="tax-arrow">↓</div>
 <article class="tax-step final-step"><div class="tax-num">4</div><div class="tax-step-body"><b>託運、安檢，回家等退款</b><p>退款會自動回到你登記的信用卡。</p></div><div class="tax-visual">🧳<small>託運</small></div></article>
 </div>
@@ -2588,7 +2602,7 @@ html body #dayCard .bk-info span{display:inline-flex;align-items:center;padding:
 <ul class="kg-legend"><li><i>1</i><span>AB、CD 區中間 5 台，被電梯擋住，繞過去才看得到</span></li><li><i>2</i><span>靠 CD 區 5 台，手扶梯旁</span></li></ul>
 <div class="kg-ask"><b>找不到就給工作人員看</b><span class="kg-jp">すみません、免税手続きの機械はどこにありますか？</span></div>
 <a class="text-link" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/service/money/customs-tax-refund-kiosk/" rel="noopener" target="_blank">官方機台位置圖 ↗</a></div>
-<div class="tax-links"><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">Visit Japan Web 線上辦理 ↗</a> <a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" rel="noopener" target="_blank">日本海關說明 ↗</a></div>
+<div class="tax-links"><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">Visit Japan Web 線上辦理 ↗</a><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" rel="noopener" target="_blank">日本海關說明 ↗</a></div>
 </div>
 
 </section>
@@ -3435,9 +3449,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   </section>
   <section class="section" id="emergency"><h2>${ic('i-compass')}緊急資訊</h2>
    <div class="em-grid">${EM.map(([e,n,t,d])=>`<a class="em-card" href="tel:${t.replace(/[^\d+#]/g,'').replace('#','%23')}"><span class="em-ic">${e}</span><div><b>${n}</b><strong>${t}</strong><small>${d}</small></div></a>`).join('')}</div>
-   <div class="card em-mine"><h3>🛡️ 旅平險資料</h3><div class="em-row"><label>保險公司<input data-em="ins" placeholder="例：富邦"></label>
-    <label>24 小時救援電話<input data-em="instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
-    <label>保單號碼<input data-em="pol" inputmode="text" placeholder="打電話時會問"></label>
+   <div class="card em-mine"><h3>🛡️ 旅平險資料</h3>
+    ${[['','我'],['b','陳肥肥']].map(([p,who])=>`<div class="em-person"><p class="em-who">${who}</p><div class="em-row"><label>保險公司<input data-em="${p}ins" placeholder="例：富邦"></label>
+    <label>24 小時救援電話<input data-em="${p}instel" inputmode="tel" placeholder="填了會變成一鍵撥號"></label></div>
+    <label>保單號碼<input data-em="${p}pol" inputmode="text" placeholder="打電話時會問"></label></div>`).join('')}
     <div class="em-call" id="emInsCall"></div>
    </div>
   </section>`;
@@ -3461,7 +3476,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  upH();if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{upH()}catch(e){}return r;};}
  /* my info */
  const MK='hk-emergency-mine-v1';let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
- const callBtn=()=>{const t=(M.instel||'').trim();$('#emInsCall').innerHTML=t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${(M.ins||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small></div></a>`:'';};
+ const callBtn=()=>{$('#emInsCall').innerHTML=[['','我'],['b','陳肥肥']].map(([p,who])=>{const t=(M[p+'instel']||'').trim();return t?`<a class="em-card" href="tel:${t.replace(/[^\d+]/g,'')}"><span class="em-ic">🛡️</span><div><b>${who}・${(M[p+'ins']||'保險').replace(/</g,'&lt;')} 救援</b><strong>${t.replace(/</g,'&lt;')}</strong><small>點一下直接撥打</small></div></a>`:'';}).join('');};
  document.querySelectorAll('[data-em]').forEach(el=>{el.value=M[el.dataset.em]||'';el.addEventListener('input',()=>{M[el.dataset.em]=el.value;try{localStorage.setItem(MK,JSON.stringify(M))}catch(e){}callBtn();});});
  callBtn();
  /* nav */
