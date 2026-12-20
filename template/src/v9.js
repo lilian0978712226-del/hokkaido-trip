@@ -114,6 +114,12 @@
    sorted.forEach((el,n)=>{
     const me=byK.get(kOf(el));
     if(me){const tt=el.querySelector('.time');if(tt)tt.textContent=me.t;
+     {const col=el.querySelector('.time-col');let sc=col&&col.querySelector('.stay-chip');const nx=sorted[n+1]&&byK.get(kOf(sorted[n+1]));
+      let st=null;if(n>0&&nx){st=toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
+      if(col&&st!=null&&st>=10){const f=st<50?Math.max(10,Math.round(st/10)*10)+' 分':(()=>{const h=Math.round(st/30)/2;return (h%1?h.toFixed(1):h)+' 小時';})();
+       if(!sc){sc=document.createElement('span');sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
+       sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約）';}
+      else if(sc)sc.remove();}
      el.querySelectorAll('.tag.late').forEach(x=>x.remove());
      const warn=me.late?`照前面的行程會晚到約 ${me.late} 分`:(/Nippon 租車/.test(me.n)&&/還車/.test((me.e||[])[2]||'')&&toMin(me.t)>19*60?'會超過 19:00 還車時間':'');
      if(warn){let tags=el.querySelector('.tags');if(!tags){const h=el.querySelector('h4');if(h){h.insertAdjacentHTML('afterend','<div class="tags"></div>');tags=el.querySelector('.tags');}}
@@ -318,9 +324,9 @@
   },dur);
  }
  host.addEventListener('click',e=>{
-  const card=e.target.closest('.food-card.shop');if(!card||busy)return;
-  const btn=e.target.closest('[data-food-day],[data-food-map]');
-  if(btn&&btn.matches('[data-food-map]')){walkTo(card);return;}
+  const card=e.target.closest('.food-card.shop');if(!card)return;
+  const btn=e.target.closest('[data-food-day],[data-food-map]');if(!btn&&busy)return;
+  if(btn){if(!busy)walkTo(card);return;}
   if(btn&&!btn.dataset.walked){e.stopImmediatePropagation();e.preventDefault();
    walkTo(card,()=>{btn.dataset.walked=1;btn.click();delete btn.dataset.walked;});return;}
   if(!btn)walkTo(card);
