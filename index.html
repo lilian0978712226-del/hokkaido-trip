@@ -3836,7 +3836,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const ROADS=[['chitose','takino'],['takino','sapporo'],['sapporo','otaru'],['sapporo','biei'],['biei','asahikawa'],['biei','shirogane'],['shirogane','furano'],['furano','biei'],['sapporo','toya'],['toya','noboribetsu'],['noboribetsu','shiraoi'],['shiraoi','chitose'],['chitose','shikotsu'],['shikotsu','sapporo']];
  function city(n,i){
   if(/台中/.test(n))return null;
-  if(/新千歲|Nippon|KOKO|山線/.test(n))return'chitose';if(/支笏/.test(n))return'shikotsu';if(/滝野/.test(n))return'takino';
+  if(/支笏|山線/.test(n))return'shikotsu';if(/新千歲|Nippon|KOKO/.test(n))return'chitose';if(/滝野/.test(n))return'takino';
   if(i===2)return /Hotel|Shinobure/.test(n)?'sapporo':'otaru';
   if(i===4){if(/美瑛/.test(n))return'biei';if(/白鬚|青池/.test(n))return'shirogane';if(/麵包超人|森林精靈/.test(n))return'furano';return'asahikawa';}
   if(i===5)return'asahikawa';
