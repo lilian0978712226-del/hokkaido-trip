@@ -484,6 +484,8 @@ localStorage.setItem('hk-mig-d1air','1');}catch(e){}})();
 for(let j=7;j<40;j++){const k='event-0-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);if(j>7)localStorage.setItem('event-0-'+(j-1),v);}
 ['hk-adjust-v1','hk-rate-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const [d,j]=k.split('-').map(Number);if(d===0&&j>=7){if(j===7)return;r['0-'+(j-1)]=o[k];}else r[k]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
 localStorage.setItem('hk-mig-d1hotel','1');}catch(e){}})();
+/* 德壽換成どんぐり：清掉手機上舊的德壽備註 */
+(function(){try{const K='hk-note-edit-v1',o=JSON.parse(localStorage.getItem(K)||'{}');if(o['0-5']&&/德壽|徳寿|稀有部位|牛舌|橫膈膜/.test(o['0-5'])){delete o['0-5'];localStorage.setItem(K,JSON.stringify(o));}}catch(e){}})();
 /* 復原 Lake Hill Farm：之前移過的手機資料往回移一格 */
 (function(){try{if(!localStorage.getItem('hk-mig-d7lake')||localStorage.getItem('hk-mig-d7lake-undo'))return;
 for(let j=39;j>=4;j--){const k='event-6-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);localStorage.setItem('event-6-'+(j+1),v);}
