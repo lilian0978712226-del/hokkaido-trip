@@ -184,7 +184,7 @@
 
  /* ---------- 5. 北海道回憶卡 ---------- */
  const acts=$('#footprints .fp-acts');
- if(acts){acts.insertAdjacentHTML('afterend',`<button type="button" class="fp-btn mem-btn" id="hkMemory"><span class="cute-ic-wrap lead"><svg class="cute-ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.4" fill="#E9DDF4" ${K}/><path d="M3 13.4 7.4 9.6l3 2.6 2.4-2 4.2 3.6" fill="none" ${K}/><circle cx="13" cy="7.6" r="1.4" fill="#F6D98B" ${K}/></svg></span>做成回憶卡</button>`);}
+ if(acts){acts.insertAdjacentHTML('beforeend',`<button type="button" class="fp-btn mem-btn" id="hkMemory"><span class="cute-ic-wrap lead"><svg class="cute-ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.4" fill="#E9DDF4" ${K}/><path d="M3 13.4 7.4 9.6l3 2.6 2.4-2 4.2 3.6" fill="none" ${K}/><circle cx="13" cy="7.6" r="1.4" fill="#F6D98B" ${K}/></svg></span>做成回憶卡</button>`);}
  document.addEventListener('click',async e=>{
   if(!(e.target.closest&&e.target.closest('#hkMemory')))return;
   const lit=(($('#fpNum')||{}).textContent||'0'),of=(($('#fpOf')||{}).textContent||'').replace(/[^\d]/g,'');

@@ -578,3 +578,9 @@ html body #weather.wx-top{margin:16px auto 0!important;width:calc(100% - 28px)!i
 html body main.wrap > section#weather.wx-top.wx-inline,html body .wrap > #weather.wx-top.wx-inline{margin:16px 0 0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
 html body .stage-cap{display:none!important}
 html body #dayCard .bk-chip.bk-static{cursor:default!important;pointer-events:none!important}
+/* 點亮北海道：兩顆按鈕同一排、等寬，和地圖留空隙 */
+html body #footprints .fp-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin-top:14px!important}
+html body #footprints .fp-acts .fp-btn{width:100%!important;margin:0!important;min-height:46px!important;justify-content:center!important;white-space:nowrap!important}
+/* 美食街：標題和店面之間不要空一大塊 */
+html body #food-book>p.muted:empty{display:none!important}
+html body div.food-book{padding-top:0!important;margin-top:4px!important}
