@@ -2290,8 +2290,9 @@ html body .home-shortcuts,html body #home > .muted{display:none!important}
 html body #trip-tools .info-grid .mini:has(#nextStop){display:none!important}
 html body #trip-tools .info-grid{grid-template-columns:1fr!important}
 /* 記帳選取：實心珊瑚色＋白勾，不用粉紅愛心 */
-html body .lg-seg button.on,html body .lg-seg button.on.on{background:#D9907A!important;color:#fff!important;font-weight:800!important}
-html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:'✓ '!important;color:#fff!important}
+html body .lg-opt .lg-seg button.on,html body .lg-seg button.on,html body .lg-seg button.on.on{background:#FDE3EA!important;color:#5B4B43!important;font-weight:800!important;border-color:#5B4B43!important}
+html body .lg-opt .lg-seg button.on::before,html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:''!important;display:inline-block!important;width:17px!important;height:17px!important;margin-right:5px!important;vertical-align:-3px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='%23F4A6BC' stroke='%235B4B43' stroke-width='1'%3E%3Ccircle cx='10' cy='5' r='3.6'/%3E%3Ccircle cx='14.8' cy='8.5' r='3.6'/%3E%3Ccircle cx='13' cy='14.2' r='3.6'/%3E%3Ccircle cx='7' cy='14.2' r='3.6'/%3E%3Ccircle cx='5.2' cy='8.5' r='3.6'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='2.8' fill='%23FFE08A' stroke='%235B4B43' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat!important;color:transparent!important}
+html body .lg-seg button::after,html body .lg-seg button.on::after{content:none!important;display:none!important}
 html body .leg .leg-n{display:none!important}
 html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
 html body #todayBtn[hidden]{display:none!important}
