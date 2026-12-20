@@ -3162,7 +3162,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  /* iPhone 主畫面 App：window.open 加 noopener 會開出空白頁，改用真的連結點擊，讓 Google 地圖 App 直接接手 */
  window.hkOpen=function(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),0);};
  window.maps=maps=function(q,day){
-  const u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(navQ(q,day))+'&travelmode=driving';
+  const u='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(navQ(q,day));
   window.hkOpen(u);
  };
  window.routeLink=routeLink=function(a,b,mode){
