@@ -30,7 +30,7 @@
   const e=EST[a+'→'+b]||EST[b+'→'+a];if(e&&e.m!=null)return {m:e.m,est:1};return null;};
  const STAY=days.map((d,i)=>d.events.map((e,j)=>{if(j===d.events.length-1)return 30;const l=legKnown(e[1],d.events[j+1][1]);
   return Math.max(0,toMin(ORIG[i][j+1])-toMin(ORIG[i][j])-(l?l.m:0));}));
- const FIXRX=/機場|運河遊船|cafe BaaL|ホースガーデン/;
+ const FIXRX=/機場|運河遊船|cafe BaaL|ホースガーデン|Amano Family/;
  const stayOf=(i,j)=>{const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
  const fixed=x=>{if(x.k==='o'){const o=live(x.i+'-'+x.j);if(o&&o.t)return true;if(FIXRX.test(x.n))return true;return !!(window.hkFixed&&window.hkFixed.has(x.i+'-'+x.j));}return false;};
  const modeOf=(d,anc,x)=>{if(x.k==='c')return x.c.m==='walk'?'walk':'drive';const WL=new Set(days[d].walkLegs||[]);return anc>=0&&WL.has(anc)?'walk':'drive';};
