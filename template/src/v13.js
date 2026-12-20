@@ -578,3 +578,8 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
   if(e.target.closest('.ne-cancel')){o(title,encodeURIComponent(userNotes[key]));view();}
  });
 })();
+
+/* 「回到今天」只在看的不是今天時才出現（打開網站時不會閃一下） */
+(function(){const b=document.getElementById('todayBtn');if(!b||typeof showDay!=='function')return;
+ const up=()=>{try{b.hidden=!(typeof current==='number'&&typeof todayDayIndex==='function'&&current!==todayDayIndex());}catch(e){b.hidden=true;}};
+ const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);up();return r;};up();})();

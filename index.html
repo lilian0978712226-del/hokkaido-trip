@@ -2294,6 +2294,7 @@ html body .lg-seg button.on,html body .lg-seg button.on.on{background:#D9907A!im
 html body .lg-seg button.on::before,html body .lg-seg button.on:before{content:'✓ '!important;color:#fff!important}
 html body .leg .leg-n{display:none!important}
 html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
+html body #todayBtn[hidden]{display:none!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2399,7 +2400,7 @@ html body #dayCard .leg{justify-content:flex-end!important;gap:8px!important}
 <symbol id="f-softcream" viewBox="0 0 64 64"><g stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M22 34l10 26 10-26Z" fill="#EBC08E"/><path d="M25 40l12 6m-10 2 8 4" stroke-width="1.8"/><path d="M20 34c-4 0-5-6 0-7-3-4 1-9 6-8 0-5 6-7 9-4 4-3 9 0 8 4 5 1 6 7 1 8 4 2 2 7-2 7Z" fill="#fff"/><path d="M32 8c1 3 0 6-3 7" fill="none"/></g><circle cx="28" cy="27" r="1.6" fill="#5B4B43"/><circle cx="37" cy="27" r="1.6" fill="#5B4B43"/><ellipse cx="25" cy="30" rx="2.4" ry="1.4" fill="#F2D3D6"/><ellipse cx="40" cy="30" rx="2.4" ry="1.4" fill="#F2D3D6"/></symbol>
 </defs></svg>
 <header class="top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 80 72"><use href="#i-bird"></use></svg><span>北海道雪日記</span></div><nav class="top-nav" aria-label="快速跳轉"><a href="#itinerary">行程</a><a href="#ledger">記帳</a><a href="#flights">航班</a><a href="#weather">天氣</a><a href="#food-book">美食</a><a href="#stay">住宿</a><a href="#essentials">租車</a><a href="#checklists">清單</a><a href="#arrival-tax">退稅</a></nav></header>
-<main class="wrap"><section class="section itinerary-primary" id="itinerary"><h2 id="todaySectionTitle"><span class="deco">📍</span> 今日行程</h2><p class="today-intro" id="todayIntro">自動依日本當地日期顯示當天行程；出發前顯示 D1，旅途中每日切換 D1～D9，結束後顯示 D9。也可手動選擇其他日期。</p><button class="today-return-btn" id="todayBtn" onclick="jumpToday()" type="button">↻ 回到日本今天的行程</button><div aria-label="切換旅行日期" class="tabs" id="tabs"></div><div class="card today-day-card" id="dayCard"></div><p class="muted itinerary-footnote">每段「查看開車車程」會用前一站與下一站建立 Google Maps 路線；雪季請依即時路況預留緩衝。</p></section><section class="section care-notes-section" id="care-notes"><div class="section-heading"><div><span class="eyebrow">TRAVEL NOTES</span><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-note"></use></svg>貼心備註</h2><p>把你整理過的重點集中在這裡，依照 D1～D9 分類查閱。</p></div></div><div id="careNotesContent"></div></section>
+<main class="wrap"><section class="section itinerary-primary" id="itinerary"><h2 id="todaySectionTitle"><span class="deco">📍</span> 今日行程</h2><p class="today-intro" id="todayIntro">自動依日本當地日期顯示當天行程；出發前顯示 D1，旅途中每日切換 D1～D9，結束後顯示 D9。也可手動選擇其他日期。</p><button class="today-return-btn" id="todayBtn" onclick="jumpToday()" type="button" hidden>↻ 回到日本今天的行程</button><div aria-label="切換旅行日期" class="tabs" id="tabs"></div><div class="card today-day-card" id="dayCard"></div><p class="muted itinerary-footnote">每段「查看開車車程」會用前一站與下一站建立 Google Maps 路線；雪季請依即時路況預留緩衝。</p></section><section class="section care-notes-section" id="care-notes"><div class="section-heading"><div><span class="eyebrow">TRAVEL NOTES</span><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-note"></use></svg>貼心備註</h2><p>把你整理過的重點集中在這裡，依照 D1～D9 分類查閱。</p></div></div><div id="careNotesContent"></div></section>
 <section class="hero" id="home"><div class="eyebrow">HOKKAIDO WINTER JOURNAL</div><h1>北海道大暴吃</h1><p>2027.02.10 — 02.18　｜　9 天 8 夜・雙人自駕</p><div class="hero-dates" aria-hidden="true"><span>2027.02.10－02.18 ・ 9天8夜雙人旅行</span></div>
 <div aria-label="北海道冬季藍調時刻繪本插畫：雪中的時計台、すすきの燈牌前駛過積雪的路面電車、雙面時鐘路燈、小樽蒸汽鐘冒著蒸氣、戴雪帽的自動販賣機、雪做的招財貓達摩，雪丸拖著行李箱站在雪地上" class="hero-art hokkaido-hero-art storybook-cover tod-night" id="heroArt" role="img">
 <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -5528,4 +5529,9 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
   if(e.target.closest('.ne-cancel')){o(title,encodeURIComponent(userNotes[key]));view();}
  });
 })();
+
+/* 「回到今天」只在看的不是今天時才出現（打開網站時不會閃一下） */
+(function(){const b=document.getElementById('todayBtn');if(!b||typeof showDay!=='function')return;
+ const up=()=>{try{b.hidden=!(typeof current==='number'&&typeof todayDayIndex==='function'&&current!==todayDayIndex());}catch(e){b.hidden=true;}};
+ const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);up();return r;};up();})();
 </script></body></html>
