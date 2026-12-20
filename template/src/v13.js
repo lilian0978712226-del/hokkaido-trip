@@ -583,3 +583,19 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
 (function(){const b=document.getElementById('todayBtn');if(!b||typeof showDay!=='function')return;
  const up=()=>{try{b.hidden=!(typeof current==='number'&&typeof todayDayIndex==='function'&&current!==todayDayIndex());}catch(e){b.hidden=true;}};
  const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);up();return r;};up();})();
+
+/* ===== 日期加上星期幾 ===== */
+(function(){
+ if(typeof showDay!=='function'||typeof days==='undefined')return;
+ const W='日一二三四五六';
+ const wd=ds=>{const [y,m,d]=ds.split('-').map(Number);return W[new Date(Date.UTC(y,m-1,d)).getUTCDay()];};
+ const run=()=>{
+  document.querySelectorAll('.daytab').forEach(t=>{const i=+(t.dataset.day!=null?t.dataset.day:t.dataset.bday),s=t.querySelector('small');if(!s||!days[i]||s.dataset.wd)return;s.dataset.wd='1';s.textContent=days[i].date.slice(5).replace('-','/')+' '+wd(days[i].date);});
+  ['dayCard','weather'].forEach(id=>{const root=document.getElementById(id);if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const hit=[];
+   while(n=tw.nextNode()){if(/\d{4}-\d{2}-\d{2}/.test(n.textContent)&&!/（週/.test(n.textContent)&&!(n.nextSibling&&/週/.test(n.nextSibling.textContent||'')))hit.push(n);}
+   hit.forEach(n=>{n.textContent=n.textContent.replace(/(\d{4}-\d{2}-\d{2})(?!（)/g,(m)=>m+'（週'+wd(m)+'）');});});
+ };
+ const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{run()}catch(e){}return r;};
+ run();setTimeout(run,600);
+ if('MutationObserver' in window){let busy=false;const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{try{run()}catch(e){}busy=false;});});['tabs','tabsBottom'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true});});setTimeout(()=>{const el=document.getElementById('tabsBottom');if(el)mo.observe(el,{childList:true,subtree:true});run();},1200);}
+})();
