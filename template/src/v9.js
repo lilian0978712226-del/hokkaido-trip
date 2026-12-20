@@ -119,7 +119,7 @@
     if(me){const tt=el.querySelector('.time');if(tt)tt.textContent=me.t;
      {const col=el.querySelector('.time-col');let sc=col&&col.querySelector('.stay-chip');const nx=sorted[n+1]&&byK.get(kOf(sorted[n+1]));
       let st=null;const ov=me.k==='o'?window.hkStayGet(me.i,me.j):null;if(n>0&&nx){st=ov!=null?+ov:toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
-      if(col&&st!=null&&st>=10){const f=st<50?Math.max(10,Math.round(st/10)*10)+' 分':(()=>{const h=Math.round(st/30)/2;return (h%1?h.toFixed(1):h)+' 小時';})();
+      if(col&&st!=null&&st>=10){const f=ov!=null?(st<60?st+' 分':(st%60?(st/60).toFixed(1):st/60)+' 小時'):st<50?Math.max(10,Math.round(st/10)*10)+' 分':(()=>{const h=Math.round(st/30)/2;return (h%1?h.toFixed(1):h)+' 小時';})();
        if(!sc){sc=document.createElement('button');sc.type='button';sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
        if(me.k==='o'){sc.dataset.stay=me.i+'-'+me.j;sc.dataset.cur=st;}else{delete sc.dataset.stay;}sc.classList.toggle('mine',ov!=null);
        sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約），點一下可以改';sc.setAttribute('aria-label','停留 '+f+'，點一下修改');}
