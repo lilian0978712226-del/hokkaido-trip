@@ -67,7 +67,7 @@
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/12 20:45・2 人'}],
   ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper',when:'21:15'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/13 21:15・2 人'}],
-  ['hanare',/はなれ/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'22:00'},apps:['Hot Pepper','Google 地圖'],tip:'已用 Hot Pepper 送出 2/10 22:00・2 人，等店家確認'}],
+  ['hanare',/はなれ/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'22:00',pend:1},apps:['Hot Pepper','Google 地圖'],tip:'已用 Hot Pepper 送出 2/10 22:00・2 人，等店家確認'}],
   ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
   ['maruhira',/Maruhira/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'12:00'},apps:['Google 地圖','Tabelog'],tip:'已用 Hot Pepper 訂 2/17 12:00・2 人'}],
   ['horse',/ホースガーデン/,{lv:'must',w:'預約',apps:['官網'],def:{app:'官網'},tip:'2/15 13:30 冬のBコース・2 人；確認信在 Gmail'}],
@@ -111,7 +111,7 @@
  function chipHTML(id,r,custom){
   const c=r||{lv:'can',w:'訂位'},o=st(id),w=c.w||'訂位';
   if(c.lv==='walk')return `<span class="bk-chip walk">${esc(c.txt)}</span>`;
-  const lab=o?(o.app?`${esc(o.app)} 已${w==='預約'?'預約':'訂好'}`:`已${w}`):(c.lv==='must'?`要先${w}`:`${w}了嗎`);
+  const lab=o?(o.pend?`${esc(o.app||'')} 等確認`:o.app?`${esc(o.app)} 已${w==='預約'?'預約':'訂好'}`:`已${w}`):(c.lv==='must'?`要先${w}`:`${w}了嗎`);
   return `<button type="button" class="bk-chip${o?' on':''}${!o&&c.lv==='must'?' must':''}" data-bk="${id}" aria-label="${o?'已'+w+'，點一下看或修改':'記錄'+w}">${o&&o.app&&appIc(o.app)||TICKET(!!o)}<span>${lab}</span></button>`;
  }
  function keyOf(ev){const cb=ev.querySelector('input[data-check]');if(cb)return cb.dataset.check;const c=ev.querySelector('[data-ccheck]');return c?c.dataset.ccheck:null;}

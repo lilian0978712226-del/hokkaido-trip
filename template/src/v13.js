@@ -314,7 +314,7 @@
   open(`<div class="cs-panel g-panel al-panel" role="dialog" aria-modal="true" aria-label="旅途相冊"><h3>旅途相冊</h3>
    <p class="al-sum">拍照任務 ${nM}/${MIS.length}・搞笑姿勢 ${nP}/${POSE.length}・照片 ${Object.keys(P).length} 張</p>
    ${ids.length?`<div class="al-grid">${ids.map(cell).join('')}</div>`:'<p class="g-hint">還沒有照片，先去轉扭蛋吧！</p>'}
-   <p class="al-note">照片只存在這支手機的瀏覽器裡（已自動縮小），不會上傳。原本的照片還在你的相簿，清除 Safari 資料會把這裡的照片一起清掉。</p>
+   <p class="al-note">照片只存在這支手機、不會上傳；清除 Safari 資料會一起刪掉。</p>
    <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`);
   sh.querySelector('.al-grid')?.addEventListener('click',e=>{const c=e.target.closest('.al-pc');if(!c)return;const id=c.dataset.id;P[id]?viewer(id,P[id]):addPhoto(id,album);});
  }
@@ -348,7 +348,7 @@
  const PIG='<svg viewBox="0 0 90 70" aria-hidden="true"><ellipse cx="44" cy="40" rx="32" ry="24" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.6"/><path d="M30 20l-4-10 10 6" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 18l6-9 2 11" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round"/><rect x="34" y="17" width="16" height="4" rx="2" fill="#5B4B43"/><ellipse cx="74" cy="42" rx="8" ry="7" fill="#F2A9B7" stroke="#5B4B43" stroke-width="2.4"/><circle cx="72" cy="41" r="1.3" fill="#5B4B43"/><circle cx="76.5" cy="41" r="1.3" fill="#5B4B43"/><circle cx="60" cy="33" r="2.2" fill="#5B4B43"/><ellipse cx="62" cy="44" rx="4" ry="2.4" fill="#F29BAC" opacity=".7"/><path d="M26 60v7M38 62v6M52 62v6M62 60v7" stroke="#5B4B43" stroke-width="5" stroke-linecap="round"/><path d="M12 38c-6-2-6 6 0 4" fill="none" stroke="#5B4B43" stroke-width="2" stroke-linecap="round"/></svg>';
  /* 小豬胖瘦只看旅途中的花費：出發前已付的機票、租車、住宿不算，不然一開始就撐到最大 */
  function tripTWD(){const L=get('hk-ledger-v1',[]),S=get('hk-ledger-set-v1',{});const r=+(S.rate||0.21)||0.21;return (Array.isArray(L)?L:[]).filter(e=>!(e.t>=1763600000001&&e.t<=1763600000099)).reduce((a,e)=>a+(e.cur==='TWD'?+e.amt||0:(+e.amt||0)*r),0);}
- function spentJPY(){const L=get('hk-ledger-v1',[]),S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21;return (Array.isArray(L)?L:[]).reduce((a,e)=>a+(e.cur==='JPY'?+e.amt||0:(+e.amt||0)/rate),0);}
+ function spentJPY(){const L=get('hk-ledger-v1',[]),S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21;return (Array.isArray(L)?L:[]).filter(e=>e&&e.day!==-1&&!(+e.t>=1763600000000&&+e.t<1763600001000)).reduce((a,e)=>a+(e.cur==='JPY'?+e.amt||0:(+e.amt||0)/rate),0);}
  function pig(){const h=document.querySelector('#ledger h2');if(!h)return null;let p=h.querySelector('.pig');
   if(!p){const old=h.querySelector('.jp-deco');p=document.createElement('span');p.className='pig';p.setAttribute('role','img');p.innerHTML=`<span class="pig-body">${PIG}</span>`;if(old)old.replaceWith(p);else h.appendChild(p);}
   const s=spentJPY(),tw=tripTWD();p.style.setProperty('--fat',(1+Math.min(tw/60000,1)*.35).toFixed(3));p.setAttribute('aria-label',s?`存錢筒小豬吃了 NT$${Math.round(s*(+(get('hk-ledger-set-v1',{}).rate)||0.21)).toLocaleString()}`:'存錢筒小豬，記帳就會餵牠');return p;}
