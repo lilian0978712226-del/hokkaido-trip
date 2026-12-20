@@ -392,11 +392,16 @@
  })();
 
  /* ---------- 6. 頂部選單亮到哪：用 IntersectionObserver，不在每次捲動時運算 ---------- */
- const links=[...document.querySelectorAll('.top-nav a')];
- if('IntersectionObserver' in window&&links.length){
+ /* 等網頁整個排好再開始追蹤，避免一打開選單先跳到「行程」又跳回來 */
+ try{if('scrollRestoration' in history&&!location.hash)history.scrollRestoration='manual';}catch(e){}
+ const startSpy=()=>{
+  const links=[...document.querySelectorAll('.top-nav a')];
+  if(!('IntersectionObserver' in window)||!links.length)return;
   const nav=$q('.top-nav');
   const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const a=map.get(en.target.id);if(!a)return;links.forEach(l=>l.classList.toggle('on',l===a));nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:RM?'auto':'smooth'});});},{rootMargin:'-45% 0px -50% 0px'});
   map.forEach((a,id)=>{const el=document.getElementById(id);if(el)io.observe(el);});
- }
+ };
+ const later=()=>setTimeout(startSpy,1200);
+ if(document.readyState==='complete')later();else addEventListener('load',later,{once:true});
 })();
