@@ -320,6 +320,7 @@
  host.addEventListener('click',e=>{
   const card=e.target.closest('.food-card.shop');if(!card||busy)return;
   const btn=e.target.closest('[data-food-day],[data-food-map]');
+  if(btn&&btn.matches('[data-food-map]')){walkTo(card);return;}
   if(btn&&!btn.dataset.walked){e.stopImmediatePropagation();e.preventDefault();
    walkTo(card,()=>{btn.dataset.walked=1;btn.click();delete btn.dataset.walked;});return;}
   if(!btn)walkTo(card);

@@ -106,7 +106,7 @@
   const t=e.target.closest&&e.target.closest('[data-cadd],[data-cmap],[data-cdel],[data-cundo],[data-cedit]');if(!t)return;
   if(t.dataset.cadd!=null)openSheet(+t.dataset.cadd);
   else if(t.dataset.cedit){const c=CS.find(x=>x.id===t.dataset.cedit);if(c)openSheet(c.d,c);}
-  else if(t.dataset.cmap){const c=CS.find(x=>x.id===t.dataset.cmap);if(c){if(c.u)window.open(c.u,'_blank','noopener');else maps(c.n,c.d);}}
+  else if(t.dataset.cmap){const c=CS.find(x=>x.id===t.dataset.cmap);if(c){if(c.u)window.hkOpen(c.u);else maps(c.n,c.d);}}
   else if(t.dataset.cundo){CS=CS.filter(x=>x.id!==t.dataset.cundo);save(CS);refresh();toast('已恢復原本行程');}
   else if(t.dataset.cdel){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='確定刪除？';setTimeout(()=>{if(t.isConnected){t.classList.remove('sure');t.textContent='刪除';}},2600);return;}CS=CS.filter(x=>x.id!==t.dataset.cdel);save(CS);refresh();toast('已刪除');}
  });
