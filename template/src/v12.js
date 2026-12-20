@@ -62,30 +62,17 @@
  /* ---------- 2. 訂位／訂房／買票：記在哪個 App、確認編號，加上總清單 ---------- */
  const TICKET=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.2a1.6 1.6 0 0 1 1.6-1.6h10.8A1.6 1.6 0 0 1 17 6.2v1.7a2.1 2.1 0 0 0 0 4.2v1.7a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 13.8v-1.7a2.1 2.1 0 0 0 0-4.2Z" fill="${on?'#FFE39A':'#fff'}" stroke="${on?'#B98A3E':'#D9A48F'}" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.6 5v10" stroke="${on?'#B98A3E':'#D9A48F'}" stroke-width="1.2" stroke-dasharray="1.4 1.6"/>${on?'<path d="M6 10.2l1.7 1.7 3-3.4" fill="none" stroke="#8A6A2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M7.8 8v4M5.8 10h4" stroke="#D9A48F" stroke-width="1.5" stroke-linecap="round"/>'}</svg>`;
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const H=['Booking','Agoda','Trip.com','官網'];
  // lv：must 建議先訂、can 可以訂、walk 不用訂（只顯示提示）
  const BOOK=[
-  ['car',/Nippon 租車/,{lv:'must',w:'預約',apps:['官網','Klook','KKday'],def:{app:'官網',ref:'看確認信'},tip:'取車和還車是同一筆預約'}],
-  ['vista',/Hotel Vista/,{lv:'must',w:'訂房',apps:H,def:{app:'Booking'},tip:'用 Booking 訂；4 晚（2/10–2/14）'}],
-  ['amanek',/Amanek/,{lv:'must',w:'訂房',apps:H,def:{app:'Booking'},tip:'2 晚（2/14–2/16）'}],
-  ['takimoto',/第一瀧本館/,{lv:'must',w:'訂房',apps:H,def:{app:'官網'},tip:'溫泉旅館，含不含早晚餐記在備註'}],
-  ['koko',/KOKO STAY/,{lv:'must',w:'訂房',apps:H,def:{app:'Trip.com'},tip:'最後 2 晚（2/16–2/18）'}],
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['masajin',/Masajin/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['aoki',/檍/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'人氣排隊店，可不可以訂座以官網為準'}],
   ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['zen',/禪|禅/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
   ['kotetsu',/こてつ/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','Hot Pepper'],tip:'商場裡的店，可不可以訂以官網為準'}],
-  ['tenkin',/天金/,{lv:'walk',txt:'只能電話訂・現場候位'}],
   ['moiwa',/藻岩山纜車/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'備註有 KKday 連結，先買可以快速上山'}],
   ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網',when:'2/12 16:00・2 人',note:'電子票在 Gmail'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
   ['asahiyama',/旭山動物園/,{lv:'can',w:'買票',apps:['KKday','Klook','官網'],tip:'¥1,000，網路票出示 QR 碼入園'}],
-  ['okushiba',/奧芝|奥芝/,{lv:'walk',txt:'不能訂・現場排隊'}],
-  ['ichiran',/一蘭/,{lv:'walk',txt:'不用訂・現場排隊'}],
-  ['aquarium',/小樽水族館/,{lv:'walk',txt:'現場買票較便宜'}],
-  ['okurayama',/大倉山展望台/,{lv:'walk',txt:'現場買票'}],
-  ['shiroi',/白い恋人パーク/,{lv:'walk',txt:'現場買票'}],
-  ['usu',/有珠山纜車/,{lv:'walk',txt:'現場買票'}],
  ];
 
  const APC={'Booking':['B','#7FA6D6'],'Agoda':['A','#C9A0C4'],'Trip.com':['T','#6FB3CF'],'Hotels.com':['H','#D99A9A'],'樂天':['樂','#D98C8C'],'Jalan':['J','#E2A86B'],
@@ -174,9 +161,9 @@
   const R=rows(),left=R.filter(x=>!x.o),done=R.filter(x=>x.o);
   const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}${x.mine?'<em class="bk-mine">自己加的</em>':''}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
   open(`<div class="cs-panel bk-list" role="dialog" aria-modal="true" aria-label="訂位・買票清單"><h3>訂位・買票清單</h3>
-   ${left.length?`<p class="bk-lab">還沒訂（${left.length}）</p>${left.map(row).join('')}`:'<p class="bk-tip">全部都訂好了，安心出發！</p>'}
-   ${done.length?`<p class="bk-lab">已經訂好（${done.length}）</p>${done.map(row).join('')}`:''}
-   <p class="bk-foot">點一下就跳到那天的行程。不用訂位的地方（例如一蘭、奧芝商店、水族館現場買票）會直接在行程上標示。</p>
+   ${[['餐廳',x=>(x.c.w||'訂位')==='訂位'],['纜車・遊船・動物園',x=>(x.c.w||'訂位')!=='訂位']].map(([t,f])=>{const a=R.filter(f);if(!a.length)return '';const n=a.filter(x=>!x.o).length;
+     return `<p class="bk-lab">${t}<small>${n?`還有 ${n} 個沒訂`:'全部訂好 ✓'}</small></p>${a.filter(x=>!x.o).concat(a.filter(x=>x.o)).map(row).join('')}`;}).join('')}
+   <p class="bk-foot">點一下就跳到那天的行程。</p>
    <div class="cs-btns"><button type="button" class="bk-x">關閉</button></div></div>`);
  }
  function goTo(id){
