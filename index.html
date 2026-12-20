@@ -2549,21 +2549,14 @@ html body #dayCard .bk-info span{display:inline-flex;align-items:center;padding:
 <div class="tax-arrow">↓</div>
 <article class="tax-step final-step"><div class="tax-num">6</div><div class="tax-step-body"><b>搭免費接駁車前往租車營業所</b><p>完成櫃檯報到後，搭乘 Nippon 免費接駁車前往租車營業所，車程約 10～15 分鐘；旺季可能更久，抵達後再辦理取車手續。</p></div><div class="tax-visual">🚌<small>接駁 10–15 分</small></div></article>
 </div>
-<p class="notice"><strong>小提醒：</strong>如果航班延誤或可能晚於預約時間，請盡快聯絡租車公司。你提供的路線圖也提醒，若超過預約取車時間 1 小時未聯絡，可能取消預約；實際仍以租車公司訂單條款為準。</p>
+
 </div></div>
-<div class="card"><h3>❄️ 雪地自駕提醒</h3><ul><li>車程按「查看開車路線」開啟 Google Maps，實際時間以當時雪況、封路及路況為準。</li><li>雪天請保留緩衝時間，不要把導航預估時間當成保證。</li><li>北海道 2027/2 的逐日天氣目前不能可靠預報；建議出發前 7 天再看。</li></ul></div></section>
+</section>
 <section class="section" id="arrival-tax"><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-passport"></use></svg>入境卡與退稅</h2>
 <div class="card">
-<div class="dayhead"><div><b>① 入境資料｜Visit Japan Web</b><div class="muted">出發前完成，兩人各自填寫</div></div><span class="pill">官方免費</span></div>
+<div class="dayhead"><div><b>① 入境資料｜Visit Japan Web</b></div><span class="pill">官方免費</span></div>
 <a class="primary-link" href="https://www.vjw.digital.go.jp/" rel="noopener" target="_blank" style="font-size:17px">🛂 打開入境 QR Code ↗</a>
-<p class="muted" style="margin:6px 0 0">到入境審查前點這裡登入 → 選 2/10 這趟行程 → 出示 QR Code。截圖不一定能掃，請直接開官方頁面；記得先開好網路。</p>
-<ol class="guide-list compact-guide">
-<li>準備護照，登入／建立帳號。</li>
-<li>新增行程：<b>2027/2/10、JX318、新千歲 CTS</b>。</li>
-<li>完成入境審查及海關申報，確認 QR Code 能正常開啟。</li>
-</ol>
-<p class="muted">住宿資料照第一晚訂房確認單填寫；不要使用付費代填網站。</p>
-<a class="text-link" href="https://services.digital.go.jp/en/visit-japan-web/guide/" rel="noopener" target="_blank">官方操作教學 ↗</a>
+<p class="muted" style="margin:6px 0 0">入境前打開，兩人各自出示（先開好網路）。</p>
 </div>
 <div class="card tax-route-card">
 <div class="dayhead"><div><b>② 日本購物退稅</b><div class="muted">先付含稅價，出境時退。記住：<b>先海關確認、再託運</b></div></div><span class="pill">4 步驟</span></div>
@@ -2634,22 +2627,19 @@ const legMin={"小樽水族館→茶和 小樽店": 21, "小樽運河遊船＋�
 
 /* 今天的重要事項：每天要特別注意的事（出發前另外顯示出發前要做的事） */
 const preAlerts=[
- ['2027-01-10','還沒訂的先訂：德壽燒肉、禪（看「訂位・買票清單」）'],
- ['2027-01-25','網站開始出現每天的天氣預報'],
  ['2027-02-09','晚上在台灣用 Wi‑Fi 安裝 eSIM（先不開數據漫遊）'],
- ['2027-02-09','兩人的 Visit Japan Web QR Code 都打開確認一次'],
- ['2027-02-10','08:20 到台中機場，JX318 10:20 起飛']
+ ['2027-02-09','兩人的 Visit Japan Web QR Code 都打開確認一次']
 ];
 const dayAlerts=[
- ['落地後先打開 eSIM（新千歲機場的備註有步驟）','入境排人工櫃檯，請海關貼入境貼紙（取車和退稅都要用）','17:30 取車：兩人都帶護照、台灣駕照正本、日文譯本','UNIQLO 三越店 20:00 關門，19:26 到只有約 30 分鐘','雪祭點燈到 22:00，21:41 到只剩約 20 分鐘'],
- ['出門前查 Snow World 今天有沒有開','炸豬排 檍 營業到 15:00，14:11 到不要再晚','藻岩山纜車先查有沒有開、日落幾點'],
- ['07:00 出發，早上路面容易結冰，開慢一點','16:00 運河遊船：到 Gmail 找「小樽運河クルーズ」信件，點「顯示電子票」','雪燈之路 17:00 才點燈，目前 16:25 就離開小樽'],
- ['禪 21:23 晚餐：今天週六，一定要先訂位','大倉山吊椅風大可能停駛，出發前看官網'],
- ['今天退房，長途開車到美瑛約 2.5 小時，雪天預留時間','聖誕樹周邊冬天常禁止車輛進入、不能路邊停車，看現場告示','晚上住旭川 Amanek，停隔壁 D-Parking（¥1,000／24 小時）'],
- ['旭山動物園冬天 10:30–15:30（15:00 最後入園）','企鵝散步往年是 11:00 和 14:30 兩場，積雪不夠會取消','天金只能打電話訂：請飯店櫃台幫忙（日文卡「請飯店訂餐廳」）'],
- ['今天退房，07:00 出發，到白老約 2.5 小時','有珠山纜車上山末班 15:45'],
- ['還車 19:00 前要完成，還車前先加滿油','支笏湖點燈 16:30 開始，目前 15:22 就離開','還完車叫計程車回 KOKO STAY（GO app）'],
- ['14:00 前到報到櫃台，JX319 16:00 起飛','免稅商品先給海關確認再託運，不要放進託運行李','退房前檢查房間有沒有東西忘了帶']
+ ['落地後先打開 eSIM（新千歲機場的備註有步驟）','入境排人工櫃檯，請海關貼入境貼紙（取車和退稅都要用）','取車：兩人都帶護照、台灣駕照正本、日文譯本','UNIQLO 三越店 20:00 關門'],
+ ['出門前查 Snow World 和藻岩山纜車今天有沒有開'],
+ ['16:00 運河遊船：電子票在 Gmail「小樽運河クルーズ」信件'],
+ ['大倉山吊椅風大可能停駛，出發前看官網'],
+ ['聖誕樹周邊不能路邊停車，看現場告示'],
+ ['企鵝散步積雪不夠會取消','天金只能打電話訂：請飯店櫃台幫忙（日文卡）'],
+ ['有珠山纜車上山末班 15:45'],
+ ['還車前先加滿油','還完車叫計程車回 KOKO STAY（GO app）'],
+ ['免稅商品先給海關確認再託運']
 ];
 
 /* 停車場：開車到的站顯示「P」小標籤，點開看 1–3 個停車選擇（第一個最推薦），每個都能直接導航。
