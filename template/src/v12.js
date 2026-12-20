@@ -67,6 +67,8 @@
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
+  ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
+  ['maruhira',/Maruhira/,{lv:'can',w:'訂位',apps:['Google 地圖','Tabelog'],tip:'AutoReserve 可以網路申請預約；週一公休，2/17 週三有開，11:00–15:00'}],
   ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 
