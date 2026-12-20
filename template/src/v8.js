@@ -54,7 +54,7 @@
   const has=c=>ev.querySelector('.tags .tag.'+c),ic=(ev.querySelector('h4')||{}).textContent||'';
   if(ev.classList.contains('custom-ev')){if(/🍰|☕/.test(ic))return['food','甜點'];if(/🍜|🍣/.test(ic))return['food','美食'];if(/🍓/.test(ic))return['food','草莓'];if(/🎁/.test(ic))return['shop','伴手禮'];if(/🛍️/.test(ic))return['shop','逛街'];if(/♨️/.test(ic))return['spot','溫泉'];return['spot','景點'];}
   if(has('food'))return['food','美食'];if(has('stay'))return['stay','住宿'];if(/🅿️/.test(ic))return['park','停車'];if(has('move'))return['move','交通'];
-  if(/🧥|🐰|🐶|🛍️|🍞/.test(ic))return['shop','逛街'];return['spot','景點'];
+  if(/🎁/.test(ic))return['shop','伴手禮'];if(/🧥|🐰|🐶|🛍️|🍞/.test(ic))return['shop','逛街'];return['spot','景點'];
  }
  function tagsToTime(){document.querySelectorAll('#dayCard .event').forEach(ev=>{const t=ev.querySelector(':scope > .time, :scope > .time-col > .time');if(!t)return;let col=t.parentNode.classList.contains('time-col')?t.parentNode:null;if(!col){col=document.createElement('div');col.className='time-col';ev.insertBefore(col,t);col.appendChild(t);}
   col.querySelectorAll('.cat,.tag').forEach(x=>{if(x.classList.contains('tag')&&!x.classList.contains('cat'))ev.querySelector('.tags')&&ev.querySelector('.tags').appendChild(x);else x.remove();});
