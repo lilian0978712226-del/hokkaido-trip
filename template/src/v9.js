@@ -31,7 +31,10 @@
  const STAY=days.map((d,i)=>d.events.map((e,j)=>{if(j===d.events.length-1)return 30;const l=legKnown(e[1],d.events[j+1][1]);
   return Math.max(0,toMin(ORIG[i][j+1])-toMin(ORIG[i][j])-(l?l.m:0));}));
  const FIXRX=/機場|運河遊船|cafe BaaL|ホースガーデン|Amano Family/;
- const stayOf=(i,j)=>{const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
+ const SK='hk-stay-v1';let SO={};try{SO=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+ window.hkStayGet=(i,j)=>SO[i+'-'+j];
+ window.hkStaySet=(i,j,m)=>{const k=i+'-'+j;if(m==null)delete SO[k];else SO[k]=m;try{localStorage.setItem(SK,JSON.stringify(SO))}catch(e){}try{showDay(current);if(window.hkRenderNext)window.hkRenderNext();}catch(e){}};
+ const stayOf=(i,j)=>{if(SO[i+'-'+j]!=null)return +SO[i+'-'+j];const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
  const fixed=x=>{if(x.k==='o'){const o=live(x.i+'-'+x.j);if(o&&o.t)return true;if(FIXRX.test(x.n))return true;return !!(window.hkFixed&&window.hkFixed.has(x.i+'-'+x.j));}return false;};
  const modeOf=(d,anc,x)=>{if(x.k==='c')return x.c.m==='walk'?'walk':'drive';const WL=new Set(days[d].walkLegs||[]);return anc>=0&&WL.has(anc)?'walk':'drive';};
  function plan(d){
@@ -115,10 +118,11 @@
     const me=byK.get(kOf(el));
     if(me){const tt=el.querySelector('.time');if(tt)tt.textContent=me.t;
      {const col=el.querySelector('.time-col');let sc=col&&col.querySelector('.stay-chip');const nx=sorted[n+1]&&byK.get(kOf(sorted[n+1]));
-      let st=null;if(n>0&&nx){st=toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
+      let st=null;const ov=me.k==='o'?window.hkStayGet(me.i,me.j):null;if(n>0&&nx){st=ov!=null?+ov:toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
       if(col&&st!=null&&st>=10){const f=st<50?Math.max(10,Math.round(st/10)*10)+' 分':(()=>{const h=Math.round(st/30)/2;return (h%1?h.toFixed(1):h)+' 小時';})();
-       if(!sc){sc=document.createElement('span');sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
-       sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約）';}
+       if(!sc){sc=document.createElement('button');sc.type='button';sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
+       if(me.k==='o'){sc.dataset.stay=me.i+'-'+me.j;sc.dataset.cur=st;}else{delete sc.dataset.stay;}sc.classList.toggle('mine',ov!=null);
+       sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約），點一下可以改';sc.setAttribute('aria-label','停留 '+f+'，點一下修改');}
       else if(sc)sc.remove();}
      el.querySelectorAll('.tag.late').forEach(x=>x.remove());
      const warn=me.late?`照前面的行程會晚到約 ${me.late} 分`:(/Nippon 租車/.test(me.n)&&/還車/.test((me.e||[])[2]||'')&&toMin(me.t)>19*60?'會超過 19:00 還車時間':'');

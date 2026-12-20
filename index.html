@@ -2400,6 +2400,25 @@ html body .footer.jump svg{animation:ftJump .6s ease-out!important}
 html body #dayCard .time-col .stay-chip{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;margin:4px auto 0!important;font-size:11.5px!important;font-weight:700!important;color:#8A776B!important;white-space:nowrap!important;letter-spacing:0!important;line-height:1.2!important}
 html body #dayCard .time-col .stay-chip svg{width:12px;height:12px;flex:none;color:#B49C8C}
 html body #dayCard .time-col .stay-chip{max-width:100%!important;overflow:hidden!important}
+
+html body #dayCard .time-col .stay-chip{border:1.5px dashed #D8C7BA!important;background:#FFFDF9!important;border-radius:999px!important;padding:2px 7px!important;cursor:pointer;font-family:inherit}
+html body #dayCard .time-col .stay-chip.mine{background:#F2D8CC!important;border-style:solid!important;border-color:#C4684F!important;color:#C4684F!important}
+html body #dayCard .time-col .stay-chip.mine svg{color:#C4684F}
+.st-sheet{position:fixed;inset:0;z-index:9999;background:rgba(60,45,38,.35);display:flex;align-items:flex-end;justify-content:center}
+.st-panel{width:100%;max-width:480px;background:#FFFAF5;border:2.5px solid #5B4B43;border-bottom:0;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -4px 0 rgba(91,75,67,.15)}
+.st-panel h3{margin:0 0 2px;font-size:18px;color:#5B4B43}
+.st-sub{margin:0 0 14px;font-size:13px;color:#8A776B}
+.st-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.st-grid button{min-height:46px;border:2px solid #5B4B43;border-radius:14px;background:#fff;font:inherit;font-size:14px;font-weight:800;color:#5B4B43;box-shadow:0 2px 0 #5B4B43;padding:0 2px}
+.st-grid button.on{background:#F2D8CC;color:#C4684F;border-color:#C4684F;box-shadow:0 2px 0 #C4684F}
+.st-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.st-foot button{min-height:44px;padding:0 18px;border:2px solid #5B4B43;border-radius:999px;background:#fff;font:inherit;font-weight:800;color:#5B4B43}
+.st-foot .st-reset{background:#FDE3EA}
+html body .st-panel{border-color:#5B4B43!important}
+html body .st-grid button{background:#fff!important;border:2px solid #5B4B43!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;border-radius:14px!important;min-height:46px!important;font-size:14px!important;font-weight:800!important;padding:0 2px!important}
+html body .st-grid button.on{background:#F2D8CC!important;color:#C4684F!important;border-color:#C4684F!important;box-shadow:0 2px 0 #C4684F!important}
+html body .st-foot button{background:#fff!important;border:2px solid #5B4B43!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;border-radius:999px!important;min-height:44px!important;padding:0 18px!important;font-weight:800!important}
+html body .st-foot .st-reset{background:#FDE3EA!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -4071,7 +4090,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const STAY=days.map((d,i)=>d.events.map((e,j)=>{if(j===d.events.length-1)return 30;const l=legKnown(e[1],d.events[j+1][1]);
   return Math.max(0,toMin(ORIG[i][j+1])-toMin(ORIG[i][j])-(l?l.m:0));}));
  const FIXRX=/機場|運河遊船|cafe BaaL|ホースガーデン|Amano Family/;
- const stayOf=(i,j)=>{const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
+ const SK='hk-stay-v1';let SO={};try{SO=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+ window.hkStayGet=(i,j)=>SO[i+'-'+j];
+ window.hkStaySet=(i,j,m)=>{const k=i+'-'+j;if(m==null)delete SO[k];else SO[k]=m;try{localStorage.setItem(SK,JSON.stringify(SO))}catch(e){}try{showDay(current);if(window.hkRenderNext)window.hkRenderNext();}catch(e){}};
+ const stayOf=(i,j)=>{if(SO[i+'-'+j]!=null)return +SO[i+'-'+j];const raw=STAY[i][j],nx=days[i].events[j+1];if(nx&&(FIXRX.test(nx[1])||(window.hkFixed&&window.hkFixed.has(i+'-'+(j+1)))))return Math.min(raw,30);return raw;};
  const fixed=x=>{if(x.k==='o'){const o=live(x.i+'-'+x.j);if(o&&o.t)return true;if(FIXRX.test(x.n))return true;return !!(window.hkFixed&&window.hkFixed.has(x.i+'-'+x.j));}return false;};
  const modeOf=(d,anc,x)=>{if(x.k==='c')return x.c.m==='walk'?'walk':'drive';const WL=new Set(days[d].walkLegs||[]);return anc>=0&&WL.has(anc)?'walk':'drive';};
  function plan(d){
@@ -4155,10 +4177,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
     const me=byK.get(kOf(el));
     if(me){const tt=el.querySelector('.time');if(tt)tt.textContent=me.t;
      {const col=el.querySelector('.time-col');let sc=col&&col.querySelector('.stay-chip');const nx=sorted[n+1]&&byK.get(kOf(sorted[n+1]));
-      let st=null;if(n>0&&nx){st=toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
+      let st=null;const ov=me.k==='o'?window.hkStayGet(me.i,me.j):null;if(n>0&&nx){st=ov!=null?+ov:toMin(nx.t)-((nx.leg&&nx.leg.m)||0)-toMin(me.t);st=Math.round(st/5)*5;}
       if(col&&st!=null&&st>=10){const f=st<50?Math.max(10,Math.round(st/10)*10)+' 分':(()=>{const h=Math.round(st/30)/2;return (h%1?h.toFixed(1):h)+' 小時';})();
-       if(!sc){sc=document.createElement('span');sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
-       sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約）';}
+       if(!sc){sc=document.createElement('button');sc.type='button';sc.className='stay-chip';const tm=col.querySelector('.time');tm.after(sc);}
+       if(me.k==='o'){sc.dataset.stay=me.i+'-'+me.j;sc.dataset.cur=st;}else{delete sc.dataset.stay;}sc.classList.toggle('mine',ov!=null);
+       sc.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'+f;sc.title='預計停留（大約），點一下可以改';sc.setAttribute('aria-label','停留 '+f+'，點一下修改');}
       else if(sc)sc.remove();}
      el.querySelectorAll('.tag.late').forEach(x=>x.remove());
      const warn=me.late?`照前面的行程會晚到約 ${me.late} 分`:(/Nippon 租車/.test(me.n)&&/還車/.test((me.e||[])[2]||'')&&toMin(me.t)>19*60?'會超過 19:00 還車時間':'');
@@ -5723,4 +5746,27 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 
 /* 最下面的小雪人：點一下會跳 */
 (function(){const f=document.querySelector('.footer');if(!f)return;f.addEventListener('click',()=>{f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump');setTimeout(()=>f.classList.remove('jump'),650);});})();
+
+/* 停留時間：點一下自己改，後面行程自動往後推 */
+(function(){
+ const OPTS=[10,20,30,45,60,90,120,150,180,240];
+ const lab=m=>m<60?m+' 分':(m%60?(m/60).toFixed(1):m/60)+' 小時';
+ let sh=null;
+ function close(){if(sh){sh.remove();sh=null;}}
+ document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('#dayCard .stay-chip[data-stay]');
+  if(!c)return;e.preventDefault();e.stopPropagation();
+  const [i,j]=c.dataset.stay.split('-').map(Number),cur=+c.dataset.cur||0,ov=window.hkStayGet(i,j);
+  const name=(days[i].events[j][1]||'').replace(/（.*?）/g,'');
+  close();sh=document.createElement('div');sh.className='st-sheet';
+  sh.innerHTML=`<div class="st-panel" role="dialog" aria-modal="true" aria-label="改停留時間"><h3>${name.replace(/[&<>"]/g,'')}</h3><p class="st-sub">要停留多久？後面的行程會自動往後排</p><div class="st-grid">${OPTS.map(m=>`<button type="button" data-m="${m}" class="${Math.abs(m-cur)<5?'on':''}">${lab(m)}</button>`).join('')}</div><div class="st-foot">${ov!=null?'<button type="button" class="st-reset">恢復原本</button>':'<span></span>'}<button type="button" class="st-close">取消</button></div></div>`;
+  document.body.appendChild(sh);
+  sh.addEventListener('click',ev=>{
+   if(ev.target===sh||ev.target.closest('.st-close'))return close();
+   if(ev.target.closest('.st-reset')){window.hkStaySet(i,j,null);return close();}
+   const b=ev.target.closest('[data-m]');if(b){window.hkStaySet(i,j,+b.dataset.m);close();}
+  });
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
 </script></body></html>

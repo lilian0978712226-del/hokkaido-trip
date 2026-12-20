@@ -629,3 +629,26 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 
 /* 最下面的小雪人：點一下會跳 */
 (function(){const f=document.querySelector('.footer');if(!f)return;f.addEventListener('click',()=>{f.classList.remove('jump');void f.offsetWidth;f.classList.add('jump');setTimeout(()=>f.classList.remove('jump'),650);});})();
+
+/* 停留時間：點一下自己改，後面行程自動往後推 */
+(function(){
+ const OPTS=[10,20,30,45,60,90,120,150,180,240];
+ const lab=m=>m<60?m+' 分':(m%60?(m/60).toFixed(1):m/60)+' 小時';
+ let sh=null;
+ function close(){if(sh){sh.remove();sh=null;}}
+ document.addEventListener('click',e=>{
+  const c=e.target.closest&&e.target.closest('#dayCard .stay-chip[data-stay]');
+  if(!c)return;e.preventDefault();e.stopPropagation();
+  const [i,j]=c.dataset.stay.split('-').map(Number),cur=+c.dataset.cur||0,ov=window.hkStayGet(i,j);
+  const name=(days[i].events[j][1]||'').replace(/（.*?）/g,'');
+  close();sh=document.createElement('div');sh.className='st-sheet';
+  sh.innerHTML=`<div class="st-panel" role="dialog" aria-modal="true" aria-label="改停留時間"><h3>${name.replace(/[&<>"]/g,'')}</h3><p class="st-sub">要停留多久？後面的行程會自動往後排</p><div class="st-grid">${OPTS.map(m=>`<button type="button" data-m="${m}" class="${Math.abs(m-cur)<5?'on':''}">${lab(m)}</button>`).join('')}</div><div class="st-foot">${ov!=null?'<button type="button" class="st-reset">恢復原本</button>':'<span></span>'}<button type="button" class="st-close">取消</button></div></div>`;
+  document.body.appendChild(sh);
+  sh.addEventListener('click',ev=>{
+   if(ev.target===sh||ev.target.closest('.st-close'))return close();
+   if(ev.target.closest('.st-reset')){window.hkStaySet(i,j,null);return close();}
+   const b=ev.target.closest('[data-m]');if(b){window.hkStaySet(i,j,+b.dataset.m);close();}
+  });
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
