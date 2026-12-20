@@ -2353,6 +2353,8 @@ html body .lg-chip.on.on,html body .lg-chip.on.on *,
 html body .lg-seg button.on.on,
 html body .lg-opt .lg-seg button.on.on{color:#C4684F!important;-webkit-text-fill-color:#C4684F!important;font-weight:800!important}
 html body #ledger details.lg-set{display:none!important}
+html body #weather.wx-top{margin:16px auto 0!important;width:calc(100% - 28px)!important;max-width:none!important;box-sizing:border-box!important}
+html body main.wrap > section#weather.wx-top.wx-inline,html body .wrap > #weather.wx-top.wx-inline{margin:16px 0 0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -3172,7 +3174,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   stage=document.createElement('div');stage.className='day-stage';stage.setAttribute('aria-hidden','true');
   stage.innerHTML=`<div class="stage-band"><span class="stage-moon"></span><svg class="stage-bg" viewBox="0 0 300 90" preserveAspectRatio="none"><path class="stage-hill" d="M0 66c50-6 100-4 150-2s100 4 150-2v28H0Z" fill="#FFFDF8" stroke="#5B4B43" stroke-width="2"/><path class="stage-cable" d="M0 8 300 58" stroke="#5B4B43" stroke-width="2" fill="none"/></svg><div class="stage-water"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 4c25-4 50 4 75 0s50 4 75 0 50 4 75 0 50 4 75 0V30H0Z" fill="#C2D5E5" stroke="#5B4B43" stroke-width="2"/><path class="wave" d="M10 16c10-3 16 3 26 0M90 20c10-3 16 3 26 0M170 15c10-3 16 3 26 0M240 21c10-3 16 3 26 0" stroke="#fff" stroke-width="2" fill="none"/></svg></div>${ONSEN}<div class="stage-extra"></div><div class="stage-sprite"></div><span class="stage-bubble"></span><span class="stage-cap"></span></div><svg class="stage-map" viewBox="0 0 380 355"><path d="M152 24 136 33 141 73 134 149 120 200 96 208 64 194 66 225 27 267 44 313 42 349 80 321 105 319 70 295 94 278 132 253 186 287 231 309 236 281 299 225 371 198 336 176 356 117 292 143 237 117 191 71Z" fill="#fff" stroke="#5B4B43" stroke-width="7" stroke-linejoin="round"/><path d="M135 238 117 219 96 209 117 219 184 177 178 163 117 219 85 259 105 263 135 238" fill="none" stroke="#E8A386" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/><g class="map-dots"></g></svg>`;
   tabs.insertAdjacentElement('afterend',stage);
-  const wx=$q('#weather');if(wx){stage.insertAdjacentElement('afterend',wx);wx.classList.add('wx-inline');}
+  const wx=$q('#weather'),itn=$q('#itinerary');if(wx&&itn){itn.insertAdjacentElement('beforebegin',wx);wx.classList.add('wx-inline','wx-top');}
  }
  const art=(id,vb)=>{const sym=document.getElementById(id);return `<svg viewBox="${vb}">${sym?sym.innerHTML:''}</svg>`;};
  function anim(el,frames,opt){if(RM||!el.animate){const f=frames[frames.length-1];if(f.transform)el.style.transform=f.transform;if(f.opacity!=null)el.style.opacity=f.opacity;return null;}return el.animate(frames,Object.assign({fill:'forwards',easing:'cubic-bezier(.3,.7,.4,1)'},opt));}
