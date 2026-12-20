@@ -504,6 +504,9 @@ localStorage.setItem('hk-mig-d2walkback','1');}catch(e){}})();
 (function(){try{if(localStorage.getItem('hk-mig-staybake1'))return;localStorage.removeItem('hk-stay-v1');
 const K='hk-note-edit-v1',o=JSON.parse(localStorage.getItem(K)||'{}');["5-2", "1-3", "1-8", "1-5", "2-13", "3-3", "6-5"].forEach(k=>delete o[k]);localStorage.setItem(K,JSON.stringify(o));
 localStorage.setItem('hk-mig-staybake1','1');}catch(e){}})();
+/* 12/21 第二次：2/16 洞爺湖 45 分、Lake Hill 45 分、SAIRO 30 分已寫進網站 */
+(function(){try{if(localStorage.getItem('hk-mig-staybake2'))return;const K='hk-stay-v1',o=JSON.parse(localStorage.getItem(K)||'{}'),B={'6-3':45,'6-4':45,'6-5':30};
+Object.keys(B).forEach(k=>{if(+o[k]===B[k])delete o[k];});localStorage.setItem(K,JSON.stringify(o));localStorage.setItem('hk-mig-staybake2','1');}catch(e){}})();
 /* 德壽換成どんぐり：清掉手機上舊的德壽備註 */
 (function(){try{const K='hk-note-edit-v1',o=JSON.parse(localStorage.getItem(K)||'{}');if(o['0-5']&&/德壽|徳寿|稀有部位|牛舌|橫膈膜/.test(o['0-5'])){delete o['0-5'];localStorage.setItem(K,JSON.stringify(o));}}catch(e){}})();
 /* 復原 Lake Hill Farm：之前移過的手機資料往回移一格 */
