@@ -538,3 +538,42 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  const it=document.getElementById('itinerary');if(it)mo.observe(it,{childList:true,subtree:true});
  setTimeout(add,300);
 })();
+
+/* ===== v13：備註可以自己修改 ===== */
+(function(){
+ const K='hk-note-edit-v1';
+ const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+ const put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let key=null,title='';
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-note-key]');if(b)key=b.dataset.noteKey;},true);
+ const modal=document.querySelector('#noteModal .modal');if(!modal||typeof openNote!=='function')return;
+ const bar=document.createElement('div');bar.className='ne-bar';modal.appendChild(bar);
+ function view(){
+  const body=document.getElementById('modalBody');const E=get();
+  if(key&&E[key]){body.classList.remove('rich');body.textContent=E[key];}
+  bar.innerHTML=key&&userNotes[key]!=null?`<button type="button" class="ne-edit">✏️ 修改備註</button>${E[key]?'<span class="ne-tag">已修改過</span>':''}`:'';
+ }
+ const o=openNote;
+ window.openNote=openNote=function(t,enc){title=t;o(t,enc);view();};
+ const oc=window.closeNote;if(typeof oc==='function')window.closeNote=closeNote=function(){key=null;oc();};
+ bar.addEventListener('click',e=>{
+  const body=document.getElementById('modalBody');
+  if(e.target.closest('.ne-edit')){
+   body.classList.remove('rich');
+   body.innerHTML=`<textarea class="ne-ta" aria-label="修改備註">${esc(userNotes[key]||'')}</textarea>`;
+   bar.innerHTML=`<div class="ne-btns"><button type="button" class="ne-cancel">取消</button><button type="button" class="ne-save">儲存 ✓</button></div>${get()[key]?'<button type="button" class="ne-reset">改回原本的備註</button>':''}`;
+   const ta=body.querySelector('textarea');ta.focus();return;
+  }
+  const done=txt=>{const E=get();
+   if(txt==null||!txt.trim()||txt===window.hkNoteOrig[key]){delete E[key];userNotes[key]=window.hkNoteOrig[key];}
+   else{E[key]=txt;userNotes[key]=txt;}
+   put(E);
+   try{if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);}catch(x){}
+   try{if(typeof renderCareNotes==='function')renderCareNotes();}catch(x){}
+   o(title,encodeURIComponent(userNotes[key]));view();if(window.toast)toast('備註存好了 ✓');};
+  if(e.target.closest('.ne-save')){done(body.querySelector('textarea').value);return;}
+  if(e.target.closest('.ne-reset')){done(null);return;}
+  if(e.target.closest('.ne-cancel')){o(title,encodeURIComponent(userNotes[key]));view();}
+ });
+})();

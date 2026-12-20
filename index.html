@@ -2243,6 +2243,22 @@ html body #dayCard .event-actions{display:flex!important;flex-wrap:nowrap!import
 html body #dayCard .event-actions > *{flex:1 1 0!important;max-width:none!important}
 html body #dayCard .event-actions > .pk-chip.pk-chip.smallbtn{width:auto!important;height:auto!important;flex:1 1 0!important;min-width:0!important}
 html body #dayCard .event-actions.event-actions > .smallbtn.smallbtn{min-width:0!important;flex:1 1 0!important;width:auto!important;padding-left:0!important;padding-right:0!important}
+
+/* 備註視窗的叉叉：正圓 */
+html body #noteModal .modal-head{display:flex!important;align-items:flex-start!important;gap:10px!important}
+html body #noteModal .modal-close{flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;padding:0!important;margin:0!important;aspect-ratio:1/1!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;font-size:24px!important}
+/* 修改備註 */
+html body .ne-bar{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+html body .ne-bar:empty{display:none}
+html body .ne-edit,html body .ne-cancel,html body .ne-save,html body .ne-reset{min-height:44px;border-radius:999px;border:2px solid #5a4a42;background:#fff;font-family:inherit;font-size:15px;font-weight:700;color:#5a4a42;padding:0 18px;box-shadow:0 2px 0 #5a4a42}
+html body .ne-save{background:#E8A48A;color:#fff}
+html body .ne-btns{display:flex;gap:8px;width:100%}
+html body .ne-btns>*{flex:1 1 0}
+html body .ne-reset{width:100%;border-style:dashed;box-shadow:none;font-size:14px}
+html body .ne-tag{font-size:13px;color:#8a7a70}
+html body .ne-ta{width:100%;min-height:42vh;max-height:55vh;border:1.5px solid #e5c4cf;border-radius:14px;padding:12px;font-family:inherit;font-size:16px;line-height:1.6;background:#fff;color:#4A3B34;resize:vertical;display:block}
+html body .bk-mine{font-style:normal;font-size:11px;font-weight:700;color:#8a6f9e;background:#F1E8F6;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+html body:has(#noteModal.open) .yen-fab{display:none!important}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -2667,6 +2683,7 @@ const parking={
 const prep=[
 '#現在就可以做','護照效期確認，拍照備份資料頁','護照英文名跟機票、訂房一致','辦好兩人的日文駕照譯本（監理站）','租車確認：4WD、雪胎、ETC 卡','旅平險＋不便險，保單存手機','信用卡開海外刷卡，換一些日圓現金','下載離線地圖','藥品保留原包裝、不要拆散分裝；處方藥帶藥袋或英文處方（1 個月份量內不用申請）','感冒、鼻塞藥看成分：含「偽麻黃鹼 Pseudoephedrine」的先問藥師能不能帶去日本','行動電源：每人最多 2 顆、外殼看得到容量、只能放隨身包；機上不能用，也不能放頭上的行李櫃','#出發前一週','出發前一週確認水族館、遊船、纜車、Snow World 有開','兩人填好 Visit Japan Web，QR Code 能打開','訂單、機票、保單截圖存手機','#2/9 出發前一天','2/9 在台灣用 Wi‑Fi 安裝 eSIM（先不開數據漫遊）','手機、行動電源充飽電（飛機上全程不能用行動電源、也不能幫它充電）','隨身的液體（保養品、牙膏等）每瓶 100ml 以下，裝進透明夾鏈袋'
 ];
+window.hkNoteOrig=Object.assign({},userNotes);(function(){try{const E=JSON.parse(localStorage.getItem('hk-note-edit-v1')||'{}');Object.keys(E).forEach(k=>{if(E[k])userNotes[k]=E[k];});}catch(e){}})();
 const bags=[
 '護照（兩人）及護照資料頁備份','錢包、日圓現金、信用卡／金融卡','台灣駕照正本、日文駕照譯本（兩人）','手機、充電線、多孔 USB 充電頭（飯店插座少）','行動電源（放隨身包，規定看「出國前確認」）','手機車架＋車用充電線（開車導航用）','發熱衣褲／保暖內搭褲（依天數替換）','保暖中層：刷毛、羊毛或厚毛衣','羽絨外套＋防風防水外層','雪地防滑鞋／雪靴','防滑鞋套或冰爪（可拆式）','厚襪（多雙，建議羊毛或保暖材質）','防水保暖手套（可觸控更方便）','毛帽、圍巾／脖圍','暖暖包（日本便利商店也買得到）','口罩、面紙、濕紙巾、乾洗手','護唇膏、護手霜、乳液、防曬、卸妝用品','個人常備藥、處方藥及簡單外傷用品','生理用品（需要的話）','盥洗用品、牙刷牙膏、梳子','睡衣、內衣褲、替換衣物','眼鏡／隱形眼鏡及清潔用品','防水袋／夾鏈袋：濕手套、髒衣物、手機','壓縮袋、行李秤、收納袋','小背包／斜背包，放護照與隨身物品','太陽眼鏡（雪地反光時使用）','防水雪褲／防水外褲（Snow World 玩雪當天）','購物用摺疊環保袋','泡湯用髮圈／髮夾（長髮者）','保冷袋（帶海鮮、乳製品伴手禮上飛機用）'
 ];
@@ -2674,7 +2691,7 @@ let current=0;const $=s=>document.querySelector(s);const esc=s=>String(s).replac
 function renderTabs(){$('#tabs').innerHTML=days.map((d,i)=>`<button class="daytab ${i===current?'active':''}" data-day="${i}"><b>D${i+1}</b><small>${d.date.slice(5).replace('-','/')}</small></button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>showDay(+b.dataset.day));}
 function routeLink(a,b,mode='driving'){let origin=mapPlaces[a]||a+', Hokkaido, Japan';let destination=mapPlaces[b]||b+', Hokkaido, Japan';return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(origin)+'&destination='+encodeURIComponent(destination)+'&travelmode='+mode;}
 function showDay(i){current=i;renderTabs();const d=days[i];const title=$('#todaySectionTitle');if(title)title.innerHTML=`<span class="deco">📍</span> ${i===todayDayIndex()?'今日行程':'第 '+(i+1)+' 天行程'}`;const intro=$('#todayIntro');if(intro)intro.textContent=`${d.date}｜${d.label}　${i===todayDayIndex()?'日本當地日期自動定位':'目前為手動查看日期'}；可切換 D1～D9`;updateHomeWeather();let html=`<div class="dayhead"><div><div class="muted">${d.date}</div><h3>第 ${i+1} 天｜${d.label}</h3></div><span class="route">${d.route}</span></div><div class="day-theme"><span class="emoji">${d.food}</span><span>${d.theme}</span></div><div class="weather" data-weather="${i}"><strong>🌤️ 今日天氣提醒</strong><small class="weather-text">${weatherCache[i]?.text||d.weather}</small><small class="weather-meta" id="weatherMeta">${weatherCache[i]?.updated?`資料更新：${weatherCache[i].updated}`:"尚未取得即時預報"}</small><small class="weather-risk ${weatherCache[i]?.risk?"":"safe"}">${weatherCache[i]?.risk||"目前顯示冬季注意事項；實際雪況以官方公告為準。"}</small><br><a class="weather-link" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('日本北海道 '+d.label+' 2027年2月 天氣預報')}">出發前查天氣 ↗</a></div>`;
-d.events.forEach((e,j)=>{let key=`event-${i}-${j}`;let prev=d.events[j-1];let note=userNotes[`${i}-${j}`];let noteButton=note?`<button class="smallbtn note" data-note-title="${esc(e[1])}" data-note-text="${encodeURIComponent(note)}">查看貼心備註</button>`:'';html+=`<div class="event"><div class="time">${e[0]}</div><div><h4>${e[3]||'📍'} ${esc(e[1])}</h4><p>${esc(e[2]||'')}</p><div class="tags">${(['小樽水族館','美瑛聖誕樹','白鬚瀑布','青池','小樽運河遊船','旭川市旭山動物園','藻岩山纜車','北海道神宮','滝野すずらん丘陵公園 Snow World','大通雪祭','鱗友朝市','有珠山纜車','登別地獄谷','森林精靈露台'].some(x=>e[1].includes(x))?'<span class="tag must">必去</span>':'')} ${(['德壽','焼肉','一蘭','檍','だんご','成吉思汗','Parfaiteria','鱗友','茶和','六花亭','北菓樓','BaaL','Shinobure','湯咖哩','Enikaitamochi','可麗餅','禪','牧場','酪農場','文字燒','天金','白老牛','Lake Hill','海膽'].some(x=>e[1].includes(x))?'<span class="tag food">美食</span>':'')}<span class="tag">${i===0&&j===0||e[1].includes('機場')||e[1].includes('租車')?'交通／航班':/Hotel|STAY|飯店/.test(e[1])||e[1].includes('館')&&e[1].includes('瀧本')?'住宿':'行程'}</span></div><div class="event-actions"><button class="smallbtn" data-map-place="${esc(e[1])}" data-map-day="${i}">${mapPlaces[e[1]]?'📍 精確地點導航 ↗':'🔎 搜尋地點 ↗'}</button>${noteButton}<button class="smallbtn" data-copy-place="${esc(e[1])}">複製地點</button><label class="smallbtn"><input type="checkbox" data-check="${key}" ${safeGet(key)?'checked':''} onchange="safeSet('${key}',this.checked?'1':'0')"> 完成</label></div></div></div>`;
+d.events.forEach((e,j)=>{let key=`event-${i}-${j}`;let prev=d.events[j-1];let note=userNotes[`${i}-${j}`];let noteButton=note?`<button class="smallbtn note" data-note-key="${i}-${j}" data-note-title="${esc(e[1])}" data-note-text="${encodeURIComponent(note)}">查看貼心備註</button>`:'';html+=`<div class="event"><div class="time">${e[0]}</div><div><h4>${e[3]||'📍'} ${esc(e[1])}</h4><p>${esc(e[2]||'')}</p><div class="tags">${(['小樽水族館','美瑛聖誕樹','白鬚瀑布','青池','小樽運河遊船','旭川市旭山動物園','藻岩山纜車','北海道神宮','滝野すずらん丘陵公園 Snow World','大通雪祭','鱗友朝市','有珠山纜車','登別地獄谷','森林精靈露台'].some(x=>e[1].includes(x))?'<span class="tag must">必去</span>':'')} ${(['德壽','焼肉','一蘭','檍','だんご','成吉思汗','Parfaiteria','鱗友','茶和','六花亭','北菓樓','BaaL','Shinobure','湯咖哩','Enikaitamochi','可麗餅','禪','牧場','酪農場','文字燒','天金','白老牛','Lake Hill','海膽'].some(x=>e[1].includes(x))?'<span class="tag food">美食</span>':'')}<span class="tag">${i===0&&j===0||e[1].includes('機場')||e[1].includes('租車')?'交通／航班':/Hotel|STAY|飯店/.test(e[1])||e[1].includes('館')&&e[1].includes('瀧本')?'住宿':'行程'}</span></div><div class="event-actions"><button class="smallbtn" data-map-place="${esc(e[1])}" data-map-day="${i}">${mapPlaces[e[1]]?'📍 精確地點導航 ↗':'🔎 搜尋地點 ↗'}</button>${noteButton}<button class="smallbtn" data-copy-place="${esc(e[1])}">複製地點</button><label class="smallbtn"><input type="checkbox" data-check="${key}" ${safeGet(key)?'checked':''} onchange="safeSet('${key}',this.checked?'1':'0')"> 完成</label></div></div></div>`;
 if(j<d.events.length-1){let next=d.events[j+1];let walk=(d.walkLegs||[]).includes(j);let m=routeLink(e[1],next[1],walk?'walking':'driving');html+=`<div class="leg">↳ 下一站：${esc(next[1])}　<a href="${m}" target="_blank" rel="noopener">${walk?'🚶 查看步行路線':'🚗 查看開車車程'} ↗</a></div>`;}
 });$('#dayCard').innerHTML=html;
 updateTripWidgets(i);
@@ -4704,7 +4721,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  function edit(id){
   cur=id;const R=BOOK.find(b=>b[0]===id),c=R?R[2]:{lv:'can',w:'訂位'},w=c.w||'訂位',o=st(id)||{};
   let name='';if(R){const f=firstOf(R);name=f?shortName(f.n):'';}else{const ev=document.querySelector(`.bk-chip[data-bk="${CSS.escape(id)}"]`);const h=ev&&ev.closest('.event').querySelector('h4');name=h?shortName(h.textContent.replace(/^\S+\s/,'')):'';}
-  const sug=c.apps||['Google 地圖','Tabelog','Toreta'],apps=[...sug,...ALLAPPS.filter(a=>!sug.includes(a))],pick=o.app||(!BKD[id]&&c.pre)||'';
+  const sug=c.apps||['Google 地圖','Tabelog','Toreta'],apps=[...sug,...(w==='訂位'&&!sug.includes('Hot Pepper')?['Hot Pepper']:[]),...ALLAPPS.filter(a=>!sug.includes(a))],pick=o.app||(!BKD[id]&&c.pre)||'';
   open(`<div class="cs-panel" role="dialog" aria-modal="true" aria-label="${w}紀錄"><h3>${w}紀錄</h3><p class="adj-name">${esc(name)}</p>
    ${c.tip?`<p class="bk-tip">${esc(c.tip)}</p>`:''}
    <p class="bk-lab">在哪裡${w}？</p><div class="bk-apps">${apps.map(a=>`<button type="button" data-app="${esc(a)}" class="${a===pick?'on':''}${sug.includes(a)?' sug':''}">${appIc(a)}${esc(a)}</button>`).join('')}</div>
@@ -4726,7 +4743,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  document.addEventListener('click',e=>{const b=e.target.closest('button.bk-chip');if(b){e.preventDefault();edit(b.dataset.bk);return;}
   if(e.target.closest('.bk-bar')){e.preventDefault();list();}});
  /* 總清單 */
- function rows(){return BOOK.filter(b=>b[2].lv!=='walk').map(b=>{const f=firstOf(b);return f?{id:b[0],c:b[2],f,o:st(b[0])}:null;}).filter(Boolean)
+ function mine(){let CS=[];try{CS=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]')}catch(e){}
+   return Object.keys(BKD).filter(k=>/^c:cstop-/.test(k)&&BKD[k]&&!BKD[k].off).map(k=>{const c=CS.find(x=>'c:cstop-'+x.id===k);
+    return c?{id:k,c:{lv:'can',w:'訂位'},f:{d:c.d,t:c.t,n:c.n},o:BKD[k],mine:1}:null;}).filter(Boolean);}
+ function rows(){return BOOK.filter(b=>b[2].lv!=='walk').map(b=>{const f=firstOf(b);return f?{id:b[0],c:b[2],f,o:st(b[0])}:null;}).filter(Boolean).concat(mine())
   .sort((a,b)=>a.f.d-b.f.d||String(a.f.t).localeCompare(String(b.f.t)));}
  function bar(){
   const host=$('#tabs');if(!host)return;let el=$('.bk-bar');
@@ -4737,7 +4757,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  }
  function list(){
   const R=rows(),left=R.filter(x=>!x.o),done=R.filter(x=>x.o);
-  const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
+  const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}${x.mine?'<em class="bk-mine">自己加的</em>':''}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
   open(`<div class="cs-panel bk-list" role="dialog" aria-modal="true" aria-label="訂位・買票清單"><h3>訂位・買票清單</h3>
    ${left.length?`<p class="bk-lab">還沒訂（${left.length}）</p>${left.map(row).join('')}`:'<p class="bk-tip">全部都訂好了，安心出發！</p>'}
    ${done.length?`<p class="bk-lab">已經訂好（${done.length}）</p>${done.map(row).join('')}`:''}
@@ -4745,7 +4765,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    <div class="cs-btns"><button type="button" class="bk-x">關閉</button></div></div>`);
  }
  function goTo(id){
-  const R=BOOK.find(b=>b[0]===id);const f=R&&firstOf(R);if(!f||typeof showDay!=='function')return;
+  const R=BOOK.find(b=>b[0]===id);const f=R?firstOf(R):(mine().find(x=>x.id===id)||{}).f;if(!f||typeof showDay!=='function')return;
   showDay(f.d);setTimeout(()=>{const c=document.querySelector(`.bk-chip[data-bk="${CSS.escape(id)}"]`);const ev=c&&c.closest('.event');
    if(ev){ev.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});ev.classList.add('bk-flash');setTimeout(()=>ev.classList.remove('bk-flash'),1600);}},80);
  }
@@ -5369,5 +5389,44 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(()=>{try{add()}catch(e){}},60);});
  const it=document.getElementById('itinerary');if(it)mo.observe(it,{childList:true,subtree:true});
  setTimeout(add,300);
+})();
+
+/* ===== v13：備註可以自己修改 ===== */
+(function(){
+ const K='hk-note-edit-v1';
+ const get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+ const put=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let key=null,title='';
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-note-key]');if(b)key=b.dataset.noteKey;},true);
+ const modal=document.querySelector('#noteModal .modal');if(!modal||typeof openNote!=='function')return;
+ const bar=document.createElement('div');bar.className='ne-bar';modal.appendChild(bar);
+ function view(){
+  const body=document.getElementById('modalBody');const E=get();
+  if(key&&E[key]){body.classList.remove('rich');body.textContent=E[key];}
+  bar.innerHTML=key&&userNotes[key]!=null?`<button type="button" class="ne-edit">✏️ 修改備註</button>${E[key]?'<span class="ne-tag">已修改過</span>':''}`:'';
+ }
+ const o=openNote;
+ window.openNote=openNote=function(t,enc){title=t;o(t,enc);view();};
+ const oc=window.closeNote;if(typeof oc==='function')window.closeNote=closeNote=function(){key=null;oc();};
+ bar.addEventListener('click',e=>{
+  const body=document.getElementById('modalBody');
+  if(e.target.closest('.ne-edit')){
+   body.classList.remove('rich');
+   body.innerHTML=`<textarea class="ne-ta" aria-label="修改備註">${esc(userNotes[key]||'')}</textarea>`;
+   bar.innerHTML=`<div class="ne-btns"><button type="button" class="ne-cancel">取消</button><button type="button" class="ne-save">儲存 ✓</button></div>${get()[key]?'<button type="button" class="ne-reset">改回原本的備註</button>':''}`;
+   const ta=body.querySelector('textarea');ta.focus();return;
+  }
+  const done=txt=>{const E=get();
+   if(txt==null||!txt.trim()||txt===window.hkNoteOrig[key]){delete E[key];userNotes[key]=window.hkNoteOrig[key];}
+   else{E[key]=txt;userNotes[key]=txt;}
+   put(E);
+   try{if(typeof showDay==='function'&&typeof current!=='undefined')showDay(current);}catch(x){}
+   try{if(typeof renderCareNotes==='function')renderCareNotes();}catch(x){}
+   o(title,encodeURIComponent(userNotes[key]));view();if(window.toast)toast('備註存好了 ✓');};
+  if(e.target.closest('.ne-save')){done(body.querySelector('textarea').value);return;}
+  if(e.target.closest('.ne-reset')){done(null);return;}
+  if(e.target.closest('.ne-cancel')){o(title,encodeURIComponent(userNotes[key]));view();}
+ });
 })();
 </script></body></html>

@@ -136,7 +136,7 @@
  function edit(id){
   cur=id;const R=BOOK.find(b=>b[0]===id),c=R?R[2]:{lv:'can',w:'訂位'},w=c.w||'訂位',o=st(id)||{};
   let name='';if(R){const f=firstOf(R);name=f?shortName(f.n):'';}else{const ev=document.querySelector(`.bk-chip[data-bk="${CSS.escape(id)}"]`);const h=ev&&ev.closest('.event').querySelector('h4');name=h?shortName(h.textContent.replace(/^\S+\s/,'')):'';}
-  const sug=c.apps||['Google 地圖','Tabelog','Toreta'],apps=[...sug,...ALLAPPS.filter(a=>!sug.includes(a))],pick=o.app||(!BKD[id]&&c.pre)||'';
+  const sug=c.apps||['Google 地圖','Tabelog','Toreta'],apps=[...sug,...(w==='訂位'&&!sug.includes('Hot Pepper')?['Hot Pepper']:[]),...ALLAPPS.filter(a=>!sug.includes(a))],pick=o.app||(!BKD[id]&&c.pre)||'';
   open(`<div class="cs-panel" role="dialog" aria-modal="true" aria-label="${w}紀錄"><h3>${w}紀錄</h3><p class="adj-name">${esc(name)}</p>
    ${c.tip?`<p class="bk-tip">${esc(c.tip)}</p>`:''}
    <p class="bk-lab">在哪裡${w}？</p><div class="bk-apps">${apps.map(a=>`<button type="button" data-app="${esc(a)}" class="${a===pick?'on':''}${sug.includes(a)?' sug':''}">${appIc(a)}${esc(a)}</button>`).join('')}</div>
@@ -158,7 +158,10 @@
  document.addEventListener('click',e=>{const b=e.target.closest('button.bk-chip');if(b){e.preventDefault();edit(b.dataset.bk);return;}
   if(e.target.closest('.bk-bar')){e.preventDefault();list();}});
  /* 總清單 */
- function rows(){return BOOK.filter(b=>b[2].lv!=='walk').map(b=>{const f=firstOf(b);return f?{id:b[0],c:b[2],f,o:st(b[0])}:null;}).filter(Boolean)
+ function mine(){let CS=[];try{CS=JSON.parse(localStorage.getItem('hk-custom-stops-v1')||'[]')}catch(e){}
+   return Object.keys(BKD).filter(k=>/^c:cstop-/.test(k)&&BKD[k]&&!BKD[k].off).map(k=>{const c=CS.find(x=>'c:cstop-'+x.id===k);
+    return c?{id:k,c:{lv:'can',w:'訂位'},f:{d:c.d,t:c.t,n:c.n},o:BKD[k],mine:1}:null;}).filter(Boolean);}
+ function rows(){return BOOK.filter(b=>b[2].lv!=='walk').map(b=>{const f=firstOf(b);return f?{id:b[0],c:b[2],f,o:st(b[0])}:null;}).filter(Boolean).concat(mine())
   .sort((a,b)=>a.f.d-b.f.d||String(a.f.t).localeCompare(String(b.f.t)));}
  function bar(){
   const host=$('#tabs');if(!host)return;let el=$('.bk-bar');
@@ -169,7 +172,7 @@
  }
  function list(){
   const R=rows(),left=R.filter(x=>!x.o),done=R.filter(x=>x.o);
-  const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
+  const row=x=>{const w=x.c.w||'訂位';return `<button type="button" class="bk-row${x.o?' ok':''}${!x.o&&x.c.lv==='must'?' must':''}" data-go="${x.id}"><i>D${x.f.d+1}</i><span><b>${esc(shortName(x.f.n))}${x.mine?'<em class="bk-mine">自己加的</em>':''}</b><small>${x.o?`${x.o.app?appIc(x.o.app):''}已${w}${x.o.app?'・'+esc(x.o.app):''}${x.o.ref?'・'+esc(x.o.ref):''}`:(x.c.lv==='must'?`要先${w}`:`可以${w}`)+(x.c.apps?'：'+esc(x.c.apps.slice(0,2).join('／')):'')}</small></span></button>`;};
   open(`<div class="cs-panel bk-list" role="dialog" aria-modal="true" aria-label="訂位・買票清單"><h3>訂位・買票清單</h3>
    ${left.length?`<p class="bk-lab">還沒訂（${left.length}）</p>${left.map(row).join('')}`:'<p class="bk-tip">全部都訂好了，安心出發！</p>'}
    ${done.length?`<p class="bk-lab">已經訂好（${done.length}）</p>${done.map(row).join('')}`:''}
@@ -177,7 +180,7 @@
    <div class="cs-btns"><button type="button" class="bk-x">關閉</button></div></div>`);
  }
  function goTo(id){
-  const R=BOOK.find(b=>b[0]===id);const f=R&&firstOf(R);if(!f||typeof showDay!=='function')return;
+  const R=BOOK.find(b=>b[0]===id);const f=R?firstOf(R):(mine().find(x=>x.id===id)||{}).f;if(!f||typeof showDay!=='function')return;
   showDay(f.d);setTimeout(()=>{const c=document.querySelector(`.bk-chip[data-bk="${CSS.escape(id)}"]`);const ev=c&&c.closest('.event');
    if(ev){ev.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});ev.classList.add('bk-flash');setTimeout(()=>ev.classList.remove('bk-flash'),1600);}},80);
  }
