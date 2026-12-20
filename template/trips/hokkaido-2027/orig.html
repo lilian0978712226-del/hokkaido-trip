@@ -489,6 +489,12 @@ localStorage.setItem('hk-mig-d1hotel','1');}catch(e){}})();
 for(let j=39;j>=7;j--){const k='event-0-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);localStorage.setItem('event-0-'+(j+1),v);}
 ['hk-adjust-v1','hk-rate-v1','hk-note-edit-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const m=k.match(/^(\d+)-(\d+)$/);if(!m){r[k]=o[k];return;}const d=+m[1],j=+m[2];r[(d===0&&j>=7)?('0-'+(j+1)):k]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
 localStorage.setItem('hk-mig-d1fudo','1');}catch(e){}})();
+/* どんぐり 從 D1 第 5 站移到 D4 第 10 站：手機紀錄跟著移 */
+(function(){try{if(localStorage.getItem('hk-mig-dongurimove'))return;
+localStorage.removeItem('event-0-5');for(let j=6;j<40;j++){const k='event-0-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);localStorage.setItem('event-0-'+(j-1),v);}
+for(let j=39;j>=10;j--){const k='event-3-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);localStorage.setItem('event-3-'+(j+1),v);}
+['hk-adjust-v1','hk-rate-v1','hk-note-edit-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const m=k.match(/^(\d+)-(\d+)$/);if(!m){r[k]=o[k];return;}const d=+m[1],j=+m[2];if(d===0&&j===5)return;if(d===0&&j>5){r['0-'+(j-1)]=o[k];return;}if(d===3&&j>=10){r['3-'+(j+1)]=o[k];return;}r[k]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
+localStorage.setItem('hk-mig-dongurimove','1');}catch(e){}})();
 /* 德壽換成どんぐり：清掉手機上舊的德壽備註 */
 (function(){try{const K='hk-note-edit-v1',o=JSON.parse(localStorage.getItem(K)||'{}');if(o['0-5']&&/德壽|徳寿|稀有部位|牛舌|橫膈膜/.test(o['0-5'])){delete o['0-5'];localStorage.setItem(K,JSON.stringify(o));}}catch(e){}})();
 /* 復原 Lake Hill Farm：之前移過的手機資料往回移一格 */
