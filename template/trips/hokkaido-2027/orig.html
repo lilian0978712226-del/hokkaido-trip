@@ -467,6 +467,7 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <div class="toast" id="toast">已複製</div>
 <div class="modal-backdrop" id="noteModal" onclick="if(event.target===this)closeNote()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">❄️ 貼心備註</h3><button class="modal-close" onclick="closeNote()">×</button></div><div class="note-body" id="modalBody"></div></div></div>
 <script>/* D1 合併台中機場兩站：第 0 天第 1 站刪除，之後的站號往前一格（完成、評價、調整都跟著移） */
+(function(){try{if(localStorage.getItem('hk-mig-bake1'))return;localStorage.removeItem('hk-adjust-v1');localStorage.setItem('hk-mig-bake1','1');}catch(e){}})();
 (function(){try{if(localStorage.getItem('hk-mig-d1air'))return;
 const sh=j=>j>1?j-1:j;
 for(let j=1;j<40;j++){const k='event-0-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);if(j>1)localStorage.setItem('event-0-'+(j-1),v);}
