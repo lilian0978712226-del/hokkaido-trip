@@ -65,8 +65,9 @@
  // lv：must 建議先訂、can 可以訂、walk 不用訂（只顯示提示）
  const BOOK=[
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
-  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'2/13 是週六，週末常提早客滿'}],
+  ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/12 20:45・2 人'}],
+  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper',when:'21:15'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/13 21:15・2 人'}],
+  ['hanare',/はなれ/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'22:00'},apps:['Hot Pepper','Google 地圖'],tip:'已用 Hot Pepper 送出 2/10 22:00・2 人，等店家確認'}],
   ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
   ['maruhira',/Maruhira/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'12:00'},apps:['Google 地圖','Tabelog'],tip:'已用 Hot Pepper 訂 2/17 12:00・2 人'}],
   ['horse',/ホースガーデン/,{lv:'must',w:'預約',apps:['官網'],def:{app:'官網'},tip:'2/15 13:30 冬のBコース・2 人；確認信在 Gmail'}],
