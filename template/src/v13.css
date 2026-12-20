@@ -592,3 +592,6 @@ html body .mini.rent-no input::placeholder{font-size:16px;font-weight:600;color:
 html body .food-card .shop-sign{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1.2!important;gap:1px!important}
 html body .food-card .shop-sign .sg-a{white-space:nowrap!important;font-size:.88em!important;letter-spacing:-.3px!important}
 html body .food-card .shop-sign .sg-b{white-space:nowrap!important;font-size:.8em!important;font-weight:600!important;opacity:.85}
+html body #trip-tools .info-grid{display:none!important}
+html body .top-nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 86%,transparent)!important;mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 86%,transparent)!important;padding-left:8px!important}
+html body .footer{padding:18px 76px 120px!important;text-align:center!important;line-height:1.6!important}
