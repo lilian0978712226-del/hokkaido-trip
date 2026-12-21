@@ -93,6 +93,8 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .qty input{width:54px;text-align:center;padding:4px;font-weight:900}
 .warnline{color:var(--warn);font-size:13px;font-weight:700}
 .empty{text-align:center;padding:16px 8px;color:var(--soft)}
+#v-set .card h3{margin-bottom:12px}
+#v-set .card{padding:20px}
 .chip.act{min-height:36px;cursor:pointer;font-size:14px}
 .tipbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--band);border-radius:20px;padding:10px 14px;margin:0 0 14px;font-size:14px;font-weight:700}
 .hint{display:grid;justify-items:center;gap:8px;text-align:center;padding:26px 10px 12px;color:var(--soft)}
@@ -217,10 +219,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
   <div id="pplList" class="row" style="gap:8px"></div>
   <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pName" placeholder="旅伴名字"><button class="btn" id="pAdd" style="flex:none">加入</button></div>
  </div>
- <div class="card">
-  <h3 style="font-size:19px">不吃／過敏</h3>
-  <input id="avoid" placeholder="例如 牛肉、花生、香菜">
- </div>
+ <input id="avoid" hidden>
 </section>
 </main>
 
@@ -569,7 +568,7 @@ $('#cardBox').addEventListener('click',async e=>{
 const pname=id=>S.people.find(p=>p.id===id)?.name||'？';
 function drawPeople(){$('#pplList').innerHTML=S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}
 $('#pplBox').addEventListener('click',e=>{
- if(e.target.id==='pAdd'){const n=$('#pName').value.trim();if(!n)return;if(S.people.some(x=>x.name===n)){toast(n+' 已經在了');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});$('#pName').value='';saveSettings();drawPeople();toast('加好了')}
+ if(e.target.closest('#pAdd')){const n=$('#pName').value.trim();if(!n){$('#pName').focus();return}if(S.people.some(x=>x.name===n)){$('#pName').value='';drawPeople();toast(n+' 已經在名單裡');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});$('#pName').value='';saveSettings();drawPeople();toast('加好了')}
  const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawPeople()}});
 $('#impHK').addEventListener('click',async()=>{const r=await importHKLocal();if(!r){toast('這支手機的北海道網站沒有記過帳');return}drawSummary();drawPeople();toast(`搬好了：${r.n} 筆${r.skip?`（${r.skip} 筆之前搬過）`:''}`)});
 $('#bkOut').addEventListener('click',async()=>{const t='BD1|'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);toast('備份碼複製好了，貼到備忘錄存起來')}catch(e){const b=$('#bkTxt');b.style.display='block';b.value=t;b.select();toast('長按下面的文字全選複製')}});
@@ -577,6 +576,7 @@ $('#bkIn').addEventListener('click',()=>{const b=$('#bkTxt');if(b.style.display!
  try{const v=JSON.parse(decodeURIComponent(escape(atob(b.value.trim().replace(/^BD1\|/,'')))));if(!Array.isArray(v.receipts))throw 0;S={...S,...v};lsSave();b.value='';b.style.display='none';route();drawSummary();toast('還原好了')}catch(e){toast('看不懂這段備份碼')}});
 $('#impGo').addEventListener('click',async()=>{const t=$('#impTxt').value;if(!t.trim()){toast('先貼上搬家碼');return}
  try{const{n,skip}=await importHK(t);$('#impTxt').value='';drawSummary();drawPeople();toast(`搬好了：${n} 筆${skip?`（${skip} 筆之前搬過）`:''}`)}catch(e){toast('看不懂這段搬家碼，再複製一次試試')}});
+$('#pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pAdd').click()}});
 $('#avoid').addEventListener('change',e=>{S.avoid=e.target.value.trim();saveSettings();toast('記住了')});
 // split: returns {id: owedTWD} for a receipt and payer
 function shares(r){
@@ -1049,7 +1049,7 @@ $('#expBtn').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 Excel、Numbers 或備忘錄就行')}catch(e){const b=$('#expBox');b.style.display='block';b.value=txt;b.select();toast('請長按下面的文字全選複製')}
 });
 $('#bookList').addEventListener('click',e=>{
- if(e.target.id==='spAdd'){const n=$('#spName').value.trim();if(!n){$('#spName').focus();return}if(S.people.some(x=>x.name===n)){toast(n+' 已經在了');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();drawBook();toast('加好了，之後每筆可以選誰付')}
+ if(e.target.id==='spAdd'){const n=$('#spName').value.trim();if(!n){$('#spName').focus();return}if(S.people.some(x=>x.name===n)){$('#spName').value='';drawBook();toast(n+' 已經在名單裡');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();drawBook();toast('加好了，之後每筆可以選誰付')}
  const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawBook()}});
 $('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==='Enter')$('#spAdd').click()});
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;drawBook()}});
