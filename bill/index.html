@@ -343,6 +343,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <h3 style="font-size:20px">店家收你多少？</h3>
   <label class="bigin"><span><input id="pdAmt" type="number" inputmode="decimal"><em id="pdCur">¥</em></span></label>
   <p class="muted" id="pdHint" style="margin:0"></p>
+  <div class="row" id="pdCards" style="gap:6px"></div>
   <button class="btn" id="pdOk" style="min-height:54px;font-size:18px">記進帳本</button>
  </div>
 </div>
@@ -354,6 +355,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <input id="kpNote" placeholder="備註（可以不填）">
   <div class="row" id="kpRec" style="gap:6px"></div>
   <div class="row" id="kpWho" style="gap:6px"></div>
+  <div class="row" id="kpCards" style="gap:6px"></div>
   <div class="kp-keys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k=".">.</button><button data-k="0">0</button><button data-k="del" aria-label="刪一個字">⌫</button></div>
   <button class="btn" id="kpOk" style="min-height:54px;font-size:18px">完成</button>
  </div>
@@ -415,6 +417,8 @@ const blank=()=>({store:'',cur:null,svcRate:null,otoshi:null,note:'',items:[],qt
 let S={receipts:[],lists:{food:blank(),shop:blank()},cur:'JPY',rates:{},rateAt:{},cards:[],customs:false,people:[{id:'me',name:'我'}],avoid:''};
 let draft=null,db=null,uid=null,sample=null,canSearch=false,seg='list',abort=null;
 
+window.addEventListener('error',e=>{try{toast('出錯了：'+String(e.message||e.error||'').slice(0,60))}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{const r=e.reason;toast('出錯了：'+String(r?.message||r?.code||r||'').slice(0,60))}catch(_){}});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
 
 /* ---------- storage ---------- */
@@ -425,11 +429,18 @@ function migrate(v){
  if(v.rate&&!v.rates)v.rates={JPY:v.rate};delete v.rate;
  (v.receipts||[]).forEach(r=>{r.cur=r.cur||'JPY'});
 }
+const SEED_CARDS=[
+ {name:'玉山 Unicard',pct:3,cap:null,fee:1.5,cond:'簡單選 3%；切 UP 選最高 4.5%，日本消費請綁 Apple Pay',period:'到 2026/12/31，之後看官網',url:'https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard'},
+ {name:'台新 Richart 卡',pct:3.3,cap:null,fee:1.5,cond:'出國前在 Richart Life 切「玩旅刷」，設定台新帳戶扣繳才有 3.3%',period:'到 2027/3/31',url:'https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/'},
+ {name:'星展 eco 永續卡',pct:5,cap:null,fee:1.5,cond:'日本最高 5%（含原本 1%），加碼要登錄、看每月門檻與上限',period:'活動期間看官網',url:'https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/eco.page'}];
+function seedCards(push){if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
+ SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({...c,id:mkid('c'),capP:'',at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
+function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(k.name.replace(/\s*(信用)?卡$/,''))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){migrate(v);S={...S,...v};if(!S.people?.length)S.people=[{id:'me',name:'我'}];S.rateAt=S.rateAt||{};S.lists={food:{...blank(),...(v.lists?.food||{})},shop:{...blank(),...(v.lists?.shop||{})}}}}catch(e){}}
 const col=()=>`data/users/${uid}`;
 let setT=null;
-function saveSettings(){lsSave();if(!db)return;clearTimeout(setT);setT=setTimeout(()=>{db.doc(col()+'/settings').set({kind:'settings',lists:S.lists,cur:S.cur,rates:S.rates,rateAt:S.rateAt,cards:S.cards,customs:S.customs,people:S.people,avoid:S.avoid}).catch(()=>{})},600)}
+function saveSettings(){S.setAt=Date.now();lsSave();if(!db)return;clearTimeout(setT);setT=setTimeout(()=>{db.doc(col()+'/settings').set({kind:'settings',lists:S.lists,cur:S.cur,rates:S.rates,rateAt:S.rateAt,cards:S.cards,customs:S.customs,people:S.people,avoid:S.avoid}).catch(()=>{})},600)}
 function saveReceipt(r){const i=S.receipts.findIndex(x=>x.id===r.id);if(i<0)S.receipts.unshift(r);else S.receipts[i]=r;lsSave();if(db)db.doc(col()+'/'+r.id).set({...r,rkind:r.kind,kind:'receipt'}).catch(()=>toast('雲端儲存失敗，已先存在這支手機'))}
 function delReceipt(id){S.receipts=S.receipts.filter(x=>x.id!==id);lsSave();if(db)db.doc(col()+'/'+id).delete().catch(()=>{})}
 
@@ -504,7 +515,7 @@ function drawList(sec){
   <details style="margin:6px 0"${L.cpPct||L.cpAmt?' open':''}><summary style="cursor:pointer;font-weight:700;min-height:32px">整筆優惠券／折價（藥妝店 5%＋3% 那種）</summary>
    <div class="fields"><label>整筆打折 %<input data-cp="${sec}|cpPct" type="number" inputmode="decimal" value="${L.cpPct??''}" placeholder="例如 5"></label><label>折價券減多少<input data-cp="${sec}|cpAmt" type="number" inputmode="decimal" value="${L.cpAmt??''}" placeholder="例如 500"></label></div></details>
   ${t.save>0?`<div class="row between" style="color:var(--mint)"><b>省下</b><b>-${money(t.save,c)}</b></div>`:''}
-  ${t.svc?`<div class="row between"><span>服務費（含稅）</span><b>${money(t.svc,c)}</b></div>`:''}
+  ${food?`<div class="row between" style="margin:4px 0"><span>服務費</span><span class="row" style="gap:4px">${[0,5,10,15].map(v=>`<button class="chip act${(num(L.svcRate)||0)===v?' ok':''}" data-svc="${v}" style="min-height:32px">${v?v+'%':'沒有'}</button>`).join('')}</span></div>`:''}${t.svc?`<div class="row between"><span>服務費（含稅）</span><b>${money(t.svc,c)}</b></div>`:''}
   <div class="row between"><b>應該要付</b><b style="font-size:24px;color:var(--pinkd)">${money(t.total,c)}</b></div>
   <div class="muted" style="text-align:end">約 ${nt(twd(t.total,c))}</div>
   ${food&&L.otoshi?`<p class="muted" style="margin:6px 0 0">日本居酒屋常另收お通し（小菜費），不算多收。</p>`:''}
@@ -522,15 +533,16 @@ function drawPay(){
  const v=listTotals('food').n?'food':'shop';const t=listTotals(v);$('#payBar').classList.toggle('on',t.n>0);
  $('#payLbl').textContent=(v==='food'?'點了 ':'拿了 ')+t.n+' 件，應該要付';$('#payAmt').textContent=money(t.total,t.c);$('#payTwd').textContent='約 '+nt(twd(t.total,t.c));
 }
-let paySec='food';
+let paySec='food',pdPay='';
 $('#payGo').addEventListener('click',()=>{paySec=listTotals('food').n?'food':'shop';const t=listTotals(paySec);if(!t.n)return;
- $('#pdAmt').value=t.total;$('#pdCur').textContent=cinfo(t.c)[1];$('#pdHint').textContent='照你點的算是 '+money(t.total,t.c)+'，一樣就直接按';$('#payDlg').classList.add('on');setTimeout(()=>$('#pdAmt').select(),80)});
+ $('#pdAmt').value=t.total;$('#pdCur').textContent=cinfo(t.c)[1];$('#pdHint').textContent='照你點的算是 '+money(t.total,t.c)+'，一樣就直接按';pdPay=S.lastPay??S.cards[0]?.id??'';$('#pdCards').innerHTML=cardChips(pdPay,'data-pdc');$('#payDlg').classList.add('on');setTimeout(()=>$('#pdAmt').select(),80)});
 $('#pdAmt').addEventListener('input',()=>{const t=listTotals(paySec),v=num($('#pdAmt').value);if(v==null)return;const d=rnd(v-t.total,t.c);
  $('#pdHint').textContent=Math.abs(d)<=tolOf(t.c)?'金額正確 ✓':d>0?`比你點的多 ${money(d,t.c)}，可能多收，問一下店員`:`比你點的少 ${money(-d,t.c)}`});
 $('#payDlg').addEventListener('click',e=>{if(e.target.id==='payDlg'){$('#payDlg').classList.remove('on');return}
+ {const c=e.target.closest('[data-pdc]');if(c){pdPay=c.dataset.pdc;S.lastPay=pdPay;$('#pdCards').innerHTML=cardChips(pdPay,'data-pdc');return}}
  if(e.target.id!=='pdOk')return;const sec=paySec,L=S.lists[sec],t=listTotals(sec),v=num($('#pdAmt').value)??t.total;
  const r=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);
- r.cur=t.c;r.printedTotal=v;r.taxMode='included';r.store=L.store||r.store;r.orderTotal=t.total;
+ r.cur=t.c;r.printedTotal=v;r.pay=pdPay||null;r.taxMode='included';r.store=L.store||r.store;r.orderTotal=t.total;
  const d=rnd(v-t.total,t.c);if(t.svc)r.svcAmount=t.svc;if(t.full-t.after>0)r.discount=rnd(t.sum-t.after,t.c);
  saveReceipt(r);L.qty={};if(sec==='shop')L.items=[];saveSettings();drawList(sec);drawSummary();drawBook();$('#payDlg').classList.remove('on');
  toast(Math.abs(d)<=tolOf(t.c)?'金額正確，記好了':d>0?`多收 ${money(d,t.c)}，已記帳`:`少收 ${money(-d,t.c)}，已記帳`)});
@@ -586,16 +598,22 @@ $('#cardBox').addEventListener('click',async e=>{
 /* ---------- people ---------- */
 const pname=id=>S.people.find(p=>p.id===id)?.name||'？';
 function drawPeople(){$('#pplList').innerHTML=S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}
-$('#pplBox').addEventListener('click',e=>{
- if(e.target.closest('#pAdd')){const n=$('#pName').value.trim();if(!n){$('#pName').focus();return}if(S.people.some(x=>x.name===n)){$('#pName').value='';drawPeople();toast(n+' 已經在名單裡');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});$('#pName').value='';saveSettings();drawPeople();toast('加好了')}
- const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawPeople()}});
+function addPerson(inp,after){const n=(inp?.value||'').trim();if(!n)return false;inp.value='';
+ if(S.people.some(x=>x.name===n)){after();toast(n+' 已經在名單裡');return true}
+ S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();after();toast('加好了：'+n);return true}
+document.addEventListener('click',e=>{
+ {const s=e.target.closest('[data-svc]');if(s){S.lists.food.svcRate=+s.dataset.svc||null;saveSettings();drawList('food');return}}
+ if(e.target.closest('#pAdd')){if(!addPerson($('#pName'),drawPeople))$('#pName')?.focus();return}
+ if(e.target.closest('#spAdd')){if(!addPerson($('#spName'),drawBook))$('#spName')?.focus();return}
+ const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawPeople();if(curView()==='book')drawBook()}});
+document.addEventListener('change',e=>{if(e.target.id==='pName')addPerson(e.target,drawPeople);if(e.target.id==='spName')addPerson(e.target,drawBook)});
 $('#impHK').addEventListener('click',async()=>{const r=await importHKLocal();if(!r){toast('這支手機的北海道網站沒有記過帳');return}drawSummary();drawPeople();toast(`搬好了：${r.n} 筆${r.skip?`（${r.skip} 筆之前搬過）`:''}`)});
 $('#bkOut').addEventListener('click',async()=>{const t='BD1|'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);toast('備份碼複製好了，貼到備忘錄存起來')}catch(e){const b=$('#bkTxt');b.style.display='block';b.value=t;b.select();toast('長按下面的文字全選複製')}});
 $('#bkIn').addEventListener('click',()=>{const b=$('#bkTxt');if(b.style.display!=='block'||!b.value.trim()){b.style.display='block';b.value='';b.placeholder='把備份碼貼在這裡，再按一次「貼上還原」';b.focus();return}
  try{const v=JSON.parse(decodeURIComponent(escape(atob(b.value.trim().replace(/^BD1\|/,'')))));if(!Array.isArray(v.receipts))throw 0;S={...S,...v};lsSave();b.value='';b.style.display='none';route();drawSummary();toast('還原好了')}catch(e){toast('看不懂這段備份碼')}});
 $('#impGo').addEventListener('click',async()=>{const t=$('#impTxt').value;if(!t.trim()){toast('先貼上搬家碼');return}
  try{const{n,skip}=await importHK(t);$('#impTxt').value='';drawSummary();drawPeople();toast(`搬好了：${n} 筆${skip?`（${skip} 筆之前搬過）`:''}`)}catch(e){toast('看不懂這段搬家碼，再複製一次試試')}});
-$('#pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#pAdd').click()}});
+$('#pName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('#avoid').addEventListener('change',e=>{S.avoid=e.target.value.trim();saveSettings();toast('記住了')});
 // split: returns {id: owedTWD} for a receipt and payer
 function shares(r){
@@ -991,7 +1009,7 @@ function drawBook(){
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;catF=catF===c.dataset.cat?null:c.dataset.cat;drawBook()});
 /* 快速記一筆：數字鍵盤 */
 let kp={v:'',cat:'food',cur:'TWD',payer:'me',shared:true};
-function openKP(){kp={v:'',cat:'food',cur:localCur()||S.cur,payer:'me',shared:true};$('#kpNote').value='';drawKP();$('#kpDlg').classList.add('on')}
+function openKP(){kp={v:'',cat:'food',cur:localCur()||S.cur,payer:'me',shared:true,pay:S.lastPay??S.cards[0]?.id??''};$('#kpNote').value='';drawKP();$('#kpDlg').classList.add('on')}
 function drawKP(){
  $('#kpCur').textContent=cinfo(kp.cur)[1];$('#kpVal').textContent=kp.v?Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':''):'0';
  $('#kpTwd').textContent=kp.cur!=='TWD'&&kp.v?'≈ '+nt(twd(+kp.v,kp.cur)):'';
@@ -999,6 +1017,7 @@ function drawKP(){
  const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
  $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
  $('#kpWho').innerHTML=S.people.length>1?S.people.map(p=>`<button class="chip act${kp.payer===p.id?' ok':''}" data-kpay="${esc(p.id)}">${esc(p.name)} 付</button>`).join('')+`<button class="chip act${kp.shared?' ok':''}" data-kshare>平分</button>`:'';
+ $('#kpCards').innerHTML=cardChips(kp.pay,'data-kpc');
 }
 $('#kpDlg').addEventListener('click',e=>{
  if(e.target.id==='kpDlg'){$('#kpDlg').classList.remove('on');return}
@@ -1007,11 +1026,12 @@ $('#kpDlg').addEventListener('click',e=>{
  const pr=e.target.closest('[data-kpre]');if(pr){const i=pr.dataset.kpre.indexOf('|');kp.cat=pr.dataset.kpre.slice(0,i);$('#kpNote').value=pr.dataset.kpre.slice(i+1);drawKP();return}
  const p=e.target.closest('[data-kpay]');if(p){kp.payer=p.dataset.kpay;drawKP();return}
  if(e.target.closest('[data-kshare]')){kp.shared=!kp.shared;drawKP();return}
+ {const c=e.target.closest('[data-kpc]');if(c){kp.pay=c.dataset.kpc;S.lastPay=kp.pay;drawKP();return}}
  if(e.target.closest('#kpCurBtn')){const lc=localCur()||S.cur;kp.cur=kp.cur==='TWD'?(lc==='TWD'?'JPY':lc):'TWD';drawKP();return}
  if(e.target.id==='kpOk'){const v=num(kp.v);if(!v){toast('輸入金額');return}
   const r=mkOther({cat:['move','stay','ticket','other'].includes(kp.cat)?kp.cat:'other',note:$('#kpNote').value.trim(),amt:v,cur:kp.cur,date:today(),payer:kp.payer,shared:kp.shared});
   if(kp.cat==='food'){r.kind='restaurant';r.store=$('#kpNote').value.trim()||'餐飲';r.items[0].name=r.store}if(kp.cat==='shop'){r.kind='shop';r.store=$('#kpNote').value.trim()||'購物';r.items[0].name=r.store}
-  r.manual=true;saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
+  r.manual=true;r.pay=kp.pay||null;saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
 });
 $('#navAdd').addEventListener('click',openKP);
 const OCAT={move:'交通',stay:'住宿',ticket:'門票',other:'其他',food:'吃飯',shop:'購物'};
@@ -1073,10 +1093,7 @@ $('#expBtn').addEventListener('click',async()=>{
  const txt=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 Excel、Numbers 或備忘錄就行')}catch(e){const b=$('#expBox');b.style.display='block';b.value=txt;b.select();toast('請長按下面的文字全選複製')}
 });
-$('#bookList').addEventListener('click',e=>{
- if(e.target.id==='spAdd'){const n=$('#spName').value.trim();if(!n){$('#spName').focus();return}if(S.people.some(x=>x.name===n)){$('#spName').value='';drawBook();toast(n+' 已經在名單裡');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();drawBook();toast('加好了，之後每筆可以選誰付')}
- const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawBook()}});
-$('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==='Enter')$('#spAdd').click()});
+$('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;drawBook()}});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=S.receipts.find(x=>x.id===o.dataset.open);if(r){draft=JSON.parse(JSON.stringify(r));openSheet()}});
 
@@ -1101,7 +1118,7 @@ function snapshot(){window.claude?.hot?.snapshot?.(()=>({draft}))}
 
 /* ---------- boot ---------- */
 function start(d){
- lsLoad();{const lc=localCur();if(lc&&lc!==S.cur){S.cur=lc;['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=lc})}}route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
+ lsLoad();seedCards();{const lc=localCur();if(lc&&lc!==S.cur){S.cur=lc;['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=lc})}}route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
  refreshRates();
  (async()=>{try{if(localStorage.getItem('bd-auto-hk'))return;const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
 }
