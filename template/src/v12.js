@@ -66,7 +66,7 @@
  const BOOK=[
   ['tokuju',/徳寿|德壽/,{lv:'must',w:'訂位',apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'Google 地圖（Toreta）或ぐるなび 可以網路訂位'}],
   ['shinobure',/Shinobure/i,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'20:45'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/12 20:45・2 人'}],
-  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper',when:'21:15'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/13 21:15・2 人'}],
+  ['zen',/禪|禅/,{lv:'must',w:'訂位',def:{app:'Hot Pepper',when:'20:30'},apps:['Google 地圖','Tabelog','Toreta','ぐるなび'],tip:'已用 Hot Pepper 訂 2/13 20:30・2 人'}],
   ['hanare',/はなれ/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'22:00',pend:1},apps:['Hot Pepper','Google 地圖'],tip:'已用 Hot Pepper 送出 2/10 22:00・2 人，等店家確認'}],
   ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
   ['maruhira',/Maruhira/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'12:00'},apps:['Google 地圖','Tabelog'],tip:'已用 Hot Pepper 訂 2/17 12:00・2 人'}],
