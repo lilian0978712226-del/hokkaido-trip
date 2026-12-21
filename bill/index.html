@@ -17,6 +17,7 @@ body[data-sec=book]{--pink:#d9ccff;--pinkd:light-dark(#5f45b8,#c8b8ff);--band:li
 body[data-sec=set]{--pink:#ffe39a;--pinkd:light-dark(#8a6400,#ffd970);--band:light-dark(#fff8e3,#332c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:110px}
+header[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic","PingFang TC","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 h1,h2,h3{line-height:1.15;margin:0;font-weight:900}
 button,input,select{font:inherit;color:inherit}
@@ -58,9 +59,8 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .sum b{display:block;font-size:17px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sum span{font-size:12px;color:var(--soft)}
 </style>
-<header>
+<header hidden>
  <div class="wrap">
-  <a class="back" href="../">← 回北海道手帳</a>
   <div class="top">
    <button class="cur" id="curBtn" aria-label="設定和幣別">日圓 JPY</button>
   </div>
@@ -103,7 +103,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 <main class="wrap">
 
 <!-- 吃飯 -->
-<section class="view on" id="v-food">
+<section class="view on" id="v-food" style="padding-top:12px">
  <div class="step">
   <div class="row between"><h3>點餐</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-food">＋ 自己加</button><button class="chip act" data-act="clear-food">換一家店</button></div></div>
   <p class="muted" id="foodInfo"></p>
@@ -112,7 +112,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 </section>
 
 <!-- 購物 -->
-<section class="view" id="v-shop">
+<section class="view" id="v-shop" style="padding-top:12px">
  <div class="step">
   <div class="row between"><h3>購物車</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-shop">＋ 自己加</button><button class="chip act" data-act="clear-shop">清空</button></div></div>
   <p class="muted" id="shopInfo"></p>
@@ -122,7 +122,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 
 <!-- 退稅 -->
 <section class="view" id="v-refund">
- <div class="card" style="background:var(--band);margin-top:18px">
+ <div class="card" style="background:var(--band);margin-top:12px">
   <span>預估可退</span>
   <b id="rBig" style="display:block;font-size:40px;font-weight:900;line-height:1.15">¥0</b>
   <span id="rSub" class="muted"></span>
@@ -176,10 +176,10 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .rec b{font-size:17px}
 </style>
 <section class="view" id="v-book">
- <div class="row between" style="margin-top:18px"><h2 style="font-size:24px">帳本</h2><button class="chip act" id="expBtn">匯出</button></div>
+ <div class="row between" style="margin-top:12px"><div class="row" style="gap:8px"><a class="chip act" href="../" style="text-decoration:none;color:var(--ink)">← 北海道</a><h2 style="font-size:24px">帳本</h2></div><div class="row" style="gap:6px"><a class="chip act" href="#set" style="text-decoration:none;color:var(--ink)">設定</a><button class="chip act" id="expBtn">匯出</button></div></div>
  <div class="card bk-sum">
   <small>這趟總共</small><b id="bkTot" class="bk-big">NT$0</b>
-  <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div><small>每天平均</small><b id="bkAvg">—</b></div><div><small>筆數</small><b id="bkCnt">0</b></div></div>
+  <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div><small>每天吃買玩</small><b id="bkAvg">—</b></div><div><small>可退稅＋回饋</small><b id="bkCnt">NT$0</b></div></div>
   <div class="bk-bar" id="bkBar"></div>
   <div class="bk-leg" id="bkLeg"></div>
  </div>
@@ -195,7 +195,6 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
  <div class="card"><div class="row between"><b>匯率</b><span class="muted">自動更新</span></div><div id="rateNote" class="muted" style="margin-top:6px"></div></div>
  <div class="card" id="cardBox">
   <h3 style="font-size:19px">信用卡回饋</h3>
-  <p class="muted" style="margin:4px 0 8px">把要帶的卡和日本回饋 % 填一次，結帳時會告訴你刷哪張最划算。想自動上網查回饋，可以用 Claude 版。</p>
   <div id="cardList" class="list"></div>
   <details style="margin-top:10px" open><summary style="font-weight:700;cursor:pointer;min-height:36px">＋ 新增一張卡</summary>
    <div class="fields">
@@ -206,32 +205,21 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
    </div>
    <button class="btn" id="cAdd" style="width:100%;margin-top:10px">加入</button>
   </details>
-  <p class="muted" style="margin:8px 0 0">回饋、上限、要不要登錄以銀行公告為準。</p>
  </div>
- <div class="card" id="impBox">
-  <h3 style="font-size:19px">從北海道網站搬帳過來</h3>
-  <p class="muted" style="margin:4px 0 8px">在同一支手機用過北海道網站記帳的話，按一下就搬好，重複的不會算兩次。</p>
-  <button class="btn" id="impHK" style="width:100%;margin-bottom:10px">一鍵從北海道網站搬過來</button>
-  <p class="muted" style="margin:0 0 6px">旅伴手機上的帳：請她在北海道網站按「複製搬家碼」傳給你，貼在下面。</p>
-  <textarea id="impTxt" placeholder="貼上搬家碼（HK1|開頭）" style="width:100%;height:84px;border-radius:14px;border:2px solid var(--line);padding:10px;font:14px/1.4 inherit;background:var(--bg);color:var(--ink)"></textarea>
-  <button class="btn" id="impGo" style="width:100%;margin-top:8px">匯入</button>
- </div>
+ <div id="impBox" hidden><button id="impHK"></button><textarea id="impTxt"></textarea><button id="impGo"></button></div>
  <div class="card" id="bkBox">
   <h3 style="font-size:19px">備份／換手機</h3>
-  <p class="muted" style="margin:4px 0 8px">免費版的帳存在這支手機的瀏覽器裡。換手機或清除 Safari 資料前，先複製備份碼存到備忘錄。</p>
+  <p class="muted" style="margin:4px 0 8px">換手機前先複製，存到備忘錄。</p>
   <div class="row"><button class="btn2" id="bkOut" style="flex:1">複製備份碼</button><button class="btn2" id="bkIn" style="flex:1">貼上還原</button></div>
   <textarea id="bkTxt" style="display:none;width:100%;height:90px;margin-top:8px;border-radius:14px;border:2px solid var(--line);padding:10px;font-size:13px;background:var(--bg);color:var(--ink)"></textarea>
-  <p class="muted" style="margin:10px 0 0">字很多的菜單或想更準：<a href="https://claude.ai/artifact/E3DKZuMWBcVyuhz5nFrSps" target="_blank" rel="noopener">打開 Claude 版帳單偵探</a>（會用 Claude 額度）。</p>
  </div>
  <div class="card" id="pplBox">
-  <h3 style="font-size:19px">一起旅行的人（分帳用）</h3>
-  <p class="muted" style="margin:4px 0 8px">加了旅伴，每筆帳就可以選誰付的、怎麼分，帳本的「分帳」會算好誰要給誰多少。</p>
+  <h3 style="font-size:19px">分帳的人</h3>
   <div id="pplList" class="row" style="gap:8px"></div>
   <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pName" placeholder="旅伴名字"><button class="btn" id="pAdd" style="flex:none">加入</button></div>
  </div>
  <div class="card">
-  <h3 style="font-size:19px">我不吃／過敏的東西</h3>
-  <p class="muted" style="margin:4px 0 8px">拍菜單或商品包裝時，含有這些的會特別標出來。</p>
+  <h3 style="font-size:19px">不吃／過敏</h3>
   <input id="avoid" placeholder="例如 牛肉、花生、香菜">
  </div>
 </section>
@@ -357,6 +345,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div id="kpTwd"></div>
   <div class="kp-cats" id="kpCats"></div>
   <input id="kpNote" placeholder="備註（可以不填）">
+  <div class="row" id="kpRec" style="gap:6px"></div>
   <div class="row" id="kpWho" style="gap:6px"></div>
   <div class="kp-keys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k=".">.</button><button data-k="0">0</button><button data-k="del" aria-label="刪一個字">⌫</button></div>
   <button class="btn" id="kpOk" style="min-height:54px;font-size:18px">完成</button>
@@ -579,7 +568,7 @@ $('#cardBox').addEventListener('click',async e=>{
 const pname=id=>S.people.find(p=>p.id===id)?.name||'？';
 function drawPeople(){$('#pplList').innerHTML=S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}
 $('#pplBox').addEventListener('click',e=>{
- if(e.target.id==='pAdd'){const n=$('#pName').value.trim();if(!n)return;S.people.push({id:mkid('p'),name:n.slice(0,12)});$('#pName').value='';saveSettings();drawPeople();toast('加好了')}
+ if(e.target.id==='pAdd'){const n=$('#pName').value.trim();if(!n)return;if(S.people.some(x=>x.name===n)){toast(n+' 已經在了');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});$('#pName').value='';saveSettings();drawPeople();toast('加好了')}
  const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawPeople()}});
 $('#impHK').addEventListener('click',async()=>{const r=await importHKLocal();if(!r){toast('這支手機的北海道網站沒有記過帳');return}drawSummary();drawPeople();toast(`搬好了：${r.n} 筆${r.skip?`（${r.skip} 筆之前搬過）`:''}`)});
 $('#bkOut').addEventListener('click',async()=>{const t='BD1|'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);toast('備份碼複製好了，貼到備忘錄存起來')}catch(e){const b=$('#bkTxt');b.style.display='block';b.value=t;b.select();toast('長按下面的文字全選複製')}});
@@ -806,8 +795,8 @@ let whatV=null;
 function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';draft=null;whatV=null;snapshot()}
 $('#sheetX').addEventListener('click',closeSheet);
 function drawSheet(){
- const r=draft;if(!r)return;if(!r.payer)r.payer='me';const k=check(r),c=k.c,quick=!!r.quick;
- $('#sheetT').textContent=quick?'記一筆':r.kind==='shop'?'購物對帳':r.kind==='other'?(OCAT[r.cat]||'其他'):'吃飯對帳';
+ const r=draft;if(!r)return;if(!r.payer)r.payer='me';const k=check(r),c=k.c,quick=!!(r.quick||r.manual||r.kind==='other');
+ $('#sheetT').textContent=quick?(S.receipts.some(x=>x.id===r.id)?'這一筆':'記一筆'):r.kind==='shop'?'購物對帳':r.kind==='other'?(OCAT[r.cat]||'其他'):'吃飯對帳';
  const fa={};k.flags.forEach(f=>fa[f.i]=f.msg);const op=r._open??-1;
  const rows=r.items.map((x,i)=>{const line=num(x.total)??(num(x.unit)||0)*(num(x.qty)||1);
   if(i===op)return`<div class="it${fa[i]?' flag':''}">
@@ -842,6 +831,7 @@ function drawSheet(){
   </div></details>`;
  let top;
  if(quick)top=`<div class="card"><label class="bigin">花了多少<span><input id="qAmt" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="0"><em>${esc(cinfo(c)[1])}</em></span></label>
+  <div class="kp-cats" style="margin-top:10px">${Object.keys(CATS).map(x=>`<button class="kc${catOf(r)===x?' on':''}" data-qcat="${x}">${catIcon(x,18)}<span>${CATS[x][0]}</span></button>`).join('')}</div>
   <input id="dStore" value="${esc(r.store)}" placeholder="店名或買了什麼（可以不填）" style="margin-top:10px">
   ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
  else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
@@ -867,7 +857,7 @@ $('#sheetBody').addEventListener('change',e=>{
  const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y;
 });
 $('#sheetBody').addEventListener('click',e=>{
- if(draft){const ri=e.target.closest('[data-row-i]');if(ri){draft._open=+ri.dataset.rowI;drawSheet();return}
+ if(draft){const qc=e.target.closest('[data-qcat]');if(qc){const x=qc.dataset.qcat;if(x==='food'){draft.kind='restaurant'}else if(x==='shop'){draft.kind='shop'}else{draft.kind='other';draft.cat=x}drawSheet();return}const ri=e.target.closest('[data-row-i]');if(ri){draft._open=+ri.dataset.rowI;drawSheet();return}
   const py=e.target.closest('[data-pay]');if(py){draft.pay=py.dataset.pay;const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y;return}
   if(e.target.closest('[data-edit-total]')){draft.printedTotal=null;drawSheet();setTimeout(()=>$('#dTotal')?.focus(),50);return}
   if(e.target.id==='saveD'&&draft.quick&&!num(draft.printedTotal)){toast('填一下金額');$('#qAmt')?.focus();return}}
@@ -953,16 +943,18 @@ function drawBook(){
  const all=S.receipts.map(r=>{const k=check(r);return{r,k,cat:catOf(r),t:twd(k.paid,r.cur)}});
  const tot=all.reduce((a,x)=>a+x.t,0),td=today();
  const todayT=all.filter(x=>x.r.date===td).reduce((a,x)=>a+x.t,0);
- const days=new Set(all.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.r.date||'')&&x.cat!=='stay'&&x.r.date>='2000').map(x=>x.r.date));
- const daily=all.filter(x=>days.has(x.r.date)&&x.cat!=='stay').reduce((a,x)=>a+x.t,0);
- $('#bkTot').textContent=nt(tot);$('#bkToday').textContent=nt(todayT);$('#bkAvg').textContent=days.size?nt(daily/days.size):'—';$('#bkCnt').textContent=all.length;
+ const dly=x=>/^\d{4}-\d{2}-\d{2}$/.test(x.r.date||'')&&x.cat!=='stay'&&x.cat!=='move';
+ const days=new Set(all.filter(dly).map(x=>x.r.date));
+ const daily=all.filter(dly).reduce((a,x)=>a+x.t,0);
+ $('#bkTot').textContent=nt(tot);$('#bkToday').textContent=nt(todayT);$('#bkAvg').textContent=days.size?nt(daily/days.size):'—';{let ref=0;all.forEach(x=>{if(x.r.tf?.is)ref+=twd(x.k.refund-x.k.fee,x.r.cur)});Object.values(rewards()).forEach(u=>ref+=u.back-u.fee);$('#bkCnt').textContent=nt(ref)}
  const by={};all.forEach(x=>by[x.cat]=(by[x.cat]||0)+x.t);const ks=Object.keys(CATS).filter(k=>by[k]>0).sort((a,b)=>by[b]-by[a]);
+ $('#bkBar').style.display=$('#bkLeg').style.display=tot?'':'none';
  $('#bkBar').innerHTML=ks.map(k=>`<i style="width:${by[k]/tot*100}%;background:${CATS[k][1]}"></i>`).join('')||'<i style="width:100%;background:var(--line)"></i>';
  $('#bkLeg').innerHTML=ks.map(k=>`<button class="lg${catF===k?' on':''}" data-cat="${k}">${catIcon(k,16)}<span>${CATS[k][0]}</span><b>${nt(by[k])}</b><small>${Math.round(by[k]/tot*100)}%</small></button>`).join('');
  if(seg==='split'){drawSplit();return}
  let rs=all.filter(x=>(!catF||x.cat===catF)&&(seg!=='bad'||(x.r.kind!=='other'&&x.k.status==='bad')));
  rs.sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''));
- if(!rs.length){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按右下角＋記一筆，或拍收據'}</div>`;return}
+ if(!rs.length){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按右下角＋記一筆'}</div>`;return}
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
  $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${esc(d===td?'今天':dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
   const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',S.cards.find(c=>c.id===r.pay)?.name||''].filter(Boolean).join('・');
@@ -976,19 +968,22 @@ function drawKP(){
  $('#kpCur').textContent=cinfo(kp.cur)[1];$('#kpVal').textContent=kp.v?Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':''):'0';
  $('#kpTwd').textContent=kp.cur!=='TWD'&&kp.v?'≈ '+nt(twd(+kp.v,kp.cur)):'';
  $('#kpCats').innerHTML=Object.keys(CATS).map(k=>`<button class="kc${kp.cat===k?' on':''}" data-kc="${k}">${catIcon(k,20)}<span>${CATS[k][0]}</span></button>`).join('');
+ const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
+ $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
  $('#kpWho').innerHTML=S.people.length>1?S.people.map(p=>`<button class="chip act${kp.payer===p.id?' ok':''}" data-kpay="${esc(p.id)}">${esc(p.name)} 付</button>`).join('')+`<button class="chip act${kp.shared?' ok':''}" data-kshare>平分</button>`:'';
 }
 $('#kpDlg').addEventListener('click',e=>{
  if(e.target.id==='kpDlg'){$('#kpDlg').classList.remove('on');return}
  const k=e.target.closest('[data-k]');if(k){const d=k.dataset.k;if(d==='del')kp.v=kp.v.slice(0,-1);else if(d==='.'){if(!kp.v.includes('.'))kp.v=(kp.v||'0')+'.'}else if(kp.v.replace('.','').length<9)kp.v=(kp.v==='0'?'':kp.v)+d;drawKP();return}
  const c=e.target.closest('[data-kc]');if(c){kp.cat=c.dataset.kc;drawKP();return}
+ const pr=e.target.closest('[data-kpre]');if(pr){const i=pr.dataset.kpre.indexOf('|');kp.cat=pr.dataset.kpre.slice(0,i);$('#kpNote').value=pr.dataset.kpre.slice(i+1);drawKP();return}
  const p=e.target.closest('[data-kpay]');if(p){kp.payer=p.dataset.kpay;drawKP();return}
  if(e.target.closest('[data-kshare]')){kp.shared=!kp.shared;drawKP();return}
  if(e.target.closest('#kpCurBtn')){const lc=localCur()||S.cur;kp.cur=kp.cur==='TWD'?(lc==='TWD'?'JPY':lc):'TWD';drawKP();return}
  if(e.target.id==='kpOk'){const v=num(kp.v);if(!v){toast('輸入金額');return}
   const r=mkOther({cat:['move','stay','ticket','other'].includes(kp.cat)?kp.cat:'other',note:$('#kpNote').value.trim(),amt:v,cur:kp.cur,date:today(),payer:kp.payer,shared:kp.shared});
   if(kp.cat==='food'){r.kind='restaurant';r.store=$('#kpNote').value.trim()||'餐飲';r.items[0].name=r.store}if(kp.cat==='shop'){r.kind='shop';r.store=$('#kpNote').value.trim()||'購物';r.items[0].name=r.store}
-  saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
+  r.manual=true;saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
 });
 $('#fabAdd').addEventListener('click',openKP);
 const OCAT={move:'交通',stay:'住宿',ticket:'門票',other:'其他',food:'吃飯',shop:'購物'};
@@ -1011,7 +1006,7 @@ $('#othBox')?.addEventListener('click',e=>{
 async function importHKLocal(){
  let L=[],St={},D=[];try{L=JSON.parse(localStorage.getItem('hk-ledger-v1')||'[]');St=JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}');D=JSON.parse(localStorage.getItem('hk-ledger-del-v1')||'[]')}catch(e){}
  if(!L.length)return null;
- const o={n:[St.a||'00',St.b||'旅伴'],r:St.rate,e:L.map(e=>[e.t,e.amt,e.cur==='TWD'?1:0,e.cat,e.payer,e.shared?1:0,e.day,e.note||'']),d:D};
+ const o={n:[St.a||'00',St.b||'陳肥肥'],r:St.rate,e:L.map(e=>[e.t,e.amt,e.cur==='TWD'?1:0,e.cat,e.payer,e.shared?1:0,e.day,e.note||'']),d:D};
  return importObj(o,'2027-02-10');
 }
 async function importHK(txt){
@@ -1022,7 +1017,7 @@ async function importHK(txt){
  const o=JSON.parse(new TextDecoder().decode(bytes));return importObj(o,m[1]);
 }
 function importObj(o,startStr){const start=new Date(startStr+'T00:00');
- const nameB=(o.n?.[1]||'旅伴').slice(0,12);let pb=S.people.find(p=>p.name===nameB);if(!pb){pb={id:mkid('p'),name:nameB};S.people.push(pb)}
+ let nameB=(o.n?.[1]||'陳肥肥').slice(0,12);if(nameB==='旅伴')nameB='陳肥肥';let pb=S.people.find(p=>p.name===nameB)||S.people.find(p=>p.name==='旅伴');if(pb&&pb.name==='旅伴')pb.name=nameB;if(!pb){pb={id:mkid('p'),name:nameB};S.people.push(pb)}
  if(num(o.r)>0&&!S.rates.JPY){S.rates.JPY=num(o.r)}
  const del=new Set((o.d||[]).map(String));let n=0,skip=0;
  for(const e of o.e||[]){const[t,amt,isTWD,cat,payer,shared,day,note]=e;if(del.has(String(t)))continue;const id='hk'+t;if(S.receipts.some(r=>r.id===id)){skip++;continue}
@@ -1035,11 +1030,13 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
  saveSettings();return{n,skip}
 }
 function drawSplit(){
- if(S.people.length<2){$('#bookList').innerHTML='<div class="card empty">到「設定」加入一起旅行的人，就能分帳。</div>';return}
+ const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="row" style="gap:8px;margin-top:8px">${S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="spName" placeholder="加旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
+ if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
  const{bal,tr}=settle();
  $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px">結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
   <p class="muted" style="margin:10px 0 0">台幣是用匯率換算的，已自動算成最少轉帳次數。</p></div>
-  <div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
+  ${ppl}<div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
 $('#expBtn').addEventListener('click',async()=>{
  const rows=[['日期','類別','店名','品項','數量','金額','幣別','台幣','付款方式','誰付的']];
  S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=S.cards.find(c=>c.id===r.pay)?.name||'現金/其他';
@@ -1048,6 +1045,10 @@ $('#expBtn').addEventListener('click',async()=>{
  const txt=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 Excel、Numbers 或備忘錄就行')}catch(e){const b=$('#expBox');b.style.display='block';b.value=txt;b.select();toast('請長按下面的文字全選複製')}
 });
+$('#bookList').addEventListener('click',e=>{
+ if(e.target.id==='spAdd'){const n=$('#spName').value.trim();if(!n){$('#spName').focus();return}if(S.people.some(x=>x.name===n)){toast(n+' 已經在了');return}S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();drawBook();toast('加好了，之後每筆可以選誰付')}
+ const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawBook()}});
+$('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==='Enter')$('#spAdd').click()});
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;drawBook()}});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=S.receipts.find(x=>x.id===o.dataset.open);if(r){draft=JSON.parse(JSON.stringify(r));openSheet()}});
 
@@ -1063,7 +1064,7 @@ $('#curBtn').addEventListener('click',()=>location.hash='set');
 /* ---------- routing ---------- */
 const VIEWS=['food','shop','refund','book','set'];
 function route(){const v=VIEWS.includes(curView())?curView():'food';
- document.body.dataset.sec=v;VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#curBtn').classList.toggle('on',v==='set');
+ document.body.dataset.sec=v;VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#curBtn')?.classList.toggle('on',v==='set');
  if(v==='food'||v==='shop')drawList(v);if(v==='refund')drawRefund();if(v==='book')drawBook();if(v==='set')drawSet();drawPay();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
