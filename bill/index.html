@@ -338,6 +338,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <div class="wrap" id="sheetBody"></div>
 </div>
 
+<div class="dlg" id="payDlg" role="dialog" aria-label="店家收你多少">
+ <div class="in" style="display:grid;gap:12px">
+  <h3 style="font-size:20px">店家收你多少？</h3>
+  <label class="bigin"><span><input id="pdAmt" type="number" inputmode="decimal"><em id="pdCur">¥</em></span></label>
+  <p class="muted" id="pdHint" style="margin:0"></p>
+  <button class="btn" id="pdOk" style="min-height:54px;font-size:18px">記進帳本</button>
+ </div>
+</div>
 <div class="dlg" id="kpDlg" role="dialog" aria-label="記一筆">
  <div class="in kp">
   <div class="kp-amt"><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b></div>
@@ -514,9 +522,18 @@ function drawPay(){
  const v=listTotals('food').n?'food':'shop';const t=listTotals(v);$('#payBar').classList.toggle('on',t.n>0);
  $('#payLbl').textContent=(v==='food'?'點了 ':'拿了 ')+t.n+' 件，應該要付';$('#payAmt').textContent=money(t.total,t.c);$('#payTwd').textContent='約 '+nt(twd(t.total,t.c));
 }
-$('#payGo').addEventListener('click',()=>{const sec=listTotals('food').n?'food':'shop';const L=S.lists[sec],t=listTotals(sec);if(!t.n)return;
- const r=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);r.cur=t.c;r.printedTotal=t.total;r.taxMode='included';r.store=L.store||r.store;r.manual=true;
- saveReceipt(r);L.qty={};if(sec==='shop')L.items=[];saveSettings();drawList(sec);drawSummary();drawBook();toast('已記進帳本 '+money(t.total,t.c))});
+let paySec='food';
+$('#payGo').addEventListener('click',()=>{paySec=listTotals('food').n?'food':'shop';const t=listTotals(paySec);if(!t.n)return;
+ $('#pdAmt').value=t.total;$('#pdCur').textContent=cinfo(t.c)[1];$('#pdHint').textContent='照你點的算是 '+money(t.total,t.c)+'，一樣就直接按';$('#payDlg').classList.add('on');setTimeout(()=>$('#pdAmt').select(),80)});
+$('#pdAmt').addEventListener('input',()=>{const t=listTotals(paySec),v=num($('#pdAmt').value);if(v==null)return;const d=rnd(v-t.total,t.c);
+ $('#pdHint').textContent=Math.abs(d)<=tolOf(t.c)?'金額正確 ✓':d>0?`比你點的多 ${money(d,t.c)}，可能多收，問一下店員`:`比你點的少 ${money(-d,t.c)}`});
+$('#payDlg').addEventListener('click',e=>{if(e.target.id==='payDlg'){$('#payDlg').classList.remove('on');return}
+ if(e.target.id!=='pdOk')return;const sec=paySec,L=S.lists[sec],t=listTotals(sec),v=num($('#pdAmt').value)??t.total;
+ const r=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);
+ r.cur=t.c;r.printedTotal=v;r.taxMode='included';r.store=L.store||r.store;r.orderTotal=t.total;
+ const d=rnd(v-t.total,t.c);if(t.svc)r.svcAmount=t.svc;if(t.full-t.after>0)r.discount=rnd(t.sum-t.after,t.c);
+ saveReceipt(r);L.qty={};if(sec==='shop')L.items=[];saveSettings();drawList(sec);drawSummary();drawBook();$('#payDlg').classList.remove('on');
+ toast(Math.abs(d)<=tolOf(t.c)?'金額正確，記好了':d>0?`多收 ${money(d,t.c)}，已記帳`:`少收 ${money(-d,t.c)}，已記帳`)});
 
 /* ---------- credit cards ---------- */
 function rewards(skipId){
@@ -775,14 +792,19 @@ const OPS=['Global Blue','Planet','JTC','Japan Tax Free','GoTaxFree','店家自�
 const RATES=[10,8,5,7,6,12,15,20,0];
 const ICON_OK='<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="currentColor" opacity=".18"/><path d="M15 27l7 7 15-16" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICON_BAD='<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="currentColor" opacity=".18"/><path d="M26 13v17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="38" r="3.2" fill="currentColor"/></svg>';
+function culprits(r,c){const out=[];
+ (r.orderMatch||[]).forEach(m=>{const oq=num(m.orderQty)||0,bq=num(m.billQty)||0,op=num(m.orderPrice),bp=num(m.billPrice);
+  if(!m.order&&m.bill)out.push(`${m.bill}（你沒點）`);else if(m.order&&bq>oq)out.push(`${m.order} 多算 ${bq-oq} 份`);else if(m.order&&op!=null&&bp!=null&&bp-op>tolOf(c))out.push(`${m.order} 單價 ${money(op,c)}→${money(bp,c)}`)});
+ check(r).flags.forEach(f=>{const x=r.items[f.i];if(x)out.push(`${x.zh||x.name}：${f.msg}`)});
+ return out}
 function verdictHTML(k,r){
- const c=k.c;
+ const c=k.c;const cul=culprits(r,c);const culLine=cul.length?`<div style="margin-top:6px;font-weight:700">問題在：${cul.slice(0,4).map(esc).join('、')}</div>`:'';
  const mm=r.orderMatch?.filter(m=>!m.bill||!m.order||(num(m.orderQty)||0)!==(num(m.billQty)||0)).length||0;
  const ord=r.orderTotal!=null&&k.printed!=null?rnd(k.printed-r.orderTotal,c):null;
  const ordLine=ord!=null&&Math.abs(ord)>tolOf(c)?`<div>跟你清單算的 ${money(r.orderTotal,c)} 差 ${money(ord,c)}${mm?`，有 ${mm} 樣對不上`:''}</div>`:mm?`<div>有 ${mm} 樣跟你點的對不上，看下面</div>`:'';
- if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>約 ${nt(twd(k.printed,c))}${ordLine}</div></div>`;
- if(k.status==='unknown')return`<div class="verdict bad">${ICON_BAD}<div><b>看不到收據總額</b>我重算是 ${money(k.expected,c)}，請把收據上的總額填進下面${ordLine}</div></div>`;
- return`<div class="verdict bad">${ICON_BAD}<div><b>${k.diff>0?'店家可能多收 '+money(k.diff,c):k.diff<0?'店家可能少收 '+money(-k.diff,c):'有一行單價×數量對不上'}</b>先對一下照片，沒讀錯再問店員${ordLine}</div></div>`;
+ if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${ord!=null&&ord>tolOf(c)?'比你點的多收 '+money(ord,c):mm?'有品項跟你點的不一樣':k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>約 ${nt(twd(k.printed,c))}${ordLine}${culLine}</div></div>`;
+ if(k.status==='unknown')return`<div class="verdict bad">${ICON_BAD}<div><b>看不到收據總額</b>我重算是 ${money(k.expected,c)}，請把收據上的總額填進下面${ordLine}${culLine}</div></div>`;
+ return`<div class="verdict bad">${ICON_BAD}<div><b>${k.diff>0?'店家可能多收 '+money(k.diff,c):k.diff<0?'店家可能少收 '+money(-k.diff,c):'有一行單價×數量對不上'}</b>先對一下照片，沒讀錯再問店員${ordLine}${culLine}</div></div>`;
 }
 function splitHTML(r){
  const ids=S.people.map(p=>p.id),sp=r.split||{mode:'equal',who:ids},payer=r.payer||'me',s=shares(r);
