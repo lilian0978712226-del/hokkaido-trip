@@ -22,7 +22,7 @@ h1,h2,h3{line-height:1.15;margin:0;font-weight:900}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--pinkd);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pinkd);outline-offset:2px}input:focus,select:focus{outline:none;border-color:var(--pinkd)}
 input,select{font-size:16px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 10px;min-height:44px;width:100%}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);border-radius:24px;padding:18px;margin:14px 0}
@@ -328,6 +328,17 @@ nav a.on{color:var(--pinkd);background:var(--card)}
 .calc div{display:flex;justify-content:space-between;gap:10px}
 .calc .tot{font-size:20px;font-weight:900;border-top:2px dashed var(--line);padding-top:8px}
 .tf{background:var(--bg);border-radius:18px;padding:14px;margin-top:12px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;background:var(--bg);border:0;border-radius:14px;padding:10px 14px;font-weight:500;text-align:start;color:var(--ink)}
+.ln b{white-space:nowrap}.ln small{color:var(--soft)}.ln.flag{outline:2px solid var(--warn)}
+.sh{font-size:17px}
+.more{background:var(--card);border-radius:20px;padding:12px 16px;margin:14px 0}
+.more>summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.card .more{background:transparent;padding:0;margin:8px 0 0}
+.bigin{display:grid;gap:6px;font-weight:700}
+.bigin span{display:flex;align-items:center;gap:8px}
+.bigin input{font-size:32px;font-weight:900;min-height:64px;text-align:end}
+.bigin em{font-style:normal;font-size:22px;font-weight:900;color:var(--soft)}
+.tot2{margin:-4px 4px 6px;font-size:15px;color:var(--soft)}
 .match{display:grid;gap:6px;margin-top:8px}
 .match div{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border-radius:14px;padding:8px 12px}
 .sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
@@ -764,9 +775,9 @@ function verdictHTML(k,r){
  const mm=r.orderMatch?.filter(m=>!m.bill||!m.order||(num(m.orderQty)||0)!==(num(m.billQty)||0)).length||0;
  const ord=r.orderTotal!=null&&k.printed!=null?rnd(k.printed-r.orderTotal,c):null;
  const ordLine=ord!=null&&Math.abs(ord)>tolOf(c)?`<div>跟你清單算的 ${money(r.orderTotal,c)} 差 ${money(ord,c)}${mm?`，有 ${mm} 樣對不上`:''}</div>`:mm?`<div>有 ${mm} 樣跟你點的對不上，看下面</div>`:'';
- if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>總額 ${money(k.printed,c)}・約 ${nt(twd(k.printed,c))}${ordLine}</div></div>`;
+ if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>約 ${nt(twd(k.printed,c))}${ordLine}</div></div>`;
  if(k.status==='unknown')return`<div class="verdict bad">${ICON_BAD}<div><b>看不到收據總額</b>我重算是 ${money(k.expected,c)}，請把收據上的總額填進下面${ordLine}</div></div>`;
- return`<div class="verdict bad">${ICON_BAD}<div><b>${k.diff>0?'店家可能多收 '+money(k.diff,c):k.diff<0?'店家可能少收 '+money(-k.diff,c):'有一行單價×數量對不上'}</b>我重算 ${money(k.expected,c)}，收據寫 ${money(k.printed,c)}。先對一下照片，確定不是辨識錯再問店員。${ordLine}</div></div>`;
+ return`<div class="verdict bad">${ICON_BAD}<div><b>${k.diff>0?'店家可能多收 '+money(k.diff,c):k.diff<0?'店家可能少收 '+money(-k.diff,c):'有一行單價×數量對不上'}</b>先對一下照片，沒讀錯再問店員${ordLine}</div></div>`;
 }
 function splitHTML(r){
  const ids=S.people.map(p=>p.id),sp=r.split||{mode:'equal',who:ids},payer=r.payer||'me',s=shares(r);
@@ -782,87 +793,78 @@ let whatV=null;
 function closeSheet(){$('#sheet').classList.remove('on');document.body.style.overflow='';draft=null;whatV=null;snapshot()}
 $('#sheetX').addEventListener('click',closeSheet);
 function drawSheet(){
- const r=draft;if(!r)return;if(!r.payer)r.payer='me';const k=check(r),c=k.c;
- $('#sheetT').textContent=r.kind==='shop'?'購物收據對帳':r.kind==='other'?(OCAT[r.cat]||'其他')+'花費':'吃飯明細對帳';
- const fa={};k.flags.forEach(f=>fa[f.i]=f.msg);
- const items=r.items.map((x,i)=>`<div class="it${fa[i]?' flag':''}">
-  <div class="nm"><input data-i="${i}" data-k="name" value="${esc(x.name)}" placeholder="品名" aria-label="品名"></div>
-  <button class="x" data-del="${i}" aria-label="刪除這行">刪除</button>
-  ${x.zh?`<div class="zh">${esc(x.zh)}</div>`:''}
-  <input class="n" data-i="${i}" data-k="qty" type="number" inputmode="decimal" value="${x.qty??''}" aria-label="數量">
-  <input class="n" data-i="${i}" data-k="total" type="number" inputmode="decimal" value="${x.total??(x.unit!=null?rnd(x.unit*(x.qty||1),c):'')}" placeholder="金額" aria-label="金額">
-  <select data-i="${i}" data-k="rate" aria-label="稅率">${RATES.map(v=>`<option value="${v}"${(num(x.rate)??10)===v?' selected':''}>${v?v+'%':'免稅'}</option>`).join('')}</select>
-  ${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}
- </div>`).join('');
- const om=r.orderMatch?.length?`<div class="card"><h3 style="font-size:19px">跟你的清單比一比</h3><div class="match">${r.orderMatch.map(m=>{
-  const oq=num(m.orderQty)||0,bq=num(m.billQty)||0,op=num(m.orderPrice),bp=num(m.billPrice);
-  const tag=!m.bill?'<span class="chip bad">帳單上沒有</span>':!m.order?'<span class="chip bad">你沒點這個</span>':oq!==bq?`<span class="chip bad">你點 ${oq}，收 ${bq}</span>`:op!=null&&bp!=null&&Math.abs(op-bp)>tolOf(c)?`<span class="chip bad">單價 ${money(op,c)}→${money(bp,c)}</span>`:'<span class="chip ok">對</span>';
+ const r=draft;if(!r)return;if(!r.payer)r.payer='me';const k=check(r),c=k.c,quick=!!r.quick;
+ $('#sheetT').textContent=quick?'記一筆':r.kind==='shop'?'購物對帳':r.kind==='other'?(OCAT[r.cat]||'其他'):'吃飯對帳';
+ const fa={};k.flags.forEach(f=>fa[f.i]=f.msg);const op=r._open??-1;
+ const rows=r.items.map((x,i)=>{const line=num(x.total)??(num(x.unit)||0)*(num(x.qty)||1);
+  if(i===op)return`<div class="it${fa[i]?' flag':''}">
+   <div class="nm"><input data-i="${i}" data-k="name" value="${esc(x.name)}" placeholder="品名" aria-label="品名"></div>
+   <button class="x" data-del="${i}" aria-label="刪除這行">刪除</button>
+   <input class="n" data-i="${i}" data-k="qty" type="number" inputmode="decimal" value="${x.qty??''}" aria-label="數量">
+   <input class="n" data-i="${i}" data-k="total" type="number" inputmode="decimal" value="${num(x.total)??(x.unit!=null?rnd(x.unit*(x.qty||1),c):'')}" placeholder="金額" aria-label="金額">
+   <select data-i="${i}" data-k="rate" aria-label="稅率">${RATES.map(v=>`<option value="${v}"${(num(x.rate)??10)===v?' selected':''}>${v?v+'%':'免稅'}</option>`).join('')}</select>
+   ${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}</div>`;
+  return`<button class="ln${fa[i]?' flag':''}" data-row-i="${i}"><span>${esc(x.zh||x.name||'（沒有品名）')}${(num(x.qty)||1)>1?` <small>×${x.qty}</small>`:''}</span><b>${money(line,c)}</b></button>${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}`}).join('');
+ const om=r.orderMatch?.length?`<div class="card"><h3 class="sh">跟你點的比</h3><div class="match">${r.orderMatch.map(m=>{
+  const oq=num(m.orderQty)||0,bq=num(m.billQty)||0,opr=num(m.orderPrice),bp=num(m.billPrice);
+  const tag=!m.bill?'<span class="chip bad">帳單沒有</span>':!m.order?'<span class="chip bad">你沒點</span>':oq!==bq?`<span class="chip bad">點 ${oq} 收 ${bq}</span>`:opr!=null&&bp!=null&&Math.abs(opr-bp)>tolOf(c)?`<span class="chip bad">${money(opr,c)}→${money(bp,c)}</span>`:'<span class="chip ok">對</span>';
   return`<div><span>${esc(m.order||m.bill)}</span>${tag}</div>`}).join('')}</div></div>`:'';
- const tf=r.kind==='shop'?`<div class="tf">
-  <label class="sw"><input type="checkbox" id="tfIs"${r.tf.is?' checked':''}>這筆是免稅（可退稅）購物</label>
-  ${r.tf.is?`<div class="fields">
-   <label>退稅公司<select id="tfOp">${OPS.map(o=>`<option${o===r.tf.operator?' selected':''}>${o}</option>`).join('')}${OPS.includes(r.tf.operator)?'':`<option selected>${esc(r.tf.operator)}</option>`}</select></label>
-   <label>可退金額<input id="tfRef" type="number" inputmode="decimal" value="${r.tf.refund??''}" placeholder="自動 ${money(k.taxTotal,c)}"></label>
-   <label>手續費<input id="tfFee" type="number" inputmode="decimal" value="${r.tf.fee??''}" placeholder="0"></label>
-   <label>預估實拿<input disabled value="${money(k.refund-k.fee,c)}"></label></div>
-   <p class="muted" style="margin:8px 0 0">收據判讀：${r.tf.registered==='yes'?'<span class="chip ok">看起來已登記</span>':r.tf.registered==='no'?'<span class="chip bad">看不出有登記</span>':'<span class="chip">看不出來</span>'} ${esc(r.tf.evidence)}</p>
-   <label class="sw"><input type="checkbox" id="tfMine"${r.tf.mine?' checked':''}>店員有幫我刷護照、登記退款方式</label>
-   ${c==='JPY'&&k.eligibleNet<5000?`<p class="chip bad">未稅 ${money(k.eligibleNet,c)}，不到 ¥5,000 可能不能退</p>`:''}`:''}
- </div>`:'';
- const payK=S.cards.find(x=>x.id===r.pay);const payX=payK?cardCalc(k.paid,c,r.id).find(y=>y.k.id===payK.id):null;
- $('#sheetBody').innerHTML=`${verdictHTML(k,r)}
-  ${om}
-  <div class="card">
-   <div class="fields" style="margin-top:0">
-    <label>店名<input id="dStore" value="${esc(r.store)}"></label>
-    <label>日期<input id="dDate" type="date" value="${esc(r.date)}"></label>
-   </div>
-   <h3 style="font-size:19px;margin:16px 0 6px">收據上的品項（${r.items.length}）</h3>
-   <div class="hd"><span>數量</span><span>這行金額</span><span>稅率</span></div>
-   <div class="list" style="margin-top:4px">${items}</div>
-   <button class="btn2" id="addRow" style="width:100%;margin-top:8px">＋ 加一行</button>
-   <div class="fields">
-    <label>稅怎麼算<select id="dTax"><option value="included"${r.taxMode==='included'?' selected':''}>已含在價格裡</option><option value="excluded"${r.taxMode==='excluded'?' selected':''}>另外加</option><option value="none"${r.taxMode==='none'?' selected':''}>沒有稅</option></select></label>
-    <label>幣別<select id="dCur">${Object.keys(CUR).map(x=>`<option value="${x}"${x===c?' selected':''}>${CUR[x][0]} ${x}</option>`).join('')}</select></label>
-    <label>服務費 %<input id="dSvc" type="number" inputmode="decimal" value="${r.svcRate??''}" placeholder="沒有就空白"></label>
-    <label>折扣<input id="dDisc" type="number" inputmode="decimal" value="${r.discount||''}" placeholder="0"></label>
-    <label style="grid-column:1/-1">收據上印的總額<input id="dTotal" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="一定要填，才能比對"></label>
-   </div>
-   <div class="calc">
-    <div><span>品項加起來</span><span>${money(k.sum,c)}</span></div>
-    ${k.disc?`<div><span>折扣</span><span>-${money(k.disc,c)}</span></div>`:''}
-    ${k.svc?`<div><span>服務費</span><span>${money(k.svc,c)}</span></div>`:''}
-    ${r.taxMode==='excluded'?`<div><span>稅（另外加）</span><span>${money(k.tax,c)}</span></div>`:r.taxMode==='included'&&k.inc?`<div class="muted"><span>其中含稅</span><span>${money(k.inc,c)}</span></div>`:''}
-    <div class="tot"><span>我重算</span><span>${money(k.expected,c)}</span></div>
-    <div><span>收據寫</span><b>${money(k.printed,c)}</b></div>
-    <div class="muted"><span>約台幣</span><span>${nt(twd(k.paid,c))}</span></div>
-   </div>
-   ${r.notes?`<p class="muted" style="margin:10px 0 0">小提醒：${esc(r.notes)}</p>`:''}
-   ${tf}
-   <div class="fields"><label style="grid-column:1/-1">用什麼付<select id="dPay"><option value="">現金／電子支付／其他</option>${S.cards.map(x=>`<option value="${esc(x.id)}"${r.pay===x.id?' selected':''}>${esc(x.name)}（${x.pct}%）</option>`).join('')}</select></label></div>
-   ${payX?`<p class="chip ok" style="margin-top:10px">${esc(payK.name)} 回饋約 ${nt(payX.back)}${payX.fee?'・手續費 '+nt(payX.fee):''}${payX.capped?'・到上限了':''}</p>`:bestLine(k.paid,c,r.id)}
-  </div>
-  ${S.people.length>1?splitHTML(r):''}
-  <div class="row"><button class="btn" id="saveD" style="flex:2;min-height:54px">存進帳本</button>${S.receipts.some(x=>x.id===r.id)?'<button class="btn2" id="delD" style="flex:1;color:var(--warn)">刪除</button>':''}</div>`;
+ const extra=[k.disc?['折扣','-'+money(k.disc,c)]:null,k.svc?['服務費',money(k.svc,c)]:null,r.taxMode==='excluded'&&k.tax?['稅（另加）',money(k.tax,c)]:null].filter(Boolean);
+ const pays=S.cards.length?`<div class="card"><h3 class="sh">怎麼付</h3><div class="row" style="gap:8px;margin-top:8px"><button class="chip act${!r.pay?' ok':''}" data-pay="">現金／其他</button>${S.cards.map(x=>`<button class="chip act${r.pay===x.id?' ok':''}" data-pay="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>${(()=>{const pk=S.cards.find(x=>x.id===r.pay);if(!pk)return k.paid?bestLine(k.paid,c,r.id):'';const px=cardCalc(k.paid,c,r.id).find(y=>y.k.id===pk.id);return`<p class="muted" style="margin:8px 0 0">回饋約 ${nt(px.back)}${px.fee?'・手續費 '+nt(px.fee):''}${px.capped?'・到上限了':''}</p>`})()}</div>`:'';
+ const tf=r.kind==='shop'?`<div class="card"><label class="sw"><input type="checkbox" id="tfIs"${r.tf.is?' checked':''}>免稅（可退稅）</label>
+  ${r.tf.is?`<div class="row between" style="margin-top:4px"><span class="muted">可退約</span><b>${money(k.refund-k.fee,c)}</b></div>
+   <label class="sw"><input type="checkbox" id="tfMine"${r.tf.mine||r.tf.registered==='yes'?' checked':''}>已在店裡登記護照和退款方式</label>
+   ${c==='JPY'&&k.eligibleNet<5000?`<p class="chip bad">未稅不到 ¥5,000，可能不能退</p>`:''}
+   <details class="more"><summary>退稅公司、手續費</summary><div class="fields">
+    <label>退稅公司<select id="tfOp">${OPS.map(o=>`<option${o===r.tf.operator?' selected':''}>${o}</option>`).join('')}${OPS.includes(r.tf.operator)?'':`<option selected>${esc(r.tf.operator)}</option>`}</select></label>
+    <label>手續費<input id="tfFee" type="number" inputmode="decimal" value="${r.tf.fee??''}" placeholder="0"></label>
+    <label style="grid-column:1/-1">可退金額（不填就自動算）<input id="tfRef" type="number" inputmode="decimal" value="${r.tf.refund??''}" placeholder="${money(k.taxTotal,c)}"></label></div></details>`:''}</div>`:'';
+ const detail=`<details class="more"${r._det?' open':''}><summary>${quick?'日期、幣別':'店名、日期、稅、服務費、折扣'}</summary><div class="fields">
+   ${quick?'':`<label>店名<input id="dStore" value="${esc(r.store)}"></label>`}
+   <label>日期<input id="dDate" type="date" value="${esc(r.date)}"></label>
+   <label>幣別<select id="dCur">${Object.keys(CUR).map(x=>`<option value="${x}"${x===c?' selected':''}>${CUR[x][0]} ${x}</option>`).join('')}</select></label>
+   ${quick?'':`<label>稅<select id="dTax"><option value="included"${r.taxMode==='included'?' selected':''}>含在價格裡</option><option value="excluded"${r.taxMode==='excluded'?' selected':''}>另外加</option><option value="none"${r.taxMode==='none'?' selected':''}>沒有稅</option></select></label>
+   <label>服務費 %<input id="dSvc" type="number" inputmode="decimal" value="${r.svcRate??''}"></label>
+   <label>折扣<input id="dDisc" type="number" inputmode="decimal" value="${r.discount||''}"></label>`}
+  </div></details>`;
+ let top;
+ if(quick)top=`<div class="card"><label class="bigin">花了多少<span><input id="qAmt" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="0"><em>${esc(cinfo(c)[1])}</em></span></label>
+  <input id="dStore" value="${esc(r.store)}" placeholder="店名或買了什麼（可以不填）" style="margin-top:10px">
+  ${r.printedTotal?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
+ else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
+ else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button></div>`;
+ $('#sheetBody').innerHTML=`${top}${om}
+  ${quick?'':`<div class="card"><div class="row between"><h3 class="sh">品項 ${r.items.length}</h3><button class="chip act" id="addRow">＋ 加一行</button></div>
+   <p class="muted" style="margin:2px 0 8px">讀錯的點一下就能改</p><div class="list" style="margin-top:0">${rows}</div>
+   ${extra.length?`<div class="calc">${extra.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`:''}</div>`}
+  ${pays}${tf}${S.people.length>1?splitHTML(r):''}${detail}
+  <div class="row" style="margin-top:14px"><button class="btn" id="saveD" style="flex:2;min-height:54px">存進帳本</button>${S.receipts.some(x=>x.id===r.id)?'<button class="btn2" id="delD" style="flex:1;color:var(--warn)">刪除</button>':''}</div>`;
  snapshot();
 }
 $('#sheetBody').addEventListener('change',e=>{
  const t=e.target,r=draft;if(!r)return;
  if(t.dataset.i!=null){const it=r.items[+t.dataset.i],k=t.dataset.k;it[k]=k==='name'?t.value:num(t.value);if(k==='total')it.unit=null;if(k==='qty'&&it.unit!=null)it.total=null;if(k==='name'){snapshot();return}}
  const map={dStore:['store',0],dDate:['date',0],dTax:['taxMode',0],dCur:['cur',0],dSvc:['svcRate',1],dDisc:['discount',1],dTotal:['printedTotal',1],dPay:['pay',0]};
- if(map[t.id]){const[k,isN]=map[t.id];r[k]=isN?num(t.value):t.value;if(k==='svcRate')r.svcAmount=null;if(k==='store'||k==='date'){snapshot();return}}
+ if(map[t.id]){const[k,isN]=map[t.id];r[k]=isN?num(t.value):t.value;if(k==='svcRate')r.svcAmount=null;if((k==='store'&&!r.quick)||k==='date'){snapshot();return}}
+ if(t.id==='qAmt'){const v=num(t.value);r.printedTotal=v;r.taxMode='none';r.items=v==null?[]:[{name:r.store||OCAT[r.cat]||'一筆',zh:'',qty:1,unit:null,total:v,rate:0}]}
+ if(t.id==='dStore'&&r.quick&&r.items[0])r.items[0].name=t.value||'一筆';
+ if(t.closest&&t.closest('details.more'))r._det=true;
  if(t.id==='tfIs'){r.tf.is=t.checked;if(t.checked&&!r.tf.operator)r.tf.operator='不知道'}
  if(t.id==='tfOp')r.tf.operator=t.value;if(t.id==='tfRef')r.tf.refund=num(t.value);if(t.id==='tfFee')r.tf.fee=num(t.value);if(t.id==='tfMine')r.tf.mine=t.checked;
  const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y;
 });
 $('#sheetBody').addEventListener('click',e=>{
+ if(draft){const ri=e.target.closest('[data-row-i]');if(ri){draft._open=+ri.dataset.rowI;drawSheet();return}
+  const py=e.target.closest('[data-pay]');if(py){draft.pay=py.dataset.pay;const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y;return}
+  if(e.target.closest('[data-edit-total]')){draft.printedTotal=null;drawSheet();setTimeout(()=>$('#dTotal')?.focus(),50);return}
+  if(e.target.id==='saveD'&&draft.quick&&!num(draft.printedTotal)){toast('填一下金額');$('#qAmt')?.focus();return}}
  const r=draft;if(r){const ids=S.people.map(p=>p.id);const keep=()=>{const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y};
   const py=e.target.closest('[data-payer]');if(py){r.payer=py.dataset.payer;keep();return}
   const sm=e.target.closest('[data-smode]');if(sm){r.split={...(r.split||{who:ids}),mode:sm.dataset.smode};keep();return}
   const sw=e.target.closest('[data-swho]');if(sw){const sp=r.split||{mode:'equal',who:ids};let w=[...(sp.who||ids)];const i=sw.dataset.swho;w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;r.split={...sp,who:w};keep();return}
   const iw=e.target.closest('[data-iwho]');if(iw){const[n,i]=iw.dataset.iwho.split('|');const x=r.items[+n];let w=[...(x.who?.length?x.who:ids)];w=w.includes(i)?w.filter(z=>z!==i):[...w,i];if(!w.length)return;x.who=w;keep();return}}
  const d=e.target.closest('[data-del]');if(d){draft.items.splice(+d.dataset.del,1);drawSheet();return}
- if(e.target.id==='addRow'){draft.items.push({name:'',qty:1,total:null,rate:10});drawSheet();return}
+ if(e.target.id==='addRow'){draft.items.push({name:'',qty:1,total:null,rate:10});draft._open=draft.items.length-1;drawSheet();return}
  if(e.target.id==='saveD'){const isNew=!S.receipts.some(x=>x.id===draft.id);const sec=draft.kind==='shop'?'shop':'food';
   saveReceipt(draft);if(isNew&&draft.orderSnap){S.lists[sec].qty={};if(sec==='shop')S.lists.shop.items=[];saveSettings();drawList(sec)}
   closeSheet();drawSummary();drawBook();toast('存好了，在「帳本」看得到');return}
@@ -884,8 +886,8 @@ document.addEventListener('click',e=>{
  if(act==='add')openAdd(sec);
  if(act==='clear'){if(!S.lists[sec].items.length)return;S.lists[sec]=blank();saveSettings();drawList(sec);toast(sec==='food'?'清空了，可以拍下一家的菜單':'購物車清空了')}
  if(act==='manual'){const L=S.lists[sec],t=listTotals(sec);
-  draft=normalize({items:t.picked.length?t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate})):[{name:'',qty:1}]},sec);
-  draft.cur=L.cur||S.cur;openSheet()}
+  if(t.picked.length){draft=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);draft.cur=t.c;openSheet();setTimeout(()=>$('#dTotal')?.focus(),80)}
+  else{draft=normalize({},sec);draft.items=[];draft.quick=true;draft.cur=L.cur||S.cur;openSheet();setTimeout(()=>$('#qAmt')?.focus(),80)}}
 });
 document.addEventListener('change',e=>{const i=e.target.closest?.('[data-qi]');if(i){const[sec,id]=i.dataset.qi.split('|');setQ(sec,id,num(i.value))}});
 
