@@ -2417,6 +2417,13 @@ html body .st-grid button{background:#fff!important;border:2px solid #5B4B43!imp
 html body .st-grid button.on{background:#F2D8CC!important;color:#C4684F!important;border-color:#C4684F!important;box-shadow:0 2px 0 #C4684F!important}
 html body .st-foot button{background:#fff!important;border:2px solid #5B4B43!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;border-radius:999px!important;min-height:44px!important;padding:0 18px!important;font-weight:800!important}
 html body .st-foot .st-reset{background:#FDE3EA!important}
+.cn-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed #E6D8CC}
+.cn-lb{flex:none;width:66px;font-size:12.5px;font-weight:800;color:#8A776B}
+.cn-row b{flex:1;min-width:0;font-size:15px;color:#5B4B43;word-break:break-all}
+.cn-row b.cn-big{font-size:20px;letter-spacing:.5px}
+html body .cn-cp{flex:none;min-height:36px;padding:0 12px;border:2px solid #5B4B43;border-radius:999px;background:#FDE3EA;font:inherit;font-size:13px;font-weight:800;color:#5B4B43;box-shadow:0 2px 0 #5B4B43}
+.cn-note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F2D8CC;color:#5B4B43;font-size:13.5px;line-height:1.5}
+.cn-how{margin:8px 0 0;font-size:12px;color:#8A776B;line-height:1.5}
 </style>
 </head>
 <body><div aria-hidden="true" id="snowfall-overlay"></div>
@@ -5776,5 +5783,75 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   });
  },true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+})();
+
+/* ---------- 車機導航：電話／Mapcode／地址（已對照官方或多個來源） ---------- */
+(function(){
+ const H='011-233-3151',HA='札幌市中央区南3条西5-16';
+ const CN=[
+  [/Nippon 租車/,{t:'050-1712-2970',m:'113 774 638',a:'千歳市美々758-136',n:'租車公司建議車機用 Mapcode（還車也一樣）'}],
+  [/UNIQLO/,{t:H,a:HA,n:'車直接停飯店對面的 3・5狸パーキング，走過去（電話是飯店的）'}],
+  [/Hotel Vista/,{t:H,a:HA,n:'停飯店對面的 3・5狸パーキング，停車券拿去櫃台'}],
+  [/Snow World/,{t:'011-592-3333',a:'札幌市南区滝野247',n:'電話會導到公園，冬天停「東口駐車場」最近'}],
+  [/藻岩山だんご/,{t:'011-556-2439',a:'札幌市中央区南24条西15-1-11',n:'店前有約 4 個車位'}],
+  [/藻岩山纜車/,{t:'011-561-8177',a:'札幌市中央区伏見5-3-7',n:'停山麓站停車場（免費）'}],
+  [/鱗友朝市/,{t:'0134-22-0257',a:'小樽市色内3-10-15'}],
+  [/小樽水族館/,{t:'0134-33-1400',a:'小樽市祝津3-303'}],
+  [/茶和/,{a:'小樽市港町5-3',n:'目的地設「小樽運河 觀光駐車場 第1」（沒有電話，用地址），停好走到茶和'}],
+  [/cafe BaaL/,{t:'0134-22-2282',a:'小樽市稲穂3-8-10'}],
+  [/札幌諏訪神社/,{t:'011-711-0960',a:'札幌市東区北12条東1-1-10',n:'神社有免費車位約 10 台'}],
+  [/北海道神宮/,{t:'011-611-0261',a:'札幌市中央区宮ケ丘474',n:'免費停車場'}],
+  [/奧芝商店/,{t:'011-688-6454',a:'札幌市中央区宮の森1条10丁目7-20'}],
+  [/大倉山/,{t:'011-641-8585',a:'札幌市中央区宮の森1274',n:'免費停車場'}],
+  [/白色戀人/,{t:'011-666-1481',a:'札幌市西区宮の沢2条2-11-36',n:'停車收費（買館內門票：3 小時 ¥300）'}],
+  [/Enikaitamochi/,{a:'札幌市中央区南11条西8丁目3-19',n:'查不到電話，請用地址；店前約 2 個車位'}],
+  [/美瑛放牧酪農場/,{t:'0166-68-6777',a:'上川郡美瑛町新星平和5235'}],
+  [/美瑛聖誕樹/,{m:'349 788 202*44',a:'上川郡美瑛町美馬牛',n:'沒有電話也沒停車場：路邊短暫停，不要進田裡'}],
+  [/白鬚瀑布/,{m:'796 182 513*65',a:'上川郡美瑛町白金',n:'停白金觀光中心前的公共停車場（免費），走 2 分'}],
+  [/青池/,{m:'349 568 808*01',a:'上川郡美瑛町白金',n:'青池停車場（¥1,000）'}],
+  [/麵包超人/,{t:'0167-29-2233',m:'550 802 276*32',a:'富良野市東麓郷3',n:'電話是同一園區的「果醬園」'}],
+  [/森林精靈/,{t:'0167-22-1111',a:'富良野市中御料',n:'電話是新富良野王子飯店，停飯店停車場走 2 分'}],
+  [/Amanek/,{t:'0166-76-5430',m:'79 343 439*23',a:'旭川市1条通8丁目218',n:'停隔壁 D-Parking，3F 直通飯店（24 小時 ¥1,000）'}],
+  [/旭山動物園/,{t:'0166-36-1104',a:'旭川市東旭川町倉沼',n:'免費停車場'}],
+  [/クラークホースガーデン/,{t:'0166-36-5963',a:'旭川市東旭川町桜岡160-4'}],
+  [/白老牛/,{t:'0144-82-5493',a:'白老郡白老町白老766-126'}],
+  [/有珠山纜車/,{t:'0142-75-2401',a:'有珠郡壮瞥町昭和新山184-5',n:'冬天停車免費'}],
+  [/洞爺湖（Toyako/,{t:'0142-73-2600',a:'虻田郡洞爺湖町洞爺湖温泉142-5',n:'電話是溫泉街的洞爺湖遊客中心，從附近走到湖邊'}],
+  [/Lake Hill/,{t:'0142-83-3376',a:'虻田郡洞爺湖町花和127',n:'免費停車場'}],
+  [/SAIRO/,{t:'0142-87-2221',a:'虻田郡洞爺湖町成香3-5',n:'免費停車場'}],
+  [/第一瀧本館/,{t:'0143-84-2111',a:'登別市登別温泉町55',n:'到了櫃台會帶你去停車場（免費）'}],
+  [/地獄谷/,{t:'0143-84-2111',a:'登別市登別温泉町',n:'電話是隔壁的第一瀧本館；跟著「地獄谷駐車場」路標（¥500）'}],
+  [/Maruhira/,{t:'0143-84-4577',a:'登別市登別東町4-15-2',n:'店家有停車場'}],
+  [/山線鐵橋|冰濤祭/,{t:'0123-25-2404',a:'千歳市支笏湖温泉',n:'電話是支笏湖遊客中心；停支笏湖溫泉停車場（冬天免費），走路就到'}],
+  [/KOKO STAY/,{t:'0123-24-2111',a:'千歳市千代田町2-2-10',n:'免費停車（先到先停）'}]
+ ];
+ const find=n=>{for(const [r,v] of CN)if(r.test(n))return v;return null;};
+ const ICON='<span class="cute-ic-wrap lead"><svg class="cute-ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 12.6V10l1.7-3.6c.3-.7 1-1.1 1.8-1.1h6.6c.8 0 1.5.4 1.8 1.1L16.8 10v2.6c0 .5-.4.9-.9.9H4.1c-.5 0-.9-.4-.9-.9Z" fill="#CFE6F5" stroke="#5B4B43" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.3" cy="13.6" r="1.6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="13.7" cy="13.6" r="1.6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><path d="M5.6 9.6h8.8" stroke="#5B4B43" stroke-width="1.4" stroke-linecap="round"/></svg></span>';
+ function deco(root){
+  (root||document).querySelectorAll('.event-actions [data-map-place]').forEach(b=>{
+   const box=b.parentElement;if(box.querySelector('.cn-btn'))return;
+   const n=b.getAttribute('data-map-place');if(!find(n))return;
+   const c=document.createElement('button');c.type='button';c.className='smallbtn cn-btn';c.dataset.cn=n;c.innerHTML=ICON+'車機';
+   b.insertAdjacentElement('afterend',c);
+  });
+ }
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const copy=t=>{if(typeof copyText==='function')return copyText(t);try{navigator.clipboard.writeText(t)}catch(e){}};
+ function open(n){
+  const v=find(n);if(!v)return;
+  const row=(lb,val,big)=>val?`<div class="cn-row"><span class="cn-lb">${lb}</span><b class="${big?'cn-big':''}">${esc(val)}</b><button type="button" class="cn-cp" data-cp="${esc(val)}">複製</button></div>`:'';
+  const sh=document.createElement('div');sh.className='st-sheet cn-sheet';
+  sh.innerHTML=`<div class="st-panel" role="dialog" aria-label="車機導航"><h3>車機導航</h3><p class="st-sub">${esc(n.replace(/（.*?）/g,''))}</p>${row('電話',v.t,1)}${row('Mapcode',v.m,1)}${row('地址',v.a)}${v.n?`<p class="cn-note">${esc(v.n)}</p>`:''}<p class="cn-how">車機：目的地 →「電話番号」或「マップコード」輸入。設好先看地圖位置對不對。</p><div class="st-foot"><span></span><button type="button" class="st-close">關閉</button></div></div>`;
+  document.body.appendChild(sh);
+  sh.addEventListener('click',ev=>{
+   if(ev.target===sh||ev.target.closest('.st-close'))return sh.remove();
+   const c=ev.target.closest('[data-cp]');if(c)copy(c.dataset.cp);
+  });
+ }
+ document.addEventListener('click',ev=>{const b=ev.target.closest('.cn-btn');if(!b)return;ev.preventDefault();ev.stopPropagation();open(b.dataset.cn);},true);
+ const go=()=>{try{deco()}catch(e){}};
+ const mo=new MutationObserver(()=>{mo.disconnect();go();mo.observe(document.body,{childList:true,subtree:true});});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{go();mo.observe(document.body,{childList:true,subtree:true});});else{go();mo.observe(document.body,{childList:true,subtree:true});}
+ window.hkCarNav=find;
 })();
 </script></body></html>
