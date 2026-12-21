@@ -132,7 +132,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .dayh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 6px;color:var(--soft);font-size:14px}.dayh b{color:var(--ink);font-size:16px}
 .dayc{background:var(--card);border-radius:20px;padding:4px 0;overflow:hidden}
 .bk-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-radius:0;padding:10px 14px;text-align:start;font-weight:500;color:var(--ink);min-height:60px}
-.bk-row+.bk-row{border-top:1px solid var(--line)}
+.bk-row+.bk-wrap{display:flex!important;flex-wrap:nowrap!important;align-items:center;border-top:1px solid var(--line)}.bk-wrap>.bk-row{border-top:0!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;padding-right:4px}.bk-del{flex:none;width:40px;height:40px;margin-right:8px;border-radius:50%;background:transparent;border:0;color:#aab;font-size:18px}.bk-del:active{background:var(--line)}
 .bk-t,.bk-a{display:grid}.bk-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-t small,.bk-a small{color:var(--soft);font-size:13px}.bk-a{text-align:end}.bk-a b{font-size:16px;white-space:nowrap}
 .badt{color:var(--warn)!important;font-weight:700}
 .view:not(.on) .fab{display:none}
@@ -246,7 +246,7 @@ nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decorat
 nav a svg{width:25px;height:25px}
 nav a.on{color:var(--pinkd);background:var(--card)}
 .toast{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center;z-index:50}
-.toast.on{opacity:1}
+.toast.on{opacity:1}.toast[data-undo]{pointer-events:auto;cursor:pointer}
 </style>
 <div class="pay" id="payBar"><div class="in"><div><span id="payLbl">應該要付</span><b id="payAmt">¥0</b><span id="payTwd">約 NT$0</span></div><button id="payGo">記進帳本</button></div></div>
 <nav aria-label="主選單">
@@ -422,7 +422,7 @@ let draft=null,db=null,uid=null,sample=null,canSearch=false,seg='list',abort=nul
 
 window.addEventListener('error',e=>{try{toast('出錯了：'+String(e.message||e.error||'').slice(0,60))}catch(_){}});
 window.addEventListener('unhandledrejection',e=>{try{const r=e.reason;toast('出錯了：'+String(r?.message||r?.code||r||'').slice(0,60))}catch(_){}});
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+function toast(t){const e=$('#toast');delete e.dataset.undo;e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
 
 /* ---------- storage ---------- */
 const LS='bill-detective-v1';
@@ -433,13 +433,13 @@ function migrate(v){
  (v.receipts||[]).forEach(r=>{r.cur=r.cur||'JPY'});
 }
 const SEED_CARDS=[
- {name:'玉山 Unicard',pct:3.5,cap:1000,capP:'每月',fee:1.5,cond:'任意選・已選日本',period:'每月最後一次方案為準',url:'https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard'},
+ {name:'玉山 Unicard',locked:1,pct:3.5,cap:1000,capP:'每月',fee:1.5,cond:'任意選・已選日本',period:'每月最後一次方案為準',url:'https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard'},
  {name:'台新 Richart 卡',pct:3.3,cap:null,fee:1.5,cond:'出國前切「玩旅刷」',period:'到 2027/3/31',url:'https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/'},
  {name:'星展 eco 永續卡',pct:5,cap:null,fee:1.5,cond:'加碼要登錄',period:'活動期間看官網',url:'https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/eco.page'}];
 const HK_CODE='HK1|2027-02-10|zbZJdSxtBFIb_yjDXp2U-dj42d7aFWqXmIqVQJBeLLjRYsyFdBCkFtbW1iuSu4le9UUxKUoJBjBj1v5SdTfYqf6ETQ2K7dpib9zDPO-85Mx_wEs5QwEWcmcWEYMDJbqu3dmI3zgMu4wx5zIgjAfv2xCxVkksyXBSo4swFSy8GS75FPWwFATxTKJWCIuqeHvWuNpFG5rhmzf6BGThSa_kfOLr5YvZ_xLWj7km139kwlWbUbvz--jn-3jTbn-LGWb_zLe3GgbqCkIHb-9Bb_sttMgj9d-h1wZZRzrOxygHKzgflQtrCAaXZAwcH8MSiV_QXULzTMBeH0XXF_LpNswIkd0WatTPr1utRe6W7chof1JPjapqTwBz64E4FeDo7nUW5VxNv0LDlNKiAymHYIHzrl0fkI1vwcy9eIrNeM51zO72nz6a8kldEgjx_0u9UqBy8xXiArpJUUc604hyUuDMMC3MLfjhyZIBNsxJXr5PVrfislaxu9jYux7DWjGtGtQDGiEjFIXdx4p11c9mK2tvRzW2y9xPn7aeatz_J8oJQQRhTSmgYSEqUcFyqHHYvhXCpGEvuMj5IOZKCCeneS0bsOIeSciK5sL3lP_4B';
 function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.push({id:mkid('p'),name:'陳肥肥'})}}
 async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
-function seedCards(push){seedPeople();if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
+function seedCards(push){seedPeople();if(S.unic35b!==1){S.unic35b=1;const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u)Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});}if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
  SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({capP:'',...c,id:mkid('c'),at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
 function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
  const B=['玉山','台新','星展','國泰','中信','富邦','永豐','聯邦','滙豐','第一','華南','元大','兆豐','凱基','遠東','新光','台北富邦'];const b=B.find(x=>n.includes(x));if(b)return b==='台北富邦'?'富邦':b;
@@ -580,7 +580,7 @@ function drawCards(){
  $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div>
   <b>${esc(shortCard(k.name))}</b> <span class="pr" style="font-size:16px">${esc(String(k.pct))}%</span>
   ${k.cond?`<div class="muted one">${esc(shortCond(k.cond))}</div>`:''}
-  <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at?'・':''}${k.at?`<a href="#" data-crf="${esc(k.id)}">重新查</a>`:''}</div>
+  <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at&&!k.locked?'・':''}${k.at&&!k.locked?`<a href="#" data-crf="${esc(k.id)}">重新查</a>`:''}</div>
   ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
   <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(shortCard(k.name))}">刪除</button></div>`}).join('');
 }
@@ -1018,7 +1018,7 @@ function drawBook(){
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
  $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${esc(d===td?'今天':dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
   const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',S.cards.find(c=>c.id===r.pay)?.name||''].filter(Boolean).join('・');
-  return`<button class="bk-row" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?`<small class="badt">多收 ${money(Math.max(0,k.diff),r.cur)}</small>`:''}</span></button>`}).join('')+'</div>').join('');
+  return`<div class="bk-wrap" style="display:flex;align-items:center"><button class="bk-row" style="flex:1 1 auto;width:auto;min-width:0" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?`<small class="badt">多收 ${money(Math.max(0,k.diff),r.cur)}</small>`:''}</span></button><button class="bk-del" data-bdel="${esc(r.id)}" aria-label="刪除${esc(r.store||'')}">✕</button></div>`}).join('')+'</div>').join('');
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;catF=catF===c.dataset.cat?null:c.dataset.cat;drawBook()});
 /* 快速記一筆：數字鍵盤 */
@@ -1109,6 +1109,9 @@ $('#expBtn').addEventListener('click',async()=>{
 });
 $('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;drawBook()}});
+let lastDel=null;
+document.addEventListener('click',e=>{const d=e.target.closest('[data-bdel]');if(!d)return;e.stopPropagation();const r=S.receipts.find(x=>x.id===d.dataset.bdel);if(!r)return;lastDel=JSON.parse(JSON.stringify(r));delReceipt(r.id);drawSummary();drawBook();toast('刪掉了・點這裡復原');$('#toast').dataset.undo='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('on');delete $('#toast').dataset.undo},5000)},true);
+$('#toast').addEventListener('click',()=>{if($('#toast').dataset.undo&&lastDel){S.dels=(S.dels||[]).filter(x=>x!==lastDel.id);saveReceipt(lastDel);lastDel=null;delete $('#toast').dataset.undo;saveSettings();drawSummary();drawBook();toast('復原了')}});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=S.receipts.find(x=>x.id===o.dataset.open);if(r){draft=JSON.parse(JSON.stringify(r));openSheet()}});
 
 /* ---------- settings ---------- */
