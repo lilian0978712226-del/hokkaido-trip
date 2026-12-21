@@ -326,6 +326,8 @@ nav a.on{color:var(--pinkd);background:var(--card)}
 .more{background:var(--card);border-radius:20px;padding:12px 16px;margin:14px 0}
 .more>summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:32px;display:flex;align-items:center}
 .card .more{background:transparent;padding:0;margin:8px 0 0}
+.more.q{background:transparent;padding:0 6px;margin:6px 0 0}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}
 .bigin{display:grid;gap:6px;font-weight:700}
 .bigin span{display:flex;align-items:center;gap:8px}
 .bigin input{font-size:32px;font-weight:900;min-height:64px;text-align:end}
@@ -384,6 +386,9 @@ const mkid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- currencies ---------- */
 const CUR={JPY:['日圓','¥',0,.21],KRW:['韓元','₩',0,.023],TWD:['台幣','NT$',0,1],USD:['美元','US$',2,32],EUR:['歐元','€',2,35],GBP:['英鎊','£',2,41],THB:['泰銖','฿',2,.95],HKD:['港幣','HK$',2,4.1],CNY:['人民幣','RMB',2,4.5],SGD:['新幣','S$',2,24.5],MYR:['馬幣','RM',2,7.2],VND:['越南盾','₫',0,.0013],PHP:['披索','₱',2,.56],AUD:['澳幣','A$',2,21],CAD:['加幣','C$',2,23.5]};
+const TZCUR={'Asia/Tokyo':'JPY','Asia/Seoul':'KRW','Asia/Taipei':'TWD','Asia/Hong_Kong':'HKD','Asia/Macau':'HKD','Asia/Shanghai':'CNY','Asia/Bangkok':'THB','Asia/Singapore':'SGD','Asia/Kuala_Lumpur':'MYR','Asia/Ho_Chi_Minh':'VND','Asia/Saigon':'VND','Asia/Manila':'PHP','Europe/London':'GBP','Australia/Sydney':'AUD','Australia/Melbourne':'AUD','Australia/Brisbane':'AUD','America/New_York':'USD','America/Chicago':'USD','America/Denver':'USD','America/Los_Angeles':'USD','Pacific/Honolulu':'USD','America/Toronto':'CAD','America/Vancouver':'CAD'};
+const EUROTZ=/^Europe\/(Paris|Berlin|Rome|Madrid|Amsterdam|Brussels|Vienna|Lisbon|Athens|Dublin|Helsinki|Prague|Bratislava|Ljubljana|Luxembourg|Monaco|Tallinn|Riga|Vilnius|Valletta|Zagreb)$/;
+function localCur(){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;return TZCUR[tz]||(EUROTZ.test(tz)?'EUR':null)}catch(e){return null}}
 const cinfo=c=>CUR[c]||[c,c+' ',2,0];
 const tolOf=c=>({JPY:1,KRW:10,VND:1000,TWD:1}[c]??0.02);
 function money(n,c){if(n==null||!Number.isFinite(n))return'—';const[,s,d]=cinfo(c);return(n<0?'-':'')+s+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
@@ -811,7 +816,7 @@ function drawSheet(){
     <label>退稅公司<select id="tfOp">${OPS.map(o=>`<option${o===r.tf.operator?' selected':''}>${o}</option>`).join('')}${OPS.includes(r.tf.operator)?'':`<option selected>${esc(r.tf.operator)}</option>`}</select></label>
     <label>手續費<input id="tfFee" type="number" inputmode="decimal" value="${r.tf.fee??''}" placeholder="0"></label>
     <label style="grid-column:1/-1">可退金額（不填就自動算）<input id="tfRef" type="number" inputmode="decimal" value="${r.tf.refund??''}" placeholder="${money(k.taxTotal,c)}"></label></div></details>`:''}</div>`:'';
- const detail=`<details class="more"${r._det?' open':''}><summary>${quick?'日期、幣別':'店名、日期、稅、服務費、折扣'}</summary><div class="fields">
+ const detail=`<details class="more${quick?' q':''}"${r._det?' open':''}><summary>${quick?`${r.date===today()?'今天':esc(dayLbl(r.date))}・${esc(cinfo(c)[0])}<span style="margin-left:auto;font-weight:500">改</span>`:'店名、日期、稅、服務費、折扣'}</summary><div class="fields">
    ${quick?'':`<label>店名<input id="dStore" value="${esc(r.store)}"></label>`}
    <label>日期<input id="dDate" type="date" value="${esc(r.date)}"></label>
    <label>幣別<select id="dCur">${Object.keys(CUR).map(x=>`<option value="${x}"${x===c?' selected':''}>${CUR[x][0]} ${x}</option>`).join('')}</select></label>
@@ -822,7 +827,7 @@ function drawSheet(){
  let top;
  if(quick)top=`<div class="card"><label class="bigin">花了多少<span><input id="qAmt" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="0"><em>${esc(cinfo(c)[1])}</em></span></label>
   <input id="dStore" value="${esc(r.store)}" placeholder="店名或買了什麼（可以不填）" style="margin-top:10px">
-  ${r.printedTotal?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
+  ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
  else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
  else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button></div>`;
  $('#sheetBody').innerHTML=`${top}${om}
@@ -879,7 +884,7 @@ document.addEventListener('click',e=>{
  if(act==='clear'){if(!S.lists[sec].items.length)return;S.lists[sec]=blank();saveSettings();drawList(sec);toast(sec==='food'?'清空了，可以拍下一家的菜單':'購物車清空了')}
  if(act==='manual'){const L=S.lists[sec],t=listTotals(sec);
   if(t.picked.length){draft=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);draft.cur=t.c;openSheet();setTimeout(()=>$('#dTotal')?.focus(),80)}
-  else{draft=normalize({},sec);draft.items=[];draft.quick=true;draft.cur=L.cur||S.cur;openSheet();setTimeout(()=>$('#qAmt')?.focus(),80)}}
+  else{draft=normalize({},sec);draft.items=[];draft.quick=true;draft.cur=localCur()||S.cur;openSheet();setTimeout(()=>$('#qAmt')?.focus(),80)}}
 });
 document.addEventListener('change',e=>{const i=e.target.closest?.('[data-qi]');if(i){const[sec,id]=i.dataset.qi.split('|');setQ(sec,id,num(i.value))}});
 
@@ -1016,7 +1021,7 @@ function snapshot(){window.claude?.hot?.snapshot?.(()=>({draft}))}
 
 /* ---------- boot ---------- */
 function start(d){
- lsLoad();route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
+ lsLoad();{const lc=localCur();if(lc&&lc!==S.cur){S.cur=lc;['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=lc})}}route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
  refreshRates();
  (async()=>{try{if(localStorage.getItem('bd-auto-hk'))return;const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
 }
