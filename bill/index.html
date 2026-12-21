@@ -41,6 +41,7 @@ input,select{font-size:16px;border:2px solid var(--line);background:var(--bg);bo
 
 <style>
 header{background:var(--band);color:var(--ink);transition:background .3s;padding:14px 0 18px;border-radius:0 0 30px 30px}
+header .back{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;margin:0 0 6px;border-radius:999px;background:var(--bg);border:2px solid var(--line);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
 header .top{display:flex;align-items:center;gap:10px}
 header svg.seal{width:62px;height:62px;flex:none}
 header h1{font-size:28px}
@@ -56,6 +57,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 </style>
 <header>
  <div class="wrap">
+  <a class="back" href="../">← 回北海道手帳</a>
   <div class="top">
    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
     <ellipse cx="56" cy="74" rx="40" ry="32" fill="#fff" stroke="#e3e7f1" stroke-width="3"/>
