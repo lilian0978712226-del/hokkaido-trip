@@ -1030,6 +1030,7 @@ function snapshot(){window.claude?.hot?.snapshot?.(()=>({draft}))}
 function start(d){
  lsLoad();route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
  refreshRates();
+ (async()=>{try{if(localStorage.getItem('bd-auto-hk'))return;const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
