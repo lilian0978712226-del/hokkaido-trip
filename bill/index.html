@@ -132,7 +132,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .dayh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 6px;color:var(--soft);font-size:14px}.dayh b{color:var(--ink);font-size:16px}
 .dayc{background:var(--card);border-radius:20px;padding:4px 0;overflow:hidden}
 .bk-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-radius:0;padding:10px 14px;text-align:start;font-weight:500;color:var(--ink);min-height:60px}
-.bk-row+.bk-wrap{display:flex!important;flex-wrap:nowrap!important;align-items:center;border-top:1px solid var(--line)}.bk-wrap>.bk-row{border-top:0!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;padding-right:4px}.bk-del{flex:none;width:40px;height:40px;margin-right:8px;border-radius:50%;background:transparent;border:0;color:#aab;font-size:18px}.bk-del:active{background:var(--line)}
+.bk-wrap{display:flex;align-items:center}.bk-wrap+.bk-wrap{border-top:1px solid var(--line)}.bk-wrap>.bk-row{border-top:0!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;padding-right:4px}.bk-del{flex:none;width:44px;height:44px;margin-right:8px;border-radius:50%;background:transparent;border:0;color:#aab;font-size:18px}.bk-del:active{background:var(--line)}
 .bk-t,.bk-a{display:grid}.bk-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-t small,.bk-a small{color:var(--soft);font-size:13px}.bk-a{text-align:end}.bk-a b{font-size:16px;white-space:nowrap}
 .badt{color:var(--warn)!important;font-weight:700}
 .view:not(.on) .fab{display:none}
@@ -580,7 +580,7 @@ function drawCards(){
  $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div>
   <b>${esc(shortCard(k.name))}</b> <span class="pr" style="font-size:16px">${esc(String(k.pct))}%</span>
   ${k.cond?`<div class="muted one">${esc(shortCond(k.cond))}</div>`:''}
-  <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at&&!k.locked?'・':''}${k.at&&!k.locked?`<a href="#" data-crf="${esc(k.id)}">重新查</a>`:''}</div>
+  <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at&&!k.locked?'・':''}${k.at&&!k.locked?`<a href="#" data-crf="${esc(k.id)}" style="display:inline-block;padding:8px 4px;margin:-8px 0">重新查</a>`:''}</div>
   ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
   <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(shortCard(k.name))}">刪除</button></div>`}).join('');
 }
@@ -610,7 +610,7 @@ $('#cardBox').addEventListener('click',async e=>{
 
 /* ---------- people ---------- */
 const pname=id=>S.people.find(p=>p.id===id)?.name||'？';
-function drawPeople(){$('#pplList').innerHTML=S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}
+function drawPeople(){$('#pplList').innerHTML=S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:36px;min-width:36px;padding:0 8px;background:transparent">×</button>`:''}</span>`).join('')}
 function addPerson(inp,after){const n=(inp?.value||'').trim();if(!n)return false;inp.value='';
  if(S.people.some(x=>x.name===n)){after();toast(n+' 已經在名單裡');return true}
  S.people.push({id:mkid('p'),name:n.slice(0,12)});saveSettings();after();toast('加好了：'+n);return true}
@@ -1092,7 +1092,7 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
  saveSettings();return{n,skip}
 }
 function drawSplit(){
- const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="row" style="gap:8px;margin-top:8px">${S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:24px;padding:0 4px;background:transparent">×</button>`:''}</span>`).join('')}</div>
+ const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="row" style="gap:8px;margin-top:8px">${S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:36px;min-width:36px;padding:0 8px;background:transparent">×</button>`:''}</span>`).join('')}</div>
   <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="spName" placeholder="加旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
  if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
  const{bal,tr}=settle();
