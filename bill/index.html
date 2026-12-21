@@ -119,7 +119,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .rules{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-weight:700}.rules li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkd);margin-right:10px;vertical-align:2px}
 .bk-sum{display:grid;gap:4px}.bk-sum>small{color:var(--soft);font-weight:700}
 .bk-big{font-size:40px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
-.bk-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.bk-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px}
 .bk-mini div{background:var(--bg);border-radius:14px;padding:8px 10px}.bk-mini small{display:block;color:var(--soft);font-size:12px}.bk-mini b{font-size:16px;white-space:nowrap}
 .bk-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 6px;gap:2px}.bk-bar i{display:block;height:100%}
 .bk-leg{display:grid;gap:4px}
@@ -164,11 +164,11 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 </div>
  <div class="card bk-sum">
   <small>這趟總共</small><b id="bkTot" class="bk-big">NT$0</b>
-  <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div><small>每天吃買玩</small><b id="bkAvg">—</b></div><div><small>可退稅＋回饋</small><b id="bkCnt">NT$0</b></div></div>
+  <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div hidden><b id="bkAvg"></b></div><div><small>可退稅＋回饋</small><b id="bkCnt">NT$0</b></div></div>
   <div class="bk-bar" id="bkBar"></div>
   <div class="bk-leg" id="bkLeg"></div>
  </div>
- <div class="seg" role="tablist" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button class="on" data-seg="list">明細</button><button data-seg="split">分帳</button><button data-seg="refund">退稅</button><button data-seg="bad">有出入</button></div>
+ <div class="seg" role="tablist" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="on" data-seg="list">明細</button><button data-seg="split">分帳</button><button data-seg="refund">退稅</button></div>
  <textarea id="expBox" readonly style="display:none;width:100%;height:160px;border-radius:14px;border:2px solid var(--line);padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink)"></textarea>
  <div id="refWrap" hidden>
  <div class="card" style="background:var(--band);margin-top:8px">
@@ -245,7 +245,7 @@ nav a.on{color:var(--pinkd);background:var(--card)}
 .toast{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center;z-index:50}
 .toast.on{opacity:1}
 </style>
-<div class="pay" id="payBar"><div class="in"><div><span id="payLbl">應該要付</span><b id="payAmt">¥0</b><span id="payTwd">約 NT$0</span></div><button id="payGo">看明細</button></div></div>
+<div class="pay" id="payBar"><div class="in"><div><span id="payLbl">應該要付</span><b id="payAmt">¥0</b><span id="payTwd">約 NT$0</span></div><button id="payGo">記進帳本</button></div></div>
 <nav aria-label="主選單">
  <button class="nb" id="navAdd"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="10"/><path d="M13 8v10M8 13h10"/></svg>記一筆</button>
  <label class="cam"><span class="camc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="8"/></svg></span>拍照<input type="file" accept="image/*" multiple data-scan="auto" aria-label="拍照或選照片：菜單、標價、收據都可以"></label>
@@ -514,7 +514,9 @@ function drawPay(){
  const v=listTotals('food').n?'food':'shop';const t=listTotals(v);$('#payBar').classList.toggle('on',t.n>0);
  $('#payLbl').textContent=(v==='food'?'點了 ':'拿了 ')+t.n+' 件，應該要付';$('#payAmt').textContent=money(t.total,t.c);$('#payTwd').textContent='約 '+nt(twd(t.total,t.c));
 }
-$('#payGo').addEventListener('click',()=>{const v=listTotals('food').n?'food':'shop';const el=$('#'+v+'List');el.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'})});
+$('#payGo').addEventListener('click',()=>{const sec=listTotals('food').n?'food':'shop';const L=S.lists[sec],t=listTotals(sec);if(!t.n)return;
+ const r=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);r.cur=t.c;r.printedTotal=t.total;r.taxMode='included';r.store=L.store||r.store;r.manual=true;
+ saveReceipt(r);L.qty={};if(sec==='shop')L.items=[];saveSettings();drawList(sec);drawSummary();drawBook();toast('已記進帳本 '+money(t.total,t.c))});
 
 /* ---------- credit cards ---------- */
 function rewards(skipId){
@@ -733,7 +735,7 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
 async function scanAuto(files){
@@ -842,8 +844,9 @@ function drawSheet(){
    <p class="muted" style="margin:2px 0 8px">讀錯的點一下就能改</p><div class="list" style="margin-top:0">${rows}</div>
    ${extra.length?`<div class="calc">${extra.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}</div>`:''}</div>`}
   ${pays}${tf}${S.people.length>1?splitHTML(r):''}${detail}
-  <div class="row" style="margin-top:14px"><button class="btn" id="saveD" style="flex:2;min-height:54px">存進帳本</button>${S.receipts.some(x=>x.id===r.id)?'<button class="btn2" id="delD" style="flex:1;color:var(--warn)">刪除</button>':''}</div>`;
+  <div class="row" style="margin-top:14px"><button class="btn" id="saveD" style="flex:2;min-height:54px">${S.receipts.some(x=>x.id===r.id)?'完成':'存進帳本'}</button>${S.receipts.some(x=>x.id===r.id)?'<button class="btn2" id="delD" style="flex:1;color:var(--warn)">刪除</button>':''}</div>`;
  snapshot();
+ if(S.receipts.some(x=>x.id===r.id)){clearTimeout(drawSheet.t);drawSheet.t=setTimeout(()=>{if(draft&&draft.id===r.id){saveReceipt(draft);drawSummary();drawBook()}},400)}
 }
 $('#sheetBody').addEventListener('change',e=>{
  const t=e.target,r=draft;if(!r)return;
@@ -871,7 +874,7 @@ $('#sheetBody').addEventListener('click',e=>{
  if(e.target.id==='addRow'){draft.items.push({name:'',qty:1,total:null,rate:10});draft._open=draft.items.length-1;drawSheet();return}
  if(e.target.id==='saveD'){const isNew=!S.receipts.some(x=>x.id===draft.id);const sec=draft.kind==='shop'?'shop':'food';
   saveReceipt(draft);if(isNew&&draft.orderSnap){S.lists[sec].qty={};if(sec==='shop')S.lists.shop.items=[];saveSettings();drawList(sec)}
-  closeSheet();drawSummary();drawBook();toast('存好了，在「帳本」看得到');return}
+  closeSheet();drawSummary();drawBook();toast(isNew?'記好了':'好了');return}
  if(e.target.id==='delD'){delReceipt(draft.id);closeSheet();drawSummary();drawBook();toast('刪掉了')}
 });
 
@@ -961,7 +964,7 @@ function drawBook(){
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
  $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${esc(d===td?'今天':dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
   const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',S.cards.find(c=>c.id===r.pay)?.name||''].filter(Boolean).join('・');
-  return`<button class="bk-row" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?'<small class="badt">有出入</small>':''}</span></button>`}).join('')+'</div>').join('');
+  return`<button class="bk-row" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?`<small class="badt">多收 ${money(Math.max(0,k.diff),r.cur)}</small>`:''}</span></button>`}).join('')+'</div>').join('');
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;catF=catF===c.dataset.cat?null:c.dataset.cat;drawBook()});
 /* 快速記一筆：數字鍵盤 */
