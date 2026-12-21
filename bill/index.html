@@ -85,7 +85,8 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .sub{display:flex;gap:8px;margin-top:10px}.sub>*{flex:1}
 .list{display:grid;gap:8px;margin-top:12px}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:18px;padding:10px 12px;border:2px solid transparent}
-.li.picked{border-color:var(--pinkd)}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.one .chip.rec{display:inline-flex!important;width:auto!important;min-height:0!important;padding:2px 10px!important;font-size:13px!important;border-radius:999px!important;margin:0 0 4px!important}
+.li.picked{border-color:var(--pinkd)}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.one .tfnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4D6;font-weight:700;font-size:15px}.tfnote.ok{background:#E3F5EA;color:#1E7B34}
+.chip.rec{display:inline-flex!important;width:auto!important;min-height:0!important;padding:2px 10px!important;font-size:13px!important;border-radius:999px!important;margin:0 0 4px!important}
 .seg2{display:flex;background:var(--card);border-radius:14px;padding:3px;gap:3px;flex:1}.seg2 button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px;min-height:40px;border-radius:11px;background:transparent;font-weight:700;font-size:15px;color:var(--muted,#888)}.seg2 button.on{background:#fff;color:var(--ink,#333);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .kp-row{display:flex;align-items:center;gap:10px}.kp-row>span{flex:none;width:56px;font-weight:700;font-size:14px;color:#888}
 .chip.rec{background:#fff1b8;color:#7a5300;border-color:transparent}
@@ -254,6 +255,7 @@ nav a.on{color:var(--pinkd);background:var(--card)}
  <label class="cam"><span class="camc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="8"/></svg></span>拍照<input type="file" accept="image/*" multiple data-scan="auto" aria-label="拍照或選照片：菜單、標價、收據都可以"></label>
  <a href="#set" data-v="set"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="3.5"/><path d="M13 3v3M13 20v3M3 13h3M20 13h3M6 6l2 2M18 18l2 2M6 20l2-2M18 8l2-2"/></svg>設定</a>
 </nav>
+<div id="phView" hidden style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);overflow:auto;padding:60px 10px 30px"><button id="phX" aria-label="關閉" style="position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;font-size:24px;background:#fff">✕</button><div id="phImgs"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <!-- 可愛載入動畫 -->
@@ -449,13 +451,19 @@ function recTag(r){r=String(r||'').trim();const M=[[/お得|得/,'划算'],[/お
  if(/^得$|お得|名物|おすすめ|オススメ|人気|一番|看板/.test(r)){for(const[re,t]of M)if(re.test(r))return t}const one=r.split(/[、，,／/]/)[0];if(one.length>=2&&/^[\u4e00-\u9fff0-9a-zA-Z★\s.]+$/.test(one)&&!/^[ぁ-んァ-ン]/.test(one))return one.slice(0,6);for(const[re,t]of M)if(re.test(r))return t;return'推薦'}
 function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];return c.length>18?c.slice(0,18)+'…':c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
+const PH={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('bd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});return this.db},
+ async put(id,blobs){try{const d=await this.open();await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(blobs,id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(e){}},
+ async get(id){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}},
+ async del(id){try{const d=await this.open();d.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}};
+async function thumb(file,m=1000){try{const bm=await createImageBitmap(file);const s=Math.min(1,m/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.7))}catch(e){return null}}
+let photoFiles=null;
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){migrate(v);S={...S,...v};if(!S.people?.length)S.people=[{id:'me',name:'我'}];S.rateAt=S.rateAt||{};S.lists={food:{...blank(),...(v.lists?.food||{})},shop:{...blank(),...(v.lists?.shop||{})}}}}catch(e){}}
 const col=()=>`data/users/${uid}`;
 let setT=null;
 function saveSettings(){S.setAt=Date.now();lsSave();if(!db)return;clearTimeout(setT);setT=setTimeout(()=>{db.doc(col()+'/settings').set({kind:'settings',dels:S.dels,pplSeed:S.pplSeed,hkSeed:S.hkSeed,unic35:S.unic35,lists:S.lists,cur:S.cur,rates:S.rates,rateAt:S.rateAt,cards:S.cards,customs:S.customs,people:S.people,avoid:S.avoid}).catch(()=>{})},600)}
 function saveReceipt(r){const i=S.receipts.findIndex(x=>x.id===r.id);if(i<0)S.receipts.unshift(r);else S.receipts[i]=r;lsSave();if(db)db.doc(col()+'/'+r.id).set({...r,rkind:r.kind,kind:'receipt'}).catch(()=>toast('雲端儲存失敗，已先存在這支手機'))}
-function delReceipt(id){S.receipts=S.receipts.filter(x=>x.id!==id);S.dels=[...(S.dels||[]),id].slice(-500);saveSettings();if(db)db.doc(col()+'/'+id).delete().catch(()=>{})}
+function delReceipt(id){if(!lastDel||lastDel.id!==id)PH.del(id);S.receipts=S.receipts.filter(x=>x.id!==id);S.dels=[...(S.dels||[]),id].slice(-500);saveSettings();if(db)db.doc(col()+'/'+id).delete().catch(()=>{})}
 
 /* ---------- receipt math ---------- */
 function check(r){
@@ -533,6 +541,7 @@ function drawList(sec){
   <div class="muted" style="text-align:end">約 ${nt(twd(t.total,c))}</div>
   ${food&&L.otoshi?`<p class="muted" style="margin:6px 0 0">日本居酒屋常另收お通し（小菜費），不算多收。</p>`:''}
   ${!food&&c==='JPY'?(t.excl>=5000?`<p class="chip ok" style="margin-top:6px">未稅 ${money(t.excl,c)}，滿 ¥5,000 可以問免稅，約退 ${money(t.after-t.excl,c)}</p>`:`<p class="muted" style="margin:6px 0 0">同一家再買 ${money(5000-t.excl,c)}（未稅）就能辦免稅</p>`):''}
+  ${!food&&c==='JPY'&&t.excl>0?(t.excl>=5000?`<div class="tfnote ok">✓ 可以退稅，結帳說「免稅で」</div>`:t.excl>=2000?`<div class="tfnote">再買 <b>${money(Math.ceil(5000-t.excl),c)}</b>（未稅）就能退稅</div>`:''):''}
   ${bestLine(t.total,c)}
  </div>`:'');
  drawPay();
@@ -784,10 +793,14 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  draft.auto=true;saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;draft.hasPhoto=1;{const id=draft.id,fs=[...files];Promise.all(fs.map(thumb)).then(bs=>PH.put(id,bs.filter(Boolean)))}saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
-async function scanAuto(files){
+PH.keys=async function(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}};
+async function runQueue(){if(!navigator.onLine||runQueue.busy)return;const ks=(await PH.keys()).filter(k=>String(k).startsWith('q:'));if(!ks.length)return;runQueue.busy=1;
+ try{for(const k of ks){const bs=await PH.get(k);await PH.del(k);if(bs?.length){toast('有網路了，辨識剛剛的照片');await scanAuto(bs.map((b,i)=>new File([b],'q'+i+'.jpg',{type:'image/jpeg'})))}}}finally{runQueue.busy=0}}
+addEventListener('online',()=>setTimeout(runQueue,1500));setTimeout(runQueue,5000);
+async function scanAuto(files){if(!navigator.onLine){const bs=(await Promise.all([...files].map(f=>thumb(f,1800)))).filter(Boolean);if(bs.length){await PH.put('q:'+Date.now(),bs);toast('沒網路，照片先存著，有網路自動辨識');return}}
  abort=new AbortController();const sig=abort.signal;const sec0=curView()==='shop'?'shop':'food';
  loadOn('小海豹在看這是什麼',1);let text='';
  try{text=await ocr(files[0],S.lists[sec0].cur||S.cur,p=>loadStep(p<0?0:p,1,p<0?'第一次要下載辨識字庫，等一下下…':'判斷是菜單、標價還是收據…'))}catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e));return}
@@ -797,6 +810,9 @@ async function scanAuto(files){
  const sec=isBill?sec0:isTag?'shop':sec0;location.hash=sec;
  if(isBill)scanBill(sec,files);else scanList(sec,files);
 }
+document.addEventListener('change',e=>{const s=e.target.dataset?.scan;if(!s)return;const files=[...e.target.files];e.target.value='';if(!files.length)return;
+ if(s==='auto'){scanAuto(files);return}
+ const[sec,kind]=s.split('-');if(sec==='food'&&kind==='menu'||sec==='shop'&&kind==='tag')scanList(sec,files);else scanBill(sec,files)});
 async function fetchRate(c){
  try{const j=await(await fetch(`https://open.er-api.com/v6/latest/${c}`)).json();const r=num(j?.rates?.TWD);if(r>0)return{r,src:'ExchangeRate-API'}}catch(e){}
  try{const k=c.toLowerCase();const j=await(await fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${k}.json`)).json();const r=num(j?.[k]?.twd);if(r>0)return{r,src:'currency-api'}}catch(e){}
@@ -892,7 +908,7 @@ function drawSheet(){
   <input id="dStore" value="${esc(r.store)}" placeholder="店名或買了什麼（可以不填）" style="margin-top:10px">
   ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
  else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
- else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button></div>`;
+ else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button>${r.hasPhoto?`<button class="chip act" data-photo="${esc(r.id)}">看照片</button>`:''}</div>`;
  $('#sheetBody').innerHTML=`${top}${om}
   ${quick?'':`<div class="card"><div class="row between"><h3 class="sh">品項 ${r.items.length}</h3><button class="chip act" id="addRow">＋ 加一行</button></div>
    <p class="muted" style="margin:2px 0 8px">讀錯的點一下就能改</p><div class="list" style="margin-top:0">${rows}</div>
@@ -1097,8 +1113,12 @@ function drawSplit(){
  if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
  const{bal,tr}=settle();
  $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px">結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
-  <p class="muted" style="margin:10px 0 0">台幣是用匯率換算的，已自動算成最少轉帳次數。</p></div>
+  ${tr.length?`<button class="btn" id="shareSettle" style="width:100%;margin-top:12px">傳給${esc(pname(tr[0].from==='me'?tr[0].to:tr[0].from))}</button>`:''}</div>
   ${ppl}<div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
+document.addEventListener('click',async e=>{if(!e.target.closest('#shareSettle'))return;const{tr}=settle();
+ const txt='北海道分帳\n'+tr.map(t=>`${pname(t.from)} → ${pname(t.to)}：${nt(t.v)}`).join('\n');
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(err){if(err?.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 LINE 就行')}catch(err){location.href='https://line.me/R/share?text='+encodeURIComponent(txt)}});
 $('#expBtn').addEventListener('click',async()=>{
  const rows=[['日期','類別','店名','品項','數量','金額','幣別','台幣','付款方式','誰付的']];
  S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=shortCard(S.cards.find(c=>c.id===r.pay)?.name)||'現金';
@@ -1112,6 +1132,8 @@ $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if
 let lastDel=null;
 document.addEventListener('click',e=>{const d=e.target.closest('[data-bdel]');if(!d)return;e.stopPropagation();const r=S.receipts.find(x=>x.id===d.dataset.bdel);if(!r)return;lastDel=JSON.parse(JSON.stringify(r));delReceipt(r.id);drawSummary();drawBook();toast('刪掉了・點這裡復原');$('#toast').dataset.undo='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('on');delete $('#toast').dataset.undo},5000)},true);
 $('#toast').addEventListener('click',()=>{if($('#toast').dataset.undo&&lastDel){S.dels=(S.dels||[]).filter(x=>x!==lastDel.id);saveReceipt(lastDel);lastDel=null;delete $('#toast').dataset.undo;saveSettings();drawSummary();drawBook();toast('復原了')}});
+document.addEventListener('click',async e=>{if(e.target.closest('#phX')){$('#phView').hidden=true;$('#phImgs').innerHTML='';return}const b=e.target.closest('[data-photo]');if(!b)return;const ps=await PH.get(b.dataset.photo);if(!ps?.length){toast('這筆沒有存照片');return}
+ $('#phImgs').innerHTML='';ps.forEach(bl=>{const im=new Image();im.src=URL.createObjectURL(bl);im.style.cssText='width:100%;border-radius:12px;margin-bottom:10px;display:block';$('#phImgs').append(im)});$('#phView').hidden=false});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=S.receipts.find(x=>x.id===o.dataset.open);if(r){draft=JSON.parse(JSON.stringify(r));openSheet()}});
 
 /* ---------- settings ---------- */
