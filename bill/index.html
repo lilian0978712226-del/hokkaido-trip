@@ -421,6 +421,33 @@ nav a,#navAdd{color:#8E8698!important}nav a.on{color:#B0563F!important}
 .toast{background:#4E4858!important;color:#FFFDF8!important}
 .kp-keys button{background:#fff!important;border:1.5px solid #DCCFBC!important;box-shadow:0 3px 0 #EAE0D0!important;color:#4E4858!important}
 .kp-keys button:active{transform:translateY(2px);box-shadow:0 1px 0 #EAE0D0!important;background:#FFF4EC!important}
+
+.bal{padding:14px 18px!important}
+.bal-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+.bal-row+.bal-row{border-top:1.5px dashed #EDE4D6}
+.bal-row b{font-size:17px}
+.bal-n{display:flex;gap:8px}
+.bal-n span{display:flex;flex-direction:column;align-items:flex-end;background:#FBF4EA;border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px;min-width:92px}
+.bal-n small{font-size:11px;color:#9A92A3;font-weight:600}
+.ccard{background:#fff;border:1.5px solid #EDE4D6;border-radius:18px;padding:12px 14px;margin-top:10px}
+.ccard-top{display:flex;align-items:center;gap:8px}
+.ccard-top b{font-size:18px}
+.ccard-pct{background:#E6F4EC;color:#2F6E55;font-weight:800;border-radius:999px;padding:2px 10px;font-size:15px}
+.ccard-act{margin-left:auto;display:flex;gap:6px}
+.ibtn{width:32px;height:32px;min-height:32px;border-radius:50%;background:#fff;border:1.5px solid #E3D9CA;box-shadow:0 2px 0 #F0E8DC;color:#6E6678;font-size:15px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.ccard-cond{color:#7E7689;font-size:14px;margin-top:4px;line-height:1.45}
+.ccard-cap{margin-top:8px}.ccard-cap small{color:#9A92A3;font-size:12px}
+.ccard-bar{height:6px;border-radius:3px;background:#F3ECDF;overflow:hidden;margin-bottom:4px}.ccard-bar i{display:block;height:100%;background:#A9D5BF}
+/* compact calculator keypad */
+.kp-keys.calc{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+.kp-keys button{min-height:46px!important;font-size:21px!important;border-radius:14px!important;background:#fff!important;border:1.5px solid #EFE7DB!important;box-shadow:0 2px 0 #F2EBE0!important}
+.kp-keys button.op{background:#FFF4E4!important;color:#B0703A!important;font-size:22px!important}
+.kp-keys button:active{transform:translateY(1px);box-shadow:none!important;background:#FFF0EA!important}
+.kp-amt b{font-size:36px!important}
+#kpExpr{text-align:end;color:#9A92A3;font-size:14px;min-height:0;padding:0 6px;margin-top:-4px}
+.kp-cats .ci{width:40px!important;height:40px!important}
+.kp-cats button{padding:4px 0!important;font-size:12px!important}
+.seg2 button{min-height:36px!important;font-size:14px!important}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX">關閉</button></div>
@@ -439,13 +466,13 @@ nav a,#navAdd{color:#8E8698!important}nav a.on{color:#B0563F!important}
 <div class="dlg" id="kpDlg" role="dialog" aria-label="記一筆">
  <div class="in kp">
   <div class="kp-amt"><button id="kpX" aria-label="關閉" style="margin-right:auto">✕</button><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b></div>
-  <div id="kpTwd"></div>
+  <div id="kpExpr"></div><div id="kpTwd"></div>
   <div class="kp-cats" id="kpCats"></div>
   <input id="kpNote" placeholder="備註">
   <div id="kpRec" hidden></div>
   <div id="kpWho"></div>
   <div id="kpCards"></div>
-  <div class="kp-keys"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k=".">.</button><button data-k="0">0</button><button data-k="del" aria-label="刪一個字">⌫</button></div>
+  <div class="kp-keys calc"><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="÷" class=op>÷</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="×" class=op>×</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="−" class=op>−</button><button data-k=".">.</button><button data-k="0">0</button><button data-k="del" aria-label=刪一個字>⌫</button><button data-k="+" class=op>+</button></div>
   <button class="btn" id="kpOk" style="min-height:54px;font-size:18px">完成</button>
  </div>
 </div>
@@ -534,6 +561,9 @@ function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
 function recTag(r){r=String(r||'').trim();const M=[[/お得|得/,'划算'],[/おすすめ|オススメ|推し|推薦/,'推薦'],[/人気|人氣|no\.?\s*1|一番/i,'人氣第1'],[/名物|招牌|看板/,'招牌'],[/限定/,'限定'],[/新/,'新品']];
  if(/^得$|お得|名物|おすすめ|オススメ|人気|一番|看板/.test(r)){for(const[re,t]of M)if(re.test(r))return t}const one=r.split(/[、，,／/]/)[0];if(one.length>=2&&/^[\u4e00-\u9fff0-9a-zA-Z★\s.]+$/.test(one)&&!/^[ぁ-んァ-ン]/.test(one))return one.slice(0,6);for(const[re,t]of M)if(re.test(r))return t;return'推薦'}
 function niceCard(n){const s=shortCard(n);return{'星展':'星展 eco 永續卡','台新':'台新 Richart 卡','玉山':'玉山 Unicard'}[s]||(String(n||'').length>14||/[。！？]/.test(n)?s:n)}
+function calcExpr(s){s=String(s||'').replace(/[÷×−+.]+$/,'');if(!s)return null;const t=s.match(/\d*\.?\d+|[÷×−+]/g);if(!t)return null;const nums=[],ops=[],P={'+':1,'−':1,'×':2,'÷':2};
+ const ap=()=>{const o=ops.pop(),b=nums.pop(),a=nums.pop();nums.push(o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b?a/b:0)};
+ for(const x of t){if(P[x]){while(ops.length&&P[ops[ops.length-1]]>=P[x])ap();ops.push(x)}else nums.push(parseFloat(x))}while(ops.length)ap();const r=Math.round(nums[0]*100)/100;return isFinite(r)&&r>0?r:null}
 function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];c=c.replace(/[，,]\s*/g,'、');return c.length>30?c.slice(0,30):c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 const PH={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('bd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});return this.db},
@@ -671,12 +701,9 @@ function bestLine(amt,c,skipId){
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function drawCards(){
  const by=rewards();
- $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div>
-  <b>${esc(shortCard(k.name))}</b> <span class="pr" style="font-size:16px">${esc(String(k.pct))}%</span>
-  ${k.cond?`<div class="muted" style="line-height:1.4">${esc(shortCond(k.cond))}</div>`:''}
-  <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at&&!k.locked?'・':''}${k.at&&!k.locked?`<a href="#" data-crf="${esc(k.id)}" style="display:inline-block;padding:8px 4px;margin:-8px 0">重新查</a>`:''}</div>
-  ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
-  <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(shortCard(k.name))}">刪除</button></div>`}).join('');
+ $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id]||{back:0};const id=esc(k.id);return`<div class="ccard"><div class="ccard-top"><b>${esc(shortCard(k.name))}</b><span class="ccard-pct">${esc(String(k.pct))}%</span><span class="ccard-act">${k.at&&!k.locked?`<button class="ibtn" data-crf="${id}" aria-label="重新查回饋">↻</button>`:''}<button class="ibtn" data-cdel="${id}" aria-label="刪除${esc(shortCard(k.name))}">✕</button></span></div>
+  ${k.cond?`<div class="ccard-cond">${esc(shortCond(k.cond))}</div>`:''}
+  ${k.cap?`<div class="ccard-cap"><div class="ccard-bar"><i style="width:${Math.min(100,(u.back||0)/k.cap*100)}%"></i></div><small>${u.back?nt(u.back)+' / ':''}上限 ${nt(k.cap)}${k.capP==='每月'?'/月':''}</small></div>`:''}</div>`}).join('');
 }
 const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":用白話說要拿到這個回饋要做什麼，15 字以內、不要用「…」（例如「要先登錄」「用 Apple Pay 刷」「日圓結帳」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
 function cardFrom(v,id,keep){const nm=String(v.name||'');return{id:id||mkid('c'),name:keep||(nm&&nm.length<=20&&!/[。！？]/.test(nm)?nm:'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:shortCond(v.cond||''),period:v.period||'',url:v.url||'',at:Date.now()}}
@@ -1126,8 +1153,8 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(
 let kp={v:'',cat:'food',cur:'TWD',payer:'me',shared:true};
 function openKP(){kp={v:'',cat:'food',cur:localCur()||S.cur,payer:'me',shared:true,pay:S.lastPay??S.cards[0]?.id??''};$('#kpNote').value='';drawKP();$('#kpDlg').classList.add('on')}
 function drawKP(){
- $('#kpCur').textContent=cinfo(kp.cur)[1];$('#kpVal').textContent=kp.v?Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':''):'0';
- $('#kpTwd').textContent=kp.cur!=='TWD'&&kp.v?'≈ '+nt(twd(+kp.v,kp.cur)):'';
+ $('#kpCur').textContent=cinfo(kp.cur)[1];{const hasOp=/[÷×−+]/.test(kp.v.slice(1)),r=calcExpr(kp.v);$('#kpVal').textContent=!kp.v?'0':hasOp?(r==null?'…':r.toLocaleString('en-US',{maximumFractionDigits:2})):Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':'');$('#kpExpr').textContent=hasOp?kp.v:''}
+ $('#kpTwd').textContent=kp.cur!=='TWD'&&calcExpr(kp.v)?'≈ '+nt(twd(calcExpr(kp.v),kp.cur)):'';
  $('#kpCats').innerHTML=Object.keys(CATS).map(k=>`<button class="kc${kp.cat===k?' on':''}" data-kc="${k}">${catIcon(k,20)}<span>${CATS[k][0]}</span></button>`).join('');
  const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
  $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
@@ -1136,14 +1163,14 @@ function drawKP(){
 }
 $('#kpDlg').addEventListener('click',e=>{
  if(e.target.id==='kpDlg'||e.target.closest('#kpX')){$('#kpDlg').classList.remove('on');return}
- const k=e.target.closest('[data-k]');if(k){const d=k.dataset.k;if(d==='del')kp.v=kp.v.slice(0,-1);else if(d==='.'){if(!kp.v.includes('.'))kp.v=(kp.v||'0')+'.'}else if(kp.v.replace('.','').length<9)kp.v=(kp.v==='0'?'':kp.v)+d;drawKP();return}
+ const k=e.target.closest('#kpDlg [data-k]');if(k){const d=k.dataset.k,seg=kp.v.split(/[÷×−+]/).pop();if(d==='del')kp.v=kp.v.slice(0,-1);else if('÷×−+'.includes(d)){if(!kp.v)return;kp.v=kp.v.replace(/[÷×−+.]$/,'')+d}else if(d==='.'){if(!seg.includes('.'))kp.v+=(seg?'':'0')+'.'}else if(seg.replace('.','').length<9&&kp.v.length<40)kp.v=(seg==='0'?kp.v.slice(0,-1):kp.v)+d;drawKP();return}
  const c=e.target.closest('[data-kc]');if(c){kp.cat=c.dataset.kc;drawKP();return}
  const pr=e.target.closest('[data-kpre]');if(pr){const i=pr.dataset.kpre.indexOf('|');kp.cat=pr.dataset.kpre.slice(0,i);$('#kpNote').value=pr.dataset.kpre.slice(i+1);drawKP();return}
  const p=e.target.closest('[data-kpay]');if(p){kp.payer=p.dataset.kpay;drawKP();return}
  {const s=e.target.closest('[data-kshare]');if(s){kp.shared=s.dataset.kshare==='1';drawKP();return}}
  {const c=e.target.closest('[data-kpc]');if(c){kp.pay=c.dataset.kpc;S.lastPay=kp.pay;drawKP();return}}
  if(e.target.closest('#kpCurBtn')){const lc=localCur()||S.cur;kp.cur=kp.cur==='TWD'?(lc==='TWD'?'JPY':lc):'TWD';drawKP();return}
- if(e.target.id==='kpOk'){const v=num(kp.v);if(!v){toast('輸入金額');return}
+ if(e.target.id==='kpOk'){const v=calcExpr(kp.v);if(!v){toast('輸入金額');return}
   const r=mkOther({cat:['move','stay','ticket','other'].includes(kp.cat)?kp.cat:'other',note:$('#kpNote').value.trim(),amt:v,cur:kp.cur,date:today(),payer:kp.payer,shared:kp.shared});
   if(kp.cat==='food'){r.kind='restaurant';r.store=$('#kpNote').value.trim()||'餐飲';r.items[0].name=r.store}if(kp.cat==='shop'){r.kind='shop';r.store=$('#kpNote').value.trim()||'購物';r.items[0].name=r.store}
   r.manual=true;r.pay=kp.pay||null;saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
@@ -1199,7 +1226,7 @@ function drawSplit(){
  const{bal,tr}=settle();
  $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px" class="ttl"><svg class="dd" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#4E4858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="17" cy="26" rx="10" ry="4" fill="#FFE2B0"/><path d="M7 22v4M27 22v4"/><ellipse cx="17" cy="22" rx="10" ry="4" fill="#FFE2B0"/><circle cx="28" cy="13" r="7" fill="#E3E79E"/><path d="M28 10v6"/></svg>結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
   ${tr.length?`<button class="btn" id="shareSettle" style="width:100%;margin-top:12px">傳給${esc(pname(tr[0].from==='me'?tr[0].to:tr[0].from))}</button>`:''}</div>
-  ${ppl}<div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
+  ${ppl}<div class="card bal">${S.people.map(p=>{const b=bal[p.id];return`<div class="bal-row"><b>${esc(p.name)}</b><div class="bal-n"><span><small>付了</small>${nt(b.paid)}</span><span><small>該出</small>${nt(b.owe)}</span></div></div>`}).join('')}</div>`}
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareSettle'))return;const{tr}=settle();
  const txt='北海道分帳\n'+tr.map(t=>`${pname(t.from)} → ${pname(t.to)}：${nt(t.v)}`).join('\n');
  try{if(navigator.share){await navigator.share({text:txt});return}}catch(err){if(err?.name==='AbortError')return}
