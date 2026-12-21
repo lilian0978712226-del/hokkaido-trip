@@ -13,7 +13,7 @@
  --pink:#ffc9a8;--pinkd:light-dark(#b8501c,#ffb488);--band:light-dark(#fff2e8,#33261f)}
 body[data-sec=shop]{--pink:#b9dcff;--pinkd:light-dark(#1f62a8,#9fd0ff);--band:light-dark(#edf6ff,#1e2b3d)}
 body[data-sec=refund]{--pink:#b5ead3;--pinkd:light-dark(#17795a,#8fe6c4);--band:light-dark(#ebf9f2,#1a3129)}
-body[data-sec=book]{--pink:#d9ccff;--pinkd:light-dark(#5f45b8,#c8b8ff);--band:light-dark(#f4f0ff,#2a2540)}
+body[data-sec=book]{--pink:#d9ccff;--pinkd:light-dark(#B0563F,#c8b8ff);--band:light-dark(#f4f0ff,#2a2540)}
 body[data-sec=set]{--pink:#ffe39a;--pinkd:light-dark(#8a6400,#ffd970);--band:light-dark(#fff8e3,#332c18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:110px}
@@ -46,9 +46,9 @@ body{background:var(--bg)}
 .dayh{margin:20px 6px 8px!important;color:#7D7590!important;font-size:15px!important}
 .dayh b{font-weight:800;color:#5B5470}
 .seg{background:#F6EFE6!important;border:0!important}
-.seg button.on{background:#fff!important;color:#6A4FD0!important;box-shadow:0 2px 6px rgba(120,90,60,.12)!important}
+.seg button.on{background:#fff!important;color:#B0563F!important;box-shadow:0 2px 6px rgba(120,90,60,.12)!important}
 .seg2{background:#F6EFE6!important}
-.seg2 button.on{color:#6A4FD0!important}
+.seg2 button.on{color:#B0563F!important}
 .bk-big{color:#4A3F7A}
 .bk-del{width:30px!important;height:30px!important;min-width:30px;font-size:12px!important;border-color:#E6DDF3!important;color:#9A90B5!important;box-shadow:0 1px 2px rgba(40,30,90,.10)!important;margin-right:10px!important}
 .xbtn,.chip.act,a[data-crf],#kpX,#kpCurBtn{border-color:#E2D8F0!important}
@@ -370,18 +370,18 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 /* bottom bar: unified + hero camera */
 nav a,nav>button,#navAdd{color:#8A80A3!important;font-weight:700!important;background:transparent!important;border:0!important;box-shadow:none!important}
-nav a.on{color:#6A4FD0!important;background:transparent!important}
+nav a.on{color:#B0563F!important;background:transparent!important}
 nav a svg,#navAdd svg{width:25px!important;height:25px!important}
-.cam{color:#6A4FD0!important;font-size:13px!important}
+.cam{color:#B0563F!important;font-size:13px!important}
 .camc{width:76px!important;height:76px!important;margin-top:-40px!important;background:linear-gradient(140deg,#B9A6FF 0%,#FFB8C8 100%)!important;color:#fff!important;border:5px solid #FFFBF6!important;outline:0!important;box-shadow:0 8px 20px rgba(150,110,220,.35),0 0 0 2px #EBDDFF!important;position:relative;transition:transform .15s}
 .camc svg{width:34px;height:34px;stroke:#fff!important}
 .camc::after{content:'✨';position:absolute;top:-6px;right:-4px;font-size:16px;line-height:1}
 .cam:active .camc{transform:scale(.92)!important}
 nav[aria-label="主選單"]{background:#FFFBF6!important;border-top:1.5px solid #F0E8DE!important;box-shadow:0 -4px 14px rgba(120,90,60,.06)}
-.camc{width:70px!important;height:70px!important;margin-top:-34px!important;border-radius:24px!important;background:#7C5CFF!important;border:4px solid #FFFBF6!important;box-shadow:0 8px 18px rgba(124,92,255,.35)!important;transform:rotate(-6deg)}
+.camc{width:70px!important;height:70px!important;margin-top:-34px!important;border-radius:24px!important;background:#FFCFC4!important;border:4px solid #FFFBF6!important;box-shadow:0 8px 18px rgba(124,92,255,.35)!important;transform:rotate(-6deg)}
 .camc::after{content:none!important}.camc svg{width:44px!important;height:44px!important;stroke:none!important}
 .cam:active .camc{transform:rotate(-6deg) scale(.92)!important}
-.camc{width:66px!important;height:66px!important;margin-top:-30px!important;border-radius:50%!important;background:#6A4FD0!important;border:4px solid #FFFBF6!important;box-shadow:0 6px 14px rgba(106,79,208,.28)!important;transform:none!important}
+.camc{width:66px!important;height:66px!important;margin-top:-30px!important;border-radius:50%!important;background:#B0563F!important;border:4px solid #FFFBF6!important;box-shadow:0 6px 14px rgba(106,79,208,.28)!important;transform:none!important}
 .camc svg{width:32px!important;height:32px!important}
 .cam:active .camc{transform:scale(.94)!important}
 .camc{background:#3B3550!important;box-shadow:0 6px 14px rgba(59,53,80,.28)!important}
@@ -458,9 +458,15 @@ nav a,#navAdd{color:#8E8698!important}nav a.on{color:#B0563F!important}
 #setX{margin:0 6px 0 auto!important;order:9}
 #kpX{order:9;margin:0 0 0 auto!important}
 .kp-amt{justify-content:flex-start!important;align-items:center!important}#kpExpr,#kpTwd{text-align:start!important;padding-left:8px!important}
+#sheetX{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;border-radius:50%!important;flex:0 0 40px!important;font-size:16px!important;background:#fff!important;border:1.5px solid #DCCFBC!important;box-shadow:0 2px 0 #EAE0D0!important;color:#4E4858!important}
+/* no purple */
+:root,body,body[data-sec],body[data-sec=book]{--pinkd:#B0563F!important}
+.li.on,.li.pick,[data-qi].on{border-color:#F0B9A9!important}
+#payGo{background:#FFCFC4!important;color:#4E4858!important}
+ul li::marker{color:#E9A38F}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
- <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX">關閉</button></div>
+ <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX" aria-label="關閉">✕</button></div>
  <div class="wrap" id="sheetBody"></div>
 </div>
 
@@ -915,7 +921,7 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  draft.auto=true;draft.hasPhoto=1;{const id=draft.id,fs=[...files];Promise.all(fs.map(thumb)).then(bs=>PH.put(id,bs.filter(Boolean)))}saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;if(draft.pay==null&&S.cards.length)draft.pay=S.lastPay??S.cards[0].id;draft.hasPhoto=1;{const id=draft.id,fs=[...files];Promise.all(fs.map(thumb)).then(bs=>PH.put(id,bs.filter(Boolean)))}saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
 PH.keys=async function(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}};
