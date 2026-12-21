@@ -499,7 +499,7 @@ function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
 function recTag(r){r=String(r||'').trim();const M=[[/お得|得/,'划算'],[/おすすめ|オススメ|推し|推薦/,'推薦'],[/人気|人氣|no\.?\s*1|一番/i,'人氣第1'],[/名物|招牌|看板/,'招牌'],[/限定/,'限定'],[/新/,'新品']];
  if(/^得$|お得|名物|おすすめ|オススメ|人気|一番|看板/.test(r)){for(const[re,t]of M)if(re.test(r))return t}const one=r.split(/[、，,／/]/)[0];if(one.length>=2&&/^[\u4e00-\u9fff0-9a-zA-Z★\s.]+$/.test(one)&&!/^[ぁ-んァ-ン]/.test(one))return one.slice(0,6);for(const[re,t]of M)if(re.test(r))return t;return'推薦'}
 function niceCard(n){const s=shortCard(n);return{'星展':'星展 eco 永續卡','台新':'台新 Richart 卡','玉山':'玉山 Unicard'}[s]||(String(n||'').length>14||/[。！？]/.test(n)?s:n)}
-function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];return c.length>18?c.slice(0,18)+'…':c}
+function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];c=c.replace(/[，,]\s*/g,'、');return c.length>30?c.slice(0,30):c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 const PH={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('bd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});return this.db},
  async put(id,blobs){try{const d=await this.open();await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(blobs,id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(e){}},
@@ -638,12 +638,12 @@ function drawCards(){
  const by=rewards();
  $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div>
   <b>${esc(shortCard(k.name))}</b> <span class="pr" style="font-size:16px">${esc(String(k.pct))}%</span>
-  ${k.cond?`<div class="muted one">${esc(shortCond(k.cond))}</div>`:''}
+  ${k.cond?`<div class="muted" style="line-height:1.4">${esc(shortCond(k.cond))}</div>`:''}
   <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at&&!k.locked?'・':''}${k.at&&!k.locked?`<a href="#" data-crf="${esc(k.id)}" style="display:inline-block;padding:8px 4px;margin:-8px 0">重新查</a>`:''}</div>
   ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
   <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(shortCard(k.name))}">刪除</button></div>`}).join('');
 }
-const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":最重要的一個條件，15 字以內（例如「要登錄」「綁 Apple Pay」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
+const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":用白話說要拿到這個回饋要做什麼，15 字以內、不要用「…」（例如「要先登錄」「用 Apple Pay 刷」「日圓結帳」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
 function cardFrom(v,id,keep){const nm=String(v.name||'');return{id:id||mkid('c'),name:keep||(nm&&nm.length<=20&&!/[。！？]/.test(nm)?nm:'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:shortCond(v.cond||''),period:v.period||'',url:v.url||'',at:Date.now()}}
 async function lookCard(name,id){
  if(!sample||!canSearch){toast('上網查要在 Claude 裡打開，可以先手動填');return}
