@@ -282,7 +282,7 @@ nav a.on{color:var(--pinkd);background:var(--card)}
 <div class="pay" id="payBar"><div class="in"><div><span id="payLbl">應該要付</span><b id="payAmt">¥0</b><span id="payTwd">約 NT$0</span></div><button id="payGo">記進帳本</button></div></div>
 <nav aria-label="主選單">
  <button class="nb" id="navAdd"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="10"/><path d="M13 8v10M8 13h10"/></svg>記一筆</button>
- <label class="cam"><span class="camc"><svg viewBox="0 0 48 48"><path d="M17 9h14l3 5h6a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5h6z" fill="#fff"/><circle cx="24" cy="27" r="8.5" fill="#FFB8C8"/><circle cx="24" cy="27" r="4" fill="#fff"/><circle cx="37" cy="20" r="2" fill="#FFB8C8"/></svg></span>拍照<input type="file" accept="image/*" multiple data-scan="auto" aria-label="拍照或選照片：菜單、標價、收據都可以"></label>
+ <label class="cam"><span class="camc"><svg viewBox="0 0 48 48"><path d="M17 9h14l3 5h6a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5h6z" fill="#fff"/><circle cx="24" cy="27" r="8" fill="#6A4FD0"/><circle cx="24" cy="27" r="4.2" fill="#fff"/></svg></span>拍照<input type="file" accept="image/*" multiple data-scan="auto" aria-label="拍照或選照片：菜單、標價、收據都可以"></label>
  <a href="#set" data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>設定</a>
 </nav>
 <div id="phView" hidden style="position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);overflow:auto;padding:60px 10px 30px"><button id="phX" aria-label="關閉" style="position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;font-size:24px;background:#fff">✕</button><div id="phImgs"></div></div>
@@ -381,6 +381,9 @@ nav[aria-label="主選單"]{background:#FFFBF6!important;border-top:1.5px solid 
 .camc{width:70px!important;height:70px!important;margin-top:-34px!important;border-radius:24px!important;background:#7C5CFF!important;border:4px solid #FFFBF6!important;box-shadow:0 8px 18px rgba(124,92,255,.35)!important;transform:rotate(-6deg)}
 .camc::after{content:none!important}.camc svg{width:44px!important;height:44px!important;stroke:none!important}
 .cam:active .camc{transform:rotate(-6deg) scale(.92)!important}
+.camc{width:66px!important;height:66px!important;margin-top:-30px!important;border-radius:50%!important;background:#6A4FD0!important;border:4px solid #FFFBF6!important;box-shadow:0 6px 14px rgba(106,79,208,.28)!important;transform:none!important}
+.camc svg{width:32px!important;height:32px!important}
+.cam:active .camc{transform:scale(.94)!important}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX">關閉</button></div>
