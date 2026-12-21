@@ -430,19 +430,22 @@ function migrate(v){
  (v.receipts||[]).forEach(r=>{r.cur=r.cur||'JPY'});
 }
 const SEED_CARDS=[
- {name:'玉山 Unicard',pct:3,cap:null,fee:1.5,cond:'簡單選 3%；切 UP 選最高 4.5%，日本消費請綁 Apple Pay',period:'到 2026/12/31，之後看官網',url:'https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard'},
+ {name:'玉山 Unicard',pct:3.5,cap:1000,capP:'每月',fee:1.5,cond:'任意選（已選日本）加碼 2.5%＋一般 1%，加碼每月上限 1,000 點',period:'每月最後一次方案為準',url:'https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard'},
  {name:'台新 Richart 卡',pct:3.3,cap:null,fee:1.5,cond:'出國前在 Richart Life 切「玩旅刷」，設定台新帳戶扣繳才有 3.3%',period:'到 2027/3/31',url:'https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/cg047/card001/'},
  {name:'星展 eco 永續卡',pct:5,cap:null,fee:1.5,cond:'日本最高 5%（含原本 1%），加碼要登錄、看每月門檻與上限',period:'活動期間看官網',url:'https://www.dbs.com.tw/personal-zh/cards/dbs-credit-cards/eco.page'}];
-function seedCards(push){if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
- SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({...c,id:mkid('c'),capP:'',at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
+const HK_CODE='HK1|2027-02-10|zbZJdSxtBFIb_yjDXp2U-dj42d7aFWqXmIqVQJBeLLjRYsyFdBCkFtbW1iuSu4le9UUxKUoJBjBj1v5SdTfYqf6ETQ2K7dpib9zDPO-85Mx_wEs5QwEWcmcWEYMDJbqu3dmI3zgMu4wx5zIgjAfv2xCxVkksyXBSo4swFSy8GS75FPWwFATxTKJWCIuqeHvWuNpFG5rhmzf6BGThSa_kfOLr5YvZ_xLWj7km139kwlWbUbvz--jn-3jTbn-LGWb_zLe3GgbqCkIHb-9Bb_sttMgj9d-h1wZZRzrOxygHKzgflQtrCAaXZAwcH8MSiV_QXULzTMBeH0XXF_LpNswIkd0WatTPr1utRe6W7chof1JPjapqTwBz64E4FeDo7nUW5VxNv0LDlNKiAymHYIHzrl0fkI1vwcy9eIrNeM51zO72nz6a8kldEgjx_0u9UqBy8xXiArpJUUc604hyUuDMMC3MLfjhyZIBNsxJXr5PVrfislaxu9jYux7DWjGtGtQDGiEjFIXdx4p11c9mK2tvRzW2y9xPn7aeatz_J8oJQQRhTSmgYSEqUcFyqHHYvhXCpGEvuMj5IOZKCCeneS0bsOIeSciK5sL3lP_4B';
+function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.push({id:mkid('p'),name:'陳肥肥'})}}
+async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
+function seedCards(push){seedPeople();if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選（已選日本）加碼 2.5%＋一般 1%，加碼每月上限 1,000 點',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
+ SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({capP:'',...c,id:mkid('c'),at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(k.name.replace(/\s*(信用)?卡$/,''))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){migrate(v);S={...S,...v};if(!S.people?.length)S.people=[{id:'me',name:'我'}];S.rateAt=S.rateAt||{};S.lists={food:{...blank(),...(v.lists?.food||{})},shop:{...blank(),...(v.lists?.shop||{})}}}}catch(e){}}
 const col=()=>`data/users/${uid}`;
 let setT=null;
-function saveSettings(){S.setAt=Date.now();lsSave();if(!db)return;clearTimeout(setT);setT=setTimeout(()=>{db.doc(col()+'/settings').set({kind:'settings',lists:S.lists,cur:S.cur,rates:S.rates,rateAt:S.rateAt,cards:S.cards,customs:S.customs,people:S.people,avoid:S.avoid}).catch(()=>{})},600)}
+function saveSettings(){S.setAt=Date.now();lsSave();if(!db)return;clearTimeout(setT);setT=setTimeout(()=>{db.doc(col()+'/settings').set({kind:'settings',dels:S.dels,pplSeed:S.pplSeed,hkSeed:S.hkSeed,unic35:S.unic35,lists:S.lists,cur:S.cur,rates:S.rates,rateAt:S.rateAt,cards:S.cards,customs:S.customs,people:S.people,avoid:S.avoid}).catch(()=>{})},600)}
 function saveReceipt(r){const i=S.receipts.findIndex(x=>x.id===r.id);if(i<0)S.receipts.unshift(r);else S.receipts[i]=r;lsSave();if(db)db.doc(col()+'/'+r.id).set({...r,rkind:r.kind,kind:'receipt'}).catch(()=>toast('雲端儲存失敗，已先存在這支手機'))}
-function delReceipt(id){S.receipts=S.receipts.filter(x=>x.id!==id);lsSave();if(db)db.doc(col()+'/'+id).delete().catch(()=>{})}
+function delReceipt(id){S.receipts=S.receipts.filter(x=>x.id!==id);S.dels=[...(S.dels||[]),id].slice(-500);saveSettings();if(db)db.doc(col()+'/'+id).delete().catch(()=>{})}
 
 /* ---------- receipt math ---------- */
 function check(r){
@@ -606,6 +609,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#pAdd')){if(!addPerson($('#pName'),drawPeople))$('#pName')?.focus();return}
  if(e.target.closest('#spAdd')){if(!addPerson($('#spName'),drawBook))$('#spName')?.focus();return}
  const d=e.target.closest('[data-pdel]');if(d){S.people=S.people.filter(p=>p.id!==d.dataset.pdel);saveSettings();drawPeople();if(curView()==='book')drawBook()}});
+document.addEventListener('touchend',e=>{const b=e.target.closest('#pAdd,#spAdd');if(!b)return;e.preventDefault();b.click()},{passive:false});
 document.addEventListener('change',e=>{if(e.target.id==='pName')addPerson(e.target,drawPeople);if(e.target.id==='spName')addPerson(e.target,drawBook)});
 $('#impHK').addEventListener('click',async()=>{const r=await importHKLocal();if(!r){toast('這支手機的北海道網站沒有記過帳');return}drawSummary();drawPeople();toast(`搬好了：${r.n} 筆${r.skip?`（${r.skip} 筆之前搬過）`:''}`)});
 $('#bkOut').addEventListener('click',async()=>{const t='BD1|'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);toast('備份碼複製好了，貼到備忘錄存起來')}catch(e){const b=$('#bkTxt');b.style.display='block';b.value=t;b.select();toast('長按下面的文字全選複製')}});
@@ -1016,7 +1020,7 @@ function drawKP(){
  $('#kpCats').innerHTML=Object.keys(CATS).map(k=>`<button class="kc${kp.cat===k?' on':''}" data-kc="${k}">${catIcon(k,20)}<span>${CATS[k][0]}</span></button>`).join('');
  const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
  $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
- $('#kpWho').innerHTML=S.people.length>1?S.people.map(p=>`<button class="chip act${kp.payer===p.id?' ok':''}" data-kpay="${esc(p.id)}">${esc(p.name)} 付</button>`).join('')+`<button class="chip act${kp.shared?' ok':''}" data-kshare>平分</button>`:'';
+ $('#kpWho').innerHTML=S.people.length?S.people.map(p=>`<button class="chip act${kp.payer===p.id?' ok':''}" data-kpay="${esc(p.id)}">${esc(p.name)} 付</button>`).join('')+`<button class="chip act${kp.shared?' ok':''}" data-kshare>平分</button>`:'';
  $('#kpCards').innerHTML=cardChips(kp.pay,'data-kpc');
 }
 $('#kpDlg').addEventListener('click',e=>{
@@ -1068,7 +1072,7 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
  let nameB=(o.n?.[1]||'陳肥肥').slice(0,12);if(nameB==='旅伴')nameB='陳肥肥';let pb=S.people.find(p=>p.name===nameB)||S.people.find(p=>p.name==='旅伴');if(pb&&pb.name==='旅伴')pb.name=nameB;if(!pb){pb={id:mkid('p'),name:nameB};S.people.push(pb)}
  if(num(o.r)>0&&!S.rates.JPY){S.rates.JPY=num(o.r)}
  const del=new Set((o.d||[]).map(String));let n=0,skip=0;
- for(const e of o.e||[]){const[t,amt,isTWD,cat,payer,shared,day,note]=e;if(del.has(String(t)))continue;const id='hk'+t;if(S.receipts.some(r=>r.id===id)){skip++;continue}
+ for(const e of o.e||[]){const[t,amt,isTWD,cat,payer,shared,day,note]=e;if(del.has(String(t)))continue;const id='hk'+t;if(S.receipts.some(r=>r.id===id)||(S.dels||[]).includes(id)){skip++;continue}
   let date='出發前';if(num(day)>=0){const d=new Date(start);d.setDate(d.getDate()+num(day));date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
   const payerId=payer==='b'?pb.id:'me';const ids=S.people.map(p=>p.id);
   const r=mkOther({id,cat:cat==='food'||cat==='shop'||OCAT[cat]?cat:'other',note:note||OCAT[cat]||'',amt:num(amt)||0,cur:isTWD?'TWD':'JPY',date,payer:payerId,shared:!!shared});
@@ -1120,7 +1124,7 @@ function snapshot(){window.claude?.hot?.snapshot?.(()=>({draft}))}
 function start(d){
  lsLoad();seedCards();{const lc=localCur();if(lc&&lc!==S.cur){S.cur=lc;['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=lc})}}route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
  refreshRates();
- (async()=>{try{if(localStorage.getItem('bd-auto-hk'))return;const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
+ (async()=>{try{await seedHK();const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
