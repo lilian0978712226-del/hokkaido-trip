@@ -36,6 +36,24 @@ input,select{font-size:16px;border:2px solid var(--line);background:var(--bg);bo
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .fields label{font-size:13px;color:var(--soft);display:grid;gap:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== soft refresh ===== */
+:root{--bg:light-dark(#FFFBF6,#181b24);--card:light-dark(#FFFFFF,#232836);--line:light-dark(#F0E8DE,#363d4f);--soft:light-dark(#8A8296,#aab2c8);--ink:light-dark(#3B3550,#eef1f8)}
+body{background:var(--bg)}
+.card,.dayc,.bk-sum{background:var(--card)!important;border:1.5px solid var(--line)!important;box-shadow:0 4px 14px rgba(120,90,60,.06)!important}
+.dayc{border-radius:20px!important}
+.bk-wrap+.bk-wrap{border-top:1px dashed #EFE5DA!important}
+.dayh{margin:20px 6px 8px!important;color:#7D7590!important;font-size:15px!important}
+.dayh b{font-weight:800;color:#5B5470}
+.seg{background:#F6EFE6!important;border:0!important}
+.seg button.on{background:#fff!important;color:#6A4FD0!important;box-shadow:0 2px 6px rgba(120,90,60,.12)!important}
+.seg2{background:#F6EFE6!important}
+.seg2 button.on{color:#6A4FD0!important}
+.bk-big{color:#4A3F7A}
+.bk-del{width:30px!important;height:30px!important;min-width:30px;font-size:12px!important;border-color:#E6DDF3!important;color:#9A90B5!important;box-shadow:0 1px 2px rgba(40,30,90,.10)!important;margin-right:10px!important}
+.xbtn,.chip.act,a[data-crf],#kpX,#kpCurBtn{border-color:#E2D8F0!important}
+input,select,textarea{background:#fff!important;border-color:#EADFD3!important}
+nav,.bnav{background:rgba(255,251,246,.96)!important}
 </style>
 </head>
 <body>
@@ -166,25 +184,25 @@ a[data-crf]{display:inline-flex!important;align-items:center;min-height:34px;pad
  <div class="row between" style="margin-top:12px"><div class="row" style="gap:8px"><a class="chip act" href="../" style="text-decoration:none;color:var(--ink)">← 北海道</a><h2 style="font-size:24px">帳本</h2></div><div class="row" style="gap:6px"><button class="chip act" id="expBtn">匯出</button></div></div>
  <div class="lw" id="wFood">
  <div class="step">
-  <div class="row between"><h3>點餐</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-food">＋ 自己加</button><button class="chip act" data-act="clear-food">換一家店</button></div></div>
+  <div class="row between"><h3>🍜 點餐</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-food">＋ 自己加</button><button class="chip act" data-act="clear-food">換一家店</button></div></div>
   <p class="muted" id="foodInfo"></p>
   <div class="list" id="foodList"></div>
  </div>
 </div>
  <div class="lw" id="wShop">
  <div class="step">
-  <div class="row between"><h3>購物車</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-shop">＋ 自己加</button><button class="chip act" data-act="clear-shop">清空</button></div></div>
+  <div class="row between"><h3>🛍️ 購物車</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-shop">＋ 自己加</button><button class="chip act" data-act="clear-shop">清空</button></div></div>
   <p class="muted" id="shopInfo"></p>
   <div class="list" id="shopList"></div>
  </div>
 </div>
  <div class="card bk-sum">
-  <small>這趟總共</small><b id="bkTot" class="bk-big">NT$0</b>
+  <small>✈️ 這趟總共</small><b id="bkTot" class="bk-big">NT$0</b>
   <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div hidden><b id="bkAvg"></b></div><div><small>可退稅＋回饋</small><b id="bkCnt">NT$0</b></div></div>
   <div class="bk-bar" id="bkBar"></div>
   <div class="bk-leg" id="bkLeg"></div>
  </div>
- <div class="seg" role="tablist" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="on" data-seg="list">明細</button><button data-seg="split">分帳</button><button data-seg="refund">退稅</button></div>
+ <div class="seg" role="tablist" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="on" data-seg="list">📒 明細</button><button data-seg="split">👯 分帳</button><button data-seg="refund">🧾 退稅</button></div>
  <textarea id="expBox" readonly style="display:none;width:100%;height:160px;border-radius:14px;border:2px solid var(--line);padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink)"></textarea>
  <div id="refWrap" hidden>
  <div class="card" style="background:var(--band);margin-top:8px">
@@ -211,7 +229,7 @@ a[data-crf]{display:inline-flex!important;align-items:center;min-height:34px;pad
  <div class="row between" style="margin-top:20px"><h2 style="font-size:26px">設定</h2><button class="chip act" onclick="location.hash='book'">← 返回</button></div>
  <div class="muted" style="font-size:13px;margin:0 6px 12px">匯率自動更新・<span id="rateNote"></span></div>
  <div class="card" id="cardBox">
-  <h3 style="font-size:19px">信用卡回饋</h3>
+  <h3 style="font-size:19px">💳 信用卡回饋</h3>
   <div id="cardList" class="list"></div>
   <details style="margin-top:10px" open><summary style="font-weight:700;cursor:pointer;min-height:36px">＋ 新增一張卡</summary>
    <div class="fields">
@@ -453,7 +471,7 @@ const SEED_CARDS=[
 const HK_CODE='HK1|2027-02-10|zbZJdSxtBFIb_yjDXp2U-dj42d7aFWqXmIqVQJBeLLjRYsyFdBCkFtbW1iuSu4le9UUxKUoJBjBj1v5SdTfYqf6ETQ2K7dpib9zDPO-85Mx_wEs5QwEWcmcWEYMDJbqu3dmI3zgMu4wx5zIgjAfv2xCxVkksyXBSo4swFSy8GS75FPWwFATxTKJWCIuqeHvWuNpFG5rhmzf6BGThSa_kfOLr5YvZ_xLWj7km139kwlWbUbvz--jn-3jTbn-LGWb_zLe3GgbqCkIHb-9Bb_sttMgj9d-h1wZZRzrOxygHKzgflQtrCAaXZAwcH8MSiV_QXULzTMBeH0XXF_LpNswIkd0WatTPr1utRe6W7chof1JPjapqTwBz64E4FeDo7nUW5VxNv0LDlNKiAymHYIHzrl0fkI1vwcy9eIrNeM51zO72nz6a8kldEgjx_0u9UqBy8xXiArpJUUc604hyUuDMMC3MLfjhyZIBNsxJXr5PVrfislaxu9jYux7DWjGtGtQDGiEjFIXdx4p11c9mK2tvRzW2y9xPn7aeatz_J8oJQQRhTSmgYSEqUcFyqHHYvhXCpGEvuMj5IOZKCCeneS0bsOIeSciK5sL3lP_4B';
 function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.push({id:mkid('p'),name:'陳肥肥'})}}
 async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
-function seedCards(push){seedPeople();{const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u&&!u.userSet&&(u.pct!==3.5||u.cap!==1000||!u.locked)){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});if(push)setTimeout(saveSettings,0)}}if(S.unic35b!==1){S.unic35b=1;const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u)Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});}if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
+function seedCards(push){seedPeople();S.cards.forEach(c=>{const n=niceCard(c.name);if(n&&n!==c.name)c.name=n});{const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u&&!u.userSet&&(u.pct!==3.5||u.cap!==1000||!u.locked)){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});if(push)setTimeout(saveSettings,0)}}if(S.unic35b!==1){S.unic35b=1;const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u)Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});}if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
  SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({capP:'',...c,id:mkid('c'),at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
 function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
  const B=['玉山','台新','星展','國泰','中信','富邦','永豐','聯邦','滙豐','第一','華南','元大','兆豐','凱基','遠東','新光','台北富邦'];const b=B.find(x=>n.includes(x));if(b)return b==='台北富邦'?'富邦':b;
@@ -461,6 +479,7 @@ function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
  return n.replace(/[（(].*$/,'').slice(0,4)}
 function recTag(r){r=String(r||'').trim();const M=[[/お得|得/,'划算'],[/おすすめ|オススメ|推し|推薦/,'推薦'],[/人気|人氣|no\.?\s*1|一番/i,'人氣第1'],[/名物|招牌|看板/,'招牌'],[/限定/,'限定'],[/新/,'新品']];
  if(/^得$|お得|名物|おすすめ|オススメ|人気|一番|看板/.test(r)){for(const[re,t]of M)if(re.test(r))return t}const one=r.split(/[、，,／/]/)[0];if(one.length>=2&&/^[\u4e00-\u9fff0-9a-zA-Z★\s.]+$/.test(one)&&!/^[ぁ-んァ-ン]/.test(one))return one.slice(0,6);for(const[re,t]of M)if(re.test(r))return t;return'推薦'}
+function niceCard(n){const s=shortCard(n);return{'星展':'星展 eco 永續卡','台新':'台新 Richart 卡','玉山':'玉山 Unicard'}[s]||(String(n||'').length>14||/[。！？]/.test(n)?s:n)}
 function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];return c.length>18?c.slice(0,18)+'…':c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 const PH={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('bd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});return this.db},
@@ -1044,9 +1063,9 @@ function drawBook(){
  rs.sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''));
  if(!rs.length){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按下面的「記一筆」或拍照'}</div>`;return}
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
- $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${esc(d===td?'今天':dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
-  const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',S.cards.find(c=>c.id===r.pay)?.name||''].filter(Boolean).join('・');
-  return`<div class="bk-wrap" style="display:flex;align-items:center"><button class="bk-row" style="flex:1 1 auto;width:auto;min-width:0" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?`<small class="badt">多收 ${money(Math.max(0,k.diff),r.cur)}</small>`:''}</span></button><button class="bk-del" data-bdel="${esc(r.id)}" aria-label="刪除${esc(r.store||'')}">✕</button></div>`}).join('')+'</div>').join('');
+ $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${d===td?'☀️ 今天':'❄️ '+esc(dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
+  const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',shortCard(S.cards.find(c=>c.id===r.pay)?.name)].filter(Boolean).join('・');
+  return`<div class="bk-wrap" style="display:flex;align-items:center"><button class="bk-row" style="flex:1 1 auto;width:auto;min-width:0" data-open="${esc(r.id)}">${catIcon(cat)}<span class="bk-t"><b>${esc(r.store||CATS[cat][0])}</b><small>${esc(sub)}</small></span><span class="bk-a"><b>${nt(t)}</b>${r.cur!=='TWD'?`<small>${money(k.paid,r.cur)}</small>`:''}${r.kind!=='other'&&k.status==='bad'?`<small class="badt">多收 ${money(Math.max(0,k.diff),r.cur)}</small>`:''}</span></button><button class="bk-del" style="width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:12px;margin-right:10px;border-radius:50%" data-bdel="${esc(r.id)}" aria-label="刪除${esc(r.store||'')}">✕</button></div>`}).join('')+'</div>').join('');
 }
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;catF=catF===c.dataset.cat?null:c.dataset.cat;drawBook()});
 /* 快速記一筆：數字鍵盤 */
@@ -1120,11 +1139,11 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
  saveSettings();return{n,skip}
 }
 function drawSplit(){
- const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="pp-grid">${S.people.map(p=>`<div class="pp"><b>${esc(p.name)}</b>${p.id!=='me'?`<button class="xbtn" data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}">✕</button>`:''}</div>`).join('')}</div>
+ const ppl=`<div class="card"><h3 class="sh">👯 一起分帳的人</h3><div class="pp-grid">${S.people.map(p=>`<div class="pp"><b>${esc(p.name)}</b>${p.id!=='me'?`<button class="xbtn" style="width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:12px;border-radius:50%" data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}">✕</button>`:''}</div>`).join('')}</div>
   <div class="row" style="flex-wrap:nowrap;margin-top:12px"><input id="spName" placeholder="旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
  if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
  const{bal,tr}=settle();
- $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px">結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
+ $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px">🤝 結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
   ${tr.length?`<button class="btn" id="shareSettle" style="width:100%;margin-top:12px">傳給${esc(pname(tr[0].from==='me'?tr[0].to:tr[0].from))}</button>`:''}</div>
   ${ppl}<div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareSettle'))return;const{tr}=settle();
