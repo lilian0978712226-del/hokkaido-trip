@@ -578,15 +578,15 @@ function drawCards(){
   ${k.cond?`<div class="muted one">${esc(shortCond(k.cond))}</div>`:''}
   <div class="muted one">${[u.back?'已回饋 '+nt(u.back):'',k.cap?'上限 '+nt(k.cap)+(k.capP==='每月'?'/月':''):''].filter(Boolean).join('・')}${(u.back||k.cap)&&k.at?'・':''}${k.at?`<a href="#" data-crf="${esc(k.id)}">重新查</a>`:''}</div>
   ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
-  <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(k.name)}">刪除</button></div>`}).join('');
+  <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(shortCard(k.name))}">刪除</button></div>`}).join('');
 }
 const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":最重要的一個條件，15 字以內（例如「要登錄」「綁 Apple Pay」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
-function cardFrom(v,id){return{id:id||mkid('c'),name:String(v.name||'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:v.cond||'',period:v.period||'',url:v.url||'',at:Date.now()}}
+function cardFrom(v,id,keep){const nm=String(v.name||'');return{id:id||mkid('c'),name:keep||(nm&&nm.length<=20&&!/[。！？]/.test(nm)?nm:'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:shortCond(v.cond||''),period:v.period||'',url:v.url||'',at:Date.now()}}
 async function lookCard(name,id){
  if(!sample||!canSearch){toast('上網查要在 Claude 裡打開，可以先手動填');return}
  loadOn('小海豹正在查信用卡回饋',1);loadStep(0,1,name);
  try{const v=await sample.json(CARD_Q(name),{webSearch:true,modelTier:'default'});loadOff();
-  const k=cardFrom(v,id);if(id){const i=S.cards.findIndex(x=>x.id===id);if(i>=0)S.cards[i]=k}else S.cards.push(k);
+  const k=cardFrom(v,id,id?(S.cards.find(x=>x.id===id)?.name):name);if(id){const i=S.cards.findIndex(x=>x.id===id);if(i>=0)S.cards[i]=k}else S.cards.push(k);
   saveSettings();drawCards();drawSummary();toast(`${k.name}：日本回饋 ${k.pct}%`)}catch(e){loadOff();toast('查不到這張卡，換個名字或手動填')}
 }
 $('#cardBox').addEventListener('click',async e=>{
@@ -865,7 +865,7 @@ function drawSheet(){
   const tag=!m.bill?'<span class="chip bad">帳單沒有</span>':!m.order?'<span class="chip bad">你沒點</span>':oq!==bq?`<span class="chip bad">點 ${oq} 收 ${bq}</span>`:opr!=null&&bp!=null&&Math.abs(opr-bp)>tolOf(c)?`<span class="chip bad">${money(opr,c)}→${money(bp,c)}</span>`:'<span class="chip ok">對</span>';
   return`<div><span>${esc(m.order||m.bill)}</span>${tag}</div>`}).join('')}</div></div>`:'';
  const extra=[k.disc?['折扣','-'+money(k.disc,c)]:null,k.svc?['服務費',money(k.svc,c)]:null,r.taxMode==='excluded'&&k.tax?['稅（另加）',money(k.tax,c)]:null].filter(Boolean);
- const pays=S.cards.length?`<div class="card"><h3 class="sh">怎麼付</h3><div class="row" style="gap:8px;margin-top:8px"><button class="chip act${!r.pay?' ok':''}" data-pay="">現金／其他</button>${S.cards.map(x=>`<button class="chip act${r.pay===x.id?' ok':''}" data-pay="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>${(()=>{const pk=S.cards.find(x=>x.id===r.pay);if(!pk)return k.paid?bestLine(k.paid,c,r.id):'';const px=cardCalc(k.paid,c,r.id).find(y=>y.k.id===pk.id);return`<p class="muted" style="margin:8px 0 0">回饋約 ${nt(px.back)}${px.fee?'・手續費 '+nt(px.fee):''}${px.capped?'・到上限了':''}</p>`})()}</div>`:'';
+ const pays=S.cards.length?`<div class="card"><h3 class="sh">怎麼付</h3><div class="row" style="gap:8px;margin-top:8px"><button class="chip act${!r.pay?' ok':''}" data-pay="">現金／其他</button>${S.cards.map(x=>`<button class="chip act${r.pay===x.id?' ok':''}" data-pay="${esc(x.id)}">${esc(shortCard(x.name))}</button>`).join('')}</div>${(()=>{const pk=S.cards.find(x=>x.id===r.pay);if(!pk)return k.paid?bestLine(k.paid,c,r.id):'';const px=cardCalc(k.paid,c,r.id).find(y=>y.k.id===pk.id);return`<p class="muted" style="margin:8px 0 0">回饋約 ${nt(px.back)}${px.fee?'・手續費 '+nt(px.fee):''}${px.capped?'・到上限了':''}</p>`})()}</div>`:'';
  const tf=r.kind==='shop'?`<div class="card"><label class="sw"><input type="checkbox" id="tfIs"${r.tf.is?' checked':''}>免稅（可退稅）</label>
   ${r.tf.is?`<div class="row between" style="margin-top:4px"><span class="muted">可退約</span><b>${money(k.refund-k.fee,c)}</b></div>
    <label class="sw"><input type="checkbox" id="tfMine"${r.tf.mine||r.tf.registered==='yes'?' checked':''}>已在店裡登記護照和退款方式</label>
@@ -1097,7 +1097,7 @@ function drawSplit(){
   ${ppl}<div class="card">${S.people.map(p=>{const b=bal[p.id];return`<div class="row between" style="margin:6px 0"><b>${esc(p.name)}</b><span class="muted">付了 ${nt(b.paid)}・該出 ${nt(b.owe)}</span></div>`}).join('')}</div>`}
 $('#expBtn').addEventListener('click',async()=>{
  const rows=[['日期','類別','店名','品項','數量','金額','幣別','台幣','付款方式','誰付的']];
- S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=S.cards.find(c=>c.id===r.pay)?.name||'現金/其他';
+ S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=shortCard(S.cards.find(c=>c.id===r.pay)?.name)||'現金';
   rows.push([r.date,r.kind==='shop'?'購物':'吃飯',r.store,'【合計】','',k.paid,r.cur,Math.round(twd(k.paid,r.cur)),pay,pname(r.payer||'me')]);
   r.items.forEach(x=>rows.push([r.date,'',r.store,x.zh||x.name,x.qty??1,num(x.total)??'',r.cur,'','','']))});
  const txt=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
