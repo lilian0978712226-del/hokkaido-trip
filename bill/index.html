@@ -441,8 +441,10 @@ function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.pus
 async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
 function seedCards(push){seedPeople();if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
  SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({capP:'',...c,id:mkid('c'),at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
-function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(s.includes('unicard'))return'Unicard';if(s.includes('richart'))return'Richart';if(s.includes('eco'))return'eco';if(s.includes('熊本熊'))return'熊本熊';if(s.includes('cube'))return'CUBE';
- return n.replace(/[（(].*$/,'').replace(/(信用卡|卡)$/,'').replace(/^(玉山|台新|星展|國泰|中信|富邦|永豐|聯邦|滙豐|第一|華南|元大)(銀行)?\s*/,'').slice(0,8)||n.slice(0,8)}
+function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
+ const B=['玉山','台新','星展','國泰','中信','富邦','永豐','聯邦','滙豐','第一','華南','元大','兆豐','凱基','遠東','新光','台北富邦'];const b=B.find(x=>n.includes(x));if(b)return b==='台北富邦'?'富邦':b;
+ if(s.includes('unicard')||s.includes('熊本熊')||s.includes('esun'))return'玉山';if(s.includes('richart')||s.includes('taishin'))return'台新';if(s.includes('eco')||s.includes('dbs'))return'星展';if(s.includes('cube'))return'國泰';
+ return n.replace(/[（(].*$/,'').slice(0,4)}
 function shortCond(c){c=String(c||'');const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];return c.length>18?c.slice(0,18)+'…':c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
@@ -1027,7 +1029,7 @@ function drawKP(){
  const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
  $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
  $('#kpWho').innerHTML=S.people.length>1?`<div class="kp-row"><span>誰付</span><div class="seg2">${S.people.map(p=>`<button class="${kp.payer===p.id?'on':''}" data-kpay="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div><div class="kp-row" style="margin-top:8px"><span>分帳</span><div class="seg2"><button class="${kp.shared?'on':''}" data-kshare="1">平分</button><button class="${kp.shared?'':'on'}" data-kshare="0">不分</button></div></div>`:'';
- $('#kpCards').innerHTML=S.cards.length?`<div class="kp-row"><span>刷卡</span><div class="seg2">${[...S.cards.map(k=>[k.id,shortCard(k.name)]),['','現金']].map(([id,n])=>`<button class="${(kp.pay||'')===id?'on':''}" data-kpc="${esc(id)}">${esc(n)}</button>`).join('')}</div></div>`:'';
+ $('#kpCards').innerHTML=S.cards.length?`<div class="kp-row"><span>信用卡</span><div class="seg2">${[...S.cards.map(k=>[k.id,shortCard(k.name)]),['','現金']].map(([id,n])=>`<button class="${(kp.pay||'')===id?'on':''}" data-kpc="${esc(id)}">${esc(n)}</button>`).join('')}</div></div>`:'';
 }
 $('#kpDlg').addEventListener('click',e=>{
  if(e.target.id==='kpDlg'){$('#kpDlg').classList.remove('on');return}
