@@ -187,15 +187,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 <!-- 設定 -->
 <section class="view" id="v-set">
  <div class="row between" style="margin-top:20px"><h2 style="font-size:26px">設定</h2><button class="chip act" onclick="history.length>1?history.back():location.hash='food'">← 返回</button></div>
- <div class="card">
-  <h3 style="font-size:19px">這趟用的幣別</h3>
-  <div class="fields">
-   <label>幣別<select id="setCur"></select></label>
-   <label><span id="rateLbl">1 日圓 = ? 台幣</span><input id="setRate" type="number" inputmode="decimal" step="0.0001"></label>
-  </div>
-  <button class="btn2" id="rateUp" style="width:100%;margin-top:10px">現在重新查一次</button>
-  <p class="muted" id="rateNote" style="margin:8px 0 0">匯率會自己上網查，超過 12 小時自動更新；拍到新國家的幣別也會自動查。</p>
- </div>
+ <div class="card"><div class="row between"><b>匯率</b><span class="muted">自動更新</span></div><div id="rateNote" class="muted" style="margin-top:6px"></div></div>
  <div class="card" id="cardBox">
   <h3 style="font-size:19px">信用卡回饋</h3>
   <p class="muted" style="margin:4px 0 8px">把要帶的卡和日本回饋 % 填一次，結帳時會告訴你刷哪張最划算。想自動上網查回饋，可以用 Claude 版。</p>
@@ -531,12 +523,12 @@ function bestLine(amt,c,skipId){
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function drawCards(){
  const by=rewards();
- $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div><b>${esc(k.name)}</b> <span class="muted">${k.pct}%${k.cap?'・上限 '+nt(k.cap)+(k.capP?'/'+esc(k.capP):''):''}・手續費 ${k.fee||0}%</span>
-  ${k.cond?`<div class="muted">${esc(k.cond)}${k.period?'・'+esc(k.period):''}</div>`:''}
-  ${k.at?`<div class="muted">${new Date(k.at).toLocaleDateString('zh-TW')} 上網查的${url?`・<a href="${esc(url)}" target="_blank" rel="noopener">看來源</a>`:''} <button class="chip" data-crf="${esc(k.id)}" style="min-height:30px;cursor:pointer">重新查</button></div>`:''}
-  <div class="muted">刷了 ${nt(u.spent)}・回饋 <b style="color:var(--mint)">${nt(u.back)}</b>${k.cap?`・剩 ${nt(Math.max(0,k.cap-u.back))}`:''}・手續費 ${nt(u.fee)}</div>
-  ${k.cap?`<div style="height:10px;border-radius:5px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
-  <button class="btn2" data-cdel="${esc(k.id)}" aria-label="刪除這張卡">刪除</button></div>`}).join('')||'<div class="empty">還沒加卡</div>';
+ $('#cardList').innerHTML=S.cards.map(k=>{const u=by[k.id];const url=safeUrl(k.url);return`<div class="li"><div>
+  <b>${esc(k.name)}</b> <span class="pr" style="font-size:16px">${esc(String(k.pct))}%</span>
+  ${k.cond||k.period?`<div class="muted">${esc([k.cond,k.period].filter(Boolean).join('・'))}</div>`:''}
+  <div class="muted">已回饋 ${nt(u.back)}${k.cap?` / 上限 ${nt(k.cap)}${k.capP?'（'+esc(k.capP)+'）':''}`:''}${url?`・<a href="${esc(url)}" target="_blank" rel="noopener">來源</a>`:''}${k.at?`・<a href="#" data-crf="${esc(k.id)}">重新查</a>`:''}</div>
+  ${k.cap?`<div style="height:8px;border-radius:4px;background:var(--card);margin-top:6px;overflow:hidden"><div style="height:100%;width:${Math.min(100,u.back/k.cap*100)}%;background:var(--mint)"></div></div>`:''}</div>
+  <button class="chip act" data-cdel="${esc(k.id)}" aria-label="刪除${esc(k.name)}">刪除</button></div>`}).join('');
 }
 const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":一句中文條件（要不要登錄、指定通路、綁定支付）,"period":活動期間,"source":來源網站,"url":來源網址}`;
 function cardFrom(v,id){return{id:id||mkid('c'),name:String(v.name||'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:v.cond||'',period:v.period||'',url:v.url||'',at:Date.now()}}
@@ -549,7 +541,7 @@ async function lookCard(name,id){
 }
 $('#cardBox').addEventListener('click',async e=>{
  if(e.target.id==='cLook'){const n=$('#cQuick').value.trim();if(!n){toast('先打卡名');return}$('#cQuick').value='';lookCard(n);return}
- const rf=e.target.closest('[data-crf]');if(rf){const k=S.cards.find(x=>x.id===rf.dataset.crf);if(k)lookCard(k.name,k.id);return}
+ const rf=e.target.closest('[data-crf]');if(rf){e.preventDefault();const k=S.cards.find(x=>x.id===rf.dataset.crf);if(k)lookCard(k.name,k.id);return}
  const ad=e.target.closest('[data-cadd]');if(ad){const v=JSON.parse(ad.dataset.cadd);S.cards.push(cardFrom(v));ad.disabled=true;ad.textContent='已加入';saveSettings();drawCards();drawSummary();return}
  if(e.target.id==='cSuggest'){if(!sample||!canSearch){toast('上網查要在 Claude 裡打開');return}
   loadOn('小海豹正在比較信用卡',1);
@@ -1005,18 +997,12 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 
 /* ---------- settings ---------- */
 function drawSet(){
- $('#setCur').innerHTML=Object.keys(CUR).map(x=>`<option value="${x}"${x===S.cur?' selected':''}>${CUR[x][0]} ${x}</option>`).join('');
- $('#rateLbl').textContent=`1 ${cinfo(S.cur)[0]} = ? 台幣`;$('#setRate').value=rateOf(S.cur);
- $('#rateUp').disabled=S.cur==='TWD';drawCards();drawPeople();$('#avoid').value=S.avoid||'';
- const at=S.rateAt?.[S.cur];$('#rateNote').textContent=S.cur==='TWD'?'台幣不用換算。':at?`1 ${S.cur} = ${rateOf(S.cur)} 台幣・${new Date(at).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 自動查的（${S.rateSrc?.[S.cur]||'網路'}）。超過 12 小時會自己更新。`:'還沒查過，有網路時會自動查；也可以手動輸入。';
+ drawCards();drawPeople();$('#avoid').value=S.avoid||'';
+ const cs=[...new Set([S.cur,S.lists.food.cur,S.lists.shop.cur,...S.receipts.map(r=>r.cur)].filter(c=>c&&c!=='TWD'))];
+ $('#rateNote').innerHTML=cs.length?cs.map(c=>`1 ${esc(cinfo(c)[0])} ≈ NT$${esc(String(rateOf(c)))}`).join('<br>'):'只用台幣，不用換算';
 }
-$('#setCur').addEventListener('change',e=>{S.cur=e.target.value;autoRate(S.cur);['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=S.cur});saveSettings();drawSet();drawSummary()});
-$('#setRate').addEventListener('change',e=>{const v=num(e.target.value);if(v>0){S.rates[S.cur]=v;S.rateAt[S.cur]=Date.now();saveSettings();drawSummary();$('#rateNote').textContent='已改成你輸入的匯率。'}});
 $('#curBtn').addEventListener('click',()=>location.hash='set');
-$('#rateUp').addEventListener('click',async()=>{
- $('#rateUp').disabled=true;$('#rateNote').textContent='查詢中…';
- const ok=await autoRate(S.cur,true,true);$('#rateUp').disabled=false;if(!ok)$('#rateNote').textContent='查不到，可以先手動輸入匯率。';else drawSet();
-});
+
 
 /* ---------- routing ---------- */
 const VIEWS=['food','shop','refund','book','set'];
