@@ -122,25 +122,20 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 
 <!-- 退稅 -->
 <section class="view" id="v-refund">
- <h2 style="font-size:26px;margin-top:20px">日本退稅小本本</h2>
- <div class="card" style="background:var(--band)">
-  <span>整趟預估可退</span>
+ <div class="card" style="background:var(--band);margin-top:18px">
+  <span>預估可退</span>
   <b id="rBig" style="display:block;font-size:40px;font-weight:900;line-height:1.15">¥0</b>
-  <span id="rSub">約 NT$0・已扣掉知道的手續費</span>
+  <span id="rSub" class="muted"></span>
  </div>
  <div id="rOps" class="row"></div>
  <div id="rList"></div>
  <div class="card">
-  <h3 style="font-size:19px">2026/11 起的新制</h3>
-  <ol style="padding-left:20px;margin:10px 0 0;display:grid;gap:8px">
-   <li>結帳先付<b>含稅價</b>，出示護照，在店裡登記退款方式（信用卡等）。</li>
-   <li>同一家店同一天買滿 <b>¥5,000（未稅）</b> 才能退。</li>
-   <li>離境當天<b>託運行李前</b>，帶商品到機場免稅機台刷護照，海關可能要求看商品。</li>
-   <li>海關確認後，才由店家或退稅公司退款；退到哪裡、收不收手續費，看各家規定。</li>
-   <li>購買日起 90 天內帶出日本。收據跟商品都先別丟。</li>
-  </ol>
-  <label class="row" style="margin-top:12px;min-height:44px;font-weight:700;cursor:pointer"><input type="checkbox" id="customs" style="width:24px;height:24px;min-height:0;accent-color:var(--pink)">我已在機場完成海關確認</label>
-  <p class="muted" style="margin:4px 0 0">「有沒有登記成功」是看收據上的免稅標示加上你勾的狀態，最準的還是店家單據或退稅公司通知。</p>
+  <ul class="rules">
+   <li>結帳付含稅價，給店員看護照</li>
+   <li>同店同天滿 ¥5,000（未稅）</li>
+   <li>回國當天，託運前到機場機台刷護照</li>
+  </ul>
+  <label class="row" style="margin-top:10px;min-height:44px;font-weight:700;cursor:pointer"><input type="checkbox" id="customs" style="width:24px;height:24px;min-height:0;accent-color:var(--pink)">機場已刷過護照</label>
  </div>
 </section>
 
@@ -150,6 +145,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .seg button{background:transparent;color:var(--soft);padding:0 2px;font-size:14px}
 .seg button.on{background:var(--bg);color:var(--pinkd);box-shadow:0 2px 0 var(--line)}
 .day{font-size:19px;margin:16px 0 4px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-weight:700}.rules li::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pinkd);margin-right:10px;vertical-align:2px}
 .bk-sum{display:grid;gap:4px}.bk-sum>small{color:var(--soft);font-weight:700}
 .bk-big{font-size:40px;font-weight:900;line-height:1.1;letter-spacing:-.5px}
 .bk-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
@@ -934,12 +930,12 @@ function drawRefund(){
  list.forEach(r=>{const k=check(r),n=twd(k.refund-k.fee,r.cur);tot+=n;const o=r.tf.operator||'不知道';ops[o]=(ops[o]||0)+n});
  const allJ=list.every(r=>r.cur==='JPY');
  $('#rBig').textContent=allJ?money(list.reduce((a,r)=>{const k=check(r);return a+k.refund-k.fee},0),'JPY'):nt(tot);
- $('#rSub').textContent='約 '+nt(tot)+'・已扣掉知道的手續費';
+ $('#rSub').textContent=list.length?'約 '+nt(tot):'在購物拍收據，免稅的會自動算進來';
  $('#rOps').innerHTML=Object.entries(ops).map(([o,n])=>`<span class="chip">${esc(o)} ${nt(n)}</span>`).join('');
  $('#rList').innerHTML=list.length?list.map(r=>{const k=check(r),reg=r.tf.mine||r.tf.registered==='yes';
   return`<button class="rec" data-open="${esc(r.id)}"><div><b>${esc(r.store||'未命名')}</b><div class="muted">${esc(r.date)}・付 ${money(k.paid,r.cur)}・${esc(r.tf.operator||'不知道')}</div>
    <div class="row" style="gap:6px;margin-top:6px">${reg?'<span class="chip ok">已登記</span>':'<span class="chip bad">還沒確認登記</span>'}${S.customs?'<span class="chip ok">海關已確認</span>':'<span class="chip">機場待確認</span>'}${r.cur==='JPY'&&k.eligibleNet<5000?'<span class="chip bad">未滿 ¥5,000</span>':''}</div></div>
-   <b style="color:var(--pinkd);font-size:19px">${money(k.refund-k.fee,r.cur)}</b></button>`}).join(''):'<div class="card empty">還沒有免稅收據。在「購物」拍收據，有免稅的會自動進來。</div>';
+   <b style="color:var(--pinkd);font-size:19px">${money(k.refund-k.fee,r.cur)}</b></button>`}).join(''):'';
  $('#customs').checked=!!S.customs;
 }
 $('#customs').addEventListener('change',e=>{S.customs=e.target.checked;saveSettings();drawRefund()});
