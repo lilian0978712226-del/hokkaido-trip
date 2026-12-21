@@ -367,6 +367,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .dlg{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35);display:none;align-items:flex-end;justify-content:center}
 .dlg.on{display:flex}
 .dlg .in{background:var(--bg);width:100%;max-width:720px;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+
+/* bottom bar: unified + hero camera */
+nav a,nav>button,#navAdd{color:#8A80A3!important;font-weight:700!important;background:transparent!important;border:0!important;box-shadow:none!important}
+nav a.on{color:#6A4FD0!important;background:transparent!important}
+nav a svg,#navAdd svg{width:25px!important;height:25px!important}
+.cam{color:#6A4FD0!important;font-size:13px!important}
+.camc{width:76px!important;height:76px!important;margin-top:-40px!important;background:linear-gradient(140deg,#B9A6FF 0%,#FFB8C8 100%)!important;color:#fff!important;border:5px solid #FFFBF6!important;outline:0!important;box-shadow:0 8px 20px rgba(150,110,220,.35),0 0 0 2px #EBDDFF!important;position:relative;transition:transform .15s}
+.camc svg{width:34px;height:34px;stroke:#fff!important}
+.camc::after{content:'✨';position:absolute;top:-6px;right:-4px;font-size:16px;line-height:1}
+.cam:active .camc{transform:scale(.92)!important}
+nav[aria-label="主選單"]{background:#FFFBF6!important;border-top:1.5px solid #F0E8DE!important;box-shadow:0 -4px 14px rgba(120,90,60,.06)}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX">關閉</button></div>
