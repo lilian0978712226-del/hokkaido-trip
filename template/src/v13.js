@@ -704,16 +704,14 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   });
  }
  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const copy=t=>{if(typeof copyText==='function')return copyText(t);try{navigator.clipboard.writeText(t)}catch(e){}};
  function open(n){
   const v=find(n);if(!v)return;
-  const row=(lb,val,big)=>val?`<div class="cn-row"><span class="cn-lb">${lb}</span><b class="${big?'cn-big':''}">${esc(val)}</b><button type="button" class="cn-cp" data-cp="${esc(val)}">複製</button></div>`:'';
+  const row=(lb,val,big)=>val?`<div class="cn-row"><span class="cn-lb">${lb}</span><b class="${big?'cn-big':''}">${esc(val)}</b></div>`:'';
   const sh=document.createElement('div');sh.className='st-sheet cn-sheet';
   sh.innerHTML=`<div class="st-panel" role="dialog" aria-label="車機導航"><h3>車機導航</h3><p class="st-sub">${esc(n.replace(/（.*?）/g,''))}</p>${row('電話',v.t,1)}${row('Mapcode',v.m,1)}${row('地址',v.a)}${v.n?`<p class="cn-note">${esc(v.n)}</p>`:''}<p class="cn-how">車機：目的地 →「電話番号」或「マップコード」輸入。設好先看地圖位置對不對。</p><div class="st-foot"><span></span><button type="button" class="st-close">關閉</button></div></div>`;
   document.body.appendChild(sh);
   sh.addEventListener('click',ev=>{
    if(ev.target===sh||ev.target.closest('.st-close'))return sh.remove();
-   const c=ev.target.closest('[data-cp]');if(c)copy(c.dataset.cp);
   });
  }
  document.addEventListener('click',ev=>{const b=ev.target.closest('.cn-btn');if(!b)return;ev.preventDefault();ev.stopPropagation();open(b.dataset.cn);},true);
