@@ -86,6 +86,18 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .list{display:grid;gap:8px;margin-top:12px}
 .li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:18px;padding:10px 12px;border:2px solid transparent}
 .li.picked{border-color:var(--pinkd)}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.one .tfnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:#FFF4D6;font-weight:700;font-size:15px}.tfnote.ok{background:#E3F5EA;color:#1E7B34}
+/* clear, tappable buttons */
+.xbtn,.bk-del,#kpX,#phX{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff!important;border:1.5px solid #CFCBE3!important;box-shadow:0 2px 4px rgba(40,30,90,.14);color:#3A3550!important;font-size:16px;font-weight:800;padding:0}
+.xbtn:active,.bk-del:active,#kpX:active{transform:scale(.94);box-shadow:none}
+.chip.act{background:#fff!important;border:1.5px solid #CFCBE3!important;box-shadow:0 2px 4px rgba(40,30,90,.12);color:#3A3550}
+.chip.act.ok{background:#E3F5EA!important;border-color:#8FCBA3!important;color:#1E6B34}
+a[data-crf]{display:inline-flex!important;align-items:center;min-height:34px;padding:0 12px!important;margin:6px 0 0!important;border-radius:999px;background:#fff;border:1.5px solid #CFCBE3;box-shadow:0 2px 4px rgba(40,30,90,.12);color:#3A3550!important;text-decoration:none!important;font-weight:700;font-size:14px}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pp{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 8px 8px 10px;border-radius:16px;background:#fff;border:1.5px solid var(--line)}
+.pp b{flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.pp-av{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#E9E4FF;color:#4B3DA8;font-weight:800}
+#kpCurBtn{background:#fff!important;border:1.5px solid #CFCBE3!important;box-shadow:0 2px 4px rgba(40,30,90,.14);color:#3A3550!important}
+.pp .xbtn{width:34px;min-width:34px;height:34px;font-size:14px}
 .chip.rec{display:inline-flex!important;width:auto!important;min-height:0!important;padding:2px 10px!important;font-size:13px!important;border-radius:999px!important;margin:0 0 4px!important}
 .seg2{display:flex;background:var(--card);border-radius:14px;padding:3px;gap:3px;flex:1}.seg2 button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px;min-height:40px;border-radius:11px;background:transparent;font-weight:700;font-size:15px;color:var(--muted,#888)}.seg2 button.on{background:#fff;color:var(--ink,#333);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .kp-row{display:flex;align-items:center;gap:10px}.kp-row>span{flex:none;width:56px;font-weight:700;font-size:14px;color:#888}
@@ -197,7 +209,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 <!-- 設定 -->
 <section class="view" id="v-set">
  <div class="row between" style="margin-top:20px"><h2 style="font-size:26px">設定</h2><button class="chip act" onclick="location.hash='book'">← 返回</button></div>
- <div class="card"><div class="row between"><b>匯率</b><span class="muted">自動更新</span></div><div id="rateNote" class="muted" style="margin-top:6px"></div></div>
+ <div class="muted" style="font-size:13px;margin:0 6px 12px">匯率自動更新・<span id="rateNote"></span></div>
  <div class="card" id="cardBox">
   <h3 style="font-size:19px">信用卡回饋</h3>
   <div id="cardList" class="list"></div>
@@ -218,7 +230,7 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
   <div class="row"><button class="btn2" id="bkOut" style="flex:1">複製備份碼</button><button class="btn2" id="bkIn" style="flex:1">貼上還原</button></div>
   <textarea id="bkTxt" style="display:none;width:100%;height:90px;margin-top:8px;border-radius:14px;border:2px solid var(--line);padding:10px;font-size:13px;background:var(--bg);color:var(--ink)"></textarea>
  </div>
- <div class="card" id="pplBox">
+ <div class="card" id="pplBox" hidden style="display:none">
   <h3 style="font-size:19px">分帳的人</h3>
   <div id="pplList" class="row" style="gap:8px"></div>
   <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="pName" placeholder="旅伴名字"><button class="btn" id="pAdd" style="flex:none">加入</button></div>
@@ -354,10 +366,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </div>
 <div class="dlg" id="kpDlg" role="dialog" aria-label="記一筆">
  <div class="in kp">
-  <div class="kp-amt"><button id="kpX" aria-label="關閉" style="margin-right:auto;width:44px;height:44px;border-radius:50%;background:var(--card);font-size:22px;line-height:1">✕</button><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b></div>
+  <div class="kp-amt"><button id="kpX" aria-label="關閉" style="margin-right:auto">✕</button><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b></div>
   <div id="kpTwd"></div>
   <div class="kp-cats" id="kpCats"></div>
-  <input id="kpNote" placeholder="備註（可以不填）">
+  <input id="kpNote" placeholder="備註">
   <div id="kpRec" hidden></div>
   <div id="kpWho"></div>
   <div id="kpCards"></div>
@@ -441,7 +453,7 @@ const SEED_CARDS=[
 const HK_CODE='HK1|2027-02-10|zbZJdSxtBFIb_yjDXp2U-dj42d7aFWqXmIqVQJBeLLjRYsyFdBCkFtbW1iuSu4le9UUxKUoJBjBj1v5SdTfYqf6ETQ2K7dpib9zDPO-85Mx_wEs5QwEWcmcWEYMDJbqu3dmI3zgMu4wx5zIgjAfv2xCxVkksyXBSo4swFSy8GS75FPWwFATxTKJWCIuqeHvWuNpFG5rhmzf6BGThSa_kfOLr5YvZ_xLWj7km139kwlWbUbvz--jn-3jTbn-LGWb_zLe3GgbqCkIHb-9Bb_sttMgj9d-h1wZZRzrOxygHKzgflQtrCAaXZAwcH8MSiV_QXULzTMBeH0XXF_LpNswIkd0WatTPr1utRe6W7chof1JPjapqTwBz64E4FeDo7nUW5VxNv0LDlNKiAymHYIHzrl0fkI1vwcy9eIrNeM51zO72nz6a8kldEgjx_0u9UqBy8xXiArpJUUc604hyUuDMMC3MLfjhyZIBNsxJXr5PVrfislaxu9jYux7DWjGtGtQDGiEjFIXdx4p11c9mK2tvRzW2y9xPn7aeatz_J8oJQQRhTSmgYSEqUcFyqHHYvhXCpGEvuMj5IOZKCCeneS0bsOIeSciK5sL3lP_4B';
 function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.push({id:mkid('p'),name:'陳肥肥'})}}
 async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
-function seedCards(push){seedPeople();if(S.unic35b!==1){S.unic35b=1;const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u)Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});}if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
+function seedCards(push){seedPeople();{const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u&&!u.userSet&&(u.pct!==3.5||u.cap!==1000||!u.locked)){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});if(push)setTimeout(saveSettings,0)}}if(S.unic35b!==1){S.unic35b=1;const u=S.cards.find(c=>/unicard/i.test(c.name)||c.name.includes('玉山'));if(u)Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'',locked:1});}if(S.unic35!==1){S.unic35=1;const u=S.cards.find(c=>/unicard/i.test(c.name));if(u&&u.pct===3){Object.assign(u,{pct:3.5,cap:1000,capP:'每月',cond:'任意選・已選日本',period:'每月最後一次方案為準'})}}if(S.seed3)return;S.seed3=1;const has=n=>S.cards.some(c=>nrm(c.name).includes(nrm(n.split(' ')[0]))&&nrm(c.name).includes(nrm(n.split(' ')[1]||'')));
  SEED_CARDS.forEach(c=>{if(!has(c.name))S.cards.push({capP:'',...c,id:mkid('c'),at:Date.parse('2026-12-22')})});push?saveSettings():lsSave()}
 function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
  const B=['玉山','台新','星展','國泰','中信','富邦','永豐','聯邦','滙豐','第一','華南','元大','兆豐','凱基','遠東','新光','台北富邦'];const b=B.find(x=>n.includes(x));if(b)return b==='台北富邦'?'富邦':b;
@@ -905,7 +917,7 @@ function drawSheet(){
  let top;
  if(quick)top=`<div class="card"><label class="bigin">花了多少<span><input id="qAmt" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="0"><em>${esc(cinfo(c)[1])}</em></span></label>
   <div class="kp-cats" style="margin-top:10px">${Object.keys(CATS).map(x=>`<button class="kc${catOf(r)===x?' on':''}" data-qcat="${x}">${catIcon(x,18)}<span>${CATS[x][0]}</span></button>`).join('')}</div>
-  <input id="dStore" value="${esc(r.store)}" placeholder="店名或買了什麼（可以不填）" style="margin-top:10px">
+  <input id="dStore" value="${esc(r.store)}" placeholder="店名" style="margin-top:10px">
   ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
  else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
  else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button>${r.hasPhoto?`<button class="chip act" data-photo="${esc(r.id)}">看照片</button>`:''}</div>`;
@@ -1108,8 +1120,8 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
  saveSettings();return{n,skip}
 }
 function drawSplit(){
- const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="row" style="gap:8px;margin-top:8px">${S.people.map(p=>`<span class="chip" style="font-size:15px;padding:6px 12px">${esc(p.name)}${p.id!=='me'?` <button data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}" style="min-height:36px;min-width:36px;padding:0 8px;background:transparent">×</button>`:''}</span>`).join('')}</div>
-  <div class="row" style="flex-wrap:nowrap;margin-top:10px"><input id="spName" placeholder="加旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
+ const ppl=`<div class="card"><h3 class="sh">一起分帳的人</h3><div class="pp-grid">${S.people.map(p=>`<div class="pp"><b>${esc(p.name)}</b>${p.id!=='me'?`<button class="xbtn" data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}">✕</button>`:''}</div>`).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap;margin-top:12px"><input id="spName" placeholder="旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
  if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
  const{bal,tr}=settle();
  $('#bookList').innerHTML=`<div class="card"><h3 style="font-size:20px">結清方式</h3>${tr.length?tr.map(t=>`<div class="row between" style="margin-top:10px;font-size:18px"><span><b>${esc(pname(t.from))}</b> 要給 <b>${esc(pname(t.to))}</b></span><b style="color:var(--pinkd);font-size:22px">${nt(t.v)}</b></div>`).join(''):'<p class="muted">目前大家都打平了</p>'}
@@ -1140,7 +1152,7 @@ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if
 function drawSet(){
  drawCards();drawPeople();$('#avoid').value=S.avoid||'';
  const cs=[...new Set([S.cur,S.lists.food.cur,S.lists.shop.cur,...S.receipts.map(r=>r.cur)].filter(c=>c&&c!=='TWD'))];
- $('#rateNote').innerHTML=cs.length?cs.map(c=>`1 ${esc(cinfo(c)[0])} ≈ NT$${esc(String(rateOf(c)))}`).join('<br>'):'只用台幣，不用換算';
+ $('#rateNote').innerHTML=cs.length?cs.map(c=>`1 ${esc(cinfo(c)[0])} ≈ NT$${esc(String(rateOf(c)))}`).join('・'):'只用台幣';
 }
 $('#curBtn').addEventListener('click',()=>location.hash='set');
 
