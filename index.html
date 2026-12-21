@@ -2427,13 +2427,10 @@ html body .st-foot .st-reset{background:#FDE3EA!important}
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
 html body #hkMove{display:block!important;padding:18px 16px!important}
-#hkMove .hk-move-lead{margin:0 0 14px;line-height:1.6}
 #hkMove .hk-move-go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#FFC9A8;color:#2a2f45;font-weight:800;font-size:18px;text-decoration:none}
-#hkMove .hk-move-alt{display:block;text-align:center;margin-top:10px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
-#hkMove .hk-move-fold{margin-top:14px}
-#hkMove .hk-move-fold>summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
-#hkMove .hk-move-steps{padding-left:20px;margin:8px 0 12px;line-height:1.6}
-#hkMove .hk-move-copy{width:100%;min-height:46px;border-radius:999px;border:2px solid #F3D3DC;background:#fff;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+#hkMove .hk-move-row button{background:none!important;box-shadow:none!important;border:0!important}
+#hkMove .hk-move-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px}
+#hkMove .hk-move-row a,#hkMove .hk-move-row button{min-height:40px;display:inline-flex;align-items:center;padding:0 4px;background:none;border:0;font:inherit;font-weight:700;color:inherit;opacity:.75;text-decoration:none;cursor:pointer}
 #hkMove textarea{width:100%;height:90px;margin-top:10px;border-radius:12px;border:2px solid #F3D3DC;padding:8px;font-size:13px}
 </style>
 </head>
@@ -2687,14 +2684,9 @@ html body #hkMove{display:block!important;padding:18px 16px!important}
 </div></section>
 <section class="section" id="ledger"><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-wallet"></use></svg>記帳</h2>
 <div class="card hk-move" id="hkMove">
-<p class="hk-move-lead">記帳搬家到<b>帳單偵探</b>了！拍菜單、標價、收據就會自動算錢、抓多收，退稅、分帳、信用卡回饋也都在那邊。</p>
-<a class="hk-move-go" href="./bill/">打開帳單偵探（免費版）→</a>
-<a class="hk-move-alt" href="https://claude.ai/artifact/E3DKZuMWBcVyuhz5nFrSps" target="_blank" rel="noopener">Claude 快速版（辨識更準，會用 Claude 額度）</a>
-<details class="hk-move-fold"><summary>之前在這裡記的帳，搬過去</summary>
-<ol class="hk-move-steps"><li>免費版：打開後到「設定」按「一鍵從北海道網站搬過來」就好。</li><li>Claude 快速版：按下面「複製搬家碼」，到它的「設定」貼上、按匯入。</li><li>旅伴也記過帳的話，請她在自己手機按一次，把搬家碼用 LINE 傳給你，你再貼一次。重複的不會算兩次。</li></ol>
-<button type="button" class="hk-move-copy" id="hkMoveCopy">複製搬家碼</button>
+<a class="hk-move-go" href="./bill/">打開帳單偵探</a>
+<div class="hk-move-row"><a href="https://claude.ai/artifact/E3DKZuMWBcVyuhz5nFrSps" target="_blank" rel="noopener">Claude 快速版</a><button type="button" id="hkMoveCopy">複製搬家碼</button></div>
 <textarea id="hkMoveBox" readonly hidden></textarea>
-</details>
 </div>
 <div class="card ledger-card" id="ledgerApp"></div></section>
 <section class="section" id="weather"><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-weather"></use></svg>天氣與雪況</h2><div class="card"><div class="dayhead"><div><b id="weatherDayTitle">D1｜當日天氣</b><div class="muted">依目前選取的行程日期顯示</div></div><button class="smallbtn" id="refreshWeather" aria-label="重新查詢北海道天氣與雪況">重新查詢雪況</button></div><div class="weather" style="margin:0"><strong id="homeWeatherText">正在準備天氣資料…</strong><small class="weather-meta" id="homeWeatherMeta">開啟網站時會嘗試更新</small><small class="weather-risk" id="homeWeatherRisk">預報尚未取得；請留意官方公告。</small></div><p class="muted">雪況提示依預報降雪量、最大風速與天氣代碼作提醒，不等於道路即時狀態或官方警報。</p><div class="event-actions"><a class="smallbtn" href="https://www.jma.go.jp/bosai/" rel="noopener" target="_blank">日本氣象廳 ↗</a><a class="smallbtn" href="https://www.jartic.or.jp/" rel="noopener" target="_blank">JARTIC 路況 ↗</a><a class="smallbtn" href="https://www.road-info-prvs.mlit.go.jp/" rel="noopener" target="_blank">國土交通省道路資訊 ↗</a></div></div></section>
@@ -5883,11 +5875,11 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 (function(){const b=document.getElementById('hkMoveCopy');if(!b)return;
  b.addEventListener('click',async()=>{
   let code='';try{code=window.hkLedgerPack?await window.hkLedgerPack():''}catch(e){}
-  if(!code){b.textContent='這支手機沒有記過帳';return}
+  if(!code){b.textContent='沒有舊帳';return}
   const txt='HK1|2027-02-10|'+code;
-  try{await navigator.clipboard.writeText(txt);b.textContent='複製好了，去帳單偵探貼上';}
-  catch(e){const t=document.getElementById('hkMoveBox');t.hidden=false;t.value=txt;t.focus();t.select();b.textContent='長按下面的文字，全選後複製';}
-  setTimeout(()=>{b.textContent='複製搬家碼'},4000);
+  try{await navigator.clipboard.writeText(txt);b.textContent='已複製';}
+  catch(e){const t=document.getElementById('hkMoveBox');t.hidden=false;t.value=txt;t.focus();t.select();b.textContent='長按下面全選複製';}
+  setTimeout(()=>{b.textContent='複製搬家碼'},3000);
  });
 })();</script>
 </body></html>
