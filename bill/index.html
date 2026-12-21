@@ -102,42 +102,11 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 </style>
 <main class="wrap">
 
-<!-- 吃飯 -->
-<section class="view on" id="v-food" style="padding-top:12px">
- <div class="step">
-  <div class="row between"><h3>點餐</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-food">＋ 自己加</button><button class="chip act" data-act="clear-food">換一家店</button></div></div>
-  <p class="muted" id="foodInfo"></p>
-  <div class="list" id="foodList"></div>
- </div>
-</section>
 
-<!-- 購物 -->
-<section class="view" id="v-shop" style="padding-top:12px">
- <div class="step">
-  <div class="row between"><h3>購物車</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-shop">＋ 自己加</button><button class="chip act" data-act="clear-shop">清空</button></div></div>
-  <p class="muted" id="shopInfo"></p>
-  <div class="list" id="shopList"></div>
- </div>
-</section>
 
-<!-- 退稅 -->
-<section class="view" id="v-refund">
- <div class="card" style="background:var(--band);margin-top:12px">
-  <span>預估可退</span>
-  <b id="rBig" style="display:block;font-size:40px;font-weight:900;line-height:1.15">¥0</b>
-  <span id="rSub" class="muted"></span>
- </div>
- <div id="rOps" class="row"></div>
- <div id="rList"></div>
- <div class="card">
-  <ul class="rules">
-   <li>結帳付含稅價，給店員看護照</li>
-   <li>同店同天滿 ¥5,000（未稅）</li>
-   <li>回國當天，託運前到機場機台刷護照</li>
-  </ul>
-  <label class="row" style="margin-top:10px;min-height:44px;font-weight:700;cursor:pointer"><input type="checkbox" id="customs" style="width:24px;height:24px;min-height:0;accent-color:var(--pink)">機場已刷過護照</label>
- </div>
-</section>
+
+
+
 
 <!-- 帳本 -->
 <style>
@@ -175,23 +144,53 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:var(--card);border-radius:20px;padding:12px 14px;margin:8px 0;cursor:pointer;width:100%;text-align:start;border:0;font-weight:500}
 .rec b{font-size:17px}
 </style>
-<section class="view" id="v-book">
- <div class="row between" style="margin-top:12px"><div class="row" style="gap:8px"><a class="chip act" href="../" style="text-decoration:none;color:var(--ink)">← 北海道</a><h2 style="font-size:24px">帳本</h2></div><div class="row" style="gap:6px"><a class="chip act" href="#set" style="text-decoration:none;color:var(--ink)">設定</a><button class="chip act" id="expBtn">匯出</button></div></div>
+<section class="view on" id="v-book">
+ <div class="row between" style="margin-top:12px"><div class="row" style="gap:8px"><a class="chip act" href="../" style="text-decoration:none;color:var(--ink)">← 北海道</a><h2 style="font-size:24px">帳本</h2></div><div class="row" style="gap:6px"><button class="chip act" id="expBtn">匯出</button></div></div>
+ <div class="lw" id="wFood">
+ <div class="step">
+  <div class="row between"><h3>點餐</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-food">＋ 自己加</button><button class="chip act" data-act="clear-food">換一家店</button></div></div>
+  <p class="muted" id="foodInfo"></p>
+  <div class="list" id="foodList"></div>
+ </div>
+</div>
+ <div class="lw" id="wShop">
+ <div class="step">
+  <div class="row between"><h3>購物車</h3><div class="row" style="gap:6px"><button class="chip act" data-act="add-shop">＋ 自己加</button><button class="chip act" data-act="clear-shop">清空</button></div></div>
+  <p class="muted" id="shopInfo"></p>
+  <div class="list" id="shopList"></div>
+ </div>
+</div>
  <div class="card bk-sum">
   <small>這趟總共</small><b id="bkTot" class="bk-big">NT$0</b>
   <div class="bk-mini"><div><small>今天</small><b id="bkToday">NT$0</b></div><div><small>每天吃買玩</small><b id="bkAvg">—</b></div><div><small>可退稅＋回饋</small><b id="bkCnt">NT$0</b></div></div>
   <div class="bk-bar" id="bkBar"></div>
   <div class="bk-leg" id="bkLeg"></div>
  </div>
- <div class="seg" role="tablist" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="on" data-seg="list">明細</button><button data-seg="split">分帳</button><button data-seg="bad">有出入</button></div>
+ <div class="seg" role="tablist" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button class="on" data-seg="list">明細</button><button data-seg="split">分帳</button><button data-seg="refund">退稅</button><button data-seg="bad">有出入</button></div>
  <textarea id="expBox" readonly style="display:none;width:100%;height:160px;border-radius:14px;border:2px solid var(--line);padding:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink)"></textarea>
+ <div id="refWrap" hidden>
+ <div class="card" style="background:var(--band);margin-top:8px">
+  <span>預估可退</span>
+  <b id="rBig" style="display:block;font-size:40px;font-weight:900;line-height:1.15">¥0</b>
+  <span id="rSub" class="muted"></span>
+ </div>
+ <div id="rOps" class="row"></div>
+ <div id="rList"></div>
+ <div class="card">
+  <ul class="rules">
+   <li>結帳付含稅價，給店員看護照</li>
+   <li>同店同天滿 ¥5,000（未稅）</li>
+   <li>回國當天，託運前到機場機台刷護照</li>
+  </ul>
+  <label class="row" style="margin-top:10px;min-height:44px;font-weight:700;cursor:pointer"><input type="checkbox" id="customs" style="width:24px;height:24px;min-height:0;accent-color:var(--pink)">機場已刷過護照</label>
+ </div>
+</div>
  <div id="bookList"></div>
- <button class="fab" id="fabAdd" aria-label="記一筆"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </section>
 
 <!-- 設定 -->
 <section class="view" id="v-set">
- <div class="row between" style="margin-top:20px"><h2 style="font-size:26px">設定</h2><button class="chip act" onclick="history.length>1?history.back():location.hash='food'">← 返回</button></div>
+ <div class="row between" style="margin-top:20px"><h2 style="font-size:26px">設定</h2><button class="chip act" onclick="location.hash='book'">← 返回</button></div>
  <div class="card"><div class="row between"><b>匯率</b><span class="muted">自動更新</span></div><div id="rateNote" class="muted" style="margin-top:6px"></div></div>
  <div class="card" id="cardBox">
   <h3 style="font-size:19px">信用卡回饋</h3>
@@ -233,11 +232,14 @@ header .cur.on{border-color:var(--pinkd);color:var(--pinkd)}header .cur{margin-l
 .pay b{font-size:22px;font-weight:900;display:block;line-height:1.1}
 .pay span{font-size:13px;opacity:.8}
 .pay button{margin-left:auto;background:var(--pink);color:var(--dk);flex:none}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:7}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:7}
 .cam{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;position:relative;min-height:56px;padding-bottom:4px}
 .camc{width:64px;height:64px;border-radius:50%;background:var(--pink);color:var(--dk);display:flex;align-items:center;justify-content:center;margin-top:-30px;border:4px solid var(--bg);box-shadow:0 6px 16px rgba(40,50,80,.18)}
 .camc svg{width:32px;height:32px}.cam:active .camc{transform:scale(.94)}.cam input{position:absolute;opacity:0;width:1px;height:1px}
 .cam:focus-within .camc{outline:3px solid var(--pinkd);outline-offset:2px}
+.nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:transparent;color:var(--ink);font-size:12px;font-weight:700;min-height:56px;border-radius:16px;padding:0}
+.nb svg{width:26px;height:26px}
+.lw[hidden]{display:none}
 nav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700;min-height:56px;justify-content:center;border-radius:16px}
 nav a svg{width:25px;height:25px}
 nav a.on{color:var(--pinkd);background:var(--card)}
@@ -246,11 +248,9 @@ nav a.on{color:var(--pinkd);background:var(--card)}
 </style>
 <div class="pay" id="payBar"><div class="in"><div><span id="payLbl">應該要付</span><b id="payAmt">¥0</b><span id="payTwd">約 NT$0</span></div><button id="payGo">看明細</button></div></div>
 <nav aria-label="主選單">
- <a href="#food" data-v="food" class="on"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 3v20M19 23V3c-2.5 1.5-3.5 5-3.5 8.5H19"/></svg>吃飯</a>
- <a href="#shop" data-v="shop"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h18l-2 15H6zM9 8a4 4 0 0 1 8 0"/></svg>購物</a>
+ <button class="nb" id="navAdd"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="13" cy="13" r="10"/><path d="M13 8v10M8 13h10"/></svg>記一筆</button>
  <label class="cam"><span class="camc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="M6 16h8l4-6h12l4 6h8v24H6z"/><circle cx="24" cy="27" r="8"/></svg></span>拍照<input type="file" accept="image/*" multiple data-scan="auto" aria-label="拍照或選照片：菜單、標價、收據都可以"></label>
- <a href="#refund" data-v="refund"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="9"/><path d="M9 9l4 5 4-5M13 14v6M9.5 15h7M9.5 18h7"/></svg>退稅</a>
- <a href="#book" data-v="book"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 19a3 3 0 0 1 3-3h13"/></svg>帳本</a>
+ <a href="#set" data-v="set"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="13" cy="13" r="3.5"/><path d="M13 3v3M13 20v3M3 13h3M20 13h3M6 6l2 2M18 18l2 2M6 20l2-2M18 8l2-2"/></svg>設定</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -478,6 +478,7 @@ function listTotals(sec){
  return{c,picked,sum,full,after,save:full-after,excl,svc,total:rnd(after+svc,c),n}
 }
 function drawList(sec){
+ {const w=$(sec==='food'?'#wFood':'#wShop');if(w)w.hidden=!S.lists[sec].items.length}
  const L=S.lists[sec],c=L.cur||S.cur,el=$('#'+sec+'List'),food=sec==='food',free=true;
  const t=listTotals(sec);
  $('#'+sec+'Info').textContent=L.items.length?[(L.store||(food?'這家店':'購物車')),cinfo(c)[0]+' '+c,L.svcRate?`服務費 ${L.svcRate}%`:'',L.otoshi?`お通し ${money(L.otoshi,c)}/人`:'',(L.note||'').replace(/[。.\s]+$/,'')].filter(Boolean).join('・')+'。價格都已換成含稅。':'';
@@ -508,13 +509,13 @@ function drawList(sec){
 function setQ(sec,id,q){q=Math.max(0,Math.min(999,Math.round(q||0)));const L=S.lists[sec];if(q)L.qty[id]=q;else delete L.qty[id];saveSettings();drawList(sec)}
 document.addEventListener('change',e=>{const cp=e.target.dataset?.cp;if(!cp)return;const[sec,k]=cp.split('|');S.lists[sec][k]=num(e.target.value);saveSettings();drawList(sec)});
 
-function curView(){return location.hash.slice(1)||'food'}
+function curView(){const v=location.hash.slice(1);return v==='set'?'set':'book'}
 function drawPay(){
- const v=curView();if(v!=='food'&&v!=='shop'){$('#payBar').classList.remove('on');return}
- const t=listTotals(v);$('#payBar').classList.toggle('on',t.n>0);
+ if(curView()!=='book'){$('#payBar').classList.remove('on');return}
+ const v=listTotals('food').n?'food':'shop';const t=listTotals(v);$('#payBar').classList.toggle('on',t.n>0);
  $('#payLbl').textContent=(v==='food'?'點了 ':'拿了 ')+t.n+' 件，應該要付';$('#payAmt').textContent=money(t.total,t.c);$('#payTwd').textContent='約 '+nt(twd(t.total,t.c));
 }
-$('#payGo').addEventListener('click',()=>{const v=curView();const el=$('#'+v+'List');el.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'})});
+$('#payGo').addEventListener('click',()=>{const v=listTotals('food').n?'food':'shop';const el=$('#'+v+'List');el.lastElementChild?.scrollIntoView({behavior:'smooth',block:'center'})});
 
 /* ---------- credit cards ---------- */
 function rewards(skipId){
@@ -951,10 +952,12 @@ function drawBook(){
  $('#bkBar').style.display=$('#bkLeg').style.display=tot?'':'none';
  $('#bkBar').innerHTML=ks.map(k=>`<i style="width:${by[k]/tot*100}%;background:${CATS[k][1]}"></i>`).join('')||'<i style="width:100%;background:var(--line)"></i>';
  $('#bkLeg').innerHTML=ks.map(k=>`<button class="lg${catF===k?' on':''}" data-cat="${k}">${catIcon(k,16)}<span>${CATS[k][0]}</span><b>${nt(by[k])}</b><small>${Math.round(by[k]/tot*100)}%</small></button>`).join('');
+ $('#refWrap').hidden=seg!=='refund';$('#bookList').hidden=seg==='refund';
+ if(seg==='refund'){drawRefund();return}
  if(seg==='split'){drawSplit();return}
  let rs=all.filter(x=>(!catF||x.cat===catF)&&(seg!=='bad'||(x.r.kind!=='other'&&x.k.status==='bad')));
  rs.sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''));
- if(!rs.length){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按右下角＋記一筆'}</div>`;return}
+ if(!rs.length){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按下面的「記一筆」或拍照'}</div>`;return}
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
  $('#bookList').innerHTML=Object.entries(g).map(([d,xs])=>`<div class="dayh"><b>${esc(d===td?'今天':dayLbl(d))}</b><span>${nt(xs.reduce((a,x)=>a+x.t,0))}</span></div><div class="dayc">`+xs.map(({r,k,cat,t})=>{
   const sub=[CATS[cat][0],S.people.length>1?pname(r.payer||'me')+' 付':'',S.cards.find(c=>c.id===r.pay)?.name||''].filter(Boolean).join('・');
@@ -985,7 +988,7 @@ $('#kpDlg').addEventListener('click',e=>{
   if(kp.cat==='food'){r.kind='restaurant';r.store=$('#kpNote').value.trim()||'餐飲';r.items[0].name=r.store}if(kp.cat==='shop'){r.kind='shop';r.store=$('#kpNote').value.trim()||'購物';r.items[0].name=r.store}
   r.manual=true;saveReceipt(r);$('#kpDlg').classList.remove('on');drawSummary();drawBook();toast('記好了')}
 });
-$('#fabAdd').addEventListener('click',openKP);
+$('#navAdd').addEventListener('click',openKP);
 const OCAT={move:'交通',stay:'住宿',ticket:'門票',other:'其他',food:'吃飯',shop:'購物'};
 let oCat='move';
 function drawOth(){
@@ -1062,10 +1065,10 @@ $('#curBtn').addEventListener('click',()=>location.hash='set');
 
 
 /* ---------- routing ---------- */
-const VIEWS=['food','shop','refund','book','set'];
-function route(){const v=VIEWS.includes(curView())?curView():'food';
+const VIEWS=['book','set'];
+function route(){const raw=location.hash.slice(1);if(raw==='refund')seg='refund';const v=curView();
  document.body.dataset.sec=v;VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#curBtn')?.classList.toggle('on',v==='set');
- if(v==='food'||v==='shop')drawList(v);if(v==='refund')drawRefund();if(v==='book')drawBook();if(v==='set')drawSet();drawPay();window.scrollTo(0,0)}
+ if(v==='book'){drawList('food');drawList('shop');drawBook()}if(v==='set')drawSet();drawPay();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- reload safety ---------- */
