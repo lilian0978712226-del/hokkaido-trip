@@ -226,7 +226,7 @@ a[data-crf]{display:inline-flex!important;align-items:center;min-height:34px;pad
 
 <!-- 設定 -->
 <section class="view" id="v-set">
- <div class="row between" style="margin-top:20px"><button class="xbtn" id="setX" aria-label="關閉設定" onclick="location.hash='book'">✕</button><h2 style="font-size:26px;margin-right:auto" class="ttl"><svg class="dd" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#4E4858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="28" height="26" rx="7" fill="#C9E6D8"/><path d="M13 14h14M13 20h14M13 26h14"/><circle cx="18" cy="14" r="2.6" fill="#fff"/><circle cx="24" cy="20" r="2.6" fill="#fff"/><circle cx="16" cy="26" r="2.6" fill="#fff"/></svg>設定</h2></div>
+ <div class="row between" style="margin-top:20px"><h2 style="font-size:26px;margin-right:auto" class="ttl"><svg class="dd" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#4E4858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="28" height="26" rx="7" fill="#C9E6D8"/><path d="M13 14h14M13 20h14M13 26h14"/><circle cx="18" cy="14" r="2.6" fill="#fff"/><circle cx="24" cy="20" r="2.6" fill="#fff"/><circle cx="16" cy="26" r="2.6" fill="#fff"/></svg>設定</h2><button class="xbtn" id="setX" aria-label="關閉設定" onclick="location.hash='book'">✕</button></div>
  <div class="muted" style="font-size:13px;margin:0 6px 12px">匯率自動更新・<span id="rateNote"></span></div>
  <div class="card" id="cardBox">
   <h3 style="font-size:19px" class="ttl"><svg class="dd" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#4E4858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="30" height="20" rx="4" fill="#D3CCF8"/><path d="M5 16h30"/><path d="M10 25h7"/></svg>信用卡回饋</h3>
@@ -455,6 +455,9 @@ nav a,#navAdd{color:#8E8698!important}nav a.on{color:#B0563F!important}
 @keyframes setUp{from{transform:translateY(40px);opacity:.6}}
 #setX,#kpX{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;max-width:40px;padding:0!important;border-radius:50%!important;flex:0 0 40px!important;font-size:16px!important;line-height:1!important;margin-right:12px!important}#kpX{margin-right:auto!important}#setX{margin-left:6px!important}
 #v-set.on>.row:first-child{justify-content:flex-start!important}
+#setX{margin:0 6px 0 auto!important;order:9}
+#kpX{order:9;margin:0 0 0 auto!important}
+.kp-amt{justify-content:flex-start!important;align-items:center!important}#kpExpr,#kpTwd{text-align:start!important;padding-left:8px!important}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX">關閉</button></div>
