@@ -603,24 +603,24 @@ function check(r){
  const c=r.cur||S.cur,items=r.items||[];let sum=0;const flags=[];const byRate={};
  items.forEach((it,i)=>{const q=num(it.qty)??1,u=num(it.unit),t=num(it.total);const line=t??(u!=null?u*q:0);
   if(u!=null&&t!=null&&Math.abs(u*q-t)>tolOf(c)/2)flags.push({i,msg:`單價 ${money(u,c)} × ${q} 應該是 ${money(u*q,c)}，收據寫 ${money(t,c)}`});
-  sum+=line;const rt=num(it.rate)??10;byRate[rt]=(byRate[rt]||0)+line});
+  sum+=line;const rt=num(it.rate)??10;const ex=it.incl===false||(it.incl==null&&r.taxMode==='excluded');const key=(ex?'x':'i')+rt;byRate[key]=(byRate[key]||0)+line});
  const disc=Math.abs(num(r.discount)||0);const base=sum-disc;
  if(disc&&sum)for(const k in byRate)byRate[k]-=disc*byRate[k]/sum;
  let svc=num(r.svcAmount);const svcRate=num(r.svcRate);
  if(svc==null&&svcRate)svc=rnd(base*svcRate/100,c);svc=svc||0;
- if(svc){const k=Object.keys(byRate).sort((a,b)=>b-a)[0]??10;byRate[k]=(byRate[k]||0)+svc}
+ if(svc){const k=Object.keys(byRate).sort((a,b)=>parseFloat(b.slice(1))-parseFloat(a.slice(1)))[0]??(r.taxMode==='excluded'?'x10':'i10');byRate[k]=(byRate[k]||0)+svc}
  let tax=0,inc=0;
- for(const k in byRate){const rt=+k,b=byRate[k];if(!rt)continue;
-  if(r.taxMode==='excluded')tax+=floorC(b*rt/100,c);else inc+=floorC(b*rt/(100+rt),c)}
- const expected=rnd(base+svc+(r.taxMode==='excluded'?tax:0),c);
+ for(const k in byRate){const rt=+k.slice(1),b=byRate[k];if(!rt)continue;
+  if(k[0]==='x')tax+=floorC(b*rt/100,c);else inc+=floorC(b*rt/(100+rt),c)}
+ const expected=rnd(base+svc+tax,c);const after=Math.abs(num(r.after)||0);
  const printed=num(r.printedTotal);const diff=printed==null?null:rnd(printed-expected,c);
- const groups=Object.keys(byRate).filter(k=>+k).length||1;const tol=tolOf(c)*groups+1e-9;
+ const groups=Object.keys(byRate).filter(k=>+k.slice(1)).length||1;const tol=tolOf(c)*groups+1e-9;
  const status=printed==null?'unknown':flags.length&&Math.abs(diff)>tol?'bad':Math.abs(diff)<=tol&&!flags.length?(Math.abs(diff)<1e-9?'ok':'round'):'bad';
- const taxTotal=r.taxMode==='excluded'?tax:inc;
+ const taxTotal=tax+inc;
  let refund=0,fee=0,net=0;
  if(r.tf?.is){refund=num(r.tf.refund)??(num(r.printedTax)??taxTotal);fee=num(r.tf.fee)||0}
  net=(printed??expected)-taxTotal;
- return{c,sum,disc,svc,tax,inc,expected,printed,diff,status,flags,taxTotal,refund,fee,eligibleNet:net,paid:printed??expected}
+ return{c,sum,disc,svc,tax,inc,expected,printed,diff,status,flags,taxTotal,refund,fee,eligibleNet:net,after,paid:Math.max(0,(printed??expected)-after)}
 }
 
 /* ---------- lists (menu / cart) ---------- */
@@ -959,7 +959,7 @@ function openWhat(){}
 function normalize(r,sec){
  const cur=(r?.currency&&/^[A-Z]{3}$/.test(r.currency))?r.currency:(S.lists[sec].cur||S.cur);
  return{id:mkid('r'),kind:sec==='shop'?'shop':'restaurant',cur,store:r?.store||S.lists[sec].store||'',date:r?.date||today(),
-  items:(r?.items||[]).map(x=>({name:x.name||'',zh:x.zh||'',qty:num(x.qty)??1,unit:num(x.unit),total:num(x.total),rate:num(x.rate)??10})),
+  items:(r?.items||[]).map(x=>({name:x.name||'',zh:x.zh||'',qty:num(x.qty)??1,unit:num(x.unit),total:num(x.total),rate:num(x.rate)??10,incl:x.incl===true||x.incl===false?x.incl:null})),after:Math.abs(num(r?.after)||0),paidPrinted:num(r?.paid),
   discount:num(r?.discount)||0,svcRate:num(r?.svcRate),svcAmount:num(r?.svcAmount),taxMode:['included','excluded','none'].includes(r?.taxMode)?r.taxMode:'included',
   printedTotal:num(r?.printedTotal),printedTax:num(r?.printedTax),notes:r?.notes||'',orderMatch:Array.isArray(r?.orderMatch)?r.orderMatch:null,pay:'',
   tf:{is:!!r?.tf?.is,operator:r?.tf?.operator||(r?.tf?.is?'不知道':''),refund:num(r?.tf?.refund),fee:num(r?.tf?.fee),registered:r?.tf?.registered||'unknown',evidence:r?.tf?.evidence||'',mine:false}}
@@ -1009,12 +1009,12 @@ function drawSheet(){
    <input class="n" data-i="${i}" data-k="total" type="number" inputmode="decimal" value="${num(x.total)??(x.unit!=null?rnd(x.unit*(x.qty||1),c):'')}" placeholder="金額" aria-label="金額">
    <select data-i="${i}" data-k="rate" aria-label="稅率">${RATES.map(v=>`<option value="${v}"${(num(x.rate)??10)===v?' selected':''}>${v?v+'%':'免稅'}</option>`).join('')}</select>
    ${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}</div>`;
-  return`<button class="ln${fa[i]?' flag':''}" data-row-i="${i}"><span>${esc(x.zh||x.name||'（沒有品名）')}${(num(x.qty)||1)>1?` <small>×${x.qty}</small>`:''}</span><b>${money(line,c)}</b></button>${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}`}).join('');
+  return`<button class="ln${fa[i]?' flag':''}" data-row-i="${i}"><span>${esc(x.zh||x.name||'（沒有品名）')}${(num(x.qty)||1)>1?` <small>×${x.qty}</small>`:''}${x.incl===false?' <small>未稅</small>':''}</span><b>${money(line,c)}</b></button>${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}`}).join('');
  const om=r.orderMatch?.length?`<div class="card"><h3 class="sh">跟你點的比</h3><div class="match">${r.orderMatch.map(m=>{
   const oq=num(m.orderQty)||0,bq=num(m.billQty)||0,opr=num(m.orderPrice),bp=num(m.billPrice);
   const tag=!m.bill?'<span class="chip bad">帳單沒有</span>':!m.order?'<span class="chip bad">你沒點</span>':oq!==bq?`<span class="chip bad">點 ${oq} 收 ${bq}</span>`:opr!=null&&bp!=null&&Math.abs(opr-bp)>tolOf(c)?`<span class="chip bad">${money(opr,c)}→${money(bp,c)}</span>`:'<span class="chip ok">對</span>';
   return`<div><span>${esc(m.order||m.bill)}</span>${tag}</div>`}).join('')}</div></div>`:'';
- const extra=[k.disc?['折扣','-'+money(k.disc,c)]:null,k.svc?['服務費',money(k.svc,c)]:null,r.taxMode==='excluded'&&k.tax?['稅（另加）',money(k.tax,c)]:null].filter(Boolean);
+ const extra=[k.disc?['折扣','-'+money(k.disc,c)]:null,k.svc?['服務費',money(k.svc,c)]:null,k.tax?['稅（另加）',money(k.tax,c)]:null,k.after?['合計後扣（還元／點數）','-'+money(k.after,c)]:null,k.after?['實付',money(k.paid,c)]:null].filter(Boolean);
  const pays=S.cards.length?`<div class="card"><h3 class="sh">怎麼付</h3><div class="row" style="gap:8px;margin-top:8px"><button class="chip act${!r.pay?' ok':''}" data-pay="">現金／其他</button>${S.cards.map(x=>`<button class="chip act${r.pay===x.id?' ok':''}" data-pay="${esc(x.id)}">${esc(shortCard(x.name))}</button>`).join('')}</div>${(()=>{const pk=S.cards.find(x=>x.id===r.pay);if(!pk)return k.paid?bestLine(k.paid,c,r.id):'';const px=cardCalc(k.paid,c,r.id).find(y=>y.k.id===pk.id);return`<p class="muted" style="margin:8px 0 0">回饋約 ${nt(px.back)}${px.fee?'・手續費 '+nt(px.fee):''}${px.capped?'・到上限了':''}</p>`})()}</div>`:'';
  const tf=r.kind==='shop'?`<div class="card"><label class="sw"><input type="checkbox" id="tfIs"${r.tf.is?' checked':''}>免稅（可退稅）</label>
   ${r.tf.is?`<div class="row between" style="margin-top:4px"><span class="muted">可退約</span><b>${money(k.refund-k.fee,c)}</b></div>
