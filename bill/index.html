@@ -711,7 +711,7 @@ function drawPay(){
 }
 let paySec='food',pdPay='';
 $('#payGo').addEventListener('click',()=>{paySec=listTotals('food').n?'food':'shop';const t=listTotals(paySec);if(!t.n)return;
- $('#pdAmt').value=t.total;$('#pdCur').textContent=cinfo(t.c)[1];$('#pdHint').textContent='照你點的算是 '+money(t.total,t.c)+'，一樣就直接按';pdPay=S.lastPay??S.cards[0]?.id??'';$('#pdCards').innerHTML=cardChips(pdPay,'data-pdc');$('#payDlg').classList.add('on');setTimeout(()=>$('#pdAmt').select(),80)});
+ $('#pdAmt').value=t.total;$('#pdCur').textContent=cinfo(t.c)[1];$('#pdHint').textContent='照你點的算是 '+money(t.total,t.c)+'，一樣就直接按';pdPay=defPay({cur:t.c,date:today(),items:[],printedTotal:t.total});$('#pdCards').innerHTML=cardChips(pdPay,'data-pdc');$('#payDlg').classList.add('on');setTimeout(()=>$('#pdAmt').select(),80)});
 $('#pdAmt').addEventListener('input',()=>{const t=listTotals(paySec),v=num($('#pdAmt').value);if(v==null)return;const d=rnd(v-t.total,t.c);
  $('#pdHint').textContent=Math.abs(d)<=tolOf(t.c)?'金額正確 ✓':d>0?`比你點的多 ${money(d,t.c)}，可能多收，問一下店員`:`比你點的少 ${money(-d,t.c)}`});
 $('#payDlg').addEventListener('click',e=>{if(e.target.id==='payDlg'){$('#payDlg').classList.remove('on');return}
@@ -726,6 +726,7 @@ $('#payDlg').addEventListener('click',e=>{if(e.target.id==='payDlg'){$('#payDlg'
 /* ---------- credit cards ---------- */
 function expOf(k){const m=[...String(k?.period||'').matchAll(/(20\d\d)[\/.\-年](\d{1,2})[\/.\-月](\d{1,2})/g)].map(x=>`${x[1]}-${x[2].padStart(2,'0')}-${x[3].padStart(2,'0')}`);const r=String(k?.period||'');if(!m.length)return null;return m.length>1&&/[～~–—\-至到]/.test(r)?m[1]:m[0]}
 const expired=(k,d)=>{const e=k.locked?null:expOf(k);return!!e&&(d||today())>e};
+function defPay(r,pm){if(!S.cards.length||r.cur==='TWD'||pm==='cash')return'';let id=S.lastPay??S.cards[0].id;if(!id&&pm==='card')id=S.cards[0].id;const k=S.cards.find(x=>x.id===id);if(id&&(!k||expired(k,r.date))){const b=cardCalc(check(r).paid||1000,r.cur,r.id,r.date)[0];id=b?b.k.id:''}return id}
 const capKey=(k,d)=>/月|期$/.test(k.capP||'')&&k.capP!=='活動期間'?String(d||today()).slice(0,7):'all';
 function backOf(k,t,used,d){const base=Math.min(num(k.base)||0,k.pct);if(expired(k,d))return{back:t*base/100,bonus:0,capped:false};const want=t*(k.pct-base)/100,left=k.cap?Math.max(0,k.cap-used):Infinity;return{back:t*base/100+Math.min(want,left),bonus:Math.min(want,left),capped:left<want}}
 function rewards(skipId){
@@ -948,7 +949,7 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  draft.auto=true;if(!draft.pay&&S.cards.length&&draft.cur!=='TWD'&&r?.pm!=='cash')draft.pay=(r?.pm==='card'?S.lastPay||S.cards[0].id:S.lastPay??S.cards[0].id);savePhotos(draft.id,files);saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2]=blank();saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;if(!draft.pay)draft.pay=defPay(draft,r?.pm);savePhotos(draft.id,files);saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2]=blank();saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
 PH.keys=async function(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}};
@@ -982,9 +983,10 @@ async function autoRate(c,force,quiet){
 async function refreshRates(){const cs=new Set([S.cur,S.lists.food.cur,S.lists.shop.cur,...S.receipts.map(r=>r.cur)].filter(Boolean));for(const c of cs)await autoRate(c,false,true)}
 function openWhat(){}
 
+function isoD(d){const m=String(d||'').match(/(\d{2,4})\D+(\d{1,2})\D+(\d{1,2})/);if(!m)return today();let y=+m[1];if(y<100)y+=/令和|R/i.test(String(d))||y<20?2018:2000;const M=+m[2],D=+m[3];if(M<1||M>12||D<1||D>31)return today();return`${y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}`}
 function normalize(r,sec){
  const cur=(r?.currency&&/^[A-Z]{3}$/.test(r.currency))?r.currency:(S.lists[sec].cur||S.cur);
- return{id:mkid('r'),kind:sec==='shop'?'shop':'restaurant',cur,store:r?.store||S.lists[sec].store||'',date:r?.date||today(),
+ return{id:mkid('r'),kind:sec==='shop'?'shop':'restaurant',cur,store:r?.store||S.lists[sec].store||'',date:isoD(r?.date),
   items:(r?.items||[]).map(x=>({name:x.name||'',zh:x.zh||'',qty:num(x.qty)??1,unit:num(x.unit),total:num(x.total),rate:num(x.rate)??10,incl:x.incl===true||x.incl===false?x.incl:null})),after:Math.abs(num(r?.after)||0),paidPrinted:num(r?.paid),tfExempt:num(r?.tfExempt),
   discount:num(r?.discount)||0,svcRate:num(r?.svcRate),svcAmount:num(r?.svcAmount),taxMode:['included','excluded','none'].includes(r?.taxMode)?r.taxMode:'included',
   printedTotal:num(r?.printedTotal),printedTax:num(r?.printedTax),notes:r?.notes||'',orderMatch:Array.isArray(r?.orderMatch)?r.orderMatch:null,pay:'',
@@ -1030,6 +1032,7 @@ function flushDraft(){const a=document.activeElement;if(a&&a!==document.body&&$(
 function closeSheet(){flushDraft();$('#sheet').classList.remove('on');document.body.style.overflow='';draft=null;whatV=null;snapshot()}
 $('#sheetX').addEventListener('click',closeSheet);
 function drawSheet(){
+ {const a=document.activeElement;if(a&&a!==document.body&&$('#sheetBody').contains(a))a.blur()}
  const r=draft;if(!r)return;if(!r.payer)r.payer='me';const k=check(r),c=k.c,quick=!!(r.quick||r.manual||r.kind==='other');
  $('#sheetT').textContent=quick?(S.receipts.some(x=>x.id===r.id)?'這一筆':'記一筆'):r.kind==='shop'?'購物對帳':r.kind==='other'?(OCAT[r.cat]||'其他'):'吃飯對帳';
  const fa={};k.flags.forEach(f=>fa[f.i]=f.msg);const op=r._open??-1;
@@ -1183,7 +1186,7 @@ const CATS={food:['餐飲','#FFCFC4','#B0563F','M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 3
 const catOf=r=>r.kind==='shop'?'shop':r.kind==='other'?(CATS[r.cat]?r.cat:'other'):'food';
 const catIcon=(k,s=22)=>`<span class="ci" style="background:${CATS[k][1]};color:${CATS[k][2]};width:${s+18}px;height:${s+18}px"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${CATS[k][3]}"/></svg></span>`;
 let catF=null;
-function drawBook(){
+function drawBook(){{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#bookList'))a.blur()}
  $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
  const all=S.receipts.map(r=>{const k=check(r);return{r,k,cat:catOf(r),t:twdR(k.paid,r)}});
  const tot=all.reduce((a,x)=>a+x.t,0),td=today();
@@ -1211,7 +1214,7 @@ function drawBook(){
 document.addEventListener('click',e=>{if(e.target.closest('[data-catall]')){catF=null;drawBook();return}const c=e.target.closest('[data-cat]');if(!c)return;catF=catF===c.dataset.cat?null:c.dataset.cat;drawBook()});
 /* 快速記一筆：數字鍵盤 */
 let kp={v:'',cat:'food',cur:'TWD',payer:'me',shared:true};
-function openKP(){setTimeout(()=>{$('#kpDate').value=today();$('#kpDateT').textContent='今天'});kp={v:'',cat:'food',cur:localCur()||S.cur,payer:'me',shared:true,pay:S.lastPay??S.cards[0]?.id??''};$('#kpNote').value='';drawKP();$('#kpDlg').classList.add('on')}
+function openKP(){setTimeout(()=>{$('#kpDate').value=today();$('#kpDateT').textContent='今天'});kp={v:'',cat:'food',cur:localCur()||S.cur,payer:'me',shared:true,pay:defPay({cur:localCur()||S.cur,date:today(),items:[]})||S.lastPay||''};$('#kpNote').value='';drawKP();$('#kpDlg').classList.add('on')}
 function drawKP(){
  $('#kpCur').textContent=cinfo(kp.cur)[1];{const hasOp=/[÷×−+]/.test(kp.v.slice(1)),r=calcExpr(kp.v);$('#kpVal').textContent=!kp.v?'0':hasOp?(r==null?'…':r.toLocaleString('en-US',{maximumFractionDigits:2})):Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':'');$('#kpExpr').textContent=hasOp?kp.v:''}
  $('#kpTwd').textContent=kp.cur!=='TWD'&&calcExpr(kp.v)?'≈ '+nt(twd(calcExpr(kp.v),kp.cur)):'';
@@ -1280,7 +1283,7 @@ function importObj(o,startStr){const start=new Date(startStr+'T00:00');
   saveReceipt(r);n++}
  saveSettings();return{n,skip}
 }
-function drawSplit(){
+function drawSplit(){{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#bookList'))a.blur()}
  const ppl=`<div class="card"><h3 class="sh ttl"><svg class="dd" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#4E4858" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="17" r="7" fill="#E3CDF5"/><circle cx="26" cy="17" r="7" fill="#FFE2B0"/><path d="M6 33c1-5 4-7 8-7s7 2 8 7M18 33c1-5 4-7 8-7s7 2 8 7"/></svg>一起分帳的人</h3><div class="pp-grid">${S.people.map(p=>`<div class="pp"><b>${esc(p.name)}</b>${p.id!=='me'?`<button class="xbtn" style="width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:12px;border-radius:50%" data-pdel="${esc(p.id)}" aria-label="移除${esc(p.name)}">✕</button>`:''}</div>`).join('')}</div>
   <div class="row" style="flex-wrap:nowrap;margin-top:12px"><input id="spName" placeholder="旅伴名字"><button class="btn" id="spAdd" style="flex:none">加入</button></div></div>`;
  if(S.people.length<2){$('#bookList').innerHTML=ppl;return}
