@@ -585,10 +585,15 @@ function calcExpr(s){s=String(s||'').replace(/[÷×−+.]+$/,'');if(!s)return nu
 function shortCond(c){c=String(c||'');c=c.replace(/[…⋯]+$/,'');if(/apple pay/i.test(c)&&/非台幣|日圓|外幣/.test(c))return'Apple Pay・日圓結帳';const M=[['任意選（已選日本）','任意選・已選日本'],['出國前在 Richart Life','出國前切「玩旅刷」'],['日本最高 5%（含原本','加碼要登錄']];for(const[a,b]of M)if(c.startsWith(a))return b;c=c.split(/[。；;]/)[0];c=c.replace(/[，,]\s*/g,'、');return c.length>30?c.slice(0,30):c}
 function cardChips(sel,attr){if(!S.cards.length)return'';return S.cards.map(k=>`<button class="chip act${sel===k.id?' ok':''}" ${attr}="${esc(k.id)}">${esc(shortCard(k.name))} ${esc(String(k.pct))}%</button>`).join('')+`<button class="chip act${!sel?' ok':''}" ${attr}="">現金</button>`}
 const PH={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('bd-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}});return this.db},
- async put(id,blobs){try{const d=await this.open();await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(blobs,id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(e){}},
+ async put(id,blobs){try{const d=await this.open();await new Promise((ok,no)=>{const t=d.transaction('p','readwrite');t.objectStore('p').put(blobs,id);t.oncomplete=ok;t.onerror=()=>no(t.error)});return true}catch(e){return false}},
  async get(id){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}},
  async del(id){try{const d=await this.open();d.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}};
 async function thumb(file,m=1000){try{const bm=await createImageBitmap(file);const s=Math.min(1,m/Math.max(bm.width,bm.height));const cv=document.createElement('canvas');cv.width=Math.round(bm.width*s);cv.height=Math.round(bm.height*s);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);return await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.7))}catch(e){return null}}
+async function savePhotos(id,files){const fs=[...files];const bs=(await Promise.all(fs.map(f=>thumb(f,1400)))).map((b,i)=>b||fs[i]);let ok=false,ids=null;
+ try{const as=await window.claude?.use?.('assets');if(as){ids=[];for(const b of bs)ids.push((await as.upload(b)).id);ok=true}}catch(e){ids=null}
+ if(await PH.put(id,bs))ok=true;
+ const mark=x=>{if(x&&x.id===id){x.hasPhoto=ok?1:0;if(ids)x.photos=ids}};const r=S.receipts.find(x=>x.id===id);mark(r);mark(draft);
+ if(r)saveReceipt(r);if(draft?.id===id)drawSheet();if(!ok)toast('照片沒存到，空間可能不夠')}
 let photoFiles=null;
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function lsLoad(){try{const v=JSON.parse(localStorage.getItem(LS)||'null');if(v){migrate(v);S={...S,...v};if(!S.people?.length)S.people=[{id:'me',name:'我'}];S.rateAt=S.rateAt||{};S.lists={food:{...blank(),...(v.lists?.food||{})},shop:{...blank(),...(v.lists?.shop||{})}}}}catch(e){}}
@@ -923,7 +928,7 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  draft.auto=true;if(draft.pay==null&&S.cards.length)draft.pay=S.lastPay??S.cards[0].id;draft.hasPhoto=1;{const id=draft.id,fs=[...files];Promise.all(fs.map(thumb)).then(bs=>PH.put(id,bs.filter(Boolean)))}saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;if(draft.pay==null&&S.cards.length)draft.pay=S.lastPay??S.cards[0].id;savePhotos(draft.id,files);saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
 PH.keys=async function(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}};
@@ -1276,8 +1281,8 @@ $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if
 let lastDel=null;
 document.addEventListener('click',e=>{const d=e.target.closest('[data-bdel]');if(!d)return;e.stopPropagation();const r=S.receipts.find(x=>x.id===d.dataset.bdel);if(!r)return;lastDel=JSON.parse(JSON.stringify(r));delReceipt(r.id);drawSummary();drawBook();toast('刪掉了・點這裡復原');$('#toast').dataset.undo='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('on');delete $('#toast').dataset.undo},5000)},true);
 $('#toast').addEventListener('click',()=>{if($('#toast').dataset.undo&&lastDel){S.dels=(S.dels||[]).filter(x=>x!==lastDel.id);saveReceipt(lastDel);lastDel=null;delete $('#toast').dataset.undo;saveSettings();drawSummary();drawBook();toast('復原了')}});
-document.addEventListener('click',async e=>{if(e.target.closest('#phX')){$('#phView').hidden=true;$('#phImgs').innerHTML='';return}const b=e.target.closest('[data-photo]');if(!b)return;const ps=await PH.get(b.dataset.photo);if(!ps?.length){toast('這筆沒有存照片');return}
- $('#phImgs').innerHTML='';ps.forEach(bl=>{const im=new Image();im.src=URL.createObjectURL(bl);im.style.cssText='width:100%;border-radius:12px;margin-bottom:10px;display:block';$('#phImgs').append(im)});$('#phView').hidden=false});
+document.addEventListener('click',async e=>{if(e.target.closest('#phX')){$('#phView').hidden=true;$('#phImgs').innerHTML='';return}const b=e.target.closest('[data-photo]');if(!b)return;const rr=S.receipts.find(x=>x.id===b.dataset.photo)||draft;let srcs=(rr?.photos||[]).map(x=>'/_blob/'+encodeURIComponent(x));if(!srcs.length){const ps=await PH.get(b.dataset.photo);srcs=(ps||[]).map(bl=>URL.createObjectURL(bl))}if(!srcs.length){toast('這筆沒有存照片');return}
+ $('#phImgs').innerHTML='';srcs.forEach(src=>{const im=new Image();im.src=src;im.style.cssText='width:100%;border-radius:12px;margin-bottom:10px;display:block';$('#phImgs').append(im)});$('#phView').hidden=false});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;const r=S.receipts.find(x=>x.id===o.dataset.open);if(r){draft=JSON.parse(JSON.stringify(r));openSheet()}});
 
 /* ---------- settings ---------- */
