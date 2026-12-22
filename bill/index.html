@@ -717,7 +717,7 @@ $('#payDlg').addEventListener('click',e=>{if(e.target.id==='payDlg'){$('#payDlg'
  const r=normalize({items:t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],total:rnd(conv(lineOf(x,L.qty[x.id]).line,x.cur||t.c,t.c),t.c),rate:x.rate}))},sec);
  r.cur=t.c;r.printedTotal=v;r.pay=pdPay||null;r.taxMode='included';r.store=L.store||r.store;r.orderTotal=t.total;
  const d=rnd(v-t.total,t.c);if(t.svc)r.svcAmount=t.svc;if(t.full-t.after>0)r.discount=rnd(t.sum-t.after,t.c);
- saveReceipt(r);L.qty={};if(sec==='shop')L.items=[];saveSettings();drawList(sec);drawSummary();drawBook();$('#payDlg').classList.remove('on');
+ saveReceipt(r);S.lists[sec]=blank();saveSettings();drawList(sec);drawPay();drawSummary();drawBook();$('#payDlg').classList.remove('on');
  toast(Math.abs(d)<=tolOf(t.c)?'金額正確，記好了':d>0?`多收 ${money(d,t.c)}，已記帳`:`少收 ${money(-d,t.c)}，已記帳`)});
 
 /* ---------- credit cards ---------- */
@@ -941,7 +941,7 @@ async function scanBill(sec,files){
   draft=normalize(r,sec);draft.ocr=true;
   if(t.picked.length){const order=t.picked.map(x=>({name:x.zh||x.name,qty:L.qty[x.id],price:rnd(conv(lineOf(x,L.qty[x.id]).line/L.qty[x.id],x.cur||t.c,t.c),t.c)}));draft.orderSnap=order;draft.orderTotal=t.total;draft.orderMatch=matchOrder(order,draft.items,draft.cur)}
   if(draft.cur!==S.cur){S.cur=draft.cur;autoRate(draft.cur);saveSettings();drawSummary()}
-  draft.auto=true;if(draft.pay==null&&S.cards.length)draft.pay=S.lastPay??S.cards[0].id;savePhotos(draft.id,files);saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2].qty={};if(sec2==='shop')S.lists.shop.items=[];saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
+  draft.auto=true;if(draft.pay==null&&S.cards.length)draft.pay=S.lastPay??S.cards[0].id;savePhotos(draft.id,files);saveReceipt(draft);{const sec2=draft.kind==='shop'?'shop':'food';if(draft.orderSnap){S.lists[sec2]=blank();saveSettings();drawList(sec2)}}drawSummary();drawBook();toast('已記進帳本');openSheet();if(!draft.items.length)toast('沒讀到品項，可以手動加，或拍清楚一點');
  }catch(e){loadOff();if(!sig.aborted)toast(e?.message==='net'?'第一次使用需要網路下載辨識字庫':errMsg(e))}
 }
 PH.keys=async function(){try{const d=await this.open();return await new Promise(ok=>{const q=d.transaction('p').objectStore('p').getAllKeys();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}catch(e){return[]}};
