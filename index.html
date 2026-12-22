@@ -2458,14 +2458,13 @@ html body #dayCard .event-actions>.pk-chip.smallbtn span{line-height:1.2!importa
 html body .st-grid button{white-space:nowrap!important;font-size:13px!important;letter-spacing:0!important}
 html body .yen-pad button{white-space:nowrap!important}
 
-/* 左欄：時間、分類、停留、評價合成一張小票卡 */
-html body #dayCard .event>.time-col.time-col{align-self:start!important;gap:0!important;box-sizing:border-box!important;background:#fff!important;border:2px solid #5B4B43!important;border-radius:14px!important}
-html body #dayCard .event>.time-col.time-col .time.time{order:0;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:4px 0!important;border:0!important;border-bottom:2px solid #5B4B43!important;border-radius:12px 12px 0 0!important;box-shadow:none!important}
-html body #dayCard .event>.time-col.time-col .cat.cat{order:1;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important}
-html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip{order:2;min-height:28px!important;border:0!important;border-radius:0!important;background:none!important;color:#7A675C!important}
-html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn{order:3;min-height:30px!important;border:0!important;border-radius:0 0 12px 12px!important;background:none!important}
-html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip+.cat+.rt-btn,html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip~.rt-btn.rt-btn{border-top:1.5px dashed #DCCDC0!important}
-html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn:not(.on) small{color:#7A675C!important;-webkit-text-fill-color:#7A675C!important}
+/* 左欄做減法：只有時間有框，分類是淡色底，停留是純文字；評價等按了「完成」才出現 */
+html body #dayCard .event>.time-col.time-col{align-self:start!important;gap:7px!important}
+html body #dayCard .event>.time-col.time-col .time.time{order:0;margin:0!important}
+html body #dayCard .event>.time-col.time-col .cat.cat{order:1;box-sizing:border-box!important;width:auto!important;min-width:44px;margin:0!important;padding:4px 10px!important;border:0!important;border-radius:999px!important;color:#6B584D!important}
+html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip{order:2;min-height:24px!important;border:0!important;background:none!important;color:#8A776B!important;font-size:12px!important;font-weight:500!important}
+html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn{order:3;min-height:28px!important;border:0!important;background:none!important}
+html body #dayCard .event:not(:has(input[data-check]:checked))>.time-col.time-col .rt-btn.rt-btn:not(.on){display:none!important}
 
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
