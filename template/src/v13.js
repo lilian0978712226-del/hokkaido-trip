@@ -552,7 +552,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  function view(){
   const body=document.getElementById('modalBody');const E=get();
   if(key&&E[key]){body.classList.remove('rich');body.textContent=E[key];}
-  if(key){const f=document.querySelector('#care-note-'+key+' figure');if(f)body.insertAdjacentHTML('beforeend','<div class="ne-photo">'+f.outerHTML+'</div>');}
+  if(key&&!body.classList.contains('rich')){const f=document.querySelector('#care-note-'+key+' figure');if(f)body.insertAdjacentHTML('beforeend','<div class="ne-photo">'+f.outerHTML+'</div>');}
   bar.innerHTML=key&&userNotes[key]!=null?`<button type="button" class="ne-edit">✏️ 修改備註</button>`:'';
  }
  const o=openNote;
