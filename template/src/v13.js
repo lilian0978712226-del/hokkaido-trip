@@ -720,3 +720,16 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{go();mo.observe(document.body,{childList:true,subtree:true});});else{go();mo.observe(document.body,{childList:true,subtree:true});}
  window.hkCarNav=find;
 })();
+
+/* 回程日（和旅行結束後）機票先顯示回程那張 */
+(function(){const g=document.querySelector('.flightgrid.boarding');if(!g||typeof japanDateKey!=='function')return;let did='';
+ const go=()=>{const k=japanDateKey(),last=days[days.length-1].date;if(k<last||did===k)return;const p=g.querySelectorAll('article.pass');const b=p[p.length-1];if(!b||!g.clientWidth)return;did=k;g.scrollLeft=b.offsetLeft-p[0].offsetLeft;};
+ setTimeout(go,700);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(go,300);});})();
+
+/* 網站有新版：剛打開、沒在打字也沒開視窗時才重新整理 */
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='hk-new')return;const a=document.activeElement;
+  if(Date.now()-t0<20000&&scrollY<200&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!document.querySelector('#noteModal.open,.cs-sheet:not([hidden]),.st-sheet:not([hidden])'))location.reload();});})();
+
+/* 站序排好後再標「現在這站」 */
+(function(){if(typeof showDay!=='function'||!window.hkMarkNow)return;const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{hkMarkNow(i)}catch(e){}return r;};hkMarkNow(current);})();

@@ -708,11 +708,13 @@ const weatherSpots=[{lat:42.7752,lon:141.6923},{lat:43.005,lon:141.3469},{lat:43
 const wxNames={0:'晴朗',1:'大致晴朗',2:'局部多雲',3:'陰天',45:'有霧',48:'霧凇',51:'毛毛雨',53:'細雨',55:'較強細雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'陣雨',81:'較強陣雨',82:'強陣雨',85:'陣雪',86:'大陣雪',95:'雷雨'};
 // Use explicit Asia/Tokyo calendar parts so the selected itinerary never depends on the phone's timezone.
 function japanParts(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const out={};for(const p of parts)if(p.type!=='literal')out[p.type]=p.value;return out;}
-function japanDateKey(){const p=japanParts();return `${p.year}-${p.month}-${p.day}`;}
+/* 旅行的「今天」到凌晨 3 點才換日，半夜還在外面吃東西時不會跳到隔天 */
+function japanDateKey(){return new Date(Date.now()+6*3600e3).toISOString().slice(0,10);}
+function japanTripMin(){const p=japanParts(),m=+p.hour*60+ +p.minute;return m<180?m+1440:m;}
 function japanNow(){return new Date();}
 function todayDayIndex(){const key=japanDateKey(),start='2027-02-10',end='2027-02-18';if(key<start)return 0;if(key>end)return 8;const [y,m,d]=key.split('-').map(Number);const startUTC=Date.UTC(2027,1,10),todayUTC=Date.UTC(y,m-1,d);return Math.max(0,Math.min(8,Math.round((todayUTC-startUTC)/86400000)));}
 function updateTripWidgets(dayIndex=current){const n=japanParts();const clock=$('#jpClock');if(clock)clock.textContent=`${n.hour}:${n.minute}`;const dateEl=$('#jpDate');if(dateEl)dateEl.textContent=`${n.year}/${n.month}/${n.day}`;
- const d=days[dayIndex],events=d.events||[],nowM=Number(n.hour)*60+Number(n.minute);let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
+ const d=days[dayIndex],events=d.events||[],nowM=japanTripMin();let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
  const localDate=japanDateKey();const selectedIsFuture=localDate<d.date;const selectedIsPast=localDate>d.date;if(selectedIsFuture){upcoming=events.length?{e:events[0],m:(+events[0][0].slice(0,2))*60+(+events[0][0].slice(3,5))}:null;}else if(selectedIsPast){upcoming=null;}
  $('#nextStop').textContent=upcoming?upcoming.e[1]:(selectedIsPast?'這天的行程已結束':'今日行程已結束');let nextText='可查看其他日期的行程。';if(upcoming&&selectedIsFuture){const daysUntil=Math.round((Date.parse(d.date+'T00:00:00Z')-Date.parse(localDate+'T00:00:00Z'))/86400000);nextText=`預定 ${upcoming.e[0]}｜距離行程日期 ${daysUntil} 天（日本日期）`;}else if(upcoming){nextText=`預定 ${upcoming.e[0]}｜${Math.max(0,upcoming.m-nowM)} 分鐘後（依日本時間）`;}$('#nextStopTime').textContent=nextText;
  {const today=japanDateKey(),pre=(typeof preAlerts!=='undefined'&&today<'2027-02-10'&&dayIndex===0)?preAlerts.filter(x=>x[0]>=today):[],md=s=>{const [y,m,dd]=s.split('-');return (+m)+'/'+(+dd);};

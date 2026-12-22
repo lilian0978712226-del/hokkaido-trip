@@ -644,3 +644,17 @@ html body .st-foot .st-reset{background:#FDE3EA!important}
 .cn-row b.cn-big{font-size:20px;letter-spacing:.5px}
 .cn-note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F2D8CC;color:#5B4B43;font-size:13.5px;line-height:1.5}
 .cn-how{margin:8px 0 0;font-size:12px;color:#8A776B;line-height:1.5}
+
+/* 備註視窗：標題、叉叉、修改鍵固定，只有內容會滑動 */
+html body #noteModal .modal{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body #noteModal .modal:before{position:static!important;flex:0 0 auto!important}
+html body #noteModal .modal-head,html body #noteModal .ne-bar{flex:0 0 auto!important}
+html body #noteModal #modalBody{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* 換匯：下排第 5 格 */
+html body .bottomnav .yen-tab{flex-direction:row!important;gap:3px!important}
+html body .bottomnav .yen-tab svg{width:16px;height:16px;display:block;flex:0 0 auto}
+/* 現在這一站 */
+html body #dayCard .event{scroll-margin-top:84px}
+html body #dayCard .event.is-now{box-shadow:0 0 0 3px #F2B8A2!important}
+html body #dayCard .event.is-now:after{content:'現在這站';position:absolute;left:10px;top:-17px;z-index:3;font-size:12px;font-weight:700;line-height:1;padding:5px 10px;border-radius:999px;background:#F2D8CC;color:#5B4B43;border:1.5px solid #5B4B43}
+html body #dayCard .event.is-now .time.must::before,html body #dayCard .event.is-now .time.must::after{display:none!important}

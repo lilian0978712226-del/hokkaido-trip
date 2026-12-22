@@ -33,7 +33,22 @@
   const setPN=()=>box.querySelectorAll('.pn').forEach(x=>x.textContent=partner());setPN();
   document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#ledger'))setTimeout(setPN,100);});
  }
- const snapshot=()=>{const data={};Object.keys(localStorage).forEach(k=>{data[k]=localStorage[k];});return {app:'hk-trip',v:1,at:new Date().toISOString(),data};};
+ /* 照片在 IndexedDB：旅途相冊 hk-album、帳單偵探 bd-photos，備份時轉成文字一起存 */
+ const PDB=[['hk-album','photos'],['bd-photos','p']];
+ const idb=([n,st])=>new Promise((ok,no)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore(st);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+ const b2u=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(f.error);f.readAsDataURL(b);});
+ const u2b=u=>{const i=u.indexOf(','),t=(u.slice(5,i).split(';')[0])||'image/jpeg',s=atob(u.slice(i+1)),a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:t});};
+ const enc=async v=>v instanceof Blob?{$b:await b2u(v)}:Array.isArray(v)?Promise.all(v.map(enc)):v&&typeof v==='object'?Object.fromEntries(await Promise.all(Object.entries(v).map(async([k,x])=>[k,await enc(x)]))):v;
+ const dec=v=>v&&typeof v==='object'?(typeof v.$b==='string'?u2b(v.$b):Array.isArray(v)?v.map(dec):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,dec(x)]))):v;
+ async function photosOut(){const out={};let n=0;
+  for(const d of PDB){const db=await idb(d);const rows=await new Promise((ok,no)=>{const a=[],c=db.transaction(d[1]).objectStore(d[1]).openCursor();c.onsuccess=()=>{const r=c.result;if(r){a.push([r.key,r.value]);r.continue();}else ok(a);};c.onerror=()=>no(c.error);});db.close();
+   out[d[0]]=[];for(const [k,v] of rows){out[d[0]].push([k,await enc(v)]);n+=Array.isArray(v)?v.length:1;}}
+  return {out,n};}
+ async function photosIn(P){for(const d of PDB){const rows=P[d[0]];if(!rows||!rows.length)continue;const vals=rows.map(([k,v])=>[k,dec(v)]);const db=await idb(d);await new Promise((ok,no)=>{const t=db.transaction(d[1],'readwrite'),s=t.objectStore(d[1]);vals.forEach(([k,v])=>s.put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});db.close();}}
+ const snapshot=()=>{const data={};Object.keys(localStorage).forEach(k=>{data[k]=localStorage[k];});return {app:'hk-trip',v:2,at:new Date().toISOString(),data};};
+ /* 這些資料跟「第幾站」綁在一起，還原時整組換成備份的，再由網站自動搬到新行程 */
+ const tripKey=k=>/^hk-mig-|^event-\d|^hk-(adjust|rate|note-edit|stay|custom-stops)-v/.test(k);
+ let ready=null;
  async function share(file,title,fallbackName){
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return true;}}catch(e){if(e&&e.name==='AbortError')return true;}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fallbackName||file.name;document.body.appendChild(a);a.click();a.remove();return true;
@@ -41,9 +56,19 @@
  document.addEventListener('click',async e=>{
   const t=e.target.closest&&e.target.closest('#hkBackup,#hkRestore,#hkSync,#hkIcs');if(!t)return;
   if(t.id==='hkBackup'){
+   const lab=s=>{const n=[...t.childNodes].filter(x=>x.nodeType===3).pop();if(n)n.textContent=s;};
+   if(ready){const f=ready;ready=null;lab('備份全部資料');await share(f,'北海道雪日記備份',f.name);toast('備份好了，可以存到「檔案」');return;}
+   if(t.disabled)return;t.disabled=true;lab('準備中…');
    const d=new Date(),name=`北海道雪日記備份-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
-   const file=new File([JSON.stringify(snapshot())],name,{type:'application/json'});
-   await share(file,'北海道雪日記備份',name);toast('備份好了，可以存到「檔案」或傳到 LINE 記事本');
+   const snap=snapshot();let n=0,bad=false;
+   try{const p=await photosOut();snap.photos=p.out;n=p.n;}catch(err){bad=true;}
+   const file=new File([JSON.stringify(snap)],name,{type:'application/json'});
+   t.disabled=false;
+   /* 照片多時整理比較久，iPhone 會要求再按一次才能跳出分享 */
+   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.userActivation&&!navigator.userActivation.isActive){ready=file;lab('備份好了，按這裡存');return;}
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'北海道雪日記備份'});}else await share(file,'北海道雪日記備份',name);}
+   catch(err){if(err&&err.name==='AbortError'){lab('備份全部資料');return;}ready=file;lab('備份好了，按這裡存');return;}
+   lab('備份全部資料');toast(bad?'備份好了，但照片讀不到，沒有存進去':n?`備份好了，含 ${n} 張照片`:'備份好了，可以存到「檔案」');
   }
   if(t.id==='hkRestore')$('#hkRestoreFile').click();
   if(t.id==='hkSync'){
@@ -60,12 +85,14 @@
  });
  document.addEventListener('change',e=>{
   if(!e.target||e.target.id!=='hkRestoreFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;
-  const rd=new FileReader();rd.onload=()=>{
+  const rd=new FileReader();rd.onload=async()=>{
    try{const o=JSON.parse(rd.result);if(!o||o.app!=='hk-trip'||!o.data)throw 0;
     const n=Object.keys(o.data).length;
     if(!confirm(`要用 ${o.at?o.at.slice(0,10):''} 的備份（${n} 項資料）蓋掉這支手機現在的資料嗎？`))return;
+    let ph=true;if(o.photos)try{await photosIn(o.photos);}catch(err){ph=false;}
+    Object.keys(localStorage).filter(tripKey).forEach(k=>localStorage.removeItem(k));
     Object.entries(o.data).forEach(([k,v])=>{localStorage[k]=v;});
-    toast('還原完成，重新整理中…');setTimeout(()=>location.reload(),900);
+    toast(ph?'還原完成，重新整理中…':'文字還原好了，但手機空間不夠放照片');setTimeout(()=>location.reload(),900);
    }catch(err){toast('這個檔案不是網站的備份檔');}
   };rd.readAsText(f);e.target.value='';
  });
@@ -101,7 +128,7 @@
  const rday=()=>{const d=rset().rateDay;return d?`${+d.slice(5,7)}/${+d.slice(8)} 的匯率`:'匯率';};
  const fab=document.createElement('button');fab.type='button';fab.className='yen-fab';fab.setAttribute('aria-label','日圓台幣計算機');
  fab.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#F6D98B" stroke="#5B4B43" stroke-width="2.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#D9A94F" stroke-width="1.4"/><path d="M15.4 13.2 20 19.4l4.6-6.2M20 19.4v7.2M16.4 20.6h7.2M16.4 23.8h7.2" fill="none" stroke="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- document.body.appendChild(fab);
+ {const bn=document.querySelector('.bottomnav');if(bn){fab.className='yen-tab';fab.insertAdjacentHTML('beforeend','<span>換匯</span>');bn.appendChild(fab);}else document.body.appendChild(fab);}
  const cs=document.createElement('div');cs.className='cs-sheet yen-sheet';cs.hidden=true;
  cs.innerHTML=`<div class="cs-panel yen-panel" role="dialog" aria-modal="true" aria-label="日圓計算機"><div class="yen-top"><button type="button" class="yen-swap" id="yenSwap">¥ → NT$</button><small id="yenRate"></small></div>
   <div class="yen-disp"><div class="yen-expr" id="yenExpr">&nbsp;</div><div class="yen-in" id="yenIn">0</div><div class="yen-out" id="yenOut">≈ NT$ 0</div></div>

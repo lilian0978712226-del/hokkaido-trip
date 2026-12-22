@@ -6,7 +6,10 @@
  const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
  const fmt=m=>{m=Math.round(m);const s=m<0?'-':'';m=Math.abs(m);const h=Math.floor(m/60),mm=m%60;return s+(h?h+' 小時 ':'')+mm+' 分';};
  const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
- const nowJP=()=>{const p=japanParts();return {key:`${p.year}-${p.month}-${p.day}`,min:+p.hour*60+ +p.minute};};
+ const nowJP=()=>({key:japanDateKey(),min:japanTripMin()});
+ /* 台中機場的時間是台灣時間，跟日本時間比之前要加 1 小時 */
+ const evMin=e=>toMin(e[0])+(/^台中國際機場/.test(e[1])?60:0);
+ const nowIdx=(ev,m)=>ev.findIndex((e,k)=>m<(ev[k+1]?evMin(ev[k+1]):evMin(e)+60));
  const tripState=()=>{const k=nowJP().key;return k<'2027-02-10'?'before':k>'2027-02-18'?'after':'during';};
  const isToday=i=>tripState()==='during'&&todayDayIndex()===i;
 
@@ -93,22 +96,33 @@
   else if(st==='after'){nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;return;}
   else{
    d=todayDayIndex();const ev=EV(d);
-   j=ev.findIndex((e,k)=>{const t=toMin(e[0]),nt=ev[k+1]?toMin(ev[k+1][0]):t+60;return n.min<nt;});
+   j=nowIdx(ev,n.min);
    if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{nx.innerHTML=`<div class="ns-in"><span class="ns-ic">✈️</span><div><small>最後一天</small><b>準備回台灣，一路平安！</b></div></div>`;return;}}
-   else{const t=toMin(ev[j][0]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
+   else{const t=evMin(ev[j]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
   }
   const e=EV(d)[j];
   nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}">看行程</button></div>`;
  }
  nx.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-nsmap]');if(a){maps(a.dataset.nsmap,+a.dataset.nsday);return;}
-  const b=ev.target.closest('[data-nsday2]');if(b){showDay(+b.dataset.nsday2);const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});}
+  const b=ev.target.closest('[data-nsday2]');if(b){const d=+b.dataset.nsday2;showDay(d);if(!window.hkGoNow(d)){const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});}}
  });
+
+ /* ---------- 今天：標出現在這一站，按「今天」直接滑到那裡 ---------- */
+ function markNow(i){
+  const L=[...document.querySelectorAll('#dayCard .event')];let hit=null;
+  if(isToday(i)){const m=nowJP().min,ev=EV(i),j=nowIdx(ev,m);if(j>=0&&L.length===ev.length&&m>=evMin(ev[0]))hit=L[j];}
+  L.forEach(x=>{if(x.classList.contains('is-now')!==(x===hit))x.classList.toggle('is-now',x===hit);});return hit;
+ }
+ window.hkMarkNow=markNow;
+ window.hkGoNow=i=>{const el=markNow(i);if(!el)return false;const go=()=>{const e=document.querySelector('#dayCard .event.is-now')||el;e.scrollIntoView({behavior:'smooth',block:'start'});};requestAnimationFrame(()=>setTimeout(go,60));return true;};
+ if(typeof jumpToday==='function'){const p=jumpToday;window.jumpToday=jumpToday=function(){const d=todayDayIndex();if(!isToday(d))return p.apply(this,arguments);showDay(d);if(!window.hkGoNow(d))return p.apply(this,arguments);};
+  const tb=$('#todayBtn');if(tb)tb.onclick=()=>window.jumpToday();}
 
  /* ---------- 掛上 showDay & 定時更新 ---------- */
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{decorate(i)}catch(e){console.warn(e)}return r;};}
  try{decorate(current)}catch(e){}
  renderNext();window.hkRenderNext=renderNext;
- setInterval(()=>{renderNext();if(isToday(current)){const dc=$('#dayCard');dc.querySelectorAll('.tag.hours').forEach(t=>t.remove());const lr=dc.querySelector('.lt-list');if(lr)lr.remove();decorate(current);}},60000);
+ setInterval(()=>{renderNext();if(isToday(current)){const dc=$('#dayCard');dc.querySelectorAll('.tag.hours').forEach(t=>t.remove());const lr=dc.querySelector('.lt-list');if(lr)lr.remove();decorate(current);}markNow(current);},60000);
 
 })();

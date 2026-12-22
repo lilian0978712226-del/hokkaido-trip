@@ -709,7 +709,7 @@ button,.smallbtn,.weather-link,.leg a{font-family:var(--font)!important;-webkit-
 .bottomnav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;
  background:rgba(255,248,236,.96)!important;border-top:var(--line-w) solid var(--ink)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
  gap:6px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;z-index:45!important;
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));
+ display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);
 }
 .bottomnav button{
  min-height:50px!important;font-size:11.5px!important;padding:4px 2px!important;line-height:1.25;
@@ -2424,6 +2424,20 @@ html body .st-foot .st-reset{background:#FDE3EA!important}
 .cn-note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#F2D8CC;color:#5B4B43;font-size:13.5px;line-height:1.5}
 .cn-how{margin:8px 0 0;font-size:12px;color:#8A776B;line-height:1.5}
 
+/* 備註視窗：標題、叉叉、修改鍵固定，只有內容會滑動 */
+html body #noteModal .modal{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html body #noteModal .modal:before{position:static!important;flex:0 0 auto!important}
+html body #noteModal .modal-head,html body #noteModal .ne-bar{flex:0 0 auto!important}
+html body #noteModal #modalBody{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+/* 換匯：下排第 5 格 */
+html body .bottomnav .yen-tab{flex-direction:row!important;gap:3px!important}
+html body .bottomnav .yen-tab svg{width:16px;height:16px;display:block;flex:0 0 auto}
+/* 現在這一站 */
+html body #dayCard .event{scroll-margin-top:84px}
+html body #dayCard .event.is-now{box-shadow:0 0 0 3px #F2B8A2!important}
+html body #dayCard .event.is-now:after{content:'現在這站';position:absolute;left:10px;top:-17px;z-index:3;font-size:12px;font-weight:700;line-height:1;padding:5px 10px;border-radius:999px;background:#F2D8CC;color:#5B4B43;border:1.5px solid #5B4B43}
+html body #dayCard .event.is-now .time.must::before,html body #dayCard .event.is-now .time.must::after{display:none!important}
+
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
 html body #hkMove{display:block!important;padding:18px 16px!important}
@@ -3020,11 +3034,13 @@ const weatherSpots=[{lat:42.7752,lon:141.6923},{lat:43.005,lon:141.3469},{lat:43
 const wxNames={0:'晴朗',1:'大致晴朗',2:'局部多雲',3:'陰天',45:'有霧',48:'霧凇',51:'毛毛雨',53:'細雨',55:'較強細雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'陣雨',81:'較強陣雨',82:'強陣雨',85:'陣雪',86:'大陣雪',95:'雷雨'};
 // Use explicit Asia/Tokyo calendar parts so the selected itinerary never depends on the phone's timezone.
 function japanParts(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const out={};for(const p of parts)if(p.type!=='literal')out[p.type]=p.value;return out;}
-function japanDateKey(){const p=japanParts();return `${p.year}-${p.month}-${p.day}`;}
+/* 旅行的「今天」到凌晨 3 點才換日，半夜還在外面吃東西時不會跳到隔天 */
+function japanDateKey(){return new Date(Date.now()+6*3600e3).toISOString().slice(0,10);}
+function japanTripMin(){const p=japanParts(),m=+p.hour*60+ +p.minute;return m<180?m+1440:m;}
 function japanNow(){return new Date();}
 function todayDayIndex(){const key=japanDateKey(),start='2027-02-10',end='2027-02-18';if(key<start)return 0;if(key>end)return 8;const [y,m,d]=key.split('-').map(Number);const startUTC=Date.UTC(2027,1,10),todayUTC=Date.UTC(y,m-1,d);return Math.max(0,Math.min(8,Math.round((todayUTC-startUTC)/86400000)));}
 function updateTripWidgets(dayIndex=current){const n=japanParts();const clock=$('#jpClock');if(clock)clock.textContent=`${n.hour}:${n.minute}`;const dateEl=$('#jpDate');if(dateEl)dateEl.textContent=`${n.year}/${n.month}/${n.day}`;
- const d=days[dayIndex],events=d.events||[],nowM=Number(n.hour)*60+Number(n.minute);let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
+ const d=days[dayIndex],events=d.events||[],nowM=japanTripMin();let upcoming=events.map(e=>({e,m:(+e[0].slice(0,2))*60+(+e[0].slice(3,5))})).find(x=>x.m>=nowM);
  const localDate=japanDateKey();const selectedIsFuture=localDate<d.date;const selectedIsPast=localDate>d.date;if(selectedIsFuture){upcoming=events.length?{e:events[0],m:(+events[0][0].slice(0,2))*60+(+events[0][0].slice(3,5))}:null;}else if(selectedIsPast){upcoming=null;}
  $('#nextStop').textContent=upcoming?upcoming.e[1]:(selectedIsPast?'這天的行程已結束':'今日行程已結束');let nextText='可查看其他日期的行程。';if(upcoming&&selectedIsFuture){const daysUntil=Math.round((Date.parse(d.date+'T00:00:00Z')-Date.parse(localDate+'T00:00:00Z'))/86400000);nextText=`預定 ${upcoming.e[0]}｜距離行程日期 ${daysUntil} 天（日本日期）`;}else if(upcoming){nextText=`預定 ${upcoming.e[0]}｜${Math.max(0,upcoming.m-nowM)} 分鐘後（依日本時間）`;}$('#nextStopTime').textContent=nextText;
  {const today=japanDateKey(),pre=(typeof preAlerts!=='undefined'&&today<'2027-02-10'&&dayIndex===0)?preAlerts.filter(x=>x[0]>=today):[],md=s=>{const [y,m,dd]=s.split('-');return (+m)+'/'+(+dd);};
@@ -3705,7 +3721,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
  const fmt=m=>{m=Math.round(m);const s=m<0?'-':'';m=Math.abs(m);const h=Math.floor(m/60),mm=m%60;return s+(h?h+' 小時 ':'')+mm+' 分';};
  const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
- const nowJP=()=>{const p=japanParts();return {key:`${p.year}-${p.month}-${p.day}`,min:+p.hour*60+ +p.minute};};
+ const nowJP=()=>({key:japanDateKey(),min:japanTripMin()});
+ /* 台中機場的時間是台灣時間，跟日本時間比之前要加 1 小時 */
+ const evMin=e=>toMin(e[0])+(/^台中國際機場/.test(e[1])?60:0);
+ const nowIdx=(ev,m)=>ev.findIndex((e,k)=>m<(ev[k+1]?evMin(ev[k+1]):evMin(e)+60));
  const tripState=()=>{const k=nowJP().key;return k<'2027-02-10'?'before':k>'2027-02-18'?'after':'during';};
  const isToday=i=>tripState()==='during'&&todayDayIndex()===i;
 
@@ -3792,23 +3811,34 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   else if(st==='after'){nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;return;}
   else{
    d=todayDayIndex();const ev=EV(d);
-   j=ev.findIndex((e,k)=>{const t=toMin(e[0]),nt=ev[k+1]?toMin(ev[k+1][0]):t+60;return n.min<nt;});
+   j=nowIdx(ev,n.min);
    if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{nx.innerHTML=`<div class="ns-in"><span class="ns-ic">✈️</span><div><small>最後一天</small><b>準備回台灣，一路平安！</b></div></div>`;return;}}
-   else{const t=toMin(ev[j][0]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
+   else{const t=evMin(ev[j]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
   }
   const e=EV(d)[j];
   nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}">看行程</button></div>`;
  }
  nx.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-nsmap]');if(a){maps(a.dataset.nsmap,+a.dataset.nsday);return;}
-  const b=ev.target.closest('[data-nsday2]');if(b){showDay(+b.dataset.nsday2);const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});}
+  const b=ev.target.closest('[data-nsday2]');if(b){const d=+b.dataset.nsday2;showDay(d);if(!window.hkGoNow(d)){const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});}}
  });
+
+ /* ---------- 今天：標出現在這一站，按「今天」直接滑到那裡 ---------- */
+ function markNow(i){
+  const L=[...document.querySelectorAll('#dayCard .event')];let hit=null;
+  if(isToday(i)){const m=nowJP().min,ev=EV(i),j=nowIdx(ev,m);if(j>=0&&L.length===ev.length&&m>=evMin(ev[0]))hit=L[j];}
+  L.forEach(x=>{if(x.classList.contains('is-now')!==(x===hit))x.classList.toggle('is-now',x===hit);});return hit;
+ }
+ window.hkMarkNow=markNow;
+ window.hkGoNow=i=>{const el=markNow(i);if(!el)return false;const go=()=>{const e=document.querySelector('#dayCard .event.is-now')||el;e.scrollIntoView({behavior:'smooth',block:'start'});};requestAnimationFrame(()=>setTimeout(go,60));return true;};
+ if(typeof jumpToday==='function'){const p=jumpToday;window.jumpToday=jumpToday=function(){const d=todayDayIndex();if(!isToday(d))return p.apply(this,arguments);showDay(d);if(!window.hkGoNow(d))return p.apply(this,arguments);};
+  const tb=$('#todayBtn');if(tb)tb.onclick=()=>window.jumpToday();}
 
  /* ---------- 掛上 showDay & 定時更新 ---------- */
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{decorate(i)}catch(e){console.warn(e)}return r;};}
  try{decorate(current)}catch(e){}
  renderNext();window.hkRenderNext=renderNext;
- setInterval(()=>{renderNext();if(isToday(current)){const dc=$('#dayCard');dc.querySelectorAll('.tag.hours').forEach(t=>t.remove());const lr=dc.querySelector('.lt-list');if(lr)lr.remove();decorate(current);}},60000);
+ setInterval(()=>{renderNext();if(isToday(current)){const dc=$('#dayCard');dc.querySelectorAll('.tag.hours').forEach(t=>t.remove());const lr=dc.querySelector('.lt-list');if(lr)lr.remove();decorate(current);}markNow(current);},60000);
 
 })();
 </script>
@@ -4632,7 +4662,22 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const setPN=()=>box.querySelectorAll('.pn').forEach(x=>x.textContent=partner());setPN();
   document.addEventListener('change',e=>{if(e.target&&e.target.closest&&e.target.closest('#ledger'))setTimeout(setPN,100);});
  }
- const snapshot=()=>{const data={};Object.keys(localStorage).forEach(k=>{data[k]=localStorage[k];});return {app:'hk-trip',v:1,at:new Date().toISOString(),data};};
+ /* 照片在 IndexedDB：旅途相冊 hk-album、帳單偵探 bd-photos，備份時轉成文字一起存 */
+ const PDB=[['hk-album','photos'],['bd-photos','p']];
+ const idb=([n,st])=>new Promise((ok,no)=>{const r=indexedDB.open(n,1);r.onupgradeneeded=()=>r.result.createObjectStore(st);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);});
+ const b2u=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=()=>no(f.error);f.readAsDataURL(b);});
+ const u2b=u=>{const i=u.indexOf(','),t=(u.slice(5,i).split(';')[0])||'image/jpeg',s=atob(u.slice(i+1)),a=new Uint8Array(s.length);for(let k=0;k<s.length;k++)a[k]=s.charCodeAt(k);return new Blob([a],{type:t});};
+ const enc=async v=>v instanceof Blob?{$b:await b2u(v)}:Array.isArray(v)?Promise.all(v.map(enc)):v&&typeof v==='object'?Object.fromEntries(await Promise.all(Object.entries(v).map(async([k,x])=>[k,await enc(x)]))):v;
+ const dec=v=>v&&typeof v==='object'?(typeof v.$b==='string'?u2b(v.$b):Array.isArray(v)?v.map(dec):Object.fromEntries(Object.entries(v).map(([k,x])=>[k,dec(x)]))):v;
+ async function photosOut(){const out={};let n=0;
+  for(const d of PDB){const db=await idb(d);const rows=await new Promise((ok,no)=>{const a=[],c=db.transaction(d[1]).objectStore(d[1]).openCursor();c.onsuccess=()=>{const r=c.result;if(r){a.push([r.key,r.value]);r.continue();}else ok(a);};c.onerror=()=>no(c.error);});db.close();
+   out[d[0]]=[];for(const [k,v] of rows){out[d[0]].push([k,await enc(v)]);n+=Array.isArray(v)?v.length:1;}}
+  return {out,n};}
+ async function photosIn(P){for(const d of PDB){const rows=P[d[0]];if(!rows||!rows.length)continue;const vals=rows.map(([k,v])=>[k,dec(v)]);const db=await idb(d);await new Promise((ok,no)=>{const t=db.transaction(d[1],'readwrite'),s=t.objectStore(d[1]);vals.forEach(([k,v])=>s.put(v,k));t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error);});db.close();}}
+ const snapshot=()=>{const data={};Object.keys(localStorage).forEach(k=>{data[k]=localStorage[k];});return {app:'hk-trip',v:2,at:new Date().toISOString(),data};};
+ /* 這些資料跟「第幾站」綁在一起，還原時整組換成備份的，再由網站自動搬到新行程 */
+ const tripKey=k=>/^hk-mig-|^event-\d|^hk-(adjust|rate|note-edit|stay|custom-stops)-v/.test(k);
+ let ready=null;
  async function share(file,title,fallbackName){
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title});return true;}}catch(e){if(e&&e.name==='AbortError')return true;}
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=fallbackName||file.name;document.body.appendChild(a);a.click();a.remove();return true;
@@ -4640,9 +4685,19 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  document.addEventListener('click',async e=>{
   const t=e.target.closest&&e.target.closest('#hkBackup,#hkRestore,#hkSync,#hkIcs');if(!t)return;
   if(t.id==='hkBackup'){
+   const lab=s=>{const n=[...t.childNodes].filter(x=>x.nodeType===3).pop();if(n)n.textContent=s;};
+   if(ready){const f=ready;ready=null;lab('備份全部資料');await share(f,'北海道雪日記備份',f.name);toast('備份好了，可以存到「檔案」');return;}
+   if(t.disabled)return;t.disabled=true;lab('準備中…');
    const d=new Date(),name=`北海道雪日記備份-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
-   const file=new File([JSON.stringify(snapshot())],name,{type:'application/json'});
-   await share(file,'北海道雪日記備份',name);toast('備份好了，可以存到「檔案」或傳到 LINE 記事本');
+   const snap=snapshot();let n=0,bad=false;
+   try{const p=await photosOut();snap.photos=p.out;n=p.n;}catch(err){bad=true;}
+   const file=new File([JSON.stringify(snap)],name,{type:'application/json'});
+   t.disabled=false;
+   /* 照片多時整理比較久，iPhone 會要求再按一次才能跳出分享 */
+   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.userActivation&&!navigator.userActivation.isActive){ready=file;lab('備份好了，按這裡存');return;}
+   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'北海道雪日記備份'});}else await share(file,'北海道雪日記備份',name);}
+   catch(err){if(err&&err.name==='AbortError'){lab('備份全部資料');return;}ready=file;lab('備份好了，按這裡存');return;}
+   lab('備份全部資料');toast(bad?'備份好了，但照片讀不到，沒有存進去':n?`備份好了，含 ${n} 張照片`:'備份好了，可以存到「檔案」');
   }
   if(t.id==='hkRestore')$('#hkRestoreFile').click();
   if(t.id==='hkSync'){
@@ -4659,12 +4714,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  });
  document.addEventListener('change',e=>{
   if(!e.target||e.target.id!=='hkRestoreFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;
-  const rd=new FileReader();rd.onload=()=>{
+  const rd=new FileReader();rd.onload=async()=>{
    try{const o=JSON.parse(rd.result);if(!o||o.app!=='hk-trip'||!o.data)throw 0;
     const n=Object.keys(o.data).length;
     if(!confirm(`要用 ${o.at?o.at.slice(0,10):''} 的備份（${n} 項資料）蓋掉這支手機現在的資料嗎？`))return;
+    let ph=true;if(o.photos)try{await photosIn(o.photos);}catch(err){ph=false;}
+    Object.keys(localStorage).filter(tripKey).forEach(k=>localStorage.removeItem(k));
     Object.entries(o.data).forEach(([k,v])=>{localStorage[k]=v;});
-    toast('還原完成，重新整理中…');setTimeout(()=>location.reload(),900);
+    toast(ph?'還原完成，重新整理中…':'文字還原好了，但手機空間不夠放照片');setTimeout(()=>location.reload(),900);
    }catch(err){toast('這個檔案不是網站的備份檔');}
   };rd.readAsText(f);e.target.value='';
  });
@@ -4700,7 +4757,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const rday=()=>{const d=rset().rateDay;return d?`${+d.slice(5,7)}/${+d.slice(8)} 的匯率`:'匯率';};
  const fab=document.createElement('button');fab.type='button';fab.className='yen-fab';fab.setAttribute('aria-label','日圓台幣計算機');
  fab.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#F6D98B" stroke="#5B4B43" stroke-width="2.2"/><circle cx="20" cy="20" r="11" fill="none" stroke="#D9A94F" stroke-width="1.4"/><path d="M15.4 13.2 20 19.4l4.6-6.2M20 19.4v7.2M16.4 20.6h7.2M16.4 23.8h7.2" fill="none" stroke="#7A5A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
- document.body.appendChild(fab);
+ {const bn=document.querySelector('.bottomnav');if(bn){fab.className='yen-tab';fab.insertAdjacentHTML('beforeend','<span>換匯</span>');bn.appendChild(fab);}else document.body.appendChild(fab);}
  const cs=document.createElement('div');cs.className='cs-sheet yen-sheet';cs.hidden=true;
  cs.innerHTML=`<div class="cs-panel yen-panel" role="dialog" aria-modal="true" aria-label="日圓計算機"><div class="yen-top"><button type="button" class="yen-swap" id="yenSwap">¥ → NT$</button><small id="yenRate"></small></div>
   <div class="yen-disp"><div class="yen-expr" id="yenExpr">&nbsp;</div><div class="yen-in" id="yenIn">0</div><div class="yen-out" id="yenOut">≈ NT$ 0</div></div>
@@ -5876,6 +5933,19 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{go();mo.observe(document.body,{childList:true,subtree:true});});else{go();mo.observe(document.body,{childList:true,subtree:true});}
  window.hkCarNav=find;
 })();
+
+/* 回程日（和旅行結束後）機票先顯示回程那張 */
+(function(){const g=document.querySelector('.flightgrid.boarding');if(!g||typeof japanDateKey!=='function')return;let did='';
+ const go=()=>{const k=japanDateKey(),last=days[days.length-1].date;if(k<last||did===k)return;const p=g.querySelectorAll('article.pass');const b=p[p.length-1];if(!b||!g.clientWidth)return;did=k;g.scrollLeft=b.offsetLeft-p[0].offsetLeft;};
+ setTimeout(go,700);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(go,300);});})();
+
+/* 網站有新版：剛打開、沒在打字也沒開視窗時才重新整理 */
+(function(){if(!('serviceWorker' in navigator))return;const t0=Date.now();
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data!=='hk-new')return;const a=document.activeElement;
+  if(Date.now()-t0<20000&&scrollY<200&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!document.querySelector('#noteModal.open,.cs-sheet:not([hidden]),.st-sheet:not([hidden])'))location.reload();});})();
+
+/* 站序排好後再標「現在這站」 */
+(function(){if(typeof showDay!=='function'||!window.hkMarkNow)return;const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{hkMarkNow(i)}catch(e){}return r;};hkMarkNow(current);})();
 </script><script>/* ===== 記帳總額（讀帳單偵探） ===== */
 (function(){const el=document.getElementById('hkTot');if(!el)return;
  const n=v=>{const x=typeof v==='number'?v:parseFloat(String(v??'').replace(/[^\d.\-]/g,''));return isFinite(x)?x:null};
