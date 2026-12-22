@@ -678,3 +678,12 @@ html body #dayCard .event-actions.event-actions>*{line-height:1.2!important}
 html body #dayCard .event-actions>.pk-chip.smallbtn span{line-height:1.2!important}
 html body .st-grid button{white-space:nowrap!important;font-size:13px!important;letter-spacing:0!important}
 html body .yen-pad button{white-space:nowrap!important}
+
+/* 左欄：時間、分類、停留、評價合成一張小票卡 */
+html body #dayCard .event>.time-col.time-col{align-self:start!important;gap:0!important;box-sizing:border-box!important;background:#fff!important;border:2px solid #5B4B43!important;border-radius:14px!important}
+html body #dayCard .event>.time-col.time-col .time.time{order:0;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:4px 0!important;border:0!important;border-bottom:2px solid #5B4B43!important;border-radius:12px 12px 0 0!important;box-shadow:none!important}
+html body #dayCard .event>.time-col.time-col .cat.cat{order:1;box-sizing:border-box!important;width:100%!important;margin:0!important;padding:5px 0!important;border:0!important;border-radius:0!important}
+html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip{order:2;min-height:28px!important;border:0!important;border-radius:0!important;background:none!important;color:#7A675C!important}
+html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn{order:3;min-height:30px!important;border:0!important;border-radius:0 0 12px 12px!important;background:none!important}
+html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip+.cat+.rt-btn,html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip~.rt-btn.rt-btn{border-top:1.5px dashed #DCCDC0!important}
+html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn:not(.on) small{color:#7A675C!important;-webkit-text-fill-color:#7A675C!important}
