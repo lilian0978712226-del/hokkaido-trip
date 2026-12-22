@@ -558,7 +558,7 @@ const rnd=(n,c)=>{const d=cinfo(c)[2];return Math.round(n*10**d)/10**d};
 const floorC=(n,c)=>{const d=cinfo(c)[2];return Math.floor(n*10**d+1e-9)/10**d};
 const rateOf=c=>c==='TWD'?1:(S.rates[c]??cinfo(c)[3]);
 const nt=n=>'NT$'+Math.round(n).toLocaleString('zh-TW');
-const twd=(n,c)=>n*rateOf(c);const twdR=(n,r)=>r&&r.cur!=='TWD'&&num(r.fx)>0?n*num(r.fx):twd(n,r?.cur);
+const twd=(n,c)=>n*rateOf(c);const twdR=(n,r)=>{let v=r&&r.cur!=='TWD'&&num(r.fx)>0?n*num(r.fx):twd(n,r?.cur);if(r&&r.cur!=='TWD'&&r.pay){const k=S.cards.find(c=>c.id===r.pay);const f=num(k?.fee);if(f>0)v*=1+f/100}return v};
 
 /* ---------- state ---------- */
 const blank=()=>({store:'',cur:null,svcRate:null,otoshi:null,note:'',items:[],qty:{}});
