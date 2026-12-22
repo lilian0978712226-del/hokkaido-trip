@@ -481,6 +481,7 @@ details.fold>summary::after{content:"▾";color:#9A92A3}details.fold>summary::-w
 .orig{font-size:13px;line-height:1.35;word-break:break-word}
 .bk-ph{flex:none;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;margin-right:6px;border-radius:50%;background:#EAF2FA!important;border:1.5px solid #C6DAEC!important;color:#3D6F98!important;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 0 #DCE7F2}
 .dup{background:#FFF1D6;border:1.5px solid #F0D9A8;border-radius:18px;padding:12px 14px;margin:12px 0;display:flex;flex-direction:column;gap:8px}.dup .btn,.dup .btn2{min-height:42px}
+.fchips .chip.act.ok{background:#FFCFC4!important;border-color:#E9AFA2!important;color:#7A3B2B!important}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX" aria-label="關閉">✕</button></div>
@@ -1300,12 +1301,15 @@ async function summaryPNG(){const{tr}=settle();const all=S.receipts.map(r=>({r,t
  y+=20;g.strokeStyle='#E6DCCB';g.setLineDash([12,10]);g.beginPath();g.moveTo(110,y);g.lineTo(W-110,y);g.stroke();g.setLineDash([]);y+=70;
  tr.forEach(t=>{g.fillStyle='#B0563F';g.font=F(46,800);g.fillText(`${pname(t.from)} → ${pname(t.to)}`,110,y);g.textAlign='right';g.fillText(nt(t.v),W-110,y);g.textAlign='left';y+=90});
  return await new Promise(ok=>cv.toBlob(ok,'image/png'))}
-document.addEventListener('click',async e=>{if(!e.target.closest('#shareImg'))return;try{const b=await summaryPNG();const f=new File([b],'北海道分帳.png',{type:'image/png'});
- if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();toast('圖片存好了')}catch(err){if(err?.name!=='AbortError')toast('沒辦法產生圖片')}});
+document.addEventListener('click',async e=>{if(!e.target.closest('#shareImg'))return;let b;try{b=await summaryPNG();if(!b)throw 0}catch(err){toast('沒辦法產生圖片');return}
+ let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(_){}
+ if(dl){try{await dl.save({filename:'北海道分帳.png',data:b});return}catch(err){if(err?.code==='declined'||err?.code==='rate_limited')return}}
+ else{try{const f=new File([b],'北海道分帳.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(err){if(err?.name==='AbortError')return}}
+ const u=await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)});$('#phImgs').innerHTML=`<img src="${u}" alt="分帳明細圖" style="max-width:100%"><p style="color:#fff;text-align:center;font-size:17px;margin:16px 0">長按圖片就能存或傳</p>`;$('#phView').hidden=false});
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareSettle'))return;const{tr}=settle();
  const txt='北海道分帳\n'+tr.map(t=>`${pname(t.from)} → ${pname(t.to)}：${nt(t.v)}`).join('\n');
  try{if(navigator.share){await navigator.share({text:txt});return}}catch(err){if(err?.name==='AbortError')return}
- try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 LINE 就行')}catch(err){location.href='https://line.me/R/share?text='+encodeURIComponent(txt)}});
+ try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 LINE 就行')}catch(err){let ok=false;try{const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,txt.length);ok=document.execCommand('copy');t.remove()}catch(_){}if(ok){toast('複製好了，貼到 LINE 就行');return}if(window.claude?.use){toast('複製不了，改用「傳明細圖」');return}location.href='https://line.me/R/share?text='+encodeURIComponent(txt)}});
 $('#expBtn').addEventListener('click',async()=>{
  const rows=[['日期','類別','店名','品項','數量','金額','幣別','台幣','付款方式','誰付的']];
  S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=shortCard(S.cards.find(c=>c.id===r.pay)?.name)||'現金';
