@@ -26,6 +26,10 @@ if p:  # 同一個 github.io 網址下的每趟旅行各自存資料，不互相
             "S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};"
             "S.removeItem=function(k){return r.call(this,P+k)};})();</script>") % json.dumps(p + ':')
     h = h.replace('<head>', '<head>' + shim, 1)
+if (TD/'post.py').exists():  # 這趟旅行專用的最後調整
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('trip_post', TD/'post.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    h = mod.patch(h)
 out.mkdir(parents=True, exist_ok=True)
 (out/'index.html').write_text(h, encoding='utf-8')
 ver = hashlib.md5(h.encode()).hexdigest()[:8]
