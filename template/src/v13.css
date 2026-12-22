@@ -658,3 +658,23 @@ html body #dayCard .event{scroll-margin-top:84px}
 html body #dayCard .event.is-now{box-shadow:0 0 0 3px #F2B8A2!important}
 html body #dayCard .event.is-now:after{content:'現在這站';position:absolute;left:10px;top:-17px;z-index:3;font-size:12px;font-weight:700;line-height:1;padding:5px 10px;border-radius:999px;background:#F2D8CC;color:#5B4B43;border:1.5px solid #5B4B43}
 html body #dayCard .event.is-now .time.must::before,html body #dayCard .event.is-now .time.must::after{display:none!important}
+
+/* 行程卡片：左欄縮矮、右欄按鈕一律貼齊底部，每張卡片留白一致 */
+html body #dayCard .event{grid-template-columns:66px minmax(0,1fr)!important;align-items:stretch!important}
+html body #dayCard .event>.time-col{width:66px!important}
+html body #dayCard .event>div:not(.time-col){display:flex!important;flex-direction:column!important;min-width:0!important}
+html body #dayCard .event>div:not(.time-col)>*{flex:0 0 auto}
+html body #dayCard .event>div:not(.time-col)>p:empty{display:none!important}
+html body #dayCard .event>div:not(.time-col)>.event-actions{margin-top:auto!important;padding-top:12px!important}
+html body #dayCard .event>div:not(.time-col)>.event-actions::before{content:none!important}
+html body #dayCard .time-col .stay-chip{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:26px!important;margin:0!important;padding:2px 0!important;gap:2px!important;font-size:11px!important}
+html body #dayCard .time-col .rt-btn.rt-btn{box-sizing:border-box!important;flex-direction:row!important;justify-content:center!important;gap:3px!important;width:100%!important;min-height:28px!important;padding:2px 0!important;margin:0!important;border:1.5px solid #D8C7BA!important;border-radius:999px!important;background:#fff!important}
+html body #dayCard .time-col .rt-btn svg{width:20px!important;height:20px!important}
+html body #dayCard .time-col .rt-btn small{font-size:11px!important;white-space:nowrap}
+/* 五顆按鈕的圖示同高，文字才會排在同一條線 */
+html body #dayCard .event-actions>.note::before{display:block!important;height:20px!important;line-height:20px!important;font-size:15px!important}
+html body #dayCard .event-actions>label input{margin:1px 0!important}
+html body #dayCard .event-actions.event-actions>*{line-height:1.2!important}
+html body #dayCard .event-actions>.pk-chip.smallbtn span{line-height:1.2!important}
+html body .st-grid button{white-space:nowrap!important;font-size:13px!important;letter-spacing:0!important}
+html body .yen-pad button{white-space:nowrap!important}
