@@ -468,6 +468,15 @@ details.fold{margin-top:12px}details.fold>summary{display:flex;justify-content:s
 details.fold>summary::after{content:"▾";color:#9A92A3}details.fold>summary::-webkit-details-marker{display:none}details.fold[open]>summary::after{content:'▴'}
 .kp-noterow{display:flex;gap:8px;align-items:stretch}.kp-noterow #kpNote{flex:1;min-width:0}
 .kp-noterow .kp-date{order:0;margin:0;padding:0 14px;border-radius:14px;min-height:44px;font-size:15px;flex:none}
+
+.ed{background:#fff;border:1.5px solid #E6DCCB;border-radius:18px;padding:12px;margin:8px 0;display:flex;flex-direction:column;gap:10px}
+.ed-nm{width:100%}
+.ed-row{display:flex;align-items:flex-end;gap:8px}
+.ed-f{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ed-f small{color:#9A92A3;font-size:12px;font-weight:700}
+.ed-x{padding-bottom:12px;color:#9A92A3;font-weight:800}
+.ed-q{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid #E6DCCB;border-radius:14px;padding:4px 6px;min-height:44px;background:#fff}.ed-q b{font-size:18px}
+.ed-sum{display:flex;justify-content:space-between;align-items:center;background:#FBF4EA;border-radius:12px;padding:8px 12px}.ed-sum b{font-size:18px}
+.ed-act{display:flex;gap:8px}.ed-act button{flex:1;min-height:44px}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX" aria-label="關閉">✕</button></div>
@@ -1009,13 +1018,14 @@ function drawSheet(){
  $('#sheetT').textContent=quick?(S.receipts.some(x=>x.id===r.id)?'這一筆':'記一筆'):r.kind==='shop'?'購物對帳':r.kind==='other'?(OCAT[r.cat]||'其他'):'吃飯對帳';
  const fa={};k.flags.forEach(f=>fa[f.i]=f.msg);const op=r._open??-1;
  const rows=r.items.map((x,i)=>{const line=num(x.total)??(num(x.unit)||0)*(num(x.qty)||1);
-  if(i===op)return`<div class="it${fa[i]?' flag':''}">
-   <div class="nm"><input data-i="${i}" data-k="name" value="${esc(x.name)}" placeholder="品名" aria-label="品名"></div>
-   <button class="x" data-del="${i}" aria-label="刪除這行">刪除</button>
-   <input class="n" data-i="${i}" data-k="qty" type="number" inputmode="decimal" value="${x.qty??''}" aria-label="數量">
-   <input class="n" data-i="${i}" data-k="total" type="number" inputmode="decimal" value="${num(x.total)??(x.unit!=null?rnd(x.unit*(x.qty||1),c):'')}" placeholder="金額" aria-label="金額">
-   <select data-i="${i}" data-k="rate" aria-label="稅率">${RATES.map(v=>`<option value="${v}"${(num(x.rate)??10)===v?' selected':''}>${v?v+'%':'免稅'}</option>`).join('')}</select>
-   ${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}</div>`;
+  if(i===op){const q=num(x.qty)||1,uv=num(x.unit)??(num(x.total)!=null?rnd(num(x.total)/q,c):null);return`<div class="ed${fa[i]?' flag':''}">
+   <input class="ed-nm" data-i="${i}" data-k="name" value="${esc(x.name)}" placeholder="品名（例如 白飯）" aria-label="品名">
+   <div class="ed-row"><label class="ed-f"><small>單價</small><input data-i="${i}" data-k="unit" type="number" inputmode="decimal" value="${uv??''}" placeholder="0" aria-label="單價"></label>
+    <span class="ed-x">×</span>
+    <div class="ed-f"><small>數量</small><div class="ed-q"><button class="ibtn" data-qadj="${i}|-1" aria-label="少一個">−</button><b>${q}</b><button class="ibtn" data-qadj="${i}|1" aria-label="多一個">＋</button></div></div></div>
+   <div class="ed-sum"><span>小計</span><b>${money((uv||0)*q,c)}</b></div>
+   <div class="ed-act"><button class="btn2" data-del="${i}">刪除這項</button><button class="btn" data-done>好了</button></div>
+   ${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}</div>`}
   return`<button class="ln${fa[i]?' flag':''}" data-row-i="${i}"><span>${esc(x.zh||x.name||'（沒有品名）')}${(num(x.qty)||1)>1?` <small>×${x.qty}</small>`:''}${x.incl===false?' <small>未稅</small>':''}</span><b>${money(line,c)}</b></button>${fa[i]?`<div class="warnline">${esc(fa[i])}</div>`:''}`}).join('');
  const om=r.orderMatch?.length?`<div class="card"><h3 class="sh">跟你點的比</h3><div class="match">${r.orderMatch.map(m=>{
   const oq=num(m.orderQty)||0,bq=num(m.billQty)||0,opr=num(m.orderPrice),bp=num(m.billPrice);
@@ -1058,7 +1068,7 @@ function drawSheet(){
 document.addEventListener('toggle',e=>{if(e.target.classList?.contains('fold')&&draft)draft._fold=e.target.open},true);
 $('#sheetBody').addEventListener('change',e=>{
  const t=e.target,r=draft;if(!r)return;
- if(t.dataset.i!=null){const it=r.items[+t.dataset.i],k=t.dataset.k;it[k]=k==='name'?t.value:num(t.value);if(k==='total')it.unit=null;if(k==='qty'&&it.unit!=null)it.total=null;if(k==='name'){snapshot();return}}
+ if(t.dataset.i!=null){const it=r.items[+t.dataset.i],k=t.dataset.k;it[k]=k==='name'?t.value:num(t.value);if(k==='total')it.unit=null;if(k==='unit')it.total=null;if(k==='qty'&&it.unit!=null)it.total=null;if(k==='name'){snapshot();return}}
  const map={dStore:['store',0],dDate:['date',0],dTax:['taxMode',0],dCur:['cur',0],dSvc:['svcRate',1],dDisc:['discount',1],dTotal:['printedTotal',1],dPay:['pay',0]};
  if(map[t.id]){const[k,isN]=map[t.id];r[k]=isN?num(t.value):t.value;if(k==='svcRate')r.svcAmount=null;if((k==='store'&&!r.quick)||k==='date'){snapshot();return}}
  if(t.id==='qAmt'){const v=num(t.value);r.printedTotal=v;r.taxMode='none';r.items=v==null?[]:[{name:r.store||OCAT[r.cat]||'一筆',zh:'',qty:1,unit:null,total:v,rate:0}]}
@@ -1070,6 +1080,8 @@ $('#sheetBody').addEventListener('change',e=>{
 });
 $('#sheetBody').addEventListener('click',e=>{
  if(draft){const qc=e.target.closest('[data-qcat]');if(qc){const x=qc.dataset.qcat;if(x==='food'){draft.kind='restaurant'}else if(x==='shop'){draft.kind='shop'}else{draft.kind='other';draft.cat=x}drawSheet();return}const ri=e.target.closest('[data-row-i]');if(ri){draft._open=+ri.dataset.rowI;drawSheet();return}
+  if(e.target.closest('[data-done]')){const it=draft.items[draft._open];if(it&&!it.name&&!num(it.unit)&&!num(it.total))draft.items.splice(draft._open,1);draft._open=-1;drawSheet();return}
+  const qa=e.target.closest('[data-qadj]');if(qa){const[i,dv]=qa.dataset.qadj.split('|').map(Number);const it=draft.items[i];if(it){const q0=num(it.qty)||1;if(it.unit==null&&num(it.total)!=null)it.unit=rnd(num(it.total)/q0,draft.cur);it.qty=Math.max(1,q0+dv);it.total=null;const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y}return}
   const py=e.target.closest('[data-pay]');if(py){draft.pay=py.dataset.pay;const y=$('#sheet').scrollTop;drawSheet();$('#sheet').scrollTop=y;return}
   if(e.target.closest('[data-edit-total]')){draft.printedTotal=null;drawSheet();setTimeout(()=>$('#dTotal')?.focus(),50);return}
   if(e.target.id==='saveD'&&draft.quick&&!num(draft.printedTotal)){toast('填一下金額');$('#qAmt')?.focus();return}}
@@ -1078,7 +1090,7 @@ $('#sheetBody').addEventListener('click',e=>{
   const sm=e.target.closest('[data-smode]');if(sm){r.split={...(r.split||{who:ids}),mode:sm.dataset.smode};keep();return}
   const sw=e.target.closest('[data-swho]');if(sw){const sp=r.split||{mode:'equal',who:ids};let w=[...(sp.who||ids)];const i=sw.dataset.swho;w=w.includes(i)?w.filter(x=>x!==i):[...w,i];if(!w.length)return;r.split={...sp,who:w};keep();return}
   const iw=e.target.closest('[data-iwho]');if(iw){const[n,i]=iw.dataset.iwho.split('|');const x=r.items[+n];let w=[...(x.who?.length?x.who:ids)];w=w.includes(i)?w.filter(z=>z!==i):[...w,i];if(!w.length)return;x.who=w;keep();return}}
- const d=e.target.closest('[data-del]');if(d){draft.items.splice(+d.dataset.del,1);drawSheet();return}
+ const d=e.target.closest('[data-del]');if(d){draft.items.splice(+d.dataset.del,1);draft._open=-1;drawSheet();return}
  if(e.target.id==='addRow'){draft.items.push({name:'',qty:1,total:null,rate:10});draft._open=draft.items.length-1;drawSheet();return}
  if(e.target.id==='saveD'){const isNew=!S.receipts.some(x=>x.id===draft.id);const sec=draft.kind==='shop'?'shop':'food';
   saveReceipt(draft);if(isNew&&draft.orderSnap){S.lists[sec].qty={};if(sec==='shop')S.lists.shop.items=[];saveSettings();drawList(sec)}
