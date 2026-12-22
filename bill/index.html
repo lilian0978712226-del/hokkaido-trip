@@ -466,6 +466,8 @@ ul li::marker{color:#E9A38F}
 .fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:4px 0 2px}.fchips .chip{flex:none;min-height:34px}
 details.fold{margin-top:12px}details.fold>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;font-weight:800;padding:14px 16px;border-radius:18px;background:#FFFDF8;border:1.5px solid #E6DCCB;box-shadow:0 3px 0 #EFE6D6}
 details.fold>summary::after{content:"▾";color:#9A92A3}details.fold>summary::-webkit-details-marker{display:none}details.fold[open]>summary::after{content:'▴'}
+.kp-noterow{display:flex;gap:8px;align-items:stretch}.kp-noterow #kpNote{flex:1;min-width:0}
+.kp-noterow .kp-date{order:0;margin:0;padding:0 14px;border-radius:14px;min-height:44px;font-size:15px;flex:none}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-label="對帳結果">
  <div class="bar"><h2 id="sheetT">對帳結果</h2><button class="btn2" id="sheetX" aria-label="關閉">✕</button></div>
@@ -483,10 +485,10 @@ details.fold>summary::after{content:"▾";color:#9A92A3}details.fold>summary::-w
 </div>
 <div class="dlg" id="kpDlg" role="dialog" aria-label="記一筆">
  <div class="in kp">
-  <div class="kp-amt"><button id="kpX" aria-label="關閉" style="margin-right:auto">✕</button><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b><label class="kp-date" aria-label="日期"><span id="kpDateT">今天</span> ▾<input type="date" id="kpDate"></label></div>
+  <div class="kp-amt"><button id="kpX" aria-label="關閉" style="margin-right:auto">✕</button><button id="kpCurBtn" aria-label="換幣別"><span id="kpCur">NT$</span></button><b id="kpVal">0</b></div>
   <div id="kpExpr"></div><div id="kpTwd"></div>
   <div class="kp-cats" id="kpCats"></div>
-  <input id="kpNote" placeholder="備註">
+  <div class="kp-noterow"><input id="kpNote" placeholder="備註"><label class="kp-date" aria-label="日期"><span id="kpDateT">今天</span> ▾<input type="date" id="kpDate"></label></div>
   <div id="kpRec" hidden></div>
   <div id="kpWho"></div>
   <div id="kpCards"></div>
