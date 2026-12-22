@@ -609,8 +609,8 @@ function check(r){
  let svc=num(r.svcAmount);const svcRate=num(r.svcRate);
  if(svc==null&&svcRate)svc=rnd(base*svcRate/100,c);svc=svc||0;
  if(svc){const k=Object.keys(byRate).sort((a,b)=>parseFloat(b.slice(1))-parseFloat(a.slice(1)))[0]??(r.taxMode==='excluded'?'x10':'i10');byRate[k]=(byRate[k]||0)+svc}
- let tax=0,inc=0;
- for(const k in byRate){const rt=+k.slice(1),b=byRate[k];if(!rt)continue;
+ let tax=0,inc=0;let estTF=0;const tfDone=!!(r.tf?.is&&(num(r.tfExempt)>0||num(r.printedTax)===0));
+ for(const k in byRate){if(tfDone){const rt=+k.slice(1);if(rt)estTF+=floorC(byRate[k]*rt/100,c);continue}const rt=+k.slice(1),b=byRate[k];if(!rt)continue;
   if(k[0]==='x')tax+=floorC(b*rt/100,c);else inc+=floorC(b*rt/(100+rt),c)}
  const expected=rnd(base+svc+tax,c);const after=Math.abs(num(r.after)||0);
  const printed=num(r.printedTotal);const diff=printed==null?null:rnd(printed-expected,c);
@@ -618,9 +618,9 @@ function check(r){
  const status=printed==null?'unknown':flags.length&&Math.abs(diff)>tol?'bad':Math.abs(diff)<=tol&&!flags.length?(Math.abs(diff)<1e-9?'ok':'round'):'bad';
  const taxTotal=tax+inc;
  let refund=0,fee=0,net=0;
- if(r.tf?.is){refund=num(r.tf.refund)??(num(r.printedTax)??taxTotal);fee=num(r.tf.fee)||0}
+ if(r.tf?.is){refund=num(r.tf.refund)??num(r.tfExempt)??(tfDone?estTF:(num(r.printedTax)||taxTotal));fee=num(r.tf.fee)||0}
  net=(printed??expected)-taxTotal;
- return{c,sum,disc,svc,tax,inc,expected,printed,diff,status,flags,taxTotal,refund,fee,eligibleNet:net,after,paid:Math.max(0,(printed??expected)-after)}
+ return{c,tfDone,sum,disc,svc,tax,inc,expected,printed,diff,status,flags,taxTotal,refund,fee,eligibleNet:net,after,paid:Math.max(0,(printed??expected)-after)}
 }
 
 /* ---------- lists (menu / cart) ---------- */
@@ -959,7 +959,7 @@ function openWhat(){}
 function normalize(r,sec){
  const cur=(r?.currency&&/^[A-Z]{3}$/.test(r.currency))?r.currency:(S.lists[sec].cur||S.cur);
  return{id:mkid('r'),kind:sec==='shop'?'shop':'restaurant',cur,store:r?.store||S.lists[sec].store||'',date:r?.date||today(),
-  items:(r?.items||[]).map(x=>({name:x.name||'',zh:x.zh||'',qty:num(x.qty)??1,unit:num(x.unit),total:num(x.total),rate:num(x.rate)??10,incl:x.incl===true||x.incl===false?x.incl:null})),after:Math.abs(num(r?.after)||0),paidPrinted:num(r?.paid),
+  items:(r?.items||[]).map(x=>({name:x.name||'',zh:x.zh||'',qty:num(x.qty)??1,unit:num(x.unit),total:num(x.total),rate:num(x.rate)??10,incl:x.incl===true||x.incl===false?x.incl:null})),after:Math.abs(num(r?.after)||0),paidPrinted:num(r?.paid),tfExempt:num(r?.tfExempt),
   discount:num(r?.discount)||0,svcRate:num(r?.svcRate),svcAmount:num(r?.svcAmount),taxMode:['included','excluded','none'].includes(r?.taxMode)?r.taxMode:'included',
   printedTotal:num(r?.printedTotal),printedTax:num(r?.printedTax),notes:r?.notes||'',orderMatch:Array.isArray(r?.orderMatch)?r.orderMatch:null,pay:'',
   tf:{is:!!r?.tf?.is,operator:r?.tf?.operator||(r?.tf?.is?'不知道':''),refund:num(r?.tf?.refund),fee:num(r?.tf?.fee),registered:r?.tf?.registered||'unknown',evidence:r?.tf?.evidence||'',mine:false}}
@@ -1017,7 +1017,7 @@ function drawSheet(){
  const extra=[k.disc?['折扣','-'+money(k.disc,c)]:null,k.svc?['服務費',money(k.svc,c)]:null,k.tax?['稅（另加）',money(k.tax,c)]:null,k.after?['合計後扣（還元／點數）','-'+money(k.after,c)]:null,k.after?['實付',money(k.paid,c)]:null].filter(Boolean);
  const pays=S.cards.length?`<div class="card"><h3 class="sh">怎麼付</h3><div class="row" style="gap:8px;margin-top:8px"><button class="chip act${!r.pay?' ok':''}" data-pay="">現金／其他</button>${S.cards.map(x=>`<button class="chip act${r.pay===x.id?' ok':''}" data-pay="${esc(x.id)}">${esc(shortCard(x.name))}</button>`).join('')}</div>${(()=>{const pk=S.cards.find(x=>x.id===r.pay);if(!pk)return k.paid?bestLine(k.paid,c,r.id):'';const px=cardCalc(k.paid,c,r.id).find(y=>y.k.id===pk.id);return`<p class="muted" style="margin:8px 0 0">回饋約 ${nt(px.back)}${px.fee?'・手續費 '+nt(px.fee):''}${px.capped?'・到上限了':''}</p>`})()}</div>`:'';
  const tf=r.kind==='shop'?`<div class="card"><label class="sw"><input type="checkbox" id="tfIs"${r.tf.is?' checked':''}>免稅（可退稅）</label>
-  ${r.tf.is?`<div class="row between" style="margin-top:4px"><span class="muted">可退約</span><b>${money(k.refund-k.fee,c)}</b></div>
+  ${r.tf.is?`<div class="row between" style="margin-top:4px"><span class="muted">${k.tfDone?"結帳已免稅":"可退約"}</span><b>${money(k.refund-k.fee,c)}</b></div>
    <label class="sw"><input type="checkbox" id="tfMine"${r.tf.mine||r.tf.registered==='yes'?' checked':''}>已在店裡登記護照和退款方式</label>
    ${c==='JPY'&&k.eligibleNet<5000?`<p class="chip bad">未稅不到 ¥5,000，可能不能退</p>`:''}
    <details class="more"><summary>退稅公司、手續費</summary><div class="fields">
