@@ -1,5 +1,5 @@
 /* 北海道大暴吃｜離線快取 */
-const V='hokkaido-2027-95312b3e';
+const V='hokkaido-2027-5555c9c9';
 const PRE=V.replace(/-[^-]*$/,'-'),KEEP=PRE+'keep'; // KEEP：字型等外部檔案，換版本也留著
 const CORE=['./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./favicon-32.png','./bill/manifest.webmanifest','./bill/icon-180.png'];
 const PAGES=['./index.html','./bill/index.html']; // 兩個網頁都先存好，沒開過也能離線用
