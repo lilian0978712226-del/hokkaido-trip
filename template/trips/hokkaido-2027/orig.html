@@ -597,6 +597,13 @@ for(let j=4;j<=39;j++){const k='event-4-'+j,v=localStorage.getItem(k);if(v==null
 for(const j in E)localStorage.setItem('event-4-'+j,E[j]);
 ['hk-adjust-v1','hk-rate-v1','hk-note-edit-v1','hk-stay-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const m=k.match(/^(event-)?4-(\d+)$/);if(!m){r[k]=o[k];return;}if(K==='hk-adjust-v1'||K==='hk-stay-v1')return;r[(m[1]||'')+'4-'+to(+m[2])]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
 localStorage.setItem('hk-mig-d5back','1');}catch(e){}})();
+/* 2/14 聖誕樹排回牧場後面 */
+(function(){try{if(localStorage.getItem('hk-mig-d5tree'))return;
+const to=j=>j>=2?j+1:j,E={};
+for(let j=2;j<=39;j++){const k='event-4-'+j,v=localStorage.getItem(k);if(v==null)continue;localStorage.removeItem(k);E[to(j)]=v;}
+for(const j in E)localStorage.setItem('event-4-'+j,E[j]);
+['hk-adjust-v1','hk-rate-v1','hk-note-edit-v1','hk-stay-v1'].forEach(K=>{const o=JSON.parse(localStorage.getItem(K)||'{}'),r={};Object.keys(o).forEach(k=>{const m=k.match(/^(event-)?4-(\d+)$/);if(!m){r[k]=o[k];return;}if(K==='hk-adjust-v1'||K==='hk-stay-v1')return;r[(m[1]||'')+'4-'+to(+m[2])]=o[k];});localStorage.setItem(K,JSON.stringify(r));});
+localStorage.setItem('hk-mig-d5tree','1');}catch(e){}})();
 window.hkNoteOrig=Object.assign({},userNotes);(function(){try{const E=JSON.parse(localStorage.getItem('hk-note-edit-v1')||'{}');Object.keys(E).forEach(k=>{if(E[k])userNotes[k]=E[k];});}catch(e){}})();
 const bags=[
 '護照（兩人）及護照資料頁備份','錢包、日圓現金、信用卡／金融卡','台灣駕照正本、日文駕照譯本（兩人）','手機、充電線、多孔 USB 充電頭（飯店插座少）','行動電源（放隨身包，規定看「出國前確認」）','手機車架＋車用充電線（開車導航用）','發熱衣褲／保暖內搭褲（依天數替換）','保暖中層：刷毛、羊毛或厚毛衣','羽絨外套＋防風防水外層','雪地防滑鞋／雪靴','防滑鞋套或冰爪（可拆式）','厚襪（多雙，建議羊毛或保暖材質）','防水保暖手套（可觸控更方便）','毛帽、圍巾／脖圍','暖暖包（日本便利商店也買得到）','口罩、面紙、濕紙巾、乾洗手','護唇膏、護手霜、乳液、防曬、卸妝用品','個人常備藥、處方藥及簡單外傷用品','生理用品（需要的話）','盥洗用品、牙刷牙膏、梳子','睡衣、內衣褲、替換衣物','眼鏡／隱形眼鏡及清潔用品','防水袋／夾鏈袋：濕手套、髒衣物、手機','壓縮袋、行李秤、收納袋','小背包／斜背包，放護照與隨身物品','太陽眼鏡（雪地反光時使用）','防水雪褲／防水外褲（Snow World 玩雪當天）','購物用摺疊環保袋','泡湯用髮圈／髮夾（長髮者）','保冷袋（帶海鮮、乳製品伴手禮上飛機用）'
