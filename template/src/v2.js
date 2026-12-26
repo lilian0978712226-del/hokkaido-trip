@@ -76,7 +76,6 @@
   '居酒屋 天金':'居酒屋 天金 旭川',
   '牧場冰淇淋（Lake Hill Farm）':'レークヒル・ファーム',
   'SAIRO 展望台':'サイロ展望台',
-  '地球岬':'地球岬展望台',
   '洞爺湖（Toyako Onsen）':'洞爺湖温泉',
   'Amano Family Farm':'天野ファミリーファーム 白老',
   '第一瀧本館（Dai-ichi Takimotokan）':'第一滝本館',
