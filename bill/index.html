@@ -695,8 +695,7 @@ function drawList(sec){
   <div class="row between"><b>應該要付</b><b style="font-size:24px;color:var(--pinkd)">${money(t.total,c)}</b></div>
   <div class="muted" style="text-align:end">約 ${nt(twd(t.total,c))}</div>
   ${food&&L.otoshi?`<p class="muted" style="margin:6px 0 0">日本居酒屋常另收お通し（小菜費），不算多收。</p>`:''}
-  ${!food&&c==='JPY'?(t.excl>=5000?`<p class="chip ok" style="margin-top:6px">未稅 ${money(t.excl,c)}，滿 ¥5,000 可以問免稅，約退 ${money(t.after-t.excl,c)}</p>`:`<p class="muted" style="margin:6px 0 0">同一家再買 ${money(5000-t.excl,c)}（未稅）就能辦免稅</p>`):''}
-  ${!food&&c==='JPY'&&t.excl>0?(t.excl>=5000?`<div class="tfnote ok">✓ 可以退稅，結帳說「免稅で」</div>`:t.excl>=2000?`<div class="tfnote">再買 <b>${money(Math.ceil(5000-t.excl),c)}</b>（未稅）就能退稅</div>`:''):''}
+  ${!food&&c==='JPY'&&t.excl>=2000?(t.excl>=5000?`<div class="tfnote ok">✓ 可以退稅，約退 <b>${money(t.after-t.excl,c)}</b></div>`:`<div class="tfnote">再買 <b>${money(Math.ceil(5000-t.excl),c)}</b>（未稅）就能退稅</div>`):''}
   ${bestLine(t.total,c)}
  </div>`:'');
  drawPay();
@@ -746,9 +745,9 @@ function bestLine(amt,c,skipId){
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function drawCards(){
  const by=rewards();
- $('#cardList').innerHTML=S.cards.map(k=>{const u={back:(by[k.id]?.use||{})[capKey(k)]||0};const id=esc(k.id),ex=k.locked?null:expOf(k),exS=ex?`${+ex.slice(5,7)}/${+ex.slice(8)}`:'';const exW=ex&&(expired(k)?`⚠️ ${exS} 已到期，現在算 ${num(k.base)||0}%`:(Date.parse(ex)-Date.now())<45*864e5?`⚠️ ${ex.slice(0,4)}/${exS} 到期，下一期還沒公布`:'');return`<div class="ccard"><div class="ccard-top"><b>${esc(shortCard(k.name))}</b><span class="ccard-pct">${esc(String(k.pct))}%</span><span class="ccard-act">${k.at&&!k.locked?`<button class="ibtn" data-crf="${id}" aria-label="重新查回饋">↻</button>`:''}<button class="ibtn" data-cdel="${id}" aria-label="刪除${esc(shortCard(k.name))}">✕</button></span></div>
+ $('#cardList').innerHTML=S.cards.map(k=>{const u={back:(by[k.id]?.use||{})[capKey(k)]||0};const id=esc(k.id),ex=k.locked?null:expOf(k),exS=ex?`${+ex.slice(5,7)}/${+ex.slice(8)}`:'';const exW=ex&&(expired(k)?`⚠️ ${esc(String(k.pct))}% 只到 ${exS}，新的還沒公布`:(Date.parse(ex)-Date.now())<45*864e5?`⚠️ ${ex.slice(0,4)}/${exS} 到期，下一期還沒公布`:'');return`<div class="ccard"><div class="ccard-top"><b>${esc(shortCard(k.name))}</b><span class="ccard-pct">${esc(String(ex&&expired(k)?num(k.base)||0:k.pct))}%</span><span class="ccard-act">${k.at&&!k.locked?`<button class="ibtn" data-crf="${id}" aria-label="重新查回饋">↻</button>`:''}<button class="ibtn" data-cdel="${id}" aria-label="刪除${esc(shortCard(k.name))}">✕</button></span></div>
   ${k.cond?`<div class="ccard-cond">${esc(shortCond(k.cond))}</div>`:''}${exW?`<div class="ccard-cond" style="color:#B0563F;font-weight:700">${esc(exW)}</div>`:''}
-  ${k.cap?`<div class="ccard-cap"><div class="ccard-bar"><i style="width:${Math.min(100,(u.back||0)/k.cap*100)}%"></i></div><small>${u.back?nt(u.back)+' / ':''}上限 ${nt(k.cap)}${k.capP==='每月'?'/月':''}</small></div>`:''}</div>`}).join('');
+  ${k.cap&&!(ex&&expired(k))?`<div class="ccard-cap"><div class="ccard-bar"><i style="width:${Math.min(100,(u.back||0)/k.cap*100)}%"></i></div><small>${u.back?nt(u.back)+' / ':''}上限 ${nt(k.cap)}${k.capP==='每月'?'/月':''}</small></div>`:''}</div>`}).join('');
 }
 const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":用白話說要拿到這個回饋要做什麼，15 字以內、不要用「…」（例如「要先登錄」「用 Apple Pay 刷」「日圓結帳」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
 function cardFrom(v,id,keep){const nm=String(v.name||'');return{id:id||mkid('c'),name:keep||(nm&&nm.length<=20&&!/[。！？]/.test(nm)?nm:'信用卡'),pct:num(v.pct)??0,cap:num(v.cap),capP:v.capP||'',fee:num(v.fee)??1.5,cond:shortCond(v.cond||''),period:v.period||'',url:v.url||'',at:Date.now()}}
@@ -1009,7 +1008,7 @@ function verdictHTML(k,r){
  const mm=r.orderMatch?.filter(m=>!m.bill||!m.order||(num(m.orderQty)||0)!==(num(m.billQty)||0)).length||0;
  const ord=r.orderTotal!=null&&k.printed!=null?rnd(k.printed-r.orderTotal,c):null;
  const ordLine=ord!=null&&Math.abs(ord)>tolOf(c)?`<div>跟你清單算的 ${money(r.orderTotal,c)} 差 ${money(ord,c)}${mm?`，有 ${mm} 樣對不上`:''}</div>`:mm?`<div>有 ${mm} 樣跟你點的對不上，看下面</div>`:'';
- if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${ord!=null&&ord>tolOf(c)?'比你點的多收 '+money(ord,c):mm?'有品項跟你點的不一樣':k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>約 ${nt(twd(k.printed,c))}${ordLine}${culLine}</div></div>`;
+ if(k.status==='ok'||k.status==='round')return`<div class="verdict ${mm||ord&&Math.abs(ord)>tolOf(c)?'bad':'ok'}">${mm||ord&&Math.abs(ord)>tolOf(c)?ICON_BAD:ICON_OK}<div><b>${ord!=null&&ord>tolOf(c)?'比你點的多收 '+money(ord,c):mm?'有品項跟你點的不一樣':k.status==='ok'?'收據的加總正確':'加總正確，只差 '+money(Math.abs(k.diff),c)+'（四捨五入）'}</b>約 ${nt(twdR(k.printed,r))}${ordLine}${culLine}</div></div>`;
  if(k.status==='unknown')return`<div class="verdict bad">${ICON_BAD}<div><b>看不到收據總額</b>我重算是 ${money(k.expected,c)}，請把收據上的總額填進下面${ordLine}${culLine}</div></div>`;
  return`<div class="verdict bad">${ICON_BAD}<div><b>${k.diff>0?'店家可能多收 '+money(k.diff,c):k.diff<0?'店家可能少收 '+money(-k.diff,c):'有一行單價×數量對不上'}</b>先對一下照片，沒讀錯再問店員${ordLine}${culLine}</div></div>`;
 }
@@ -1073,7 +1072,7 @@ function drawSheet(){
  if(quick)top=`<div class="card"><label class="bigin">花了多少<span><input id="qAmt" type="number" inputmode="decimal" value="${r.printedTotal??''}" placeholder="0"><em>${esc(cinfo(c)[1])}</em></span></label>
   <div class="kp-cats" style="margin-top:10px">${Object.keys(CATS).map(x=>`<button class="kc${catOf(r)===x?' on':''}" data-qcat="${x}">${catIcon(x,18)}<span>${CATS[x][0]}</span></button>`).join('')}</div>
   <input id="dStore" value="${esc(r.store)}" placeholder="店名" style="margin-top:10px">
-  ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twd(r.printedTotal,c))}</p>`:''}</div>`;
+  ${r.printedTotal&&c!=='TWD'?`<p class="muted" style="margin:8px 0 0;text-align:end">約 ${nt(twdR(r.printedTotal,r))}</p>`:''}</div>`;
  else if(k.printed==null)top=`<div class="card"><label class="bigin">收據上的總額是？<span><input id="dTotal" type="number" inputmode="decimal" placeholder="照收據打" value=""><em>${esc(cinfo(c)[1])}</em></span></label><p class="muted" style="margin:8px 0 0">我算出來是 ${money(k.expected,c)}，填了就幫你比對。</p></div>`;
  else top=verdictHTML(k,r)+`<div class="row between tot2"><span>收據 <b>${money(k.printed,c)}</b></span><span>重算 <b>${money(k.expected,c)}</b></span><button class="chip act" data-edit-total>改總額</button>${(r.photos?.length||PH_KEYS.has(r.id))?`<button class="chip act" data-photo="${esc(r.id)}">看照片</button>`:''}</div>`;
  const dp=r.auto&&!r.nodup&&findDup(r);
@@ -1120,7 +1119,7 @@ $('#sheetBody').addEventListener('click',e=>{
  if(e.target.id==='saveD'){const isNew=!S.receipts.some(x=>x.id===draft.id);const sec=draft.kind==='shop'?'shop':'food';
   saveReceipt(draft);if(isNew&&draft.orderSnap){S.lists[sec].qty={};if(sec==='shop')S.lists.shop.items=[];saveSettings();drawList(sec)}
   closeSheet();drawSummary();drawBook();toast(isNew?'記好了':'好了');return}
- if(e.target.id==='delD'){dropPhotos(draft);delReceipt(draft.id);closeSheet();drawSummary();drawBook();toast('刪掉了')}
+ if(e.target.id==='delD'){const g=S.receipts.find(x=>x.id===draft.id)||draft;draft=null;closeSheet();undoDel(g)}
 });
 
 /* ---------- add item dialog / step buttons ---------- */
@@ -1187,6 +1186,7 @@ const CATS={food:['餐飲','#FFCFC4','#B0563F','M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 3
 const catOf=r=>r.kind==='shop'?'shop':r.kind==='other'?(CATS[r.cat]?r.cat:'other'):'food';
 const catIcon=(k,s=22)=>`<span class="ci" style="background:${CATS[k][1]};color:${CATS[k][2]};width:${s+18}px;height:${s+18}px"><svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${CATS[k][3]}"/></svg></span>`;
 let catF=null;
+const bkCmp=td=>(a,b)=>{const g=r=>{const d=r.date||'';return!/^\d{4}-/.test(d)?3:d===td?0:d<td?1:2},x=g(a.r),y=g(b.r),A=a.r.date||'',B=b.r.date||'';return x-y||(x===2?A.localeCompare(B):B.localeCompare(A))||String(b.r.id).localeCompare(String(a.r.id))};
 function drawBook(){{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName)&&a.closest('#bookList'))a.blur()}
  $$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.seg===seg));
  const all=S.receipts.map(r=>{const k=check(r);return{r,k,cat:catOf(r),t:twdR(k.paid,r)}});
@@ -1204,7 +1204,7 @@ function drawBook(){{const a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.
  if(seg==='refund'){drawRefund();return}
  if(seg==='split'){drawSplit();return}
  let rs=all.filter(x=>(!catF||x.cat===catF)&&(seg!=='bad'||(x.r.kind!=='other'&&x.k.status==='bad')));
- rs.sort((a,b)=>(b.r.date||'').localeCompare(a.r.date||''));
+ rs.sort(bkCmp(td));
  if(!rs.length&&!catF){$('#bookList').innerHTML=`<div class="empty" style="padding:30px 0">${seg==='bad'?'沒有抓到算錯的':'按下面的「記一筆」或拍照'}</div>`;return}
  const chips=ks.length>1?`<div class="fchips"><button class="chip act${!catF?' ok':''}" data-catall>全部</button>${ks.map(k=>`<button class="chip act${catF===k?' ok':''}" data-cat="${k}">${CATS[k][0]}</button>`).join('')}</div>`:'';
  const g={};rs.forEach(x=>(g[x.r.date||'未知']=g[x.r.date||'未知']||[]).push(x));
@@ -1220,7 +1220,7 @@ function drawKP(){
  $('#kpCur').textContent=cinfo(kp.cur)[1];{const hasOp=/[÷×−+]/.test(kp.v.slice(1)),r=calcExpr(kp.v);$('#kpVal').textContent=!kp.v?'0':hasOp?(r==null?'…':r.toLocaleString('en-US',{maximumFractionDigits:2})):Number(kp.v).toLocaleString('en-US',{maximumFractionDigits:2})+(kp.v.endsWith('.')?'.':'');$('#kpExpr').textContent=hasOp?kp.v:''}
  $('#kpTwd').textContent=kp.cur!=='TWD'&&calcExpr(kp.v)?'≈ '+nt(twd(calcExpr(kp.v),kp.cur)):'';
  $('#kpCats').innerHTML=Object.keys(CATS).map(k=>`<button class="kc${kp.cat===k?' on':''}" data-kc="${k}">${catIcon(k,20)}<span>${CATS[k][0]}</span></button>`).join('');
- const seen=new Set(),rec=[];S.receipts.filter(x=>x.manual||x.kind==='other').forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
+ const seen=new Set(),rec=[];S.receipts.filter(x=>(x.manual||x.kind==='other')&&!/^hk/.test(x.id)).forEach(x=>{const n=(x.store||'').trim();const key=catOf(x)+'|'+n;if(n&&!seen.has(key)&&rec.length<6){seen.add(key);rec.push([catOf(x),n])}});
  $('#kpRec').innerHTML=rec.map(([c,n])=>`<button class="chip act" data-kpre="${c}|${esc(n)}">${esc(n)}</button>`).join('');
  $('#kpWho').innerHTML=S.people.length>1?`<div class="kp-row"><span>誰付</span><div class="seg2">${S.people.map(p=>`<button class="${kp.payer===p.id?'on':''}" data-kpay="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div><div class="kp-row" style="margin-top:8px"><span>分帳</span><div class="seg2"><button class="${kp.shared?'on':''}" data-kshare="1">平分</button><button class="${kp.shared?'':'on'}" data-kshare="0">不分</button></div></div>`:'';
  $('#kpCards').innerHTML=S.cards.length?`<div class="kp-row"><span>信用卡</span><div class="seg2">${[...S.cards.map(k=>[k.id,shortCard(k.name)]),['','現金']].map(([id,n])=>`<button class="${(kp.pay||'')===id?'on':''}" data-kpc="${esc(id)}">${esc(n)}</button>`).join('')}</div></div>`:'';
@@ -1313,7 +1313,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('#shareSettle')
 $('#expBtn').addEventListener('click',async()=>{
  const rows=[['日期','類別','店名','品項','數量','金額','幣別','台幣','付款方式','誰付的']];
  S.receipts.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(r=>{const k=check(r);const pay=shortCard(S.cards.find(c=>c.id===r.pay)?.name)||'現金';
-  rows.push([r.date,r.kind==='shop'?'購物':'吃飯',r.store,'【合計】','',k.paid,r.cur,Math.round(twdR(k.paid,r)),pay,pname(r.payer||'me')]);
+  rows.push([r.date,CATS[catOf(r)][0],r.store,'【合計】','',k.paid,r.cur,Math.round(twdR(k.paid,r)),pay,pname(r.payer||'me')]);
   r.items.forEach(x=>rows.push([r.date,'',r.store,x.zh||x.name,x.qty??1,num(x.total)??'',r.cur,'','','']))});
  const txt=rows.map(r=>r.map(v=>String(v??'').replace(/[\t\n]/g,' ')).join('\t')).join('\n');
  try{await navigator.clipboard.writeText(txt);toast('複製好了，貼到 Excel、Numbers 或備忘錄就行')}catch(e){const b=$('#expBox');b.style.display='block';b.value=txt;b.select();toast('請長按下面的文字全選複製')}
@@ -1322,7 +1322,8 @@ $('#bookList').addEventListener('keydown',e=>{if(e.target.id==='spName'&&e.key==
 $('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;drawBook()}});
 document.addEventListener('click',e=>{const pb=e.target.closest('#payBar');if(!pb||e.target.closest('#payGo'))return;const sec=listTotals('food').n?'food':'shop';const el=document.getElementById('tot-'+sec);if(el){const y=el.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:'smooth'})}});
 let lastDel=null;
-document.addEventListener('click',e=>{const d=e.target.closest('[data-bdel]');if(!d)return;e.stopPropagation();const r=S.receipts.find(x=>x.id===d.dataset.bdel);if(!r)return;lastDel=JSON.parse(JSON.stringify(r));delReceipt(r.id);drawSummary();drawBook();toast('刪掉了・點這裡復原');$('#toast').dataset.undo='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('on');delete $('#toast').dataset.undo},5000);{const g=lastDel;setTimeout(()=>{if(!S.receipts.some(x=>x.id===g.id))dropPhotos(g)},9000)}},true);
+document.addEventListener('click',e=>{const d=e.target.closest('[data-bdel]');if(!d)return;e.stopPropagation();const r=S.receipts.find(x=>x.id===d.dataset.bdel);if(!r)return;undoDel(r)},true);
+function undoDel(r){lastDel=JSON.parse(JSON.stringify(r));delReceipt(r.id);drawSummary();drawBook();toast('刪掉了・點這裡復原');$('#toast').dataset.undo='1';clearTimeout(toast.t);toast.t=setTimeout(()=>{$('#toast').classList.remove('on');delete $('#toast').dataset.undo},5000);{const g=lastDel;setTimeout(()=>{if(!S.receipts.some(x=>x.id===g.id))dropPhotos(g)},9000)}}
 $('#toast').addEventListener('click',()=>{if($('#toast').dataset.undo&&lastDel){S.dels=(S.dels||[]).filter(x=>x!==lastDel.id);saveReceipt(lastDel);lastDel=null;delete $('#toast').dataset.undo;saveSettings();drawSummary();drawBook();toast('復原了')}});
 document.addEventListener('click',async e=>{if(e.target.closest('#phX')){$('#phView').hidden=true;$('#phImgs').innerHTML='';return}const b=e.target.closest('[data-photo]');if(!b)return;const rr=S.receipts.find(x=>x.id===b.dataset.photo)||draft;let srcs=(rr?.photos||[]).map(x=>'/_blob/'+encodeURIComponent(x));if(!srcs.length){const ps=await PH.get(b.dataset.photo);srcs=(ps||[]).map(bl=>URL.createObjectURL(bl))}if(!srcs.length){toast('這筆沒有存照片');return}
  $('#phImgs').innerHTML='';srcs.forEach(src=>{const im=new Image();im.src=src;im.style.cssText='width:100%;border-radius:12px;margin-bottom:10px;display:block';$('#phImgs').append(im)});$('#phView').hidden=false});
