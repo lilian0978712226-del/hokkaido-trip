@@ -763,7 +763,8 @@ loadWeather();$('#refreshWeather').onclick=()=>{const b=$('#refreshWeather');b.t
 let lastJPDate=japanDateKey();function syncAutomaticDay(){const dayKey=japanDateKey();if(dayKey!==lastJPDate){lastJPDate=dayKey;showDay(todayDayIndex());}updateTripWidgets(current);}
 setInterval(syncAutomaticDay,60000);
 // Re-evaluate on return to the app as well as on first load; this catches a phone that slept across Japan midnight.
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){showDay(todayDayIndex());syncAutomaticDay();}});window.addEventListener('pageshow',()=>{showDay(todayDayIndex());syncAutomaticDay();});
+// 切去地圖再回來，留在原本看的那天；跨日才跳到新的今天
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAutomaticDay();});window.addEventListener('pageshow',e=>{if(e.persisted)syncAutomaticDay();else{showDay(todayDayIndex());syncAutomaticDay();}});
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('離線快取註冊失敗', err))); }
 </script></body></html>
