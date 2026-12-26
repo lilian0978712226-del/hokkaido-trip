@@ -70,7 +70,7 @@
   ['hanare',/はなれ/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'22:00',pend:1},apps:['Hot Pepper','Google 地圖'],tip:'已用 Hot Pepper 送出 2/10 22:00・2 人，等店家確認'}],
   ['amano',/白老牛/,{lv:'can',w:'訂位',apps:['Hot Pepper','Tabelog','Google 地圖'],tip:'Hot Pepper 可以網路訂位；2/16 是週二有開，11:00 開門'}],
   ['maruhira',/Maruhira/,{lv:'can',w:'訂位',def:{app:'Hot Pepper',when:'12:00'},apps:['Google 地圖','Tabelog'],tip:'已用 Hot Pepper 訂 2/17 12:00・2 人'}],
-  ['horse',/ホースガーデン/,{lv:'must',w:'預約',apps:['官網'],def:{app:'官網'},tip:'2/15 13:30 冬のBコース・2 人；確認信在 Gmail'}],
+  ['horse',/ホースガーデン/,{lv:'must',w:'預約',apps:['官網'],def:{app:'官網'},tip:'2/15 13:00 冬のBコース・2 人；只收現金 ¥22,000'}],
   ['cruise',/運河遊船/,{lv:'must',w:'訂船',apps:['官網','KKday','Klook'],def:{app:'官網'},tip:'電子票在 Gmail「小樽運河クルーズ」信件裡，點「顯示電子票」'}],
  ];
 
