@@ -121,7 +121,9 @@
  /* 滑到某一站：滑動途中上面的內容會變高變矮，停下來後再對準一次；手指一碰就不再動 */
  function slideTo(e){
   const bar=()=>Math.max(0,...[...document.querySelectorAll('header,.top-nav')].map(x=>x.getBoundingClientRect()).filter(b=>b.height&&b.top<=5&&b.bottom<200).map(b=>b.bottom));
-  const off=()=>e.getBoundingClientRect().top-bar()-26;
+  /* 放在頂欄和底部按鈕之間的正中間；卡片太高才改成貼齊上面 */
+  const foot=()=>{const n=document.querySelector('.bottomnav'),b=n&&n.getBoundingClientRect();return b&&b.height&&b.top>innerHeight/2?Math.min(b.top,innerHeight):innerHeight;};
+  const off=()=>{const r=e.getBoundingClientRect(),t=bar(),gap=(foot()-t-r.height)/2;return r.top-t-Math.max(26,gap);};
   let stop=false,last=null,still=0,n=0;const halt=()=>{stop=true;};
   ['touchstart','wheel'].forEach(t=>addEventListener(t,halt,{once:true,passive:true}));
   scrollTo({top:scrollY+off(),behavior:'smooth'});
