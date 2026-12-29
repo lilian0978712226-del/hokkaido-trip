@@ -338,25 +338,48 @@
   if(!btn)walkTo(card);
  },true);
 })();
-/* ===== 天氣卡：預報出來後用圖示＋數字呈現 ===== */
+/* ===== 天氣卡：一整張小風景，天空跟著天氣變 ===== */
 (function(){
  const t=document.getElementById('homeWeatherText');if(!t)return;
  const box=t.parentNode;const pretty=document.createElement('div');pretty.className='wx-pretty';box.insertBefore(pretty,t);
- const ICON=n=>/雷/.test(n)?'⛈️':/大雪|大陣雪/.test(n)?'❄️':/雪/.test(n)?'🌨️':/雨/.test(n)?'🌧️':/霧/.test(n)?'🌫️':/陰/.test(n)?'☁️':/多雲/.test(n)?'⛅':/晴/.test(n)?'☀️':'🌤️';
+ const KIND=n=>/雷/.test(n)?'thunder':/大雪|大陣雪/.test(n)?'heavy':/雪/.test(n)?'snow':/雨/.test(n)?'rain':/霧/.test(n)?'fog':/陰/.test(n)?'cloud':/多雲/.test(n)?'part':'sun';
+ const L='stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+ const cloud=(x,y,k,f)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M14 40C2 40 1 24 13 23 13 9 32 5 38 16 46 9 60 15 58 26 69 27 68 40 57 40Z" fill="${f}" ${L}/>`;
+ const sun=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="#F6D98F" ${L}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-24v-6" transform="rotate(${a})" ${L}/>`).join('')}</g>`;
+ const flake=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>`;
+ const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
+ const drop=(x,y)=>`<path d="M${x} ${y}l-4 11" stroke="#86A9CB" stroke-width="3" stroke-linecap="round"/>`;
+ const ART={
+  sun:sun(292,46),part:sun(312,46)+cloud(238,30,1.05,'#fff'),
+  cloud:cloud(262,10,.85,'#EEF1F5')+cloud(222,24,1.1,'#fff'),
+  fog:cloud(240,14,1.1,'#fff')+`<path d="M212 74h70M236 85h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  rain:cloud(240,12,1.15,'#E4EAF1')+drop(258,66)+drop(276,72)+drop(294,66)+drop(312,72),
+  thunder:cloud(240,12,1.15,'#D9DEE8')+`<path d="M284 58l-12 17h10l-5 14 17-19h-10l6-12Z" fill="#F6D98F" ${L}/>`,
+  snow:cloud(240,12,1.15,'#fff')+flake(252,74,.8)+flake(284,82,.95)+flake(318,72,.8)+dot(200,30,2.6)+dot(214,62,2)+dot(344,96,2.4)+dot(176,82,2.2),
+  heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95)+flake(196,40,.8)+flake(182,84,.8)+dot(214,64,2.6)+dot(160,58,2.4)+dot(346,102,2.6)+dot(206,14,2.4),
+  wait:cloud(282,44,.7,'#fff')+cloud(222,62,.45,'#fff')
+ };
+ const scene=k=>`<svg class="wxs-bg" viewBox="0 0 360 170" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${ART[k]}
+  <path d="M-5 138Q70 112 150 132T300 118 T370 128V175H-5Z" fill="#fff" opacity=".7"/>
+  <g ${L}><path d="M204 134v-9M204 126l-13 0 7-10h-4l10-14 10 14h-4l7 10Z" fill="#B9D3BE"/></g><path d="M204 102l-5 8 5-2 5 2Z" fill="#fff"/>
+  <svg x="262" y="84" width="58" height="58" viewBox="0 0 100 100"><use href="#i-enaga"/></svg>
+  <path d="M-5 152Q80 128 180 146T370 136V175H-5Z" fill="#fff"/></svg>`;
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
   const far=s.match(/距離這天約 (\d+) 天/);
+  const i=typeof current==='number'?current:0,d=days[i],[,mo,da]=d.date.split('-').map(Number);
+  const spot=typeof weatherSpots!=='undefined'&&weatherSpots[i]&&weatherSpots[i].name||'';
+  const when=`<small class="wxs-when">D${i+1}・${mo}/${da}（週${'日一二三四五六'[new Date(d.date+'T00:00:00Z').getUTCDay()]}）${spot}</small>`;
+  let k='wait',top,stats='';
   if(m){
-   const [,name,lo,hi,snow,pop,wind]=m;
-   pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">${ICON(name)}</span><div><b class="wxp-name">${name}</b><span class="wxp-temp"><em>${Math.round(lo)}°</em> / <strong>${Math.round(hi)}°C</strong></span></div></div>
-    <div class="wxp-chips"><span><i>❄️</i>降雪<b>${snow} cm</b></span><span><i>☂️</i>降水<b>${pop}%</b></span><span><i>🌬️</i>風速<b>${wind} km/h</b></span></div>`;
-   box.classList.add('wxp-on');box.classList.remove('wxp-far');
-  }else if(far){
-   const n=+far[1],wait=Math.max(0,n-15);
-   pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">🔭</span><div><b class="wxp-name">還沒有預報</b><span class="wxp-sub">${wait?`約 ${wait} 天後自動出現`:'快出現了'}</span></div></div>`;
-   box.classList.add('wxp-on','wxp-far');
-  }else{pretty.innerHTML='';box.classList.remove('wxp-on','wxp-far');}
+   const [,name,lo,hi,snow,pop,wind]=m;k=KIND(name);const R=v=>Math.round(v)||0;
+   top=`<b class="wxs-name">${name}</b><div class="wxs-temp"><strong>${R(hi)}°</strong><em>最低 ${R(lo)}°</em></div>`;
+   stats=`<div class="wxs-stats"><span>降雪<b>${snow}<i>cm</i></b></span><span>降水<b>${pop}<i>%</i></b></span><span>風速<b>${R(wind)}<i>km/h</i></b></span></div>`;
+  }else if(far){top=`<b class="wxs-name">還沒有預報</b><span class="wxs-sub">${Math.max(1,far[1]-15)} 天後會自動出現</span>`;}
+  else top=`<b class="wxs-name">抓不到預報</b><span class="wxs-sub">有網路就會自動更新</span>`;
+  pretty.innerHTML=`<div class="wxs k-${k}">${scene(k)}<div class="wxs-txt">${when}${top}</div></div>${stats}`;
+  box.classList.add('wxp-on');box.classList.toggle('wxp-far',!m);
  }
  new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});draw();
 })();
@@ -366,9 +389,9 @@
  const TOWNS=[['札幌',43.062,141.354],['小樽',43.19,141.0],['新千歲機場',42.775,141.692],['千歲',42.82,141.65],['美瑛',43.588,142.467],['白金',43.48,142.64],['富良野',43.342,142.383],['旭川',43.771,142.365],['洞爺湖',42.565,140.82],['登別',42.49,141.147],['白老',42.55,141.355],['支笏湖',42.773,141.405],['台中',24.147,120.674]];
  const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371;};
  const ICON=c=>c>=95?'⛈️':[75,86].includes(c)?'❄️':c>=71&&c<=86&&c!==80&&c!==81&&c!==82?'🌨️':c>=51?'🌧️':c>=45?'🌫️':c===3?'☁️':c===2?'⛅':c<=1?'☀️':'🌤️';
- const btn=document.createElement('button');btn.type='button';btn.className='wx-here-btn';btn.textContent='📍 我這裡的天氣';
+ const btn=document.createElement('button');btn.type='button';btn.className='wx-here-btn';btn.textContent='📍 我這裡';
  const out=document.createElement('div');out.className='wx-here';out.hidden=true;
- wx.insertAdjacentElement('afterend',btn);btn.insertAdjacentElement('afterend',out);
+ const row=document.createElement('div');row.className='wx-row';wx.insertAdjacentElement('afterend',row);row.appendChild(btn);card.querySelectorAll('.event-actions a').forEach(a=>{if(/mlit/.test(a.href))return;a.textContent=/jma/.test(a.href)?'🌀 警報':'🚗 路況';row.appendChild(a);});row.insertAdjacentElement('afterend',out);
  btn.addEventListener('click',()=>{
   if(!navigator.geolocation){toast('這支手機不支援定位');return;}
   btn.disabled=true;btn.textContent='定位中…';
@@ -382,11 +405,11 @@
     const name=(typeof wxNames!=='undefined'&&wxNames[c.weather_code])||'天氣變化';
     const t=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
     out.innerHTML=`<div class="wxh-top"><span class="wxh-ic">${ICON(c.weather_code)}</span><div><small>📍 ${place}・${t} 現在</small><b>${name} ${Math.round(c.temperature_2m)}°C</b><span>體感 ${Math.round(c.apparent_temperature)}°・今天 ${Math.round(dy.temperature_2m_min[0])}° / ${Math.round(dy.temperature_2m_max[0])}°C</span></div></div>
-     <div class="wxp-chips"><span><i>❄️</i>今天降雪<b>${dy.snowfall_sum[0]??'—'} cm</b></span><span><i>☂️</i>降水<b>${dy.precipitation_probability_max[0]??'—'}%</b></span><span><i>🌬️</i>現在風速<b>${Math.round(c.wind_speed_10m)} km/h</b></span></div>`;
-    out.hidden=false;btn.textContent='📍 重新用我的位置查';
-   }catch(e){toast('查不到天氣，請確認網路後再試一次');btn.textContent='📍 我這裡的天氣';}
+     <div class="wxs-stats"><span>今天降雪<b>${dy.snowfall_sum[0]??'—'} cm</b></span><span>降水<b>${dy.precipitation_probability_max[0]??'—'}%</b></span><span>現在風速<b>${Math.round(c.wind_speed_10m)} km/h</b></span></div>`;
+    out.hidden=false;btn.textContent='📍 再查一次';
+   }catch(e){toast('查不到天氣，請確認網路後再試一次');btn.textContent='📍 我這裡';}
    btn.disabled=false;
-  },err=>{btn.disabled=false;btn.textContent='📍 我這裡的天氣';toast(err.code===1?'需要允許「位置」權限才能查，請到 Safari 設定開啟':'定位失敗，請到戶外或稍後再試');},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+  },err=>{btn.disabled=false;btn.textContent='📍 我這裡';toast(err.code===1?'需要允許「位置」權限才能查，請到 Safari 設定開啟':'定位失敗，請到戶外或稍後再試');},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
  });
 })();
 /* ===== 把「↗」換成可愛小圖示 ===== */

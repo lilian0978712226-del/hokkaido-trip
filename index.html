@@ -2426,6 +2426,38 @@ html body #dayCard .event.hk-hit{animation:hkHit .8s ease-in-out .5s 2!important
 /* 沒有天氣警告時不要留一條空白 */
 html body #homeWeatherRisk:empty,html body #homeWeatherRisk[hidden]{display:none!important}
 
+/* 天氣卡：小風景 */
+html body #weather .dayhead,html body #weather .event-actions,html body #weather .weather>#homeWeatherText{display:none!important}
+html body #weather.wx-inline .card{padding:0!important;background:#fff!important;overflow:hidden!important}
+html body #weather.wx-inline .weather,html body #weather .weather.wxp-far{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+html body .wxs{position:relative!important;min-height:170px!important;overflow:hidden!important;background:linear-gradient(#CFE0F0,#EAF1F8)!important}
+html body .wxs.k-sun,html body .wxs.k-part{background:linear-gradient(#CDE3F5,#FFF1DA)!important}
+html body .wxs.k-heavy{background:linear-gradient(#B9CCE2,#DDE6F2)!important}
+html body .wxs.k-rain,html body .wxs.k-thunder,html body .wxs.k-fog{background:linear-gradient(#C6D1DE,#E4E9F0)!important}
+html body .wxs.k-wait{background:linear-gradient(#DCD9EE,#F6E6EA)!important}
+html body .wxp-far .wxs{min-height:128px!important}
+html body .wxs-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
+html body .wxs-txt{position:relative!important;padding:14px 16px!important;max-width:64%!important;color:#5B4B43!important}
+html body .wxs-when{display:block!important;font-size:12.5px!important;font-weight:700!important;color:#5B4B43!important;white-space:nowrap!important}
+html body .wxs-name{display:block!important;font-size:19px!important;line-height:1.3!important;margin-top:6px!important;white-space:nowrap!important}
+html body .wxs-temp{display:flex!important;align-items:baseline!important;gap:8px!important}
+html body #weather.wx-inline .weather .wxs-temp strong{font-size:42px!important;line-height:1.1!important;font-weight:900!important;color:#5B4B43!important}
+html body .wxs-temp em{font-style:normal!important;font-size:14px!important;font-weight:700!important;color:#4F6E93!important;white-space:nowrap!important}
+html body .wxs-sub{display:block!important;font-size:13.5px!important;margin-top:2px!important;color:#5B4B43!important}
+html body .wxs-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;background:#fff!important;padding:2px 8px 12px!important}
+html body .wxs-stats span{display:block!important;text-align:center!important;font-size:12px!important;color:#7A6A60!important}
+html body .wxs-stats span+span{border-left:1.5px dashed #E3D8CC!important}
+html body .wxs-stats b{display:block!important;font-size:19px!important;line-height:1.3!important;color:#5B4B43!important}
+html body .wxs-stats i{font-style:normal!important;font-size:11.5px!important;font-weight:700!important;margin-left:2px!important}
+html body #weather.wx-inline .weather-risk{display:block!important;margin:0 14px!important;padding:8px 12px!important;border:0!important;border-radius:12px!important;font-size:13px!important;line-height:1.5!important;text-align:center!important;background:#FBEFCF!important;color:#5B4B43!important}
+html body #weather.wx-inline .weather-risk[hidden],html body #weather.wx-inline .weather-risk:empty,html body #weather.wx-inline .wxp-far .weather-risk{display:none!important}
+html body #weather .wx-row{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:12px 14px 14px!important;background:#fff!important}
+html body #weather .wx-row>*{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-height:42px!important;margin:0!important;padding:4px 6px!important;font-size:14px!important;font-weight:700!important;white-space:nowrap!important;border:2px solid #5B4B43!important;border-radius:999px!important;background:#FFFDF9!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;text-decoration:none!important}
+html body #weather .wx-here:not([hidden]){margin:0 14px 14px!important}
+html body #weather .wx-here .wxs-stats{background:none!important;padding:10px 0 0!important}
+html body #weather .wx-here .wxs-stats b{font-size:16px!important}
+html body #weather .wx-here{border:0!important;background:#FBF3EA!important}
+
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
 html body #hkMove{display:block!important;padding:18px 16px!important}
@@ -3060,7 +3092,7 @@ ${di===2&&item.ei===10?`<figure style="margin:10px 0 4px"><img src="data:image/j
 }
 try{renderCareNotes();renderTabs();showDay(todayDayIndex());}catch(err){console.error('行程初始化失敗：',err);const dc=$('#dayCard');if(dc)dc.innerHTML=`<div class="itinerary-error"><b>行程載入遇到問題</b><p>請重新整理頁面；若仍無法顯示，請截圖傳給我。</p><small>${String(err&&err.message||err)}</small></div>`;}
 // Open-Meteo forecast: daily data only becomes available within its forecast horizon (up to 16 days).
-const weatherSpots=[{lat:42.7752,lon:141.6923},{lat:43.005,lon:141.3469},{lat:43.1907,lon:140.9947},{lat:43.005,lon:141.3469},{lat:43.5883,lon:142.4668},{lat:43.7706,lon:142.365},{lat:42.565,lon:140.82},{lat:42.4925,lon:141.1467},{lat:42.7752,lon:141.6923}];
+const weatherSpots=[{lat:43.0621,lon:141.3544,name:'札幌'},{lat:43.005,lon:141.3469,name:'札幌'},{lat:43.1907,lon:140.9947,name:'小樽'},{lat:43.0621,lon:141.3544,name:'札幌'},{lat:43.5883,lon:142.4668,name:'美瑛'},{lat:43.7706,lon:142.365,name:'旭川'},{lat:42.565,lon:140.82,name:'洞爺湖'},{lat:42.4925,lon:141.1467,name:'登別'},{lat:42.7752,lon:141.6923,name:'千歲'}];
 const wxNames={0:'晴朗',1:'大致晴朗',2:'局部多雲',3:'陰天',45:'有霧',48:'霧凇',51:'毛毛雨',53:'細雨',55:'較強細雨',61:'小雨',63:'中雨',65:'大雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'陣雨',81:'較強陣雨',82:'強陣雨',85:'陣雪',86:'大陣雪',95:'雷雨'};
 // Use explicit Asia/Tokyo calendar parts so the selected itinerary never depends on the phone's timezone.
 function japanParts(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const out={};for(const p of parts)if(p.type!=='literal')out[p.type]=p.value;return out;}
@@ -3088,7 +3120,7 @@ async function loadWeather(){const attemptedAt=jpStamp();wxAt=Date.now();
  /* 預報只到 15 天後：還太遠的日子各自倒數，不去查 */
  const T0=Date.parse(japanDateKey()+'T00:00:00Z'),away=i=>Math.round((Date.parse(days[i].date+'T00:00:00Z')-T0)/86400000);
  days.forEach((d,i)=>{if(away(i)>15)weatherCache[i]={text:`距離這天約 ${away(i)} 天`,updated:attemptedAt,risk:''};});renderWeatherForCurrent();
- for(let i=0;i<days.length;i++){if(away(i)>15)continue;const spot=weatherSpots[i],date=days[i].date;try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=${date}&end_date=${date}`;const res=await fetch(url);if(!res.ok)throw new Error('forecast unavailable');const data=await res.json();if(!data.daily?.time?.length)throw new Error('no forecast');const d=data.daily,code=d.weather_code[0],snow=Number(d.snowfall_sum[0]||0),wind=Number(d.wind_speed_10m_max[0]||0);let risk='';if(snow>=10||wind>=45||[75,86,95].includes(code))risk='⚠️ 大雪或強風，長途開車要再考慮，纜車也可能停。';else if(snow>=3||wind>=30||[71,73,85].includes(code))risk='可能下雪或風大，出發前先看路況。';const text=`${wxNames[code]||'天氣變化'}｜${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C｜降雪 ${d.snowfall_sum[0]??'—'} cm｜降水機率 ${d.precipitation_probability_max[0]??'—'}%｜最大風速 ${d.wind_speed_10m_max[0]??'—'} km/h`;weatherCache[i]={text,updated:jpStamp(),risk,ok:1};}catch(err){wxAt=0;if(weatherCache[i]&&weatherCache[i].ok)continue;weatherCache[i]={text:'暫時抓不到預報，有網路會自動更新',updated:`查詢失敗｜${attemptedAt}`,risk:''};}}
+ for(let i=0;i<days.length;i++){if(away(i)>15)continue;const spot=weatherSpots[i],date=days[i].date;try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=${date}&end_date=${date}`;const res=await fetch(url);if(!res.ok)throw new Error('forecast unavailable');const data=await res.json();if(!data.daily?.time?.length)throw new Error('no forecast');const d=data.daily,code=d.weather_code[0],snow=Number(d.snowfall_sum[0]||0),wind=Number(d.wind_speed_10m_max[0]||0);let risk='';if(snow>=10||wind>=45||[75,86,95].includes(code))risk='⚠️ 大雪或強風，這天少開長途。';else if(snow>=3||wind>=30||[71,73,85].includes(code))risk='可能下雪或風大，出發前先看路況。';const text=`${wxNames[code]||'天氣變化'}｜${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C｜降雪 ${d.snowfall_sum[0]??'—'} cm｜降水機率 ${d.precipitation_probability_max[0]??'—'}%｜最大風速 ${d.wind_speed_10m_max[0]??'—'} km/h`;weatherCache[i]={text,updated:jpStamp(),risk,ok:1};}catch(err){wxAt=0;if(weatherCache[i]&&weatherCache[i].ok)continue;weatherCache[i]={text:'暫時抓不到預報，有網路會自動更新',updated:`查詢失敗｜${attemptedAt}`,risk:''};}}
  renderWeatherForCurrent();updateHomeWeather();}
 loadWeather();
 /* 回到網頁或恢復網路時自動更新：成功過的一小時更新一次 */
@@ -4535,25 +4567,48 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   if(!btn)walkTo(card);
  },true);
 })();
-/* ===== 天氣卡：預報出來後用圖示＋數字呈現 ===== */
+/* ===== 天氣卡：一整張小風景，天空跟著天氣變 ===== */
 (function(){
  const t=document.getElementById('homeWeatherText');if(!t)return;
  const box=t.parentNode;const pretty=document.createElement('div');pretty.className='wx-pretty';box.insertBefore(pretty,t);
- const ICON=n=>/雷/.test(n)?'⛈️':/大雪|大陣雪/.test(n)?'❄️':/雪/.test(n)?'🌨️':/雨/.test(n)?'🌧️':/霧/.test(n)?'🌫️':/陰/.test(n)?'☁️':/多雲/.test(n)?'⛅':/晴/.test(n)?'☀️':'🌤️';
+ const KIND=n=>/雷/.test(n)?'thunder':/大雪|大陣雪/.test(n)?'heavy':/雪/.test(n)?'snow':/雨/.test(n)?'rain':/霧/.test(n)?'fog':/陰/.test(n)?'cloud':/多雲/.test(n)?'part':'sun';
+ const L='stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+ const cloud=(x,y,k,f)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M14 40C2 40 1 24 13 23 13 9 32 5 38 16 46 9 60 15 58 26 69 27 68 40 57 40Z" fill="${f}" ${L}/>`;
+ const sun=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="#F6D98F" ${L}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-24v-6" transform="rotate(${a})" ${L}/>`).join('')}</g>`;
+ const flake=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>`;
+ const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
+ const drop=(x,y)=>`<path d="M${x} ${y}l-4 11" stroke="#86A9CB" stroke-width="3" stroke-linecap="round"/>`;
+ const ART={
+  sun:sun(292,46),part:sun(312,46)+cloud(238,30,1.05,'#fff'),
+  cloud:cloud(262,10,.85,'#EEF1F5')+cloud(222,24,1.1,'#fff'),
+  fog:cloud(240,14,1.1,'#fff')+`<path d="M212 74h70M236 85h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  rain:cloud(240,12,1.15,'#E4EAF1')+drop(258,66)+drop(276,72)+drop(294,66)+drop(312,72),
+  thunder:cloud(240,12,1.15,'#D9DEE8')+`<path d="M284 58l-12 17h10l-5 14 17-19h-10l6-12Z" fill="#F6D98F" ${L}/>`,
+  snow:cloud(240,12,1.15,'#fff')+flake(252,74,.8)+flake(284,82,.95)+flake(318,72,.8)+dot(200,30,2.6)+dot(214,62,2)+dot(344,96,2.4)+dot(176,82,2.2),
+  heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95)+flake(196,40,.8)+flake(182,84,.8)+dot(214,64,2.6)+dot(160,58,2.4)+dot(346,102,2.6)+dot(206,14,2.4),
+  wait:cloud(282,44,.7,'#fff')+cloud(222,62,.45,'#fff')
+ };
+ const scene=k=>`<svg class="wxs-bg" viewBox="0 0 360 170" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${ART[k]}
+  <path d="M-5 138Q70 112 150 132T300 118 T370 128V175H-5Z" fill="#fff" opacity=".7"/>
+  <g ${L}><path d="M204 134v-9M204 126l-13 0 7-10h-4l10-14 10 14h-4l7 10Z" fill="#B9D3BE"/></g><path d="M204 102l-5 8 5-2 5 2Z" fill="#fff"/>
+  <svg x="262" y="84" width="58" height="58" viewBox="0 0 100 100"><use href="#i-enaga"/></svg>
+  <path d="M-5 152Q80 128 180 146T370 136V175H-5Z" fill="#fff"/></svg>`;
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
   const far=s.match(/距離這天約 (\d+) 天/);
+  const i=typeof current==='number'?current:0,d=days[i],[,mo,da]=d.date.split('-').map(Number);
+  const spot=typeof weatherSpots!=='undefined'&&weatherSpots[i]&&weatherSpots[i].name||'';
+  const when=`<small class="wxs-when">D${i+1}・${mo}/${da}（週${'日一二三四五六'[new Date(d.date+'T00:00:00Z').getUTCDay()]}）${spot}</small>`;
+  let k='wait',top,stats='';
   if(m){
-   const [,name,lo,hi,snow,pop,wind]=m;
-   pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">${ICON(name)}</span><div><b class="wxp-name">${name}</b><span class="wxp-temp"><em>${Math.round(lo)}°</em> / <strong>${Math.round(hi)}°C</strong></span></div></div>
-    <div class="wxp-chips"><span><i>❄️</i>降雪<b>${snow} cm</b></span><span><i>☂️</i>降水<b>${pop}%</b></span><span><i>🌬️</i>風速<b>${wind} km/h</b></span></div>`;
-   box.classList.add('wxp-on');box.classList.remove('wxp-far');
-  }else if(far){
-   const n=+far[1],wait=Math.max(0,n-15);
-   pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">🔭</span><div><b class="wxp-name">還沒有預報</b><span class="wxp-sub">${wait?`約 ${wait} 天後自動出現`:'快出現了'}</span></div></div>`;
-   box.classList.add('wxp-on','wxp-far');
-  }else{pretty.innerHTML='';box.classList.remove('wxp-on','wxp-far');}
+   const [,name,lo,hi,snow,pop,wind]=m;k=KIND(name);const R=v=>Math.round(v)||0;
+   top=`<b class="wxs-name">${name}</b><div class="wxs-temp"><strong>${R(hi)}°</strong><em>最低 ${R(lo)}°</em></div>`;
+   stats=`<div class="wxs-stats"><span>降雪<b>${snow}<i>cm</i></b></span><span>降水<b>${pop}<i>%</i></b></span><span>風速<b>${R(wind)}<i>km/h</i></b></span></div>`;
+  }else if(far){top=`<b class="wxs-name">還沒有預報</b><span class="wxs-sub">${Math.max(1,far[1]-15)} 天後會自動出現</span>`;}
+  else top=`<b class="wxs-name">抓不到預報</b><span class="wxs-sub">有網路就會自動更新</span>`;
+  pretty.innerHTML=`<div class="wxs k-${k}">${scene(k)}<div class="wxs-txt">${when}${top}</div></div>${stats}`;
+  box.classList.add('wxp-on');box.classList.toggle('wxp-far',!m);
  }
  new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});draw();
 })();
@@ -4563,9 +4618,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const TOWNS=[['札幌',43.062,141.354],['小樽',43.19,141.0],['新千歲機場',42.775,141.692],['千歲',42.82,141.65],['美瑛',43.588,142.467],['白金',43.48,142.64],['富良野',43.342,142.383],['旭川',43.771,142.365],['洞爺湖',42.565,140.82],['登別',42.49,141.147],['白老',42.55,141.355],['支笏湖',42.773,141.405],['台中',24.147,120.674]];
  const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*6371;};
  const ICON=c=>c>=95?'⛈️':[75,86].includes(c)?'❄️':c>=71&&c<=86&&c!==80&&c!==81&&c!==82?'🌨️':c>=51?'🌧️':c>=45?'🌫️':c===3?'☁️':c===2?'⛅':c<=1?'☀️':'🌤️';
- const btn=document.createElement('button');btn.type='button';btn.className='wx-here-btn';btn.textContent='📍 我這裡的天氣';
+ const btn=document.createElement('button');btn.type='button';btn.className='wx-here-btn';btn.textContent='📍 我這裡';
  const out=document.createElement('div');out.className='wx-here';out.hidden=true;
- wx.insertAdjacentElement('afterend',btn);btn.insertAdjacentElement('afterend',out);
+ const row=document.createElement('div');row.className='wx-row';wx.insertAdjacentElement('afterend',row);row.appendChild(btn);card.querySelectorAll('.event-actions a').forEach(a=>{if(/mlit/.test(a.href))return;a.textContent=/jma/.test(a.href)?'🌀 警報':'🚗 路況';row.appendChild(a);});row.insertAdjacentElement('afterend',out);
  btn.addEventListener('click',()=>{
   if(!navigator.geolocation){toast('這支手機不支援定位');return;}
   btn.disabled=true;btn.textContent='定位中…';
@@ -4579,11 +4634,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
     const name=(typeof wxNames!=='undefined'&&wxNames[c.weather_code])||'天氣變化';
     const t=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
     out.innerHTML=`<div class="wxh-top"><span class="wxh-ic">${ICON(c.weather_code)}</span><div><small>📍 ${place}・${t} 現在</small><b>${name} ${Math.round(c.temperature_2m)}°C</b><span>體感 ${Math.round(c.apparent_temperature)}°・今天 ${Math.round(dy.temperature_2m_min[0])}° / ${Math.round(dy.temperature_2m_max[0])}°C</span></div></div>
-     <div class="wxp-chips"><span><i>❄️</i>今天降雪<b>${dy.snowfall_sum[0]??'—'} cm</b></span><span><i>☂️</i>降水<b>${dy.precipitation_probability_max[0]??'—'}%</b></span><span><i>🌬️</i>現在風速<b>${Math.round(c.wind_speed_10m)} km/h</b></span></div>`;
-    out.hidden=false;btn.textContent='📍 重新用我的位置查';
-   }catch(e){toast('查不到天氣，請確認網路後再試一次');btn.textContent='📍 我這裡的天氣';}
+     <div class="wxs-stats"><span>今天降雪<b>${dy.snowfall_sum[0]??'—'} cm</b></span><span>降水<b>${dy.precipitation_probability_max[0]??'—'}%</b></span><span>現在風速<b>${Math.round(c.wind_speed_10m)} km/h</b></span></div>`;
+    out.hidden=false;btn.textContent='📍 再查一次';
+   }catch(e){toast('查不到天氣，請確認網路後再試一次');btn.textContent='📍 我這裡';}
    btn.disabled=false;
-  },err=>{btn.disabled=false;btn.textContent='📍 我這裡的天氣';toast(err.code===1?'需要允許「位置」權限才能查，請到 Safari 設定開啟':'定位失敗，請到戶外或稍後再試');},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+  },err=>{btn.disabled=false;btn.textContent='📍 我這裡';toast(err.code===1?'需要允許「位置」權限才能查，請到 Safari 設定開啟':'定位失敗，請到戶外或稍後再試');},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
  });
 })();
 /* ===== 把「↗」換成可愛小圖示 ===== */
