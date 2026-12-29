@@ -2423,6 +2423,9 @@ html body #dayCard .event:not(:has(input[data-check]:checked))>.time-col.time-co
 html body #dayCard .event.hk-hit{animation:hkHit .8s ease-in-out .5s 2!important}
 @keyframes hkHit{50%{box-shadow:0 0 0 5px #F2B8A2}}
 
+/* 沒有天氣警告時不要留一條空白 */
+html body #homeWeatherRisk:empty,html body #homeWeatherRisk[hidden]{display:none!important}
+
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
 html body #hkMove{display:block!important;padding:18px 16px!important}
@@ -3078,13 +3081,19 @@ function updateTripWidgets(dayIndex=current){const n=japanParts();const clock=$(
  $('#scheduleAlertText').textContent=upcoming?`下一站預定 ${upcoming.e[0]}。請依行程時間出發，雪地路況請額外預留緩衝；此提醒僅在網站開啟時更新，不會背景推播。`:'行程時間已過或今日行程結束；實際安排以當日行程及現場公告為準。';
 }
 function jpStamp(){return new Date().toLocaleString('zh-TW',{timeZone:'Asia/Tokyo',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
-function updateHomeWeather(){const d=days[current];const c=weatherCache[current];const title=$('#weatherDayTitle');if(title)title.textContent=`D${current+1}｜${d.date} 天氣`;const t=$('#homeWeatherText'),m=$('#homeWeatherMeta'),r=$('#homeWeatherRisk');if(t)t.textContent=c?.text||d.weather||'尚未取得逐日預報';if(m)m.textContent=c?.updated?`最近查詢：${c.updated}`:'尚未查詢／尚未進入預報範圍';if(r){r.textContent=c?.risk||'';r.hidden=!(c&&c.risk);r.className='weather-risk '+(c?.risk?'':'safe');}}
+function updateHomeWeather(){const d=days[current];const c=weatherCache[current];const title=$('#weatherDayTitle');if(title)title.textContent=`D${current+1}｜${d.date}（週${'日一二三四五六'[new Date(d.date+'T00:00:00Z').getUTCDay()]}） 天氣`;const t=$('#homeWeatherText'),m=$('#homeWeatherMeta'),r=$('#homeWeatherRisk');if(t)t.textContent=c?.text||d.weather||'尚未取得逐日預報';if(m)m.textContent=c?.updated?`最近查詢：${c.updated}`:'尚未查詢／尚未進入預報範圍';if(r){r.textContent=c?.risk||'';r.hidden=!(c&&c.risk);r.className='weather-risk '+(c?.risk?'':'safe');}}
 function renderWeatherForCurrent(){const el=document.querySelector(`[data-weather="${current}"] .weather-text`);if(!el)return;const c=weatherCache[current];if(c){el.textContent=c.text;updateHomeWeather();const meta=document.querySelector(`[data-weather="${current}"] .weather-meta`);if(meta)meta.textContent='資料更新：'+c.updated;const risk=document.querySelector(`[data-weather="${current}"] .weather-risk`);if(risk){risk.textContent=c.risk||'';risk.className='weather-risk '+(c.risk?'':'safe');}}}
-async function loadWeather(){const now=new Date();const tripStart=new Date('2027-02-10T00:00:00+09:00');const daysAway=Math.ceil((tripStart-now)/86400000);const attemptedAt=jpStamp();
- if(daysAway>16){days.forEach((d,i)=>weatherCache[i]={text:`距離出發約 ${daysAway} 天，尚未進入可靠的逐日預報範圍。預報可用時，開啟網站會嘗試更新。`,updated:`上次嘗試：${attemptedAt}｜超出約 16 天預報範圍`,risk:'冬季自駕提醒：出發前查看日本氣象廳警報、道路封閉與積雪資訊。'});renderWeatherForCurrent();return;}
- for(let i=0;i<days.length;i++){const spot=weatherSpots[i],date=days[i].date;try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=${date}&end_date=${date}`;const res=await fetch(url);if(!res.ok)throw new Error('forecast unavailable');const data=await res.json();if(!data.daily?.time?.length)throw new Error('no forecast');const d=data.daily,code=d.weather_code[0],snow=Number(d.snowfall_sum[0]||0),wind=Number(d.wind_speed_10m_max[0]||0);let risk='';if(snow>=10||wind>=45||[75,86,95].includes(code))risk='⚠️ 天氣風險偏高：預報有大雪／強風可能，請重新評估長途自駕與纜車行程。';else if(snow>=3||wind>=30||[71,73,85].includes(code))risk='注意：可能降雪或風勢較強，出發前確認道路、能見度及纜車公告。';const text=`${wxNames[code]||'天氣變化'}｜${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C｜降雪 ${d.snowfall_sum[0]??'—'} cm｜降水機率 ${d.precipitation_probability_max[0]??'—'}%｜最大風速 ${d.wind_speed_10m_max[0]??'—'} km/h`;weatherCache[i]={text,updated:jpStamp(),risk};}catch(err){weatherCache[i]={text:'暫時抓不到預報，有網路會自動更新',updated:`查詢失敗｜${attemptedAt}`,risk:''};}}
+let wxAt=0;
+async function loadWeather(){const attemptedAt=jpStamp();wxAt=Date.now();
+ /* 預報只到 15 天後：還太遠的日子各自倒數，不去查 */
+ const T0=Date.parse(japanDateKey()+'T00:00:00Z'),away=i=>Math.round((Date.parse(days[i].date+'T00:00:00Z')-T0)/86400000);
+ days.forEach((d,i)=>{if(away(i)>15)weatherCache[i]={text:`距離這天約 ${away(i)} 天`,updated:attemptedAt,risk:''};});renderWeatherForCurrent();
+ for(let i=0;i<days.length;i++){if(away(i)>15)continue;const spot=weatherSpots[i],date=days[i].date;try{const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&start_date=${date}&end_date=${date}`;const res=await fetch(url);if(!res.ok)throw new Error('forecast unavailable');const data=await res.json();if(!data.daily?.time?.length)throw new Error('no forecast');const d=data.daily,code=d.weather_code[0],snow=Number(d.snowfall_sum[0]||0),wind=Number(d.wind_speed_10m_max[0]||0);let risk='';if(snow>=10||wind>=45||[75,86,95].includes(code))risk='⚠️ 大雪或強風，長途開車要再考慮，纜車也可能停。';else if(snow>=3||wind>=30||[71,73,85].includes(code))risk='可能下雪或風大，出發前先看路況。';const text=`${wxNames[code]||'天氣變化'}｜${d.temperature_2m_min[0]}–${d.temperature_2m_max[0]}°C｜降雪 ${d.snowfall_sum[0]??'—'} cm｜降水機率 ${d.precipitation_probability_max[0]??'—'}%｜最大風速 ${d.wind_speed_10m_max[0]??'—'} km/h`;weatherCache[i]={text,updated:jpStamp(),risk,ok:1};}catch(err){wxAt=0;if(weatherCache[i]&&weatherCache[i].ok)continue;weatherCache[i]={text:'暫時抓不到預報，有網路會自動更新',updated:`查詢失敗｜${attemptedAt}`,risk:''};}}
  renderWeatherForCurrent();updateHomeWeather();}
-loadWeather();$('#refreshWeather').onclick=()=>{const b=$('#refreshWeather');b.textContent='查詢中…';loadWeather().finally(()=>{b.textContent='重新查詢';});};
+loadWeather();
+/* 回到網頁或恢復網路時自動更新：成功過的一小時更新一次 */
+const wxAgain=()=>{if(!document.hidden&&Date.now()-wxAt>3600000)loadWeather();};addEventListener('online',()=>{wxAt=0;wxAgain();});document.addEventListener('visibilitychange',wxAgain);
+$('#refreshWeather').onclick=()=>{const b=$('#refreshWeather');b.textContent='查詢中…';loadWeather().finally(()=>{b.textContent='重新查詢';});};
 let lastJPDate=japanDateKey();function syncAutomaticDay(){const dayKey=japanDateKey();if(dayKey!==lastJPDate){lastJPDate=dayKey;showDay(todayDayIndex());}updateTripWidgets(current);}
 setInterval(syncAutomaticDay,60000);
 // Re-evaluate on return to the app as well as on first load; this catches a phone that slept across Japan midnight.
@@ -4532,14 +4541,14 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
-  const far=s.match(/距離出發約 (\d+) 天/);
+  const far=s.match(/距離這天約 (\d+) 天/);
   if(m){
    const [,name,lo,hi,snow,pop,wind]=m;
    pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">${ICON(name)}</span><div><b class="wxp-name">${name}</b><span class="wxp-temp"><em>${Math.round(lo)}°</em> / <strong>${Math.round(hi)}°C</strong></span></div></div>
     <div class="wxp-chips"><span><i>❄️</i>降雪<b>${snow} cm</b></span><span><i>☂️</i>降水<b>${pop}%</b></span><span><i>🌬️</i>風速<b>${wind} km/h</b></span></div>`;
    box.classList.add('wxp-on');box.classList.remove('wxp-far');
   }else if(far){
-   const n=+far[1],wait=Math.max(0,n-16);
+   const n=+far[1],wait=Math.max(0,n-15);
    pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">🔭</span><div><b class="wxp-name">還沒有預報</b><span class="wxp-sub">${wait?`約 ${wait} 天後自動出現`:'快出現了'}</span></div></div>`;
    box.classList.add('wxp-on','wxp-far');
   }else{pretty.innerHTML='';box.classList.remove('wxp-on','wxp-far');}

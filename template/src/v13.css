@@ -643,3 +643,6 @@ html body #dayCard .event:not(:has(input[data-check]:checked))>.time-col.time-co
 /* 看行程跳過去後閃一下 */
 html body #dayCard .event.hk-hit{animation:hkHit .8s ease-in-out .5s 2!important}
 @keyframes hkHit{50%{box-shadow:0 0 0 5px #F2B8A2}}
+
+/* 沒有天氣警告時不要留一條空白 */
+html body #homeWeatherRisk:empty,html body #homeWeatherRisk[hidden]{display:none!important}

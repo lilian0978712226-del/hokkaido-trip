@@ -346,14 +346,14 @@
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
-  const far=s.match(/距離出發約 (\d+) 天/);
+  const far=s.match(/距離這天約 (\d+) 天/);
   if(m){
    const [,name,lo,hi,snow,pop,wind]=m;
    pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">${ICON(name)}</span><div><b class="wxp-name">${name}</b><span class="wxp-temp"><em>${Math.round(lo)}°</em> / <strong>${Math.round(hi)}°C</strong></span></div></div>
     <div class="wxp-chips"><span><i>❄️</i>降雪<b>${snow} cm</b></span><span><i>☂️</i>降水<b>${pop}%</b></span><span><i>🌬️</i>風速<b>${wind} km/h</b></span></div>`;
    box.classList.add('wxp-on');box.classList.remove('wxp-far');
   }else if(far){
-   const n=+far[1],wait=Math.max(0,n-16);
+   const n=+far[1],wait=Math.max(0,n-15);
    pretty.innerHTML=`<div class="wxp-main"><span class="wxp-ic">🔭</span><div><b class="wxp-name">還沒有預報</b><span class="wxp-sub">${wait?`約 ${wait} 天後自動出現`:'快出現了'}</span></div></div>`;
    box.classList.add('wxp-on','wxp-far');
   }else{pretty.innerHTML='';box.classList.remove('wxp-on','wxp-far');}
