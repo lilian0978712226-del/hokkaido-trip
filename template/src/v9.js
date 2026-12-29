@@ -359,11 +359,10 @@
   heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95)+flake(196,40,.8)+flake(182,84,.8)+dot(214,64,2.6)+dot(160,58,2.4)+dot(346,102,2.6)+dot(206,14,2.4),
   wait:cloud(282,44,.7,'#fff')+cloud(222,62,.45,'#fff')
  };
- const scene=k=>`<svg class="wxs-bg" viewBox="0 0 360 170" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${ART[k]}
-  <path d="M-5 138Q70 112 150 132T300 118 T370 128V175H-5Z" fill="#fff" opacity=".7"/>
+ const scene=k=>`<svg class="wxs-bg" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64Q70 48 150 62T300 52T360 58V80H0Z" fill="#fff" opacity=".7"/></svg><svg class="wxs-bg" viewBox="150 0 210 158" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${ART[k]}
   <g ${L}><path d="M204 134v-9M204 126l-13 0 7-10h-4l10-14 10 14h-4l7 10Z" fill="#B9D3BE"/></g><path d="M204 102l-5 8 5-2 5 2Z" fill="#fff"/>
   <svg x="262" y="84" width="58" height="58" viewBox="0 0 100 100"><use href="#i-enaga"/></svg>
-  <path d="M-5 152Q80 128 180 146T370 136V175H-5Z" fill="#fff"/></svg>`;
+</svg><svg class="wxs-bg" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74Q80 64 180 72T360 68V81H0Z" fill="#fff"/></svg>`;
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
@@ -374,7 +373,7 @@
   let k='wait',top,stats='';
   if(m){
    const [,name,lo,hi,snow,pop,wind]=m;k=KIND(name);const R=v=>Math.round(v)||0;
-   top=`<b class="wxs-name">${name}</b><div class="wxs-temp"><strong>${R(hi)}°</strong><em>最低 ${R(lo)}°</em></div>`;
+   top=`<div class="wxs-temp"><strong>${R(hi)}°</strong><span><b class="wxs-name">${name}</b><em>最低 ${R(lo)}°</em></span></div>`;
    stats=`<div class="wxs-stats"><span>降雪<b>${snow}<i>cm</i></b></span><span>降水<b>${pop}<i>%</i></b></span><span>風速<b>${R(wind)}<i>km/h</i></b></span></div>`;
   }else if(far){top=`<b class="wxs-name">還沒有預報</b><span class="wxs-sub">${Math.max(1,far[1]-15)} 天後會自動出現</span>`;}
   else top=`<b class="wxs-name">抓不到預報</b><span class="wxs-sub">有網路就會自動更新</span>`;
