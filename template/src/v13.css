@@ -647,55 +647,31 @@ html body #dayCard .event.hk-hit{animation:hkHit .8s ease-in-out .5s 2!important
 /* 沒有天氣警告時不要留一條空白 */
 html body #homeWeatherRisk:empty,html body #homeWeatherRisk[hidden]{display:none!important}
 
-/* 天氣卡：小風景 */
+/* 天氣：一條就好 */
 html body #weather .dayhead,html body #weather .event-actions,html body #weather .weather>#homeWeatherText{display:none!important}
-html body #weather.wx-inline .card{padding:0!important;background:#fff!important;overflow:hidden!important}
-html body #weather.wx-inline .weather,html body #weather .weather.wxp-far{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
-html body .wxs{position:relative!important;min-height:170px!important;overflow:hidden!important;background:linear-gradient(#CFE0F0,#EAF1F8)!important}
-html body .wxs.k-sun,html body .wxs.k-part{background:linear-gradient(#CDE3F5,#FFF1DA)!important}
-html body .wxs.k-heavy{background:linear-gradient(#B9CCE2,#DDE6F2)!important}
-html body .wxs.k-rain,html body .wxs.k-thunder,html body .wxs.k-fog{background:linear-gradient(#C6D1DE,#E4E9F0)!important}
-html body .wxs.k-wait{background:linear-gradient(#DCD9EE,#F6E6EA)!important}
-html body .wxp-far .wxs{min-height:128px!important}
-html body .wxs-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
-html body .wxs-txt{position:relative!important;padding:14px 16px!important;max-width:64%!important;color:#5B4B43!important}
-html body .wxs-when{display:block!important;font-size:12.5px!important;font-weight:700!important;color:#5B4B43!important;white-space:nowrap!important}
-html body .wxs-name{display:block!important;font-size:19px!important;line-height:1.3!important;margin-top:6px!important;white-space:nowrap!important}
-html body .wxs-temp{display:flex!important;align-items:baseline!important;gap:8px!important}
-html body #weather.wx-inline .weather .wxs-temp strong{font-size:42px!important;line-height:1.1!important;font-weight:900!important;color:#5B4B43!important}
-html body .wxs-temp em{font-style:normal!important;font-size:14px!important;font-weight:700!important;color:#4F6E93!important;white-space:nowrap!important}
-html body .wxs-sub{display:block!important;font-size:13.5px!important;margin-top:2px!important;color:#5B4B43!important}
-html body .wxs-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;background:#fff!important;padding:2px 8px 12px!important}
-html body .wxs-stats span{display:block!important;text-align:center!important;font-size:12px!important;color:#7A6A60!important}
-html body .wxs-stats span+span{border-left:1.5px dashed #E3D8CC!important}
-html body .wxs-stats b{display:block!important;font-size:19px!important;line-height:1.3!important;color:#5B4B43!important}
-html body .wxs-stats i{font-style:normal!important;font-size:11.5px!important;font-weight:700!important;margin-left:2px!important}
-html body #weather.wx-inline .weather-risk{display:block!important;margin:0 14px!important;padding:8px 12px!important;border:0!important;border-radius:12px!important;font-size:13px!important;line-height:1.5!important;text-align:center!important;background:#FBEFCF!important;color:#5B4B43!important}
-html body #weather.wx-inline .weather-risk[hidden],html body #weather.wx-inline .weather-risk:empty,html body #weather.wx-inline .wxp-far .weather-risk{display:none!important}
-html body #weather .wx-row{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:12px 14px 14px!important;background:#fff!important}
-html body #weather .wx-row>*{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:auto!important;min-height:42px!important;margin:0!important;padding:4px 6px!important;font-size:14px!important;font-weight:700!important;white-space:nowrap!important;border:2px solid #5B4B43!important;border-radius:999px!important;background:#FFFDF9!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important;text-decoration:none!important}
-html body #weather .wx-here:not([hidden]){margin:0 14px 14px!important}
-html body #weather .wx-here .wxs-stats{background:none!important;padding:10px 0 0!important}
-html body #weather .wx-here .wxs-stats b{font-size:16px!important}
-html body #weather .wx-here{border:0!important;background:#FBF3EA!important}
-
-/* 天氣卡縮小版 */
-html body #weather .wxs,html body #weather .wxp-far .wxs{min-height:86px!important;height:86px!important}
-html body #weather .wxs-txt{padding:9px 14px!important;max-width:none!important}
-html body #weather .wxs-when{font-size:12px!important;line-height:1.3!important}
-html body #weather .wxs-temp{align-items:center!important;gap:8px!important;margin-top:1px!important}
-html body #weather.wx-inline .weather .wxs-temp strong{font-size:32px!important}
-html body #weather .wxs-temp>span{display:block!important}
-html body #weather .wxs-name{font-size:14.5px!important;line-height:1.25!important;margin:0!important}
-html body #weather .wxp-far .wxs-name{font-size:16px!important;margin-top:3px!important}
-html body #weather .wxs-temp em{display:block!important;font-size:12px!important;line-height:1.25!important}
-html body #weather .wxs-sub{font-size:12.5px!important;margin-top:0!important}
-html body #weather .wxs-stats{padding:0 8px 6px!important}
-html body #weather .wxs-stats span{font-size:12px!important;line-height:1.4!important;white-space:nowrap!important}
-html body #weather .wxs-stats b,html body #weather .wx-here .wxs-stats b{display:inline!important;font-size:14px!important;margin-left:4px!important}
-html body #weather .wxs-stats i{font-size:10.5px!important;margin-left:1px!important}
-html body #weather.wx-inline .weather-risk{margin:0 12px 2px!important;padding:3px 8px!important;font-size:12px!important;border-radius:9px!important}
-html body #weather .wx-row{padding:6px 12px 10px!important;gap:7px!important}
-html body #weather .wx-row>*{min-height:34px!important;height:34px!important;font-size:13px!important;padding:0 4px!important;border-width:1.6px!important;box-shadow:0 1.5px 0 #5B4B43!important}
-html body #weather .wx-here .wxs-stats span{display:flex!important;flex-direction:column!important}
-html body #weather .wx-here .wxs-stats b{margin:0!important}
+html body #weather.wx-inline .card{position:relative!important;padding:10px 12px!important;background:#EDF4FA!important}
+html body #weather.wx-inline .weather,html body #weather .weather.wxp-far{display:grid!important;grid-template-columns:1fr auto!important;align-items:center!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html body #weather .wx-pretty{grid-column:1/-1!important;padding-right:92px!important}
+html body .wxl{display:flex!important;align-items:center!important;gap:10px!important}
+html body .wxl-ic{width:60px!important;height:56px!important;flex:none!important}
+html body .wxl>div{min-width:0!important}
+html body .wxl small,html body .wxl span{display:block!important;font-size:12px!important;line-height:1.4!important;color:#7A6A60!important;white-space:nowrap!important}
+html body .wxl b{display:block!important;font-size:16px!important;line-height:1.35!important;color:#5B4B43!important;white-space:nowrap!important}
+html body .wxl em{font-style:normal!important;margin-left:8px!important;color:#4F6E93!important}
+html body #weather .wx-row{position:absolute!important;right:12px!important;top:22px!important}
+html body #weather .wx-here-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:auto!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0 11px!important;font-size:13px!important;white-space:nowrap!important;box-shadow:0 2px 0 #5B4B43!important}
+html body #weather.wx-inline .weather-risk{display:block!important;margin:8px 0 0!important;padding:0!important;border:0!important;background:none!important;font-size:13px!important;line-height:1.4!important;color:#A8553F!important;font-weight:700!important}
+html body #weather .wx-road{display:block!important;margin:8px 0 0 8px!important;padding:3px 11px!important;border:1.6px solid #5B4B43!important;border-radius:999px!important;background:#fff!important;font-size:12.5px!important;font-weight:700!important;color:#5B4B43!important;text-decoration:none!important;white-space:nowrap!important}
+html body #weather.wx-inline .weather-risk[hidden],html body #weather.wx-inline .weather-risk:empty,html body #weather .weather-risk[hidden]~.wx-road,html body #weather .weather-risk:empty~.wx-road,html body #weather .wxp-far .weather-risk,html body #weather .wxp-far .wx-road{display:none!important}
+html body #weather .wx-here:not([hidden]){margin:10px 0 0!important;padding:10px!important;border:0!important;background:#fff!important}
+html body #weather .wx-here .wxs-stats{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin-top:8px!important}
+html body #weather .wx-here .wxs-stats span{display:block!important;text-align:center!important;font-size:12px!important;color:#7A6A60!important}
+html body #weather .wx-here .wxs-stats b{display:block!important;font-size:14px!important;color:#5B4B43!important}
+html body #weather .wxl b{font-size:18px!important;line-height:1.3!important}
+html body #weather .wxl em{font-size:21px!important;font-weight:900!important;color:#3F668F!important}
+html body #weather .wxl span{font-size:13.5px!important}
+html body #weather .wxl span i{font-style:normal!important;font-weight:800!important;color:#5B4B43!important}
+html body #weather .wx-row{top:26px!important}
+html body #weather.wx-inline .weather-risk{margin:8px 0 0!important;padding:7px 12px!important;background:#FBE3D8!important;border-radius:10px!important;font-size:14.5px!important;color:#9C4632!important}
+html body #weather .weather-risk::before{content:'⚠️ '}
+html body #weather .wx-road{padding:6px 12px!important}

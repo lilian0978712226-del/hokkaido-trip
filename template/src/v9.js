@@ -346,38 +346,33 @@
  const L='stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
  const cloud=(x,y,k,f)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M14 40C2 40 1 24 13 23 13 9 32 5 38 16 46 9 60 15 58 26 69 27 68 40 57 40Z" fill="${f}" ${L}/>`;
  const sun=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="#F6D98F" ${L}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-24v-6" transform="rotate(${a})" ${L}/>`).join('')}</g>`;
- const flake=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>`;
+ const flake=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#7FA6D0" stroke-width="3" stroke-linecap="round"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>`;
  const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
  const drop=(x,y)=>`<path d="M${x} ${y}l-4 11" stroke="#86A9CB" stroke-width="3" stroke-linecap="round"/>`;
  const ART={
   sun:sun(292,46),part:sun(312,46)+cloud(238,30,1.05,'#fff'),
   cloud:cloud(262,10,.85,'#EEF1F5')+cloud(222,24,1.1,'#fff'),
-  fog:cloud(240,14,1.1,'#fff')+`<path d="M212 74h70M236 85h84" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+  fog:cloud(240,14,1.1,'#fff')+`<path d="M240 74h76M256 88h60" stroke="#A9B8C9" stroke-width="5" stroke-linecap="round"/>`,
   rain:cloud(240,12,1.15,'#E4EAF1')+drop(258,66)+drop(276,72)+drop(294,66)+drop(312,72),
   thunder:cloud(240,12,1.15,'#D9DEE8')+`<path d="M284 58l-12 17h10l-5 14 17-19h-10l6-12Z" fill="#F6D98F" ${L}/>`,
-  snow:cloud(240,12,1.15,'#fff')+flake(252,74,.8)+flake(284,82,.95)+flake(318,72,.8)+dot(200,30,2.6)+dot(214,62,2)+dot(344,96,2.4)+dot(176,82,2.2),
-  heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95)+flake(196,40,.8)+flake(182,84,.8)+dot(214,64,2.6)+dot(160,58,2.4)+dot(346,102,2.6)+dot(206,14,2.4),
-  wait:cloud(282,44,.7,'#fff')+cloud(222,62,.45,'#fff')
+  snow:cloud(240,12,1.15,'#fff')+flake(252,74,.8)+flake(284,82,.95)+flake(318,72,.8),
+  heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95),
+  wait:cloud(240,28,1.15,'#fff')
  };
- const scene=k=>`<svg class="wxs-bg" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 64Q70 48 150 62T300 52T360 58V80H0Z" fill="#fff" opacity=".7"/></svg><svg class="wxs-bg" viewBox="150 0 210 158" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${ART[k]}
-  <g ${L}><path d="M204 134v-9M204 126l-13 0 7-10h-4l10-14 10 14h-4l7 10Z" fill="#B9D3BE"/></g><path d="M204 102l-5 8 5-2 5 2Z" fill="#fff"/>
-  <svg x="262" y="84" width="58" height="58" viewBox="0 0 100 100"><use href="#i-enaga"/></svg>
-</svg><svg class="wxs-bg" viewBox="0 0 360 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74Q80 64 180 72T360 68V81H0Z" fill="#fff"/></svg>`;
+ const scene=k=>`<svg class="wxl-ic" viewBox="${k==='part'?'234 10 114 86':k==='heavy'?'224 4 122 92':k==='sun'?'256 10 72 72':k==='wait'?'236 28 82 52':'236 6 88 88'}" aria-hidden="true">${ART[k]}</svg>`;
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);
   const far=s.match(/距離這天約 (\d+) 天/);
   const i=typeof current==='number'?current:0,d=days[i],[,mo,da]=d.date.split('-').map(Number);
   const spot=typeof weatherSpots!=='undefined'&&weatherSpots[i]&&weatherSpots[i].name||'';
-  const when=`<small class="wxs-when">D${i+1}・${mo}/${da}（週${'日一二三四五六'[new Date(d.date+'T00:00:00Z').getUTCDay()]}）${spot}</small>`;
-  let k='wait',top,stats='';
-  if(m){
-   const [,name,lo,hi,snow,pop,wind]=m;k=KIND(name);const R=v=>Math.round(v)||0;
-   top=`<div class="wxs-temp"><strong>${R(hi)}°</strong><span><b class="wxs-name">${name}</b><em>最低 ${R(lo)}°</em></span></div>`;
-   stats=`<div class="wxs-stats"><span>降雪<b>${snow}<i>cm</i></b></span><span>降水<b>${pop}<i>%</i></b></span><span>風速<b>${R(wind)}<i>km/h</i></b></span></div>`;
-  }else if(far){top=`<b class="wxs-name">還沒有預報</b><span class="wxs-sub">${Math.max(1,far[1]-15)} 天後會自動出現</span>`;}
-  else top=`<b class="wxs-name">抓不到預報</b><span class="wxs-sub">有網路就會自動更新</span>`;
-  pretty.innerHTML=`<div class="wxs k-${k}">${scene(k)}<div class="wxs-txt">${when}${top}</div></div>${stats}`;
+  const when=`${mo}/${da}（週${'日一二三四五六'[new Date(d.date+'T00:00:00Z').getUTCDay()]}）${spot}`;
+  let k='wait',big,sub;
+  if(m){const [,name,lo,hi,snow,pop]=m;k=KIND(name);const R=v=>Math.round(v)||0;
+   big=`${name.replace(/^(大致|局部|較強)/,'')}<em>${R(lo)}° ~ ${R(hi)}°</em>`;sub=`降雪 <i>${snow} cm</i>　降水 <i>${pop}%</i>`;
+  }else if(far){big='還沒有預報';sub=`${Math.max(1,far[1]-15)} 天後自動出現`;}
+  else{big='抓不到預報';sub='有網路就會自動更新';}
+  pretty.innerHTML=`<div class="wxl">${scene(k)}<div><small>${when}</small><b>${big}</b><span>${sub}</span></div></div>`;
   box.classList.add('wxp-on');box.classList.toggle('wxp-far',!m);
  }
  new MutationObserver(draw).observe(t,{childList:true,characterData:true,subtree:true});draw();
@@ -390,7 +385,7 @@
  const ICON=c=>c>=95?'⛈️':[75,86].includes(c)?'❄️':c>=71&&c<=86&&c!==80&&c!==81&&c!==82?'🌨️':c>=51?'🌧️':c>=45?'🌫️':c===3?'☁️':c===2?'⛅':c<=1?'☀️':'🌤️';
  const btn=document.createElement('button');btn.type='button';btn.className='wx-here-btn';btn.textContent='📍 我這裡';
  const out=document.createElement('div');out.className='wx-here';out.hidden=true;
- const row=document.createElement('div');row.className='wx-row';wx.insertAdjacentElement('afterend',row);row.appendChild(btn);card.querySelectorAll('.event-actions a').forEach(a=>{if(/mlit/.test(a.href))return;a.textContent=/jma/.test(a.href)?'🌀 警報':'🚗 路況';row.appendChild(a);});row.insertAdjacentElement('afterend',out);
+ const row=document.createElement('div');row.className='wx-row';wx.insertAdjacentElement('afterend',row);row.appendChild(btn);const rd=card.querySelector('.event-actions a[href*="jartic"]');if(rd){rd.textContent='看路況';rd.className='wx-road';wx.appendChild(rd);}row.insertAdjacentElement('afterend',out);
  btn.addEventListener('click',()=>{
   if(!navigator.geolocation){toast('這支手機不支援定位');return;}
   btn.disabled=true;btn.textContent='定位中…';
