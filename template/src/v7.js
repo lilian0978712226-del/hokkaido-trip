@@ -111,12 +111,31 @@
    else{const t=evMin(ev[j]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
   }
   const e=EV(d)[j];
-  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}">看行程</button></div>`;
+  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}" data-nsj="${j}">看行程</button></div>`;
  }
  nx.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-nsmap]');if(a){maps(a.dataset.nsmap,+a.dataset.nsday);return;}
-  const b=ev.target.closest('[data-nsday2]');if(b){const d=+b.dataset.nsday2;showDay(d);if(!window.hkGoNow(d)){const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});}}
+  const b=ev.target.closest('[data-nsday2]');if(b){const d=+b.dataset.nsday2;showDay(d);goStop(d,+b.dataset.nsj);}
  });
+
+ /* 滑到某一站：滑動途中上面的內容會變高變矮，停下來後再對準一次；手指一碰就不再動 */
+ function slideTo(e){
+  const bar=()=>Math.max(0,...[...document.querySelectorAll('header,.top-nav')].map(x=>x.getBoundingClientRect()).filter(b=>b.height&&b.top<=5&&b.bottom<200).map(b=>b.bottom));
+  const off=()=>e.getBoundingClientRect().top-bar()-26;
+  let stop=false,last=null,still=0,n=0;const halt=()=>{stop=true;};
+  ['touchstart','wheel'].forEach(t=>addEventListener(t,halt,{once:true,passive:true}));
+  scrollTo({top:scrollY+off(),behavior:'smooth'});
+  const iv=setInterval(()=>{if(stop||++n>40||!e.isConnected){clearInterval(iv);return;}
+   still=last===scrollY?still+1:0;last=scrollY;if(still<2)return;
+   if(Math.abs(off())>4){scrollTo({top:scrollY+off(),behavior:'auto'});still=0;}else if(still>5)clearInterval(iv);},100);
+ }
+
+ /* 看行程：直接滑到卡片上寫的那一站，閃一下讓人看到 */
+ function goStop(d,j){
+  const pick=()=>{const L=[...document.querySelectorAll('#dayCard .event')],ev=EV(d);return L.length===ev.length?L[j]:L.find(x=>x.querySelector('h4')&&x.querySelector('h4').textContent.includes(ev[j][1]));};
+  requestAnimationFrame(()=>setTimeout(()=>{const e=pick();if(!e){const t=document.getElementById('itinerary');if(t)t.scrollIntoView({block:'start'});return;}
+   slideTo(e);e.classList.add('hk-hit');setTimeout(()=>e.classList.remove('hk-hit'),2600);},60));
+ }
 
  /* ---------- 今天：標出現在這一站，按「今天」直接滑到那裡 ---------- */
  function markNow(i){
@@ -125,7 +144,7 @@
   L.forEach(x=>{if(x.classList.contains('is-now')!==(x===hit))x.classList.toggle('is-now',x===hit);});return hit;
  }
  window.hkMarkNow=markNow;
- window.hkGoNow=i=>{const el=markNow(i);if(!el)return false;const go=()=>{const e=document.querySelector('#dayCard .event.is-now')||el;e.scrollIntoView({behavior:'smooth',block:'start'});};requestAnimationFrame(()=>setTimeout(go,60));return true;};
+ window.hkGoNow=i=>{const el=markNow(i);if(!el)return false;const go=()=>{const e=document.querySelector('#dayCard .event.is-now')||el;slideTo(e);};requestAnimationFrame(()=>setTimeout(go,60));return true;};
  if(typeof jumpToday==='function'){const p=jumpToday;window.jumpToday=jumpToday=function(){const d=todayDayIndex();if(!isToday(d))return p.apply(this,arguments);showDay(d);if(!window.hkGoNow(d))return p.apply(this,arguments);};
   const tb=$('#todayBtn');if(tb)tb.onclick=()=>window.jumpToday();}
 

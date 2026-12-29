@@ -639,3 +639,7 @@ html body #dayCard .event>.time-col.time-col .cat.cat{order:1;box-sizing:border-
 html body #dayCard .event>.time-col.time-col .stay-chip.stay-chip{order:2;min-height:24px!important;border:0!important;background:none!important;color:#8A776B!important;font-size:12px!important;font-weight:500!important}
 html body #dayCard .event>.time-col.time-col .rt-btn.rt-btn{order:3;min-height:28px!important;border:0!important;background:none!important}
 html body #dayCard .event:not(:has(input[data-check]:checked))>.time-col.time-col .rt-btn.rt-btn:not(.on){display:none!important}
+
+/* 看行程跳過去後閃一下 */
+html body #dayCard .event.hk-hit{animation:hkHit .8s ease-in-out .5s 2!important}
+@keyframes hkHit{50%{box-shadow:0 0 0 5px #F2B8A2}}
