@@ -3,7 +3,7 @@
  const $=s=>document.querySelector(s);
  const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=h*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const fmt=m=>{m=Math.round(m);const s=m<0?'-':'';m=Math.abs(m);const h=Math.floor(m/60),mm=m%60;return s+(h?h+' 小時 ':'')+mm+' 分';};
  const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
  const nowJP=()=>({key:japanDateKey(),min:japanTripMin()});
@@ -24,7 +24,17 @@
   [/大倉山展望台/,'09:00','16:45','冬季約 9:00–17:00，最後入場 16:45'],
   [/白い恋人/,'10:00','16:30','10:00–18:00，有料區最後入館 16:30'],
   [/旭山動物園/,'10:30','15:00','冬季 10:30–15:30，最後入園 15:00'],
-
+  /* 最後的 1＝平常不顯示，行程拖晚、抵達時快關門才跳出來 */
+  [/UNIQLO/,'10:00','20:00','20:00 關門',null,1],
+  [/美瑛放牧酪農場/,'10:00','16:00','16:00 關門',null,1],
+  [/麵包超人/,'09:00','17:00','17:00 關門',null,1],
+  [/森林精靈/,'12:00','20:45','20:45 關門',null,1],
+  [/あさひ川井泉/,'17:00','20:30','最後點餐 20:30',null,1],
+  [/天金/,'15:00','22:30','最後點餐 22:30',null,1],
+  [/Amano Family/,'11:00','14:30','午餐最後點餐 14:30',null,1],
+  [/Lake Hill/,'09:00','17:00','17:00 關門',null,1],
+  [/SAIRO/,'08:30','17:00','17:00 關門',null,1],
+  [/專門店 禪/,'17:00','22:30','最後點餐 22:30',null,1]
  ];
  const findH=(name,day)=>HOURS.find(h=>h[0].test(name)&&(h[4]==null||h[4]===day));
 
@@ -75,7 +85,8 @@
    let cls='',warn='';
    if(open!=null&&arr<open-15)warn=`・比開門早到 ${open-arr} 分`;
    if(arr>close-30)warn=arr>=close?`・抵達時已經關門`:`・抵達時已接近關門`;
-   if(today){const left=close-now;if(left<0)cls='closed',warn='・今天已關門';else if(left<=60)cls='soon',warn=`・剩 ${left} 分鐘`;}
+   if(h[5]&&!warn)return;
+   if(today&&!h[5]){const left=close-now;if(left<0)cls='closed',warn='・今天已關門';else if(left<=60)cls='soon',warn=`・剩 ${left} 分鐘`;}
    if(warn&&!cls)cls='soon';
    const html=`<span class="tag hours ${cls}">🕒 ${h[3]}${warn}</span>`;
    const adj=tags.querySelector('.tag.adj');if(adj)adj.insertAdjacentHTML('beforebegin',html);else tags.insertAdjacentHTML('beforeend',html);

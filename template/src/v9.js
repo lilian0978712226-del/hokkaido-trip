@@ -2,7 +2,7 @@
 (function(){
  const $=s=>document.querySelector(s);
  const esc4=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=(h||0)*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const pad=n=>String(n).padStart(2,'0'),fromMin=m=>pad(Math.floor(((m%1440)+1440)%1440/60))+':'+pad(((m%60)+60)%60);
  const OK='hk-adjust-v1';
  let OV={};try{OV=JSON.parse(localStorage.getItem(OK)||'{}')}catch(e){}

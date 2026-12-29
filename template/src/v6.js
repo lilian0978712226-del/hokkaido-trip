@@ -37,7 +37,9 @@
   return `<div class="ph-card${sl?' ph-fill':''}" data-ja="${esc6(j)}" data-zh="${esc6(z)}" data-tz="${esc6(zh)}" data-tj="${esc6(ja)}" role="button" tabindex="0"><small>${esc6(z)}</small><b lang="ja">${esc6(j)}</b>${ctr}<button type="button" class="ph-say" aria-label="唸出來">🔊</button></div>`;};
  const SLOTS=new Map();PH.forEach(([,l])=>l.forEach(x=>{if(x[2])SLOTS.set(x[0],x[2]);}));
  const HOTELS=[['Hotel Vista Sapporo Odori','ホテルビスタ札幌大通',[0,1,2,3]],['Hotel Amanek Asahikawa','ホテルアマネク旭川',[4,5]],['第一瀧本館（登別溫泉）','第一滝本館（登別温泉）',[6]],['KOKO STAY 千歲','KOKO STAY 千歳',[7,8]]];
- const tonight=()=>{const d=typeof current==='number'?current:0;return HOTELS.find(h=>h[2].includes(d))||HOTELS[0];};
+ /* 旅程中一律看「今天」，不看正在翻的那天；最後一天改成去機場 */
+ const AIR=['新千歲機場（國際線）','新千歳空港 国際線ターミナル',[8]];
+ const tonight=()=>{const K=japanDateKey(),on=K>=days[0].date&&K<=days[days.length-1].date,d=on?todayDayIndex():(typeof current==='number'?current:0);if(d===8)return AIR;return HOTELS.find(h=>h[2].includes(d))||HOTELS[0];};
  const EM=[
   ['🚓','警察','110','24 小時・免費'],
   ['🚑','救護車・消防','119','24 小時・免費'],
@@ -74,13 +76,13 @@
   const s=e.target.closest('.ph-say');if(s){e.stopPropagation();say(s.closest('.ph-card').dataset.ja);return;}
   if(e.target.closest('.ph-slots'))return;
   const c=e.target.closest('.ph-card');if(c){show(c.dataset.zh,c.dataset.ja);return;}
-  if(e.target.closest('#phHotel')){const h=tonight();show('請帶我到這家飯店　'+h[0],h[1]+'\nまでお願いします。');return;}
+  if(e.target.closest('#phHotel')){const h=tonight();show((h===AIR?'請帶我到　':'請帶我到這家飯店　')+h[0],h[1]+'\nまでお願いします。');return;}
   if(e.target.closest('.ph-big-say')){say(big.dataset.ja);return;}
   if(e.target.closest('.ph-big-x')||e.target===big){big.classList.remove('open');}
  });
  const upFill=e=>{const el=e.target.closest('.ph-slots [data-k]');if(!el)return;const c=el.closest('.ph-card'),sl=SLOTS.get(c.dataset.tz),vals={};c.querySelectorAll('[data-k]').forEach(x=>vals[x.dataset.k]=x.value.trim());c.dataset.zh=fillT(c.dataset.tz,sl,vals,1);c.dataset.ja=fillT(c.dataset.tj,sl,vals,0);c.querySelector('small').textContent=c.dataset.zh;c.querySelector('b').textContent=c.dataset.ja;};
  document.addEventListener('input',upFill);document.addEventListener('change',upFill);
- const upH=()=>{const h=tonight();$('#phHotel').innerHTML=`🚕 計程車卡：帶我回今晚的飯店<br><b lang="ja">${h[1]}</b>`;};
+ const upH=()=>{const h=tonight();$('#phHotel').innerHTML=`🚕 計程車卡：${h===AIR?'帶我去機場':'帶我回今晚的飯店'}<br><b lang="ja">${h[1]}</b>`;};
  upH();if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{upH()}catch(e){}return r;};}
  /* my info */
  const MK='hk-emergency-mine-v1';let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}

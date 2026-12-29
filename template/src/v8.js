@@ -2,7 +2,7 @@
 (function(){
  const $=s=>document.querySelector(s);
  const esc3=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=(h||0)*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const CK='hk-custom-stops-v1';
  const load=()=>{try{return JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){return[]}};
  const save=a=>{try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}};
@@ -117,7 +117,7 @@
 
  /* ---------- 點亮北海道 ---------- */
  const C={asahikawa:[282,64],biei:[262,130],shirogane:[322,152],furano:[282,200],sapporo:[150,172],otaru:[64,148],takino:[208,234],shikotsu:[138,272],chitose:[236,300],toya:[60,292],noboribetsu:[114,344],shiraoi:[184,350]};
- const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'s-gondola',noboribetsu:'i-onsen',shiraoi:'s-cow'};
+ const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'f-softcream',noboribetsu:'i-onsen',shiraoi:'s-cow'};
  const CUSTOM_IC={
   takino:'<g transform="translate(-9 -10)"><circle cx="9" cy="14" r="6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="9" cy="5.5" r="4.2" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="7.6" cy="5" r=".7" fill="#5B4B43"/><circle cx="10.4" cy="5" r=".7" fill="#5B4B43"/><path d="M8.6 6.6h1.6l-.8 1z" fill="#E8977A"/><path d="M5.2 8.8h7.6" stroke="#E8977A" stroke-width="1.6" stroke-linecap="round"/></g>',
   shirogane:'<g><path d="M0 -9C4 -3 7 0 7 3.5A7 7 0 0 1 -7 3.5C-7 0 -4 -3 0 -9Z" fill="#9FD3E8" stroke="#5B4B43" stroke-width="1.4"/><path d="M-3 2a3.5 3.5 0 0 0 3 3.5" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>',

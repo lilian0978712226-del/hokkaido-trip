@@ -3728,7 +3728,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   return `<div class="ph-card${sl?' ph-fill':''}" data-ja="${esc6(j)}" data-zh="${esc6(z)}" data-tz="${esc6(zh)}" data-tj="${esc6(ja)}" role="button" tabindex="0"><small>${esc6(z)}</small><b lang="ja">${esc6(j)}</b>${ctr}<button type="button" class="ph-say" aria-label="唸出來">🔊</button></div>`;};
  const SLOTS=new Map();PH.forEach(([,l])=>l.forEach(x=>{if(x[2])SLOTS.set(x[0],x[2]);}));
  const HOTELS=[['Hotel Vista Sapporo Odori','ホテルビスタ札幌大通',[0,1,2,3]],['Hotel Amanek Asahikawa','ホテルアマネク旭川',[4,5]],['第一瀧本館（登別溫泉）','第一滝本館（登別温泉）',[6]],['KOKO STAY 千歲','KOKO STAY 千歳',[7,8]]];
- const tonight=()=>{const d=typeof current==='number'?current:0;return HOTELS.find(h=>h[2].includes(d))||HOTELS[0];};
+ /* 旅程中一律看「今天」，不看正在翻的那天；最後一天改成去機場 */
+ const AIR=['新千歲機場（國際線）','新千歳空港 国際線ターミナル',[8]];
+ const tonight=()=>{const K=japanDateKey(),on=K>=days[0].date&&K<=days[days.length-1].date,d=on?todayDayIndex():(typeof current==='number'?current:0);if(d===8)return AIR;return HOTELS.find(h=>h[2].includes(d))||HOTELS[0];};
  const EM=[
   ['🚓','警察','110','24 小時・免費'],
   ['🚑','救護車・消防','119','24 小時・免費'],
@@ -3765,13 +3767,13 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   const s=e.target.closest('.ph-say');if(s){e.stopPropagation();say(s.closest('.ph-card').dataset.ja);return;}
   if(e.target.closest('.ph-slots'))return;
   const c=e.target.closest('.ph-card');if(c){show(c.dataset.zh,c.dataset.ja);return;}
-  if(e.target.closest('#phHotel')){const h=tonight();show('請帶我到這家飯店　'+h[0],h[1]+'\nまでお願いします。');return;}
+  if(e.target.closest('#phHotel')){const h=tonight();show((h===AIR?'請帶我到　':'請帶我到這家飯店　')+h[0],h[1]+'\nまでお願いします。');return;}
   if(e.target.closest('.ph-big-say')){say(big.dataset.ja);return;}
   if(e.target.closest('.ph-big-x')||e.target===big){big.classList.remove('open');}
  });
  const upFill=e=>{const el=e.target.closest('.ph-slots [data-k]');if(!el)return;const c=el.closest('.ph-card'),sl=SLOTS.get(c.dataset.tz),vals={};c.querySelectorAll('[data-k]').forEach(x=>vals[x.dataset.k]=x.value.trim());c.dataset.zh=fillT(c.dataset.tz,sl,vals,1);c.dataset.ja=fillT(c.dataset.tj,sl,vals,0);c.querySelector('small').textContent=c.dataset.zh;c.querySelector('b').textContent=c.dataset.ja;};
  document.addEventListener('input',upFill);document.addEventListener('change',upFill);
- const upH=()=>{const h=tonight();$('#phHotel').innerHTML=`🚕 計程車卡：帶我回今晚的飯店<br><b lang="ja">${h[1]}</b>`;};
+ const upH=()=>{const h=tonight();$('#phHotel').innerHTML=`🚕 計程車卡：${h===AIR?'帶我去機場':'帶我回今晚的飯店'}<br><b lang="ja">${h[1]}</b>`;};
  upH();if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(){const r=p.apply(this,arguments);try{upH()}catch(e){}return r;};}
  /* my info */
  const MK='hk-emergency-mine-v1';let M={};try{M=JSON.parse(localStorage.getItem(MK))||{}}catch(e){}
@@ -3787,7 +3789,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const $=s=>document.querySelector(s);
  const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return h*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=h*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const fmt=m=>{m=Math.round(m);const s=m<0?'-':'';m=Math.abs(m);const h=Math.floor(m/60),mm=m%60;return s+(h?h+' 小時 ':'')+mm+' 分';};
  const hhmm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
  const nowJP=()=>({key:japanDateKey(),min:japanTripMin()});
@@ -3808,7 +3810,17 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
   [/大倉山展望台/,'09:00','16:45','冬季約 9:00–17:00，最後入場 16:45'],
   [/白い恋人/,'10:00','16:30','10:00–18:00，有料區最後入館 16:30'],
   [/旭山動物園/,'10:30','15:00','冬季 10:30–15:30，最後入園 15:00'],
-
+  /* 最後的 1＝平常不顯示，行程拖晚、抵達時快關門才跳出來 */
+  [/UNIQLO/,'10:00','20:00','20:00 關門',null,1],
+  [/美瑛放牧酪農場/,'10:00','16:00','16:00 關門',null,1],
+  [/麵包超人/,'09:00','17:00','17:00 關門',null,1],
+  [/森林精靈/,'12:00','20:45','20:45 關門',null,1],
+  [/あさひ川井泉/,'17:00','20:30','最後點餐 20:30',null,1],
+  [/天金/,'15:00','22:30','最後點餐 22:30',null,1],
+  [/Amano Family/,'11:00','14:30','午餐最後點餐 14:30',null,1],
+  [/Lake Hill/,'09:00','17:00','17:00 關門',null,1],
+  [/SAIRO/,'08:30','17:00','17:00 關門',null,1],
+  [/專門店 禪/,'17:00','22:30','最後點餐 22:30',null,1]
  ];
  const findH=(name,day)=>HOURS.find(h=>h[0].test(name)&&(h[4]==null||h[4]===day));
 
@@ -3859,7 +3871,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    let cls='',warn='';
    if(open!=null&&arr<open-15)warn=`・比開門早到 ${open-arr} 分`;
    if(arr>close-30)warn=arr>=close?`・抵達時已經關門`:`・抵達時已接近關門`;
-   if(today){const left=close-now;if(left<0)cls='closed',warn='・今天已關門';else if(left<=60)cls='soon',warn=`・剩 ${left} 分鐘`;}
+   if(h[5]&&!warn)return;
+   if(today&&!h[5]){const left=close-now;if(left<0)cls='closed',warn='・今天已關門';else if(left<=60)cls='soon',warn=`・剩 ${left} 分鐘`;}
    if(warn&&!cls)cls='soon';
    const html=`<span class="tag hours ${cls}">🕒 ${h[3]}${warn}</span>`;
    const adj=tags.querySelector('.tag.adj');if(adj)adj.insertAdjacentHTML('beforebegin',html);else tags.insertAdjacentHTML('beforeend',html);
@@ -3914,7 +3927,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
 (function(){
  const $=s=>document.querySelector(s);
  const esc3=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=(h||0)*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const CK='hk-custom-stops-v1';
  const load=()=>{try{return JSON.parse(localStorage.getItem(CK)||'[]')}catch(e){return[]}};
  const save=a=>{try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}};
@@ -4029,7 +4042,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
 
  /* ---------- 點亮北海道 ---------- */
  const C={asahikawa:[282,64],biei:[262,130],shirogane:[322,152],furano:[282,200],sapporo:[150,172],otaru:[64,148],takino:[208,234],shikotsu:[138,272],chitose:[236,300],toya:[60,292],noboribetsu:[114,344],shiraoi:[184,350]};
- const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'s-gondola',noboribetsu:'i-onsen',shiraoi:'s-cow'};
+ const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'f-softcream',noboribetsu:'i-onsen',shiraoi:'s-cow'};
  const CUSTOM_IC={
   takino:'<g transform="translate(-9 -10)"><circle cx="9" cy="14" r="6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="9" cy="5.5" r="4.2" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="7.6" cy="5" r=".7" fill="#5B4B43"/><circle cx="10.4" cy="5" r=".7" fill="#5B4B43"/><path d="M8.6 6.6h1.6l-.8 1z" fill="#E8977A"/><path d="M5.2 8.8h7.6" stroke="#E8977A" stroke-width="1.6" stroke-linecap="round"/></g>',
   shirogane:'<g><path d="M0 -9C4 -3 7 0 7 3.5A7 7 0 0 1 -7 3.5C-7 0 -4 -3 0 -9Z" fill="#9FD3E8" stroke="#5B4B43" stroke-width="1.4"/><path d="M-3 2a3.5 3.5 0 0 0 3 3.5" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>',
@@ -4198,7 +4211,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
 (function(){
  const $=s=>document.querySelector(s);
  const esc4=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=(h||0)*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const pad=n=>String(n).padStart(2,'0'),fromMin=m=>pad(Math.floor(((m%1440)+1440)%1440/60))+':'+pad(((m%60)+60)%60);
  const OK='hk-adjust-v1';
  let OV={};try{OV=JSON.parse(localStorage.getItem(OK)||'{}')}catch(e){}
@@ -4702,7 +4715,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
  const $=s=>document.querySelector(s);
  const esc5=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const pad=n=>String(n).padStart(2,'0');
- const toMin=t=>{const [h,m]=String(t).split(':').map(Number);return (h||0)*60+(m||0);};
+ const toMin=t=>{const [h,m]=String(t).split(':').map(Number),v=(h||0)*60+(m||0);return v<300?v+1440:v;};/* 半夜 0–5 點算前一天的尾巴 */
  const partner=()=>{try{return (JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}').b)||'陳肥肥'}catch(e){return '陳肥肥'}};
  const TITLE=(document.querySelector('.brand b,.brand,.top-brand')||{}).textContent||'旅行';
  const K='stroke="#5B4B43" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
