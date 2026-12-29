@@ -1,4 +1,4 @@
-/* ===== v13：旅途小遊戲（御神籤、拍照任務扭蛋、雪景搖搖、存錢筒、今日全破＋地區章） ===== */
+/* ===== v13：旅途小遊戲（御神籤、拍照任務扭蛋、雪景搖搖、今日全破＋地區章） ===== */
 (function(){
  const $=s=>document.querySelector(s);
  const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,14 +35,13 @@
   const h=fp.querySelector('h2');if(h)[...h.childNodes].forEach(n=>{if(n.nodeType===3&&/點亮北海道/.test(n.textContent))n.textContent='北海道遊樂園';});
   const row=document.createElement('div');row.className='fun-row';
   const B=(g,ic,t,bg,id)=>`<button type="button" class="fun-b" data-g="${g}" style="--bg:${bg}"><span class="fun-c">${ic}<em class="fun-badge" id="${id}" hidden></em></span><b>${t}</b></button>`;
-  row.innerHTML=`<p class="fun-t">✦ 點一下玩玩看 ✦</p><div class="fun-btns">${B('omi',OMI_IC(),'御神籤','#FDE3E3','gOmiSub')}${B('gacha',GACHA_IC(),'拍照扭蛋','#E4F0FA','gGachaSub')}${B('album',ALB_IC(),'旅途相冊','#E6F3E2','gAlbumSub')}${B('book',BOOK_IC(),'蓋章簿','#FFF1C9','gBookSub')}${B('pig',PIG_IC(),'存錢小豬','#FBE4EC','gPigSub')}</div>`;
+  row.innerHTML=`<p class="fun-t">✦ 點一下玩玩看 ✦</p><div class="fun-btns">${B('omi',OMI_IC(),'御神籤','#FDE3E3','gOmiSub')}${B('gacha',GACHA_IC(),'拍照扭蛋','#E4F0FA','gGachaSub')}${B('album',ALB_IC(),'旅途相冊','#E6F3E2','gAlbumSub')}${B('book',BOOK_IC(),'蓋章簿','#FFF1C9','gBookSub')}</div>`;
   const card=fp.querySelector('.fp-card');(card||h).after(row);
   row.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const k=b.dataset.g;
    if(!RM){b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');}
-   ({omi:omikuji,album:album,gacha:gacha,book:stampBook,pig:pigTap})[k]();});}
+   ({omi:omikuji,album:album,gacha:gacha,book:stampBook})[k]();});}
  const badge=(id,t)=>{const e=document.getElementById(id);if(!e)return;e.hidden=!t;e.textContent=t||'';};
  function BOOK_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="6" width="26" height="30" rx="3" fill="#F6C98B" stroke="#5B4B43" stroke-width="2"/><path d="M11 6v30" stroke="#5B4B43" stroke-width="1.6"/><rect x="15" y="11" width="14" height="7" rx="1.5" fill="#FFFDF6" stroke="#5B4B43" stroke-width="1.3"/><circle cx="22" cy="27" r="5" fill="none" stroke="#E07B6E" stroke-width="2"/><circle cx="22" cy="27" r="1.6" fill="#E07B6E"/></svg>';}
- function PIG_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="19" cy="22" rx="13" ry="10" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2"/><path d="M12 14l-2-5 5 3M24 12l3-4 1 5" fill="#F7C6CF" stroke="#5B4B43" stroke-width="1.8" stroke-linejoin="round"/><rect x="15" y="11.5" width="7" height="2" rx="1" fill="#5B4B43"/><ellipse cx="31" cy="23" rx="3.6" ry="3.2" fill="#F2A9B7" stroke="#5B4B43" stroke-width="1.6"/><circle cx="25" cy="19" r="1.1" fill="#5B4B43"/><path d="M12 31v3M17 32v3M23 32v3M27 31v3" stroke="#5B4B43" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="4.5" r="3" fill="#FFD86B" stroke="#B98A3E" stroke-width="1.3"/></svg>';}
  function OMI_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12h16l-2 22H14Z" fill="#F3B6A8" stroke="#5B4B43" stroke-width="2" stroke-linejoin="round"/><path d="M18 12V4M22 12V6" stroke="#5B4B43" stroke-width="2.4" stroke-linecap="round"/><rect x="15" y="18" width="10" height="8" rx="1.5" fill="#FFF8EF" stroke="#5B4B43" stroke-width="1.4"/><path d="M18 21h4M18 23.5h4" stroke="#C0675B" stroke-width="1.2" stroke-linecap="round"/></svg>';}
  function ALB_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="26" height="26" rx="3" fill="#fff" stroke="#5B4B43" stroke-width="2" transform="rotate(-8 19 21)"/><rect x="10" y="6" width="24" height="27" rx="2.5" fill="#FFFDF9" stroke="#5B4B43" stroke-width="2"/><rect x="13" y="9" width="18" height="15" rx="1.5" fill="#BFD9F2"/><path d="M13 22l5-5 4 4 3-3 6 6v0H13Z" fill="#fff"/><circle cx="26" cy="13" r="2" fill="#FFE39A"/></svg>';}
  function GACHA_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="11" fill="#E9F4FB" stroke="#5B4B43" stroke-width="2"/><circle cx="15" cy="15" r="3.4" fill="#F6B9C4"/><circle cx="23" cy="12" r="3.4" fill="#FFE39A"/><circle cx="23" cy="19" r="3.4" fill="#BFE0C8"/><rect x="10" y="24" width="20" height="12" rx="3" fill="#F3B6A8" stroke="#5B4B43" stroke-width="2"/><circle cx="20" cy="30" r="2.6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/></svg>';}
@@ -344,62 +343,7 @@
   if(!get('hk-snowhint-v1',0)){const h=document.createElement('span');h.className='snow-hint';h.textContent='摸一下雪景，雪會下更大';wrap.appendChild(h);setTimeout(()=>h.remove(),6000);put('hk-snowhint-v1',1);}
  }
 
- /* ---------- 4. 存錢筒 ---------- */
- const PIG='<svg viewBox="0 0 90 70" aria-hidden="true"><ellipse cx="44" cy="40" rx="32" ry="24" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.6"/><path d="M30 20l-4-10 10 6" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 18l6-9 2 11" fill="#F7C6CF" stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round"/><rect x="34" y="17" width="16" height="4" rx="2" fill="#5B4B43"/><ellipse cx="74" cy="42" rx="8" ry="7" fill="#F2A9B7" stroke="#5B4B43" stroke-width="2.4"/><circle cx="72" cy="41" r="1.3" fill="#5B4B43"/><circle cx="76.5" cy="41" r="1.3" fill="#5B4B43"/><circle cx="60" cy="33" r="2.2" fill="#5B4B43"/><ellipse cx="62" cy="44" rx="4" ry="2.4" fill="#F29BAC" opacity=".7"/><path d="M26 60v7M38 62v6M52 62v6M62 60v7" stroke="#5B4B43" stroke-width="5" stroke-linecap="round"/><path d="M12 38c-6-2-6 6 0 4" fill="none" stroke="#5B4B43" stroke-width="2" stroke-linecap="round"/></svg>';
- /* 小豬胖瘦只看旅途中的花費：出發前已付的機票、租車、住宿不算，不然一開始就撐到最大 */
- function tripTWD(){const L=get('hk-ledger-v1',[]),S=get('hk-ledger-set-v1',{});const r=+(S.rate||0.21)||0.21;return (Array.isArray(L)?L:[]).filter(e=>!(e.t>=1763600000001&&e.t<=1763600000099)).reduce((a,e)=>a+(e.cur==='TWD'?+e.amt||0:(+e.amt||0)*r),0);}
- function spentJPY(){const L=get('hk-ledger-v1',[]),S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21;return (Array.isArray(L)?L:[]).filter(e=>e&&e.day!==-1&&!(+e.t>=1763600000000&&+e.t<1763600001000)).reduce((a,e)=>a+(e.cur==='JPY'?+e.amt||0:(+e.amt||0)/rate),0);}
- function pig(){const h=document.querySelector('#ledger h2');if(!h)return null;let p=h.querySelector('.pig');
-  if(!p){const old=h.querySelector('.jp-deco');p=document.createElement('span');p.className='pig';p.setAttribute('role','img');p.innerHTML=`<span class="pig-body">${PIG}</span>`;if(old)old.replaceWith(p);else h.appendChild(p);}
-  const s=spentJPY(),tw=tripTWD();p.style.setProperty('--fat',(1+Math.min(tw/60000,1)*.35).toFixed(3));p.setAttribute('aria-label',s?`存錢筒小豬吃了 NT$${Math.round(s*(+(get('hk-ledger-set-v1',{}).rate)||0.21)).toLocaleString()}`:'存錢筒小豬，記帳就會餵牠');return p;}
  function ding(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=ding.c||(ding.c=new C());const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1568,c.currentTime);o.frequency.setValueAtTime(2093,c.currentTime+.08);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.35);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.4);}catch(e){}}
- const led=document.getElementById('ledger');
- if(led){pig();setTimeout(pig,1500);new MutationObserver(()=>{const h=document.querySelector('#ledger h2');if(h&&(!h.querySelector('.pig')||h.querySelector('.jp-deco')))pig();}).observe(led,{childList:true,subtree:true});
-  led.addEventListener('click',e=>{const p=e.target.closest('#ledger h2 .pig');if(!p)return;
-   if(canSmash()){smashAsk();return;}
-   p.classList.remove('munch');void p.offsetWidth;p.classList.add('munch');const s=spentJPY();(window.hkSay||toast)(p,s?`吃了 NT$${Math.round(s*(+(get('hk-ledger-set-v1',{}).rate)||0.21)).toLocaleString()}，好飽～`:'好餓…記一筆帳餵我嘛');});
-  led.addEventListener('submit',()=>{const before=(get('hk-ledger-v1',[])||[]).length;setTimeout(()=>{const after=(get('hk-ledger-v1',[])||[]).length;const p=pig();if(after>before&&p){ding();setTimeout(()=>window.hkSay&&window.hkSay(p,['好吃！','謝謝餵食～','嗝～','還要還要！'][Math.floor(Math.random()*4)]),500);if(!RM){const c=document.createElement('i');c.className='pig-coin';c.textContent='¥';p.appendChild(c);p.classList.remove('munch');void p.offsetWidth;p.classList.add('munch');setTimeout(()=>c.remove(),900);}}},60);},true);}
-
- /* 最後一天敲破小豬：看這趟花了多少 */
- const SMK='hk-pig-smash-v1';
- const lastDay=()=>D.length?D[D.length-1].date:'9999';
- const canSmash=()=>jpDate()>=lastDay()||window.__hkPigPreview;
- function pigData(){const L=get('hk-ledger-v1',[])||[],S=get('hk-ledger-set-v1',{});const rate=+(S.rate||0.21)||0.21,A=S.a||'00',B=S.b||'陳肥肥';
-  const J=e=>e.cur==='JPY'?+e.amt||0:(+e.amt||0)/rate;
-  const CAT={food:['🍜','餐飲'],move:['🚗','交通'],shop:['🛍️','購物'],stay:['🏨','住宿'],ticket:['🎟️','門票'],other:['✨','其他']};
-  const tot=L.reduce((a,e)=>a+J(e),0);
-  const by=Object.keys(CAT).map(k=>({k,ic:CAT[k][0],n:CAT[k][1],v:L.filter(e=>(e.cat||'other')===k).reduce((a,e)=>a+J(e),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  const sh=L.filter(e=>e.shared),shT=sh.reduce((a,e)=>a+J(e),0),pa=sh.filter(e=>e.payer==='a').reduce((a,e)=>a+J(e),0),diff=pa-shT/2;
-  const big=L.slice().sort((a,b)=>J(b)-J(a))[0];
-  const days={};L.forEach(e=>{if(e.day>=0)days[e.day]=(days[e.day]||0)+J(e);});const bd=Object.entries(days).sort((a,b)=>b[1]-a[1])[0];
-  return {tot,rate,by,diff,A,B,n:L.length,big,bigV:big?J(big):0,bd,CAT};}
- const Y=v=>'¥'+Math.round(v).toLocaleString(),T=(v,r)=>'NT$'+Math.round(v*r).toLocaleString();
- function smashAsk(){const d=pigData();const done=get(SMK,0);
-  open(`<div class="cs-panel g-panel pig-panel" role="dialog" aria-modal="true" aria-label="敲破小豬"><h3>${done?'小豬的肚子裡有…':'旅行結束了，要敲破小豬嗎？'}</h3>
-   <div class="pig-stage${done?' broken still':''}" id="pigStage"><div class="pig-big">${done?`<span class="half l">${PIG}</span><span class="half r">${PIG}</span>`:PIG}</div><svg class="pig-hammer" viewBox="0 0 60 60" aria-hidden="true"><rect x="27" y="22" width="6" height="34" rx="3" fill="#D9B98A" stroke="#5B4B43" stroke-width="2"/><rect x="10" y="8" width="40" height="18" rx="6" fill="#F3B6A8" stroke="#5B4B43" stroke-width="2.4"/><path d="M14 13h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-   ${done?'':`<p class="g-hint">這趟一共餵了小豬 ${d.n} 筆帳</p><button type="button" class="cs-save g-go" id="pigGo">敲下去！</button>`}
-   <div id="pigOut"></div>
-   <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`);
-  if(done){reveal2(d,false);return;}
-  $('#pigGo').addEventListener('click',()=>{$('#pigGo').remove();const st=$('#pigStage');
-   const fin=()=>{put(SMK,Date.now());pigBadge();const pb=st.querySelector('.pig-big');pb.innerHTML=`<span class="half l">${PIG}</span><span class="half r">${PIG}</span>`;st.classList.add('broken');coins(st);reveal2(d,true);const p=document.querySelector('#ledger h2 .pig');if(p)p.classList.add('smashed');};
-   if(RM){fin();return;}st.classList.add('swing');let k=0;const hit=()=>{k++;st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit');if(navigator.vibrate)navigator.vibrate(25);if(k<3)setTimeout(hit,380);else setTimeout(fin,260);};setTimeout(hit,300);});}
- function coins(st){if(RM)return;const fx=document.createElement('div');fx.className='pig-fx';fx.innerHTML=Array.from({length:18},(_,k)=>`<i style="--x:${(k%9-4)*24+(k>8?12:0)}px;--y:${-60-(k*17)%70}px;--e:${44+(k%4)*9-(Math.abs(k%9-4)*3)}px;--d:${(k%6)*.05}s">¥</i>`).join('')+Array.from({length:5},(_,k)=>`<b style="--x:${(k-2)*30}px;--r:${(k-2)*40}deg"></b>`).join('');st.appendChild(fx);ding();setTimeout(ding,150);setTimeout(ding,300);}
- function reveal2(d,anim){const out=$('#pigOut');if(!out)return;
-  const max=d.by[0]?d.by[0].v:1;
-  const settle=Math.abs(d.diff)<1?'兩人剛好打平 🎉':d.diff>0?`${esc(d.B)} 要給 ${esc(d.A)} <b>${T(d.diff,d.rate)}</b>`:`${esc(d.A)} 要給 ${esc(d.B)} <b>${T(-d.diff,d.rate)}</b>`;
-  out.innerHTML=`<div class="pig-res${anim?' in':''}"><small>這趟北海道一共花了</small><div class="pig-tot">${T(d.tot,d.rate)}</div><p class="pig-twd">≈ ${Y(d.tot)}</p>
-   ${d.by.length?`<div class="pig-bars">${d.by.map(x=>`<div><span>${x.ic} ${x.n}</span><i style="--w:${(x.v/max*100).toFixed(1)}%"></i><b>${T(x.v,d.rate)}</b></div>`).join('')}</div>`:''}
-   <ul class="pig-facts">${d.bd?`<li>花最多的一天：<b>D${+d.bd[0]+1}</b>（${T(d.bd[1],d.rate)}）</li>`:''}${d.big?`<li>最貴的一筆：<b>${esc(d.big.note||(d.CAT[d.big.cat]||d.CAT.other)[1])}</b>（${T(d.bigV,d.rate)}）</li>`:''}<li>結算：${settle}</li></ul>
-   <button type="button" class="pig-glue">把小豬黏回去</button></div>`;
-  out.querySelector('.pig-glue').addEventListener('click',()=>{localStorage.removeItem(SMK);pigBadge();const p=document.querySelector('#ledger h2 .pig');if(p)p.classList.remove('smashed');close();toast('小豬黏好了，繼續餵牠吧');});}
- function pigTap(){if(canSmash()||get(SMK,0)){smashAsk();return;}const v=spentJPY();
-  open(`<div class="cs-panel g-panel" role="dialog" aria-modal="true" aria-label="存錢小豬"><h3>存錢小豬</h3><div class="pig-stage"><div class="pig-big" style="transform:scale(${(1+Math.min(v/150000,1)*.35).toFixed(3)})">${PIG}</div></div>
-   <p class="pig-say">${v?`小豬已經吃了 <b>¥${Math.round(v).toLocaleString()}</b>`:'小豬好餓，去記帳餵牠吧'}</p><p class="g-hint">每記一筆帳就會餵牠一枚硬幣，越花越胖。<br>最後一天（2/18）可以敲破牠，看這趟一共花了多少。</p>
-   <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`);}
- function pigBadge(){badge('gPigSub',get(SMK,0)?'破':'');}
- window.hkPreviewPig=()=>{window.__hkPigPreview=1;smashAsk();};
- if(get(SMK,0)){const p=document.querySelector('#ledger h2 .pig');if(p)p.classList.add('smashed');}
 
  /* ---------- 5. 今日全破＋地區章 ---------- */
  const REG=[['i-clock','札幌','#E7A391'],['i-snowcap','滝野','#7FA6D6'],['i-lamp','小樽','#D9A75F'],['i-torii','神社','#E07B6E'],['i-tree','美瑛','#8CC7A6'],['i-penguin','旭山','#7FA6D6'],['i-onsen','溫泉鄉','#E39494'],['i-car','千歲','#A9B79A'],['i-plane','平安回家','#E7A391']];
@@ -427,7 +371,7 @@
  stampRow();
  if(typeof showDay==='function'){const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{stampRow()}catch(e){}return r;};}
  window.hkPreviewAllClear=i=>celebrate(i||0);
- funRow();omiSub();gachaSub();stampRow();pigBadge();
+ funRow();omiSub();gachaSub();stampRow();
 })();
 
 /* 角色對話框 */
