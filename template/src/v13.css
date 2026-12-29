@@ -675,3 +675,8 @@ html body #weather .wx-row{top:26px!important}
 html body #weather.wx-inline .weather-risk{margin:8px 0 0!important;padding:7px 12px!important;background:#FBE3D8!important;border-radius:10px!important;font-size:14.5px!important;color:#9C4632!important}
 html body #weather .weather-risk::before{content:'⚠️ '}
 html body #weather .wx-road{padding:6px 12px!important}
+
+/* 各區標題一樣大；當天標題比區標題小一級 */
+html body .itinerary-primary h2{font-size:22px!important;line-height:1.35!important;min-height:40px!important}
+html body #dayCard .dayhead h3{font-size:20px!important}
+html body .itinerary-primary h2:before{width:40px!important;height:40px!important;flex-basis:40px!important;background-size:contain!important}
