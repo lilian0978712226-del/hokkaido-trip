@@ -2918,7 +2918,7 @@ const parking={
  "青池":[{n:"青池停車場",q:"白金青い池 駐車場",t:"¥1,000；冬天 8:00–21:30；路口不能右轉進停車場"}],
  "Hotel Amanek Asahikawa":[{n:"D-Parking 旭川駅前（飯店提携）",q:"D-Parking 旭川駅前",t:"就在隔壁，3 樓直通飯店大廳；24 小時 ¥1,000，出場時在精算機付"},{n:"附近其他停車場",q:"ホテルアマネク旭川 駐車場",t:""}],
  "旭川市旭山動物園":[{n:"正門停車場（先停這裡）",q:"旭山動物園 正門駐車場",t:"免費，離企鵝散步最近；車位較少"},{n:"東門停車場",q:"旭山動物園 東門駐車場",t:"免費，車位最多；正門滿了才停，進去要上下樓梯"}],
- "白老牛（Amano Family Farm）":[{n:"附近停車場",q:"天野ファミリーファーム 白老 駐車場",t:""}],
+ "白老牛（Amano Family Farm）":[{n:"店家停車場",q:"天野ファミリーファーム",t:"約 20 台，直接停店前"}],
  "第一瀧本館（Dai-ichi Takimotokan）":[{n:"飯店停車場",q:"第一滝本館 駐車場",t:"車開到正門口，工作人員會帶去停"}],
  "登別地獄谷":[{n:"把車留在瀧本館，走過去",q:"登別地獄谷",t:"瀧本館就在地獄谷旁邊，先問櫃台退房後能不能停"},{n:"地獄谷停車場",q:"登別地獄谷 駐車場",t:"¥500（跟大湯沼停車場共用）"}],
  "海膽丼飯（Maruhira）":[{n:"店家停車場",q:"肴 雲丹まるひら",t:"店家自己的停車場"}],
@@ -3151,7 +3151,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
    document.querySelectorAll('#dayCard [data-map-place]').forEach(b=>{b.innerHTML='📍 導航';});
    document.querySelectorAll('#dayCard [data-copy-place]').forEach(b=>{b.textContent='複製';b.setAttribute('aria-label','複製地點');});
    document.querySelectorAll('#dayCard .smallbtn.note').forEach(b=>{b.textContent='備註';b.setAttribute('aria-label','查看貼心備註');});
-   document.querySelectorAll('#dayCard .leg a').forEach(a=>{a.textContent=a.textContent.includes('步行')?'🚶 步行路線':'🚗 開車路線';});
+   document.querySelectorAll('#dayCard .leg a').forEach(a=>{a.textContent=a.textContent.includes('🚕')?'🚕 看路線':a.textContent.includes('步行')?'🚶 步行路線':'🚗 開車路線';});
    document.querySelectorAll('#dayCard .leg').forEach(l=>{const n=l.firstChild;if(n&&n.nodeType===3)n.textContent=n.textContent.replace('↳ 下一站：','↓ ').trim()+' ';});
    document.querySelectorAll('#dayCard input[data-check]').forEach(inp=>{
     const ev=inp.closest('.event');if(ev)ev.classList.toggle('is-done',inp.checked);
@@ -4326,8 +4326,10 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { wind
       if(tags){tags.insertAdjacentHTML('afterbegin',`<span class="tag late">⚠️ ${warn}</span>`);tags.style.display='flex';}}}
     if(n){const prev=sorted[n-1],a=nameOf(prev),b=nameOf(el),walk=me?me.mode==='walk':false;
      const lg=me&&me.leg;const lm=lg?lg.m:0;const fly=/機場/.test(a)&&/機場/.test(b);
-     const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
-     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
+     /* 還車之後都搭計程車 */
+     const taxi=(/Nippon 租車/.test(a)&&/KOKO/.test(b))||(/KOKO/.test(a)&&/機場/.test(b));
+     const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':taxi?'計程車':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
+     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':taxi?'🚕 看路線':'🚗 開車路線'}</a>`}`}),bar);}
     dc.insertBefore(el,bar);
    });
   }

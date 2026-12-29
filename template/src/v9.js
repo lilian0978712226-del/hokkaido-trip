@@ -130,8 +130,10 @@
       if(tags){tags.insertAdjacentHTML('afterbegin',`<span class="tag late">⚠️ ${warn}</span>`);tags.style.display='flex';}}}
     if(n){const prev=sorted[n-1],a=nameOf(prev),b=nameOf(el),walk=me?me.mode==='walk':false;
      const lg=me&&me.leg;const lm=lg?lg.m:0;const fly=/機場/.test(a)&&/機場/.test(b);
-     const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
-     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':'🚗 開車路線'}</a>`}`}),bar);}
+     /* 還車之後都搭計程車 */
+     const taxi=(/Nippon 租車/.test(a)&&/KOKO/.test(b))||(/KOKO/.test(a)&&/機場/.test(b));
+     const gs=a===b?'<span class="leg-gap">同一地點</span>':lg&&lm?`<span class="leg-gap" title="點到點路程時間（不含停留），實際以導航為準">${fly?'飛行':(walk||/Daiichi|北のエース|AEON 旭川/.test(a))&&lm<=20?'走路':taxi?'計程車':'車程'} 約 ${lm>=60?Math.floor(lm/60)+' 小時'+(lm%60?' '+lm%60+' 分':''):lm+' 分'}${lg.est?'（估）':''}</span>`:me&&me.unk?`<span class="leg-gap leg-unk">${navigator.onLine?'路程估算中…':'連上網路後會自動算路程'}</span>`:'';
+     dc.insertBefore(Object.assign(document.createElement('div'),{className:'leg',innerHTML:`${gs}${fly?'':`<a href="${routeLink(a,b,walk?'walking':'driving')}" target="_blank" rel="noopener">${walk?'🚶 步行路線':taxi?'🚕 看路線':'🚗 開車路線'}</a>`}`}),bar);}
     dc.insertBefore(el,bar);
    });
   }

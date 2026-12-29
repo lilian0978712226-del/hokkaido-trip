@@ -14,7 +14,7 @@
    document.querySelectorAll('#dayCard [data-map-place]').forEach(b=>{b.innerHTML='📍 導航';});
    document.querySelectorAll('#dayCard [data-copy-place]').forEach(b=>{b.textContent='複製';b.setAttribute('aria-label','複製地點');});
    document.querySelectorAll('#dayCard .smallbtn.note').forEach(b=>{b.textContent='備註';b.setAttribute('aria-label','查看貼心備註');});
-   document.querySelectorAll('#dayCard .leg a').forEach(a=>{a.textContent=a.textContent.includes('步行')?'🚶 步行路線':'🚗 開車路線';});
+   document.querySelectorAll('#dayCard .leg a').forEach(a=>{a.textContent=a.textContent.includes('🚕')?'🚕 看路線':a.textContent.includes('步行')?'🚶 步行路線':'🚗 開車路線';});
    document.querySelectorAll('#dayCard .leg').forEach(l=>{const n=l.firstChild;if(n&&n.nodeType===3)n.textContent=n.textContent.replace('↳ 下一站：','↓ ').trim()+' ';});
    document.querySelectorAll('#dayCard input[data-check]').forEach(inp=>{
     const ev=inp.closest('.event');if(ev)ev.classList.toggle('is-done',inp.checked);
