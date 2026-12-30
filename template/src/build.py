@@ -49,11 +49,11 @@ rep('<p>2027.02.10 — 02.18　｜　9 天 8 夜・雙人自駕</p>',
 
 # countdown icon -> plane svg (text ✈ kept for screen readers? icon is aria-hidden)
 rep('<div aria-hidden="true" class="departure-countdown-icon">✈</div>',
-    '<div aria-hidden="true" class="departure-countdown-icon">' + '<svg aria-hidden="true" viewBox="0 0 100 100"><use href="#i-enaga"></use></svg>' + '</div>')
+    '<div aria-hidden="true" class="departure-countdown-icon">' + '<svg aria-hidden="true" viewBox="0 0 100 100"><use href="#w-bearfish"></use></svg>' + '</div>')
 
 # hero quick strip after countdown
 rep('<small>2027.02.10 10:20　JX318 台中 → 新千歲</small></div></div>',
-    '<small>2027.02.10 10:20　JX318 台中 → 新千歲</small></div></div>'
+    '</div></div>'
     '<div class="hero-quick">'
     '<a class="hq-card hq-weather" href="#weather">' + ic('i-weather', '') + '<div><b id="heroWeatherTitle">今日天氣</b><small id="heroWeatherMirror">正在準備天氣資料…</small></div></a>'
     '<a class="hq-card hq-flight" href="#flights">' + ic('i-plane', '') + '<div><b>航班摘要</b><small>去程 2/10 JX318 10:20 台中 RMQ → 新千歲 CTS 15:00<br/>回程 2/18 JX319 16:00 新千歲 CTS → 台中 RMQ 19:55</small></div></a>'

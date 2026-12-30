@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 OUT=HERE.parent/'assets'/'paint';OUT.mkdir(parents=True,exist_ok=True)
 for f in OUT.glob('*.webp'):f.unlink()
-BIG={'i-enaga','i-maru'}
+BIG={'w-bearfish','i-enaga','i-maru'}
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(device_scale_factor=2)
     def shot(name,body,vb,w,h,q=74,kind='ic'):
