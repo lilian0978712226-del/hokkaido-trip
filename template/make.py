@@ -30,9 +30,6 @@ if (TD/'post.py').exists():  # 這趟旅行專用的最後調整
     import importlib.util
     spec = importlib.util.spec_from_file_location('trip_post', TD/'post.py'); mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     h = mod.patch(h)
-if (HERE/'paint'/'apply.py').exists():  # 手繪插圖
-    sys.path.insert(0, str(HERE/'paint')); import apply as paint_apply
-    h = paint_apply.apply(h)
 out.mkdir(parents=True, exist_ok=True)
 (out/'index.html').write_text(h, encoding='utf-8')
 ver = hashlib.md5(h.encode()).hexdigest()[:8]

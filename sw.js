@@ -1,5 +1,5 @@
 /* 北海道大暴吃｜離線快取 */
-const V='hokkaido-2027-a6db93da';
+const V='hokkaido-2027-a164c09c';
 const PRE=V.replace(/-[^-]*$/,'-'),KEEP=PRE+'keep'; // KEEP：字型等外部檔案，換版本也留著
 const CORE=['./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./favicon-32.png','./bill/manifest.webmanifest','./bill/icon-180.png'];
 const PAGES=['./index.html','./bill/index.html']; // 兩個網頁都先存好，沒開過也能離線用
@@ -13,6 +13,7 @@ const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Err
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);
+ if(u.origin===location.origin&&/\/kitchen\//.test(u.pathname))return; // 點菜網頁自己處理，不跟主站共用快取
  if(/open-meteo|api\./.test(u.hostname))return; // 天氣即時資料不快取
  const isPage=r.mode==='navigate'||(u.origin===location.origin&&/\.html?$|\/$/.test(u.pathname));
  if(isPage){ // 先用網路拿最新版，沒網路就用上次存的

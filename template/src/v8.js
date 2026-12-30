@@ -117,7 +117,12 @@
 
  /* ---------- 點亮北海道 ---------- */
  const C={asahikawa:[282,64],biei:[262,130],shirogane:[322,152],furano:[282,200],sapporo:[150,172],otaru:[64,148],takino:[208,234],shikotsu:[138,272],chitose:[236,300],toya:[60,292],noboribetsu:[114,344],shiraoi:[184,350]};
- const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'f-softcream',noboribetsu:'i-onsen',shiraoi:'s-cow',takino:'i-snowcap',shirogane:'m-pond',shikotsu:'m-ice'};
+ const ICON={asahikawa:'i-penguin',biei:'i-tree',furano:'i-house',sapporo:'i-clock',otaru:'i-lamp',chitose:'i-plane',toya:'f-softcream',noboribetsu:'i-onsen',shiraoi:'s-cow'};
+ const CUSTOM_IC={
+  takino:'<g transform="translate(-9 -10)"><circle cx="9" cy="14" r="6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="9" cy="5.5" r="4.2" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/><circle cx="7.6" cy="5" r=".7" fill="#5B4B43"/><circle cx="10.4" cy="5" r=".7" fill="#5B4B43"/><path d="M8.6 6.6h1.6l-.8 1z" fill="#E8977A"/><path d="M5.2 8.8h7.6" stroke="#E8977A" stroke-width="1.6" stroke-linecap="round"/></g>',
+  shirogane:'<g><path d="M0 -9C4 -3 7 0 7 3.5A7 7 0 0 1 -7 3.5C-7 0 -4 -3 0 -9Z" fill="#9FD3E8" stroke="#5B4B43" stroke-width="1.4"/><path d="M-3 2a3.5 3.5 0 0 0 3 3.5" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>',
+  shikotsu:'<g stroke="#5B4B43" stroke-width="1.3" stroke-linejoin="round"><path d="M-6 6L-3 -6 1 -1 4 -8 7 6Z" fill="#D7ECF8"/><path d="M-3 -6L-1 2M4 -8L3 3" stroke="#fff" stroke-width="1"/></g>'
+ };
  const NAME={asahikawa:'旭川',biei:'美瑛',shirogane:'白金青池',furano:'富良野',sapporo:'札幌',otaru:'小樽',takino:'滝野',shikotsu:'支笏湖',chitose:'千歲',toya:'洞爺湖',noboribetsu:'登別',shiraoi:'白老'};
  const ROADS=[['chitose','takino'],['takino','sapporo'],['sapporo','otaru'],['sapporo','biei'],['biei','asahikawa'],['biei','shirogane'],['shirogane','furano'],['furano','biei'],['sapporo','toya'],['toya','noboribetsu'],['noboribetsu','shiraoi'],['shiraoi','chitose'],['chitose','shikotsu'],['shikotsu','sapporo']];
  function city(n,i){
@@ -166,7 +171,7 @@
   const syms=exp?[...new Set(Object.values(ICON))].map(id=>{const el=document.getElementById(id);return el?el.outerHTML:'';}).join(''):'';
   const roads=ROADS.map(([a,b])=>{const [x1,y1]=C[a],[x2,y2]=C[b],mx=(x1+x2)/2+(y2-y1)*.12,my=(y1+y2)/2-(x2-x1)*.12,on=lit(a)&&lit(b);return `<path d="M${x1} ${y1}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2} ${y2}" fill="none" stroke="${on?'#F6C3AA':'#EFE6DB'}" stroke-width="3.6" stroke-linecap="round"/><path d="M${x1} ${y1}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2} ${y2}" fill="none" stroke="#fff" stroke-width=".9" stroke-dasharray="2.5 3.5" stroke-linecap="round"/>`;}).join('');
   const badges=Object.keys(C).filter(c=>G[c]).map(c=>{const [x,y]=C[c],f=full(c),l=lit(c);
-   const ic=ICON[c]?`<use href="#${ICON[c]}" xlink:href="#${ICON[c]}" x="${x-11}" y="${y-11}" width="22" height="22"/>`:'';
+   const ic=ICON[c]?`<use href="#${ICON[c]}" xlink:href="#${ICON[c]}" x="${x-11}" y="${y-11}" width="22" height="22"/>`:`<g transform="translate(${x} ${y})">${CUSTOM_IC[c]}</g>`;
    return `<g class="fp-badge${f?' full':''}" data-city="${c}" data-x="${x}" data-y="${y}">${f?`<circle cx="${x}" cy="${y}" r="19" fill="url(#fpGlow)"/>`:''}<circle cx="${x}" cy="${y}" r="14.5" fill="${f?'#FFF1C9':l?'#FFF6EE':'#fff'}" stroke="${l?'#D99A7C':'#B9A797'}" stroke-width="1.5"/>${ic}${f?`<path transform="translate(${x+11} ${y-11}) scale(.8)" d="${STAR}" fill="#FFC94D" stroke="#E0904A" stroke-width=".7"/>`:''}${(()=>{const nm=NAME[c],w=nm.length*7.6+10;return `<g class="fp-name"><rect x="${(x-w/2).toFixed(1)}" y="${y+12}" width="${w.toFixed(1)}" height="12" rx="6" fill="${f?'#FFE3A3':'#fff'}" stroke="#C7B6A6" stroke-width=".9"/><text x="${x}" y="${y+21}" text-anchor="middle" font-size="7.4" font-weight="700" fill="#7A675C">${nm}</text></g>`;})()}</g>`;}).join('');
   const stars=S.map((s,k)=>s.done
    ?`<g class="fp-lit" data-fpn="${esc3(s.n)}" data-x="${s.x.toFixed(1)}" data-y="${s.y.toFixed(1)}" style="animation-delay:${(k%9*.2).toFixed(1)}s"><circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="6.5" fill="url(#fpGlow)"/><path transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})" d="${STAR}" fill="${s.mine?'#F6AFC4':'#FFC94D'}" stroke="${s.mine?'#C76F8C':'#D98A45'}" stroke-width=".8" stroke-linejoin="round"/></g>`
@@ -233,7 +238,7 @@
  {const fa=document.getElementById('fpAdd');if(fa)fa.addEventListener('click',()=>openSheet(typeof current==='number'?current:0));}
  $('#fpSave').addEventListener('click',async()=>{
   try{const blob=new Blob([svg(stops(),true)],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);
-   const img=new Image();img.src=url;await img.decode();await new Promise(r=>setTimeout(r,250));/* iPhone 要等圖裡的手繪圖載入 */const cv=document.createElement('canvas');cv.width=1080;cv.height=1598;cv.getContext('2d').drawImage(img,0,0,1080,1598);URL.revokeObjectURL(url);
+   const img=new Image();img.src=url;await img.decode();const cv=document.createElement('canvas');cv.width=1080;cv.height=1598;cv.getContext('2d').drawImage(img,0,0,1080,1598);URL.revokeObjectURL(url);
    const png=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([png],'hokkaido-map.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'點亮北海道'});
    else{const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download=file.name;a.click();}

@@ -237,7 +237,7 @@
     <rect x="216" width="230" height="44" rx="22" fill="#D9ECF7" stroke="#7FA6C6" stroke-width="2"/><text x="331" y="29" text-anchor="middle" font-size="18" font-weight="700" fill="#5B4B43">一起花了 ¥${Math.round(spent).toLocaleString()}</text></g>
    ${rows}
    <text x="360" y="${H-46}" text-anchor="middle" font-size="18" fill="#9A8A7E">我 &amp; ${esc5(partner())} ・ 北海道雪日記</text></svg>`;
-  try{const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();img.src=url;await img.decode();await new Promise(r=>setTimeout(r,250));/* iPhone 要等圖裡的手繪圖載入 */
+  try{const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();img.src=url;await img.decode();
    const W=1080,HH=Math.round(H*1.5),cv=document.createElement('canvas');cv.width=W;cv.height=HH;cv.getContext('2d').drawImage(img,0,0,W,HH);URL.revokeObjectURL(url);
    const png=await new Promise(r=>cv.toBlob(r,'image/png'));await share(new File([png],'hokkaido-memory.png',{type:'image/png'}),'北海道回憶卡','hokkaido-memory.png');
   }catch(err){toast('這支手機無法直接存圖，請用截圖分享');}
