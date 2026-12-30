@@ -343,23 +343,7 @@
  const t=document.getElementById('homeWeatherText');if(!t)return;
  const box=t.parentNode;const pretty=document.createElement('div');pretty.className='wx-pretty';box.insertBefore(pretty,t);
  const KIND=n=>/雷/.test(n)?'thunder':/大雪|大陣雪/.test(n)?'heavy':/雪/.test(n)?'snow':/雨/.test(n)?'rain':/霧/.test(n)?'fog':/陰/.test(n)?'cloud':/多雲/.test(n)?'part':'sun';
- const L='stroke="#5B4B43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
- const cloud=(x,y,k,f)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M14 40C2 40 1 24 13 23 13 9 32 5 38 16 46 9 60 15 58 26 69 27 68 40 57 40Z" fill="${f}" ${L}/>`;
- const sun=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="17" fill="#F6D98F" ${L}/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-24v-6" transform="rotate(${a})" ${L}/>`).join('')}</g>`;
- const flake=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#7FA6D0" stroke-width="3" stroke-linecap="round"><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>`;
- const dot=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
- const drop=(x,y)=>`<path d="M${x} ${y}l-4 11" stroke="#86A9CB" stroke-width="3" stroke-linecap="round"/>`;
- const ART={
-  sun:sun(292,46),part:sun(312,46)+cloud(238,30,1.05,'#fff'),
-  cloud:cloud(262,10,.85,'#EEF1F5')+cloud(222,24,1.1,'#fff'),
-  fog:cloud(240,14,1.1,'#fff')+`<path d="M240 74h76M256 88h60" stroke="#A9B8C9" stroke-width="5" stroke-linecap="round"/>`,
-  rain:cloud(240,12,1.15,'#E4EAF1')+drop(258,66)+drop(276,72)+drop(294,66)+drop(312,72),
-  thunder:cloud(240,12,1.15,'#D9DEE8')+`<path d="M284 58l-12 17h10l-5 14 17-19h-10l6-12Z" fill="#F6D98F" ${L}/>`,
-  snow:cloud(240,12,1.15,'#fff')+flake(252,74,.8)+flake(284,82,.95)+flake(318,72,.8),
-  heavy:cloud(262,8,.85,'#E4EAF3')+cloud(228,18,1.2,'#fff')+flake(238,82,1)+flake(270,78,1.1)+flake(302,84,1.1)+flake(334,72,.95),
-  wait:cloud(240,28,1.15,'#fff')
- };
- const scene=k=>`<svg class="wxl-ic" viewBox="${k==='part'?'234 10 114 86':k==='heavy'?'224 4 122 92':k==='sun'?'256 10 72 72':k==='wait'?'236 28 82 52':'236 6 88 88'}" aria-hidden="true">${ART[k]}</svg>`;
+ const scene=k=>`<svg class="wxl-ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#w-${k}"></use></svg>`;
  function draw(){
   const s=t.textContent.trim();
   const m=s.match(/^(.+?)｜(-?[\d.]+)–(-?[\d.]+)°C｜降雪 ([\d.—]+) cm｜降水機率 ([\d—]+)%｜最大風速 ([\d.—]+) km\/h/);

@@ -41,10 +41,10 @@
    if(!RM){b.classList.remove('boing');void b.offsetWidth;b.classList.add('boing');}
    ({omi:omikuji,album:album,gacha:gacha,book:stampBook})[k]();});}
  const badge=(id,t)=>{const e=document.getElementById(id);if(!e)return;e.hidden=!t;e.textContent=t||'';};
- function BOOK_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="6" width="26" height="30" rx="3" fill="#F6C98B" stroke="#5B4B43" stroke-width="2"/><path d="M11 6v30" stroke="#5B4B43" stroke-width="1.6"/><rect x="15" y="11" width="14" height="7" rx="1.5" fill="#FFFDF6" stroke="#5B4B43" stroke-width="1.3"/><circle cx="22" cy="27" r="5" fill="none" stroke="#E07B6E" stroke-width="2"/><circle cx="22" cy="27" r="1.6" fill="#E07B6E"/></svg>';}
- function OMI_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 12h16l-2 22H14Z" fill="#F3B6A8" stroke="#5B4B43" stroke-width="2" stroke-linejoin="round"/><path d="M18 12V4M22 12V6" stroke="#5B4B43" stroke-width="2.4" stroke-linecap="round"/><rect x="15" y="18" width="10" height="8" rx="1.5" fill="#FFF8EF" stroke="#5B4B43" stroke-width="1.4"/><path d="M18 21h4M18 23.5h4" stroke="#C0675B" stroke-width="1.2" stroke-linecap="round"/></svg>';}
- function ALB_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="26" height="26" rx="3" fill="#fff" stroke="#5B4B43" stroke-width="2" transform="rotate(-8 19 21)"/><rect x="10" y="6" width="24" height="27" rx="2.5" fill="#FFFDF9" stroke="#5B4B43" stroke-width="2"/><rect x="13" y="9" width="18" height="15" rx="1.5" fill="#BFD9F2"/><path d="M13 22l5-5 4 4 3-3 6 6v0H13Z" fill="#fff"/><circle cx="26" cy="13" r="2" fill="#FFE39A"/></svg>';}
- function GACHA_IC(){return '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="11" fill="#E9F4FB" stroke="#5B4B43" stroke-width="2"/><circle cx="15" cy="15" r="3.4" fill="#F6B9C4"/><circle cx="23" cy="12" r="3.4" fill="#FFE39A"/><circle cx="23" cy="19" r="3.4" fill="#BFE0C8"/><rect x="10" y="24" width="20" height="12" rx="3" fill="#F3B6A8" stroke="#5B4B43" stroke-width="2"/><circle cx="20" cy="30" r="2.6" fill="#fff" stroke="#5B4B43" stroke-width="1.4"/></svg>';}
+ function BOOK_IC(){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-book"></use></svg>';}
+ function OMI_IC(){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-omi"></use></svg>';}
+ function ALB_IC(){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-album"></use></svg>';}
+ function GACHA_IC(){return '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-gacha"></use></svg>';}
 
  /* ---------- 1. 今日御神籤（每支手機抽到不一樣、可分享、大吉有動畫） ---------- */
  const OD={
@@ -380,18 +380,15 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  const bw=b.offsetWidth,bh=b.offsetHeight,vw=document.documentElement.clientWidth;let x=r.left+r.width/2-bw/2;x=Math.max(8,Math.min(vw-bw-8,x));let y=r.top-bh-10;let below=false;if(y<64){y=r.bottom+10;below=true;}
  b.style.left=x+'px';b.style.top=(y+window.scrollY)+'px';b.style.setProperty('--ax',(r.left+r.width/2-x)+'px');if(below)b.classList.add('below');
  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),300);},ms||1900);};
-/* 招財貓達摩：點了會張眼生氣打人 */
-(function(){const c=document.getElementById('hgCat');if(!c)return;let t,n=0;
- const LINES=['不要戳我！','喵的咧！','生氣了喔！','再戳就揍你！','招財中，請勿打擾！'];
- const hit=e=>{e.stopPropagation();if(e.type==='pointerdown')return;c.classList.remove('mad');void c.getBBox();c.classList.add('mad');clearTimeout(t);t=setTimeout(()=>c.classList.remove('mad'),1700);
-  if(navigator.vibrate)navigator.vibrate([20,40,30]);window.hkSay(c,LINES[n++%LINES.length]);};
- c.addEventListener('pointerdown',hit);c.addEventListener('click',hit);})();
+/* 大畫面的角色：點了會跳一下、說一句話 */
+(function(){const T={bear:['魚是我的！','別搶我的鮭魚！','北海道限定，非賣品'],crab:['不要吃我！','我不好吃啦～','夾你喔！'],maru:['肚子餓了～','下一餐吃什麼？','出發大暴吃！'],bag:['還塞得下！','拉麵快涼了！','回程會變很重'],man:['快融化了～','今天剛剛好冷','幫我戴手套！']},n={};
+ document.querySelectorAll('#heroArt .hp-who').forEach(g=>{const k=g.dataset.who;g.addEventListener('click',()=>{n[k]=(n[k]||0);g.classList.remove('hop');void g.getBBox();g.classList.add('hop');if(navigator.vibrate)navigator.vibrate(20);window.hkSay(g,T[k][n[k]++%3]);});g.addEventListener('animationend',()=>g.classList.remove('hop'));});})();
 
 /* ---------- 🍓 住宿附近的草莓超市 ---------- */
 (function(){
  const h=document.querySelector('#stay h2');if(!h)return;
  const G=pid=>'https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC&query_place_id='+pid;
- const BERRY='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18c-12 0-20 7-20 17 0 12 11 23 20 23s20-11 20-23c0-10-8-17-20-17z" fill="#F07A8A" stroke="#5B4B43" stroke-width="3"/><path d="M20 20c4-5 8-6 12-3 4-3 8-2 12 3-5 1-8 3-12 3s-7-2-12-3z" fill="#8CC79A" stroke="#5B4B43" stroke-width="3" stroke-linejoin="round"/><path d="M32 17v-7" stroke="#5B4B43" stroke-width="3" stroke-linecap="round"/><g fill="#FFF3B0"><ellipse cx="24" cy="33" rx="1.6" ry="2.3"/><ellipse cx="32" cy="30" rx="1.6" ry="2.3"/><ellipse cx="40" cy="33" rx="1.6" ry="2.3"/><ellipse cx="28" cy="41" rx="1.6" ry="2.3"/><ellipse cx="36" cy="41" rx="1.6" ry="2.3"/><ellipse cx="32" cy="49" rx="1.6" ry="2.3"/></g><circle cx="22" cy="38" r="2.4" fill="#FFB3C0" opacity=".8"/><circle cx="42" cy="38" r="2.4" fill="#FFB3C0" opacity=".8"/></svg>';
+ const BERRY='<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#p-berry"></use></svg>';
  const L=[
   {hotel:'Hotel Vista 札幌',when:'D1–D5（2/10–2/14）',shops:[
    ['Daiichi すすきの店','COCONO SUSUKINO 地下 2 樓','走路約 3 分','10:00–21:00','水果區很大，首選','ChIJvWHaNecpC18R8GTqg_86Ggg'],
