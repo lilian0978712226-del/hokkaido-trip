@@ -5,6 +5,7 @@ import art
 from playwright.sync_api import sync_playwright
 from PIL import Image
 OUT=HERE.parent/'assets'/'paint';OUT.mkdir(parents=True,exist_ok=True)
+for f in OUT.glob('*.webp'):f.unlink()
 BIG={'i-enaga','i-maru'}
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(device_scale_factor=2)
@@ -14,11 +15,9 @@ with sync_playwright() as p:
         Image.open(io.BytesIO(pg.screenshot(omit_background=True))).save(OUT/f'{name}.webp',quality=q,method=6)
     for k,v in art.IC.items():
         n=150 if k in BIG else 96;shot(k,v,'-2 -2 104 104',n,n)
-    K=1.45
+    K=2
     for t,n in(('d',False),('n',True)):
-        shot('h-back-'+t,art.h_back(n),'0 0 360 270',360*K,270*K,72,'hero')
-        shot('h-tram-'+t,art.h_tram(n),'246 112 118 88',118*K,88*K,74,'hero')
-        shot('h-ground-'+t,art.h_ground(n),'0 166 360 104',360*K,104*K,72,'hero')
-    for k,(v,f) in art.ACT.items():shot('h-'+k,f(),' '.join(map(str,v)),v[2]*K,v[3]*K,76,'hero')
+        shot('h-back-'+t,art.h_back(n),'0 0 360 270',360*K,270*K,86,'hero')
+    for k,(v,f) in art.ACT.items():shot('h-'+k,f(),' '.join(map(str,v)),v[2]*K,v[3]*K,90,'hero')
     b.close()
 print(sum(f.stat().st_size for f in OUT.glob('*.webp'))//1024,'KB',len(list(OUT.glob('*.webp'))))

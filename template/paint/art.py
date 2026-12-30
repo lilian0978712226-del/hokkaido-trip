@@ -112,38 +112,25 @@ IC['i-map']=pa('M6 22L34 12L66 24L94 12L94 78L66 90L34 78L6 88Z',LG)+pa('M34 12L
 bear=li('M22 60V88M38 64V90M66 64V90M80 58V88',N,13)+pa('M14 50Q18 30 48 31Q84 28 90 52Q90 74 52 74Q16 74 14 50Z',N)+pa('M4 40Q4 20 24 20Q44 20 43 42Q42 58 24 58Q5 57 4 40Z',N)+el(9,22,6,6,N)+el(37,21,6,6,N)+el(23,45,11,8,S)+el(22,40,4.5,3.2,K)+eyes(23,32,9,2.5)+li('M56 40L62 46M68 38L74 44M50 54L56 60M72 56L78 62','#A5714A',2.5)
 fish=pa('M4 50Q26 28 66 44L88 30Q84 50 90 68L66 57Q28 72 4 50Z',R)+el(18,48,4,4,W)+el(18,48,1.8,1.8,K)+li('M34 42Q39 50 34 58M46 41Q51 50 46 59M58 43Q62 50 58 57',CR,2.6)
 def tree(c):return pa('M45 78h11v18h-11Z',N)+pa('M50 6Q64 36 86 80Q50 88 14 80Q38 34 50 6Z',c)+li('M38 40Q50 46 60 38M28 62Q48 72 72 60',W,5)
+# ---- 大畫面：簡單、乾淨、留白 ----
 def h_back(night=False):
- sky,m1,m2,sn=('#7DB3DC','#B9D6EA','#F4F9FC','#D3E4F0') if not night else('#2F4468','#4A6288','#8FA6C6','#A9BDD6')
- win=Y
- s=f'<rect x="-9" y="-9" width="378" height="290" fill="{sky}"/>'
- s+=(el(64,42,19,19,Y)+''.join(li(f'M{64+27*c:.0f} {42+27*d:.0f}L{64+36*c:.0f} {42+36*d:.0f}',Y,4.5) for c,d in((1,0),(.7,.7),(0,1),(-.7,.7),(-1,0),(-.7,-.7),(0,-1),(.7,-.7)))) if not night else pa('M70 22Q48 26 50 46Q54 64 74 61Q58 52 60 40Q61 29 70 22Z',Y)
- s+=pa('M190 34Q190 24 201 25Q206 15 217 22Q231 20 230 31Q231 38 222 38L198 38Q190 38 190 34Z',W if not night else '#8FA3C2')
- s+=pa('M-8 152Q30 88 62 108Q92 66 130 112Q160 96 186 128Q230 70 268 104Q310 84 370 146V200H-8Z',m1)
- s+=pa('M50 116Q62 98 74 112Q68 118 62 113Q56 121 50 116ZM88 98Q104 68 122 101Q114 110 106 102Q98 112 88 98ZM228 104Q248 76 268 102Q258 112 250 103Q240 114 228 104Z',W if not night else '#C9D6E8')
- # 時計台
- s+=pa('M130 128h92v62h-92Z',CR)+pa('M122 131Q150 106 176 104Q206 108 231 131Z',R)+pa('M162 72h30v40h-30Z',CR)+pa('M155 74L177 40L199 74Z',R)+li('M177 40V28',K,3)+el(177,27,3.5,3.5,Y)+el(177,89,11,11,W)+li('M177 82V89L183 92',K,2.8)
- s+=''.join(pa(f'M{x} 142h12v16h-12Z',win) for x in(138,157,185,204))+pa('M170 162h16v28h-16Z',N)+li('M126 131Q150 126 176 130T228 131',W,7)+li('M158 73Q177 70 196 74',W,5)
- s+=at(2,98,.98,tree(G))+at(62,116,.8,tree('#4F8A5E'))+at(226,112,.74,tree(G))+at(292,104,.84,tree('#4F8A5E'))
- import random;r=random.Random(5)
- for i in range(30):
-  x,y=r.uniform(4,356),r.uniform(4,170);k=r.choice((1.6,2,2.4,3.2));s+=el(round(x),round(y),k,k,'#fff')
+ sky,hill,sn,win=('#86BADF','#A9D0EA','#F1F7FB','#F0B93A') if not night else('#2E4469','#3E5880','#B4C5DD','#F6CF6B')
+ s=f'<rect x="-9" y="-9" width="378" height="290" fill="{sky}"/>'+pa('M-9 176Q70 128 160 158Q260 118 369 164V285H-9Z',hill)
+ # 遠遠的時計台
+ s+=pa('M252 132h52v34h-52Z','#FBEBCB')+pa('M245 134L262 116H294L311 134Z',R)+pa('M268 88h20v32h-20Z','#FBEBCB')+pa('M263 90L278 68L293 90Z',R)+el(278,101,6.4,6.4,W)+li('M278 97V101L281 103',K,1.8)+pa('M259 142h9v11h-9ZM288 142h9v11h-9Z',win)+pa('M273 144h10v22h-10Z',N)
+ # 兩棵樹
+ for x,y,k in((40,100,.72),(84,120,.5)):s+=at(x,y,k,pa('M45 82h11v16h-11Z',N)+pa('M50 6Q66 42 86 84Q50 92 14 84Q36 42 50 6Z',G))
+ s+=pa('M-9 182Q90 160 190 172T369 170V285H-9Z',sn)
+ for x,y,k in((22,34,3),(70,62,2.2),(112,26,2.6),(150,60,2),(196,30,3),(236,58,2.2),(322,28,2.8),(340,84,2.2),(214,96,2),(128,98,2.4),(20,92,2),(306,58,1.8)):s+=el(x,y,k,k,'#fff')
  return s
-def h_tram(night=False):
- sky,m1,m2,sn=('#7DB3DC','#B9D6EA','#F4F9FC','#D3E4F0') if not night else('#2F4468','#4A6288','#8FA6C6','#A9BDD6');win=Y;s=''
- # 電車
- s+=pa('M250 146Q252 136 262 136L352 136Q360 137 360 147V186H250Z',G)+pa('M250 164h110v7h-110Z',CR)+''.join(pa(f'M{x} 144h17v15h-17Z',win if night else '#CFE6F2') for x in(258,281,304,327))+li('M254 135Q280 128 306 134T358 134',W,7)+li('M300 130L308 118L318 130',K,3)+el(274,188,8,8,K)+el(336,188,8,8,K)
- return s
-def h_ground(night=False):
- sky,m1,m2,sn=('#7DB3DC','#B9D6EA','#F4F9FC','#D3E4F0') if not night else('#2F4468','#4A6288','#8FA6C6','#A9BDD6');win=Y;s=''
- s+=pa('M-8 186Q60 172 130 186T260 186T370 184V285H-8Z',sn)
- s+=li('M20 206Q60 200 96 207M250 204Q290 199 330 206',m2,4)+li('M150 262Q180 256 214 262',m2,4)
- return s
+bear2=el(27,20,9,9,N)+el(73,20,9,9,N)+el(27,21,4.5,4.5,S)+el(73,21,4.5,4.5,S)+pa('M50 48Q84 48 84 76Q84 96 50 96Q16 96 16 76Q16 48 50 48Z',N)+pa('M50 10Q84 12 83 38Q80 62 50 62Q20 62 17 38Q16 12 50 10Z',N)+el(50,46,15,11,S)+el(50,41,5.5,4,K)+eyes(50,33,16,3)+li('M50 45V49M44 51Q50 55 56 51',K,2.2)+el(28,45,5,3.4,'#C77B5B')+el(72,45,5,3.4,'#C77B5B')+el(32,95,10,5,S)+el(68,95,10,5,S)
+fish2=pa('M4 50Q24 30 62 44L86 30Q82 50 88 70L62 56Q26 70 4 50Z',R)+el(18,47,4,4,W)+el(18,47,1.9,1.9,K)+li('M34 43Q38 50 34 57M47 42Q51 50 47 58',CR,2.8)
+snow2=li('M22 64L6 50M78 64L94 50',N,4)+pa('M50 46Q84 48 82 74Q80 96 50 96Q20 96 18 74Q16 48 50 46Z',W)+pa('M50 14Q76 16 75 36Q73 56 50 56Q27 56 25 36Q24 16 50 14Z',W)+pa('M28 24Q30 2 50 2Q70 2 72 24Z',G)+pa('M23 20Q50 14 77 20L77 30Q50 24 23 30Z',Y)+eyes(50,38,11,2.9)+pa('M48 42L72 46L49 49Z',O)+pa('M27 53Q50 64 73 53L74 62Q50 73 26 62Z',R)+pa('M60 62L70 60L73 80L62 81Z',R)+el(46,78,2.8,2.8,K)+el(47,88,2.8,2.8,K)
+maru2=li('M42 90V97M58 90V97',O,4)+pa('M82 64Q98 61 99 69Q92 77 79 74Z',K)+pa('M50 22Q87 24 87 58Q86 92 50 93Q14 92 13 58Q13 24 50 22Z',W)+pa('M14 58Q7 68 17 79Q28 72 25 59Z',GY)+pa('M24 34Q26 6 50 5Q74 6 76 34Z',DB)+pa('M19 31Q50 24 81 31L81 42Q50 35 19 42Z',R)+el(50,5,7,7,W)+eyes(50,54,14,3.4)+pa('M45.500 58L54.500 58L50 64Z',O)+el(27,63,6,4,P)+el(73,63,6,4,P)+pa('M18 74Q50 88 83 74L83 82Q50 97 19 82Z',R)
 ACT={
- 'bear':((4,172,98,92),lambda:at(18,184,.80,bear)+at(3,201,.44,fish,-12)),
- 'crab':((86,220,48,48),lambda:at(88,224,.44,IC['f-crab'])),
- 'maru':((118,150,112,116),lambda:at(121,158,1.06,IC['i-maru'])),
- 'bag':((224,196,62,72),lambda:at(218,202,.56,IC['i-suitcase'])+at(250,230,.36,IC['f-ramen'])),
- 'man':((270,158,90,98),lambda:at(270,166,.88,IC['i-snowcap'].replace(G,O).replace(Y,P,1)))}
+ 'bear':((18,148,96,104),lambda:at(24,152,.90,bear2)+at(41,199,.5,fish2,-6)),
+ 'maru':((118,122,126,132),lambda:at(120,126,1.2,maru2)),
+ 'man':((246,148,98,104),lambda:at(250,152,.92,snow2))}
 FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="420" height="330" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%s" xChannelSelector="R" yChannelSelector="G" result="a"/>
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="9" result="f"/><feDisplacementMap in="a" in2="f" scale="%s" xChannelSelector="G" yChannelSelector="R" result="b"/>
@@ -151,5 +138,5 @@ FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="42
 <feComponentTransfer in="g2" result="g3"><feFuncA type="linear" slope="%s"/></feComponentTransfer>
 <feMerge><feMergeNode in="b"/><feMergeNode in="g3"/></feMerge></filter>'''
 def svg(body,vb,w,h,kind='ic'):
- f=FILTER%(('p',.035,3.2,.28,2.0,'.09 .5',.24) if kind=='hero' else ('p',.05,4,.3,2.6,'.12 .5',.32))
+ f=FILTER%(('p',.045,1.3,.4,.7,'.55',.13) if kind=='hero' else ('p',.05,4,.3,2.6,'.12 .5',.32))
  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}"><defs>{f}</defs><g filter="url(#p)">{body}</g></svg>'
