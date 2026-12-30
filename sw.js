@@ -13,6 +13,7 @@ const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Err
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);
+ if(u.origin===location.origin&&/\/kitchen\//.test(u.pathname))return; // 點菜網頁自己處理，不跟主站共用快取
  if(/open-meteo|api\./.test(u.hostname))return; // 天氣即時資料不快取
  const isPage=r.mode==='navigate'||(u.origin===location.origin&&/\.html?$|\/$/.test(u.pathname));
  if(isPage){ // 先用網路拿最新版，沒網路就用上次存的
