@@ -381,7 +381,7 @@ window.hkSay=function(el,text,ms){if(!el)return;document.querySelectorAll('.say-
  b.style.left=x+'px';b.style.top=(y+window.scrollY)+'px';b.style.setProperty('--ax',(r.left+r.width/2-x)+'px');if(below)b.classList.add('below');
  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),300);},ms||1900);};
 /* 大畫面的角色：點了會跳一下、說一句話 */
-(function(){const T={bear:['魚是我的！','別搶我的鮭魚！','北海道限定，非賣品'],crab:['不要吃我！','我不好吃啦～','夾你喔！'],maru:['肚子餓了～','下一餐吃什麼？','出發大暴吃！'],bag:['還塞得下！','拉麵快涼了！','回程會變很重'],man:['快融化了～','今天剛剛好冷','幫我戴手套！']},n={};
+(function(){const T={bear:['歡迎光臨！','今天的湯頭很濃喔！','外面冷，快進來！'],crab:['不要吃我！','我不好吃啦～','夾你喔！'],maru:['肚子餓了～','聞到香味了！','出發大暴吃！'],bag:['還塞得下！','拉麵快涼了！','回程會變很重'],man:['快融化了～','今天剛剛好冷','幫我戴手套！']},n={};
  document.querySelectorAll('#heroArt .hp-who').forEach(g=>{const k=g.dataset.who;g.addEventListener('click',()=>{n[k]=(n[k]||0);g.classList.remove('hop');void g.getBBox();g.classList.add('hop');if(navigator.vibrate)navigator.vibrate(20);window.hkSay(g,T[k][n[k]++%3]);});g.addEventListener('animationend',()=>g.classList.remove('hop'));});})();
 
 /* ---------- 🍓 住宿附近的草莓超市 ---------- */

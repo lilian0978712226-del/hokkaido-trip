@@ -1,4 +1,4 @@
-<div aria-label="手繪插畫：雪地上的棕熊抱著鮭魚、戴毛帽的雪丸和雪人，遠方有時計台" class="hero-art hokkaido-hero-art storybook-cover tod-night" id="heroArt" role="img">
+<div aria-label="手繪插畫：雪丸拖著行李箱，沿著雪地小路走向亮著燈的拉麵店，棕熊老闆在門口揮手，遠方是時計台和雪山" class="hero-art hokkaido-hero-art storybook-cover tod-night" id="heroArt" role="img">
 <svg aria-hidden="true" viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <style>
 .hg-fall{fill:#fff;animation:hgFall linear infinite}
@@ -13,7 +13,8 @@
 @media(prefers-reduced-motion:reduce){.hg-fall{animation:none}}
 </style>
 <image class="hp-d" href="@@h-back-d@@" x="0" y="0" width="360" height="270"/><image class="hp-n" href="@@h-back-n@@" x="0" y="0" width="360" height="270"/>
-<g class="hp-who" data-who="bear" id="hgCat"><image href="@@h-bear@@" x="18" y="148" width="96" height="104"/></g><g class="hp-who" data-who="maru"><image href="@@h-maru@@" x="118" y="122" width="126" height="132"/></g><g class="hp-who" data-who="man"><image href="@@h-man@@" x="246" y="148" width="98" height="104"/></g>
+<g class="hp-who" data-who="bear" id="hgCat"><image href="@@h-bear@@" x="262" y="154" width="64" height="72"/></g><g class="hp-who" data-who="maru"><image href="@@h-maru@@" x="84" y="162" width="104" height="96"/></g>
+<g class="hp-who" data-who="man"><image href="@@h-man@@" x="306" y="196" width="54" height="66"/></g>
 <rect class="hp-tint" x="-20" y="-20" width="400" height="310"/>
 <g fill="#fff"><circle class="hg-fall" cx="169" cy="67" r="2.6" style="animation-duration:10.9s;animation-delay:-0.9s"/><circle class="hg-fall" cx="113" cy="9" r="1.4" style="animation-duration:9.6s;animation-delay:-0.8s"/><circle class="hg-fall" cx="118" cy="288" r="1.4" style="animation-duration:10.5s;animation-delay:-4.8s"/><circle class="hg-fall" cx="64" cy="282" r="2.2" style="animation-duration:10.4s;animation-delay:-8.2s"/><circle class="hg-fall" cx="36" cy="278" r="1.4" style="animation-duration:10.7s;animation-delay:-6.0s"/><circle class="hg-fall" cx="189" cy="143" r="1.8" style="animation-duration:11.8s;animation-delay:-8.4s"/><circle class="hg-fall" cx="377" cy="219" r="2.2" style="animation-duration:10.7s;animation-delay:-0.9s"/><circle class="hg-fall" cx="254" cy="205" r="1.4" style="animation-duration:12.8s;animation-delay:-0.9s"/></g>
 </svg></div>
