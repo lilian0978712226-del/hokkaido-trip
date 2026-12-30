@@ -587,12 +587,7 @@ const CARD_OK={es:()=>({name:'玉山 Unicard',locked:1,pct:3.5,base:1,cap:1000,c
 function fixCards(){let ch=0;S.cards.forEach(c=>{const k=KNOWN(c.name);if(!k){const n=niceCard(c.name);if(n&&n!==c.name){c.name=n;ch=1}return}
  const ok=CARD_OK[k](c);if(k==='db'&&expOf(c)>'2026-12-31'&&num(c.pct)>0){if(c.base==null){c.base=1;ch=1}return}
  for(const x in ok)if(c[x]!==ok[x]){c[x]=ok[x];ch=1}});return ch}
-const SEED_CARDS=[{name:'玉山 Unicard'},{name:'台新 Richart 卡'},{name:'星展 eco 永續卡'}];
-const HK_CODE='HK1|2027-02-10|zbZJdSxtBFIb_yjDXp2U-dj42d7aFWqXmIqVQJBeLLjRYsyFdBCkFtbW1iuSu4le9UUxKUoJBjBj1v5SdTfYqf6ETQ2K7dpib9zDPO-85Mx_wEs5QwEWcmcWEYMDJbqu3dmI3zgMu4wx5zIgjAfv2xCxVkksyXBSo4swFSy8GS75FPWwFATxTKJWCIuqeHvWuNpFG5rhmzf6BGThSa_kfOLr5YvZ_xLWj7km139kwlWbUbvz--jn-3jTbn-LGWb_zLe3GgbqCkIHb-9Bb_sttMgj9d-h1wZZRzrOxygHKzgflQtrCAaXZAwcH8MSiV_QXULzTMBeH0XXF_LpNswIkd0WatTPr1utRe6W7chof1JPjapqTwBz64E4FeDo7nUW5VxNv0LDlNKiAymHYIHzrl0fkI1vwcy9eIrNeM51zO72nz6a8kldEgjx_0u9UqBy8xXiArpJUUc604hyUuDMMC3MLfjhyZIBNsxJXr5PVrfislaxu9jYux7DWjGtGtQDGiEjFIXdx4p11c9mK2tvRzW2y9xPn7aeatz_J8oJQQRhTSmgYSEqUcFyqHHYvhXCpGEvuMj5IOZKCCeneS0bsOIeSciK5sL3lP_4B';
-function seedPeople(){if(S.people.length<2&&!S.pplSeed){S.pplSeed=1;S.people.push({id:mkid('p'),name:'陳肥肥'})}}
-async function seedHK(){if(S.hkSeed)return;try{const r=await importHK(HK_CODE);S.hkSeed=1;saveSettings();if(r?.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆搬回來了`)}}catch(e){}}
-function seedCards(push){seedPeople();let ch=0;if(!S.seed3){S.seed3=1;ch=1;SEED_CARDS.forEach(c=>{const k=KNOWN(c.name);if(!S.cards.some(x=>KNOWN(x.name)===k))S.cards.push({...CARD_OK[k](c),id:mkid('c'),at:Date.now()})})}
- if(fixCards())ch=1;if(ch){push?saveSettings():lsSave()}}
+function seedCards(push){if(fixCards())push?saveSettings():lsSave()}
 function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
  const B=['玉山','台新','星展','國泰','中信','富邦','永豐','聯邦','滙豐','第一','華南','元大','兆豐','凱基','遠東','新光','台北富邦'];const b=B.find(x=>n.includes(x));if(b)return b==='台北富邦'?'富邦':b;
  if(s.includes('unicard')||s.includes('熊本熊')||s.includes('esun'))return'玉山';if(s.includes('richart')||s.includes('taishin'))return'台新';if(s.includes('eco')||s.includes('dbs'))return'星展';if(s.includes('cube'))return'國泰';
@@ -1270,7 +1265,7 @@ $('#othBox')?.addEventListener('click',e=>{
 async function importHKLocal(){
  let L=[],St={},D=[];try{L=JSON.parse(localStorage.getItem('hk-ledger-v1')||'[]');St=JSON.parse(localStorage.getItem('hk-ledger-set-v1')||'{}');D=JSON.parse(localStorage.getItem('hk-ledger-del-v1')||'[]')}catch(e){}
  if(!L.length)return null;
- const o={n:[St.a||'00',St.b||'陳肥肥'],r:St.rate,e:L.map(e=>[e.t,e.amt,e.cur==='TWD'?1:0,e.cat,e.payer,e.shared?1:0,e.day,e.note||'']),d:D};
+ const o={n:[St.a||'00',St.b||'旅伴'],r:St.rate,e:L.map(e=>[e.t,e.amt,e.cur==='TWD'?1:0,e.cat,e.payer,e.shared?1:0,e.day,e.note||'']),d:D};
  return importObj(o,'2027-02-10');
 }
 async function importHK(txt){
@@ -1281,7 +1276,7 @@ async function importHK(txt){
  const o=JSON.parse(new TextDecoder().decode(bytes));return importObj(o,m[1]);
 }
 function importObj(o,startStr){const start=new Date(startStr+'T00:00');
- let nameB=(o.n?.[1]||'陳肥肥').slice(0,12);if(nameB==='旅伴')nameB='陳肥肥';let pb=S.people.find(p=>p.name===nameB)||S.people.find(p=>p.name==='旅伴');if(pb&&pb.name==='旅伴')pb.name=nameB;if(!pb){pb={id:mkid('p'),name:nameB};S.people.push(pb)}
+ let nameB=(o.n?.[1]||'旅伴').slice(0,12);let pb=S.people.find(p=>p.name===nameB)||S.people.find(p=>p.name==='旅伴');if(pb&&pb.name==='旅伴')pb.name=nameB;if(!pb){pb={id:mkid('p'),name:nameB};S.people.push(pb)}
  if(num(o.r)>0&&!S.rates.JPY){S.rates.JPY=num(o.r)}
  const del=new Set((o.d||[]).map(String));let n=0,skip=0;
  for(const e of o.e||[]){const[t,amt,isTWD,cat,payer,shared,day,note]=e;if(del.has(String(t)))continue;const id='hk'+t;if(S.receipts.some(r=>r.id===id)||(S.dels||[]).includes(id)){skip++;continue}
@@ -1366,7 +1361,7 @@ function snapshot(){window.claude?.hot?.snapshot?.(()=>({draft}))}
 function start(d){
  lsLoad();seedCards();{const lc=localCur();if(lc&&lc!==S.cur){S.cur=lc;['food','shop'].forEach(s=>{if(!S.lists[s].items.length)S.lists[s].cur=lc})}}route();drawSummary();if(d?.draft){draft=d.draft;openSheet()}
  refreshRates();
- (async()=>{try{await seedHK();const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
+ (async()=>{try{const r=await importHKLocal();localStorage.setItem('bd-auto-hk','1');if(r&&r.n){drawSummary();route();toast(`北海道的舊帳 ${r.n} 筆已經自動搬過來了`)}}catch(e){}})();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
