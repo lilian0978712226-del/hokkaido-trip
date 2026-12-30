@@ -19,5 +19,7 @@ with sync_playwright() as p:
     for t,n in(('d',False),('n',True)):
         shot('h-back-'+t,art.h_back(n),'0 0 360 270',360*K,270*K,86,'hero')
     for k,(v,f) in art.ACT.items():shot('h-'+k,f(),' '.join(map(str,v)),v[2]*K,v[3]*K,90,'hero')
+    for k,(f,(w,h),kind) in art.BG.items():
+        z=1.4 if kind=='hero' else 1;shot(k,f(),f'0 0 {w} {h}',w*z,h*z,84,kind)
     b.close()
 print(sum(f.stat().st_size for f in OUT.glob('*.webp'))//1024,'KB',len(list(OUT.glob('*.webp'))))

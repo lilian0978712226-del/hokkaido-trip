@@ -107,11 +107,11 @@
   else{
    d=todayDayIndex();const ev=EV(d);
    j=nowIdx(ev,n.min);
-   if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{nx.innerHTML=`<div class="ns-in"><span class="ns-ic">✈️</span><div><small>最後一天</small><b>準備回台灣，一路平安！</b></div></div>`;return;}}
+   if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{nx.innerHTML=`<div class="ns-in"><span class="ns-ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg></span><div><small>最後一天</small><b>準備回台灣，一路平安！</b></div></div>`;return;}}
    else{const t=evMin(ev[j]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
   }
   const e=EV(d)[j];
-  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}" data-nsj="${j}">看行程</button></div>`;
+  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]==='✈️'?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg>':e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}" data-nsj="${j}">看行程</button></div>`;
  }
  nx.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-nsmap]');if(a){maps(a.dataset.nsmap,+a.dataset.nsday);return;}

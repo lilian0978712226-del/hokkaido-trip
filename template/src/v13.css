@@ -680,3 +680,14 @@ html body .night-btn{width:38px!important;height:40px!important;border-radius:13
 html body .night-btn svg{width:21px!important;height:21px!important;flex:none!important}
 html body .night-btn i{position:static!important;border:0!important;background:none!important;padding:0!important;font-size:10px!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important}
 html.night body .night-btn i{color:#F6E9DC!important}
+
+/* 倒數：手繪卡片＋四個積雪小方塊（底圖在 paint/apply.py） */
+html body .departure-countdown{border:0!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:0!important;padding:26px 16px 18px!important;margin-top:20px!important}
+html body .departure-countdown-icon svg{width:76px!important;height:76px!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;overflow:visible!important}
+html body .departure-countdown-units>div{border:0!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;width:68px!important;max-width:none!important;height:84px!important;padding:26px 0 0!important;gap:0!important;justify-content:flex-start!important}
+html body .departure-countdown-units>div>small{color:#FFFDF7!important;font-weight:800!important;font-size:12.5px!important;line-height:1!important;margin-top:4px!important}
+html body .departure-countdown-units>div:nth-of-type(3)>small{color:#5B4B43!important}
+html body .departure-countdown .flip{border:0!important;box-shadow:none!important;background:#FBEBCB!important;border-radius:4px!important;width:74%!important;margin:0 auto!important;height:32px!important;line-height:32px!important}
+html body .departure-countdown .flip .fl-h{background:#FBEBCB!important}
+html body .hero .hero-dates span{border:0!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:0!important}
+html body .ns-ic svg{width:38px;height:38px;display:block}
