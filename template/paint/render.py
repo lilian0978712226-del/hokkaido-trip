@@ -14,7 +14,7 @@ with sync_playwright() as p:
         pg.set_content(f'<style>body{{margin:0}}svg{{display:block}}</style>{art.svg(body,vb,w,h,kind)}')
         Image.open(io.BytesIO(pg.screenshot(omit_background=True))).save(OUT/f'{name}.webp',quality=q,method=6)
     for k,v in art.IC.items():
-        n=150 if k in BIG else 96;shot(k,v,'-2 -2 104 104',n,n)
+        n=150 if k in BIG else 96;soft=k in('w-pbody','w-pchick');shot(k,v,'-2 -2 104 104',n,n,86 if soft else 74,'soft' if soft else 'ic')
     K=2
     for t,n in(('d',False),('n',True)):
         shot('h-back-'+t,art.h_back(n),'0 0 360 270',360*K,270*K,86,'hero')

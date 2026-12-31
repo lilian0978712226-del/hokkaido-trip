@@ -387,5 +387,5 @@ FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="44
 <feComponentTransfer in="g2" result="g3"><feFuncA type="linear" slope="%s"/></feComponentTransfer>
 <feMerge><feMergeNode in="b"/><feMergeNode in="g3"/></feMerge></filter>'''
 def svg(body,vb,w,h,kind='ic'):
- f=FILTER%(('p',.04,2.4,.3,1.7,'.09 .5',.26) if kind=='hero' else ('p',.012,8,.06,7,'.03 .14',.3) if kind=='map' else ('p',.05,4,.3,2.6,'.12 .5',.32))
+ f=FILTER%(('p',.04,2.4,.3,1.7,'.09 .5',.26) if kind=='hero' else ('p',.012,8,.06,7,'.03 .14',.3) if kind=='map' else ('p',.05,4,.3,1.6,'.05 .16',.1) if kind=='soft' else ('p',.05,4,.3,2.6,'.12 .5',.32))
  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}"><defs>{f}</defs><g filter="url(#p)">{body}</g></svg>'
