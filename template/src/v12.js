@@ -20,20 +20,19 @@
  }
  function stampSVG(o){
   const top=o.home?'WELCOME HOME':'ARRIVED',bot=o.home?'旅程圓滿':'入境紀念';
-  const ink=o.home?'#7C9BB8':'#D9837A';
+  const ink=o.home?'#1F4778':'#B5321F';
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
    <path id="stT${o.id}" d="M22 60a38 38 0 0 1 76 0"/><path id="stB${o.id}" d="M24 64a36 36 0 0 0 72 0"/>
-   <filter id="stR${o.id}"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.85 1.12"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+   <filter id="stR${o.id}"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.2"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
    <g filter="url(#stR${o.id})" fill="none" stroke="${ink}">
-    <circle cx="60" cy="60" r="55" stroke-width="3.2"/><circle cx="60" cy="60" r="48" stroke-width="1.4" stroke-dasharray="3 3.4"/>
-    <circle cx="60" cy="60" r="30" stroke-width="1.6"/>
-    <text font-size="10.5" font-weight="800" letter-spacing="2.2" fill="${ink}" stroke="none" text-anchor="middle"><textPath href="#stT${o.id}" startOffset="50%">${top}</textPath></text>
-    <text font-size="9.5" font-weight="800" letter-spacing="3" fill="${ink}" stroke="none" text-anchor="middle" dominant-baseline="hanging"><textPath href="#stB${o.id}" startOffset="50%">${bot}</textPath></text>
-    <text x="60" y="56" font-size="15" font-weight="900" fill="${ink}" stroke="none" text-anchor="middle">${o.city}</text>
-    <text x="60" y="71" font-size="8.6" font-weight="800" fill="${ink}" stroke="none" text-anchor="middle" letter-spacing=".4">${o.date}</text>
+    <circle cx="60" cy="60" r="55" stroke-width="3.2"/>
+    <circle cx="60" cy="60" r="32" stroke-width="1.6"/>
+    <text font-size="12" font-weight="900" letter-spacing="1.6" fill="${ink}" stroke="none" text-anchor="middle"><textPath href="#stT${o.id}" startOffset="50%">${top}</textPath></text>
+    <text font-size="12" font-weight="900" letter-spacing="2.5" fill="${ink}" stroke="none" text-anchor="middle" dominant-baseline="hanging"><textPath href="#stB${o.id}" startOffset="50%">${bot}</textPath></text>
+    <text x="60" y="56" font-size="17" font-weight="900" fill="${ink}" stroke="none" text-anchor="middle">${o.city}</text>
+    <text x="60" y="71" font-size="9.4" font-weight="800" fill="${ink}" stroke="none" text-anchor="middle" letter-spacing="0">${o.date}</text>
     <path d="M48 79.5q12 6 24 0" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M14 60h-6M112 60h-6" stroke-width="2" stroke-linecap="round"/>
-    <path d="M60 16.5l1.3 2.7 3 .4-2.2 2 .5 3-2.6-1.4-2.6 1.4.5-3-2.2-2 3-.4Z" fill="${ink}" stroke="none" transform="translate(0 86)"/>
    </g></svg>`;
  }
  function stamp(p,o,anim){
