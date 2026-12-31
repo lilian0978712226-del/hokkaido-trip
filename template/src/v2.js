@@ -136,16 +136,24 @@
  }
 
  /* ---------- 3. 行程轉場動畫：每天一個不同的小劇場 ---------- */
+ /* 會動的零件：身體、腳、輪子、尾巴分開 */
+ const U=(id,x,y,w)=>`<use href="#w-${id}" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+ const legs=(id,xs,y)=>xs.map((x,k)=>`<g class="leg-${k%2?'b':'a'}">${U(id,x-12,y,24)}</g>`).join('');
+ const PART={
+  cow:()=>legs('cleg',[27,40,65,78],67)+U('cbody',0,0,100),
+  fox:()=>`<g class="tail">${U('ftail',0,0,100)}</g>`+legs('fleg',[34,46,62,72],65)+U('fbody',0,0,100),
+  car:()=>`<g class="cbody">${U('kbody',0,0,100)}</g><g class="wheel">${U('wheel',15,61,24)}</g><g class="wheel">${U('wheel',63,61,24)}</g>`,
+  gond:()=>U('gond',0,0,100),plane:()=>U('pln',0,0,100)};
  const SCENES=[
-  {id:'i-plane',vb:'0 0 64 64',w:50,h:50,ft:.8,mode:'land',cap:'D1・降落北海道！',say:'到囉～'},
-  {id:'s-gondola',vb:'0 0 64 72',w:46,h:52,mode:'cable',cap:'D2・藻岩山纜車',say:'好高～'},
+  {part:'plane',w:56,h:56,mode:'land',cap:'D1・降落北海道！',say:'到囉～'},
+  {part:'gond',w:54,h:54,mode:'cable',cap:'D2・藻岩山纜車',say:'好高～'},
   {id:'s-boat',vb:'0 0 90 70',w:78,h:61,mode:'boat',cap:'D3・小樽運河遊船',say:'咕嚕咕嚕♪'},
-  {id:'s-fox',vb:'0 0 90 64',w:72,h:51,ft:.91,mode:'walk',cap:'D4・札幌夜散步',say:'♪',night:true},
-  {id:'s-cow',vb:'0 0 96 72',w:70,h:52,ft:.89,mode:'walk',cap:'D5・美瑛牧場',say:'哞～',tree:true},
+  {part:'fox',w:60,h:60,ft:.86,mode:'walk',cap:'D4・札幌夜散步',say:'♪',night:true},
+  {part:'cow',w:64,h:64,ft:.9,mode:'walk',cap:'D5・美瑛牧場',say:'哞～',tree:true},
   {id:'i-penguin',vb:'0 0 64 64',w:42,h:42,ft:.9,mode:'parade',cap:'D6・旭山企鵝散步',say:'啪噠啪噠'},
   {id:'i-bird',vb:'0 0 80 72',w:56,h:50,ft:.96,mode:'onsen',cap:'D7・登別泡湯',say:'好舒服～'},
-  {id:'s-car',vb:'0 0 80 64',w:68,h:54,ft:.82,mode:'drive',cap:'D8・地獄谷・還車',say:'還車囉！'},
-  {id:'i-plane',vb:'0 0 64 64',w:58,h:58,ft:.8,mode:'takeoff',cap:'D9・帶著回憶回家',say:'下次見♡'}
+  {part:'car',w:62,h:62,ft:.84,mode:'drive',cap:'D8・地獄谷・還車',say:'還車囉！'},
+  {part:'plane',w:58,h:58,mode:'takeoff',cap:'D9・帶著回憶回家',say:'下次見♡'}
  ];
  const REG=[['chitose','sapporo'],['sapporo'],['otaru'],['sapporo'],['biei','asahikawa'],['asahikawa'],['toya','noboribetsu'],['noboribetsu','chitose'],['chitose']];
  const PTS={chitose:[135,238],sapporo:[117,219],otaru:[96,209],biei:[184,177],asahikawa:[178,163],toya:[85,259],noboribetsu:[105,263]};
@@ -169,22 +177,22 @@
   if(s.mode==='cable')stage.classList.add('m-cable');if(s.mode==='boat')stage.classList.add('m-boat');if(s.mode==='onsen')stage.classList.add('m-onsen');if(s.night)stage.classList.add('m-night');
   pool&&pool.classList.remove('soak');bub.classList.remove('show');extra.innerHTML='';
   if(sp._a)try{sp._a.cancel()}catch(e){}
-  sp.className='stage-sprite s-'+s.mode;sp.style.opacity='';sp.style.width=s.w+'px';sp.style.height=s.h+'px';sp.innerHTML=art(s.id,s.vb);
+  sp.className='stage-sprite s-'+s.mode;sp.style.opacity='';sp.style.width=s.w+'px';sp.style.height=s.h+'px';sp.innerHTML=s.part?`<svg viewBox="0 0 100 100">${PART[s.part]()}</svg>`:art(s.id,s.vb);
   cap.textContent=s.cap;bub.textContent=s.say;
   $q('.map-dots',stage).innerHTML=Object.entries(PTS).map(([k,[x,y]])=>(REG[i]||[]).includes(k)?`<circle class="ring" cx="${x}" cy="${y}" r="28" fill="#D2452F" opacity=".3"/><circle cx="${x}" cy="${y}" r="16" fill="#D2452F" stroke="#FFFDF7" stroke-width="4"/>`:`<circle cx="${x}" cy="${y}" r="8.5" fill="#6FA6D2"/>`).join('');
   const W=band.clientWidth||260,H=band.clientHeight||92,G=H*0.72,ft=s.ft||.9,gy=G-s.h*ft+1;
-  const endX=W*0.6-s.w/2;let f,dur=1700,bx=endX+s.w*0.72,by=gy-16;
+  const endX=W*0.6-s.w/2;let f,dur=1700,bx=endX+s.w*0.72,by=gy-16,ez='cubic-bezier(.35,.35,.6,1)';/* 等速走、最後慢慢停 */
   if(s.tree){const th=Math.min(58,H*0.66),tw=th,tr=document.createElement('div');tr.className='stage-sprite stage-tree';tr.style.width=tw+'px';tr.style.height=th+'px';tr.style.transform=`translate(${Math.min(W-tw-6,W*0.84-tw/2)}px,${G-th*0.93}px)`;tr.innerHTML=art('i-tree','0 0 64 64');extra.appendChild(tr);}
   if(s.mode==='cable'){
-   const y=x=>8*H/90+(50*H/90)*((x+s.w/2)/W)-3;
-   f=[{transform:`translate(${-s.w-10}px,${y(-s.w-10)}px)`},{transform:`translate(${endX}px,${y(endX)}px)`}];by=y(endX)-10;dur=1900;
-  }else if(s.mode==='land'){
-   f=[{transform:`translate(${-s.w}px,${-s.h*0.4}px) rotate(14deg)`},{transform:`translate(${endX*0.6}px,${gy*0.45}px) rotate(10deg)`,offset:.6},{transform:`translate(${endX-6}px,${gy+2}px) rotate(2deg)`,offset:.88},{transform:`translate(${endX}px,${gy}px)`}];dur=1900;
-  }else if(s.mode==='takeoff'){
-   const sx=W*0.1;
-   f=[{transform:`translate(${sx}px,${gy}px)`},{transform:`translate(${W*0.4}px,${gy}px)`,offset:.35},{transform:`translate(${W*0.7}px,${gy*0.3}px) rotate(-18deg)`,offset:.75},{transform:`translate(${W+20}px,${-s.h}px) rotate(-22deg)`}];dur=2200;bx=W*0.4;by=H*0.2;
+   const y=x=>(8+50*(x+s.w/2)/W)*H/90-s.h*.1;/* 吊臂剛好扣在纜線上 */
+   f=[{transform:`translate(${-s.w-10}px,${y(-s.w-10)}px)`},{transform:`translate(${endX}px,${y(endX)}px)`}];bx=endX+s.w*.85;by=y(endX)-6;dur=3800;
+  }else if(s.mode==='land'){ /* 飛過札幌上空 */
+   f=[{transform:`translate(${-s.w-10}px,${-H*.12}px) rotate(24deg)`},{transform:`translate(${endX}px,${H*.12}px) rotate(12deg)`}];dur=3000;bx=endX+s.w*.95;by=4;
+  }else if(s.mode==='takeoff'){ /* 先在跑道滑行，再拉高，最後停在天上 */
+   const gr=H*.86-s.h*.84;ez='linear';
+   f=[{transform:`translate(${-s.w-6}px,${gr}px) rotate(14deg)`,easing:'linear'},{transform:`translate(${W*.3}px,${gr}px) rotate(14deg)`,offset:.45,easing:'cubic-bezier(.4,.2,.5,1)'},{transform:`translate(${W*.72}px,${H*.04}px) rotate(-4deg) scale(.86)`}];dur=4200;bx=W*.42;by=H*.12;
   }else if(s.mode==='boat'){
-   f=[{transform:`translate(${-s.w-10}px,${H-s.h-6}px)`},{transform:`translate(${endX}px,${H-s.h-6}px)`}];dur=2400;by=H-s.h-24;
+   const wy=H-s.h+3;f=[{transform:`translate(${-s.w-10}px,${wy}px)`},{transform:`translate(${endX}px,${wy}px)`}];dur=3800;by=wy-18;
   }else if(s.mode==='parade'){ /* 三隻排好隊，同速度、同時停 */
    const peng=id=>`<svg viewBox="0 0 100 100"><g class="pw"><g class="leg-a"><use href="#w-pfoot" x="36" y="82" width="22" height="22"/></g><g class="leg-b"><use href="#w-pfoot" x="53" y="82" width="22" height="22"/></g><use href="#${id}" x="0" y="0" width="100" height="100"/></g></svg>`;
    const Z=[[50,'w-pbody'],[37,'w-pchick'],[37,'w-pchick']],gap=1,all=50+37*2+gap*2,right=W*0.5+all/2;let x=right;
@@ -201,14 +209,17 @@
   }else if(s.mode==='onsen'){
    const px=W-68;pool.style.left=(px-60)+'px';
    const wx=px-s.w/2,wy=(H-22)-s.h/2,run=wx-46;
-   f=[{transform:`translate(${-s.w-10}px,${gy}px)`,offset:0},{transform:`translate(${run}px,${gy}px)`,offset:.5},{transform:`translate(${run+30}px,${gy-34}px) rotate(12deg)`,offset:.74},{transform:`translate(${wx}px,${wy-8}px) rotate(20deg) scale(.8)`,offset:.9},{transform:`translate(${wx}px,${wy+6}px) rotate(20deg) scale(.55)`,opacity:0,offset:1}];
-   dur=2000;bx=px-110;by=H*0.12;
+   /* 圓滾滾的小鳥一跳一跳過去，最後跳進池子 */
+   const up='cubic-bezier(.2,.6,.5,1)',dn='cubic-bezier(.5,0,.8,.4)',x0=-s.w-6,N=4,gb=gy+H*.1,t=(x,y,r='')=>`translate(${x}px,${y}px) ${r}`;ez='linear';f=[];
+   for(let k=0;k<N;k++){const xa=x0+(run-x0)*k/N,xb=x0+(run-x0)*(k+.5)/N;f.push({transform:t(xa,gb,'rotate(0deg) scale(1)'),opacity:1,offset:.17*k,easing:up},{transform:t(xb,gb-12,'rotate(0deg) scale(1)'),opacity:1,offset:.17*k+.085,easing:dn});}
+   f.push({transform:t(run,gb,'rotate(0deg) scale(1)'),opacity:1,offset:.68,easing:up},{transform:t((run+wx)/2,Math.max(-4,gy-22),'rotate(10deg) scale(.92)'),opacity:1,offset:.84,easing:dn},{transform:t(wx,wy-4,'rotate(16deg) scale(.7)'),opacity:1,offset:.97,easing:'linear'},{transform:t(wx,wy+6,'rotate(16deg) scale(.62)'),opacity:0,offset:1});
+   dur=3000;bx=px-110;by=H*0.12;
   }else{ /* walk / drive */
-   f=[{transform:`translate(${-s.w-10}px,${gy}px)`},{transform:`translate(${endX}px,${gy}px)`}];dur=s.mode==='drive'?1500:2100;
+const y=gy+H*(s.mode==='drive'?.09:.07);f=[{transform:`translate(${-s.w-10}px,${y}px)`},{transform:`translate(${endX}px,${y}px)`}];dur=s.mode==='drive'?2800:3600;bx=endX+s.w*.9;by=y-10;
   }
   bub.style.left=Math.min(W-70,Math.max(6,bx))+'px';bub.style.top=Math.max(2,by)+'px';
   sp.classList.add('walking');
-  const a=anim(sp,f,s.mode==='parade'?{duration:dur,easing:'cubic-bezier(.35,.35,.6,1)'}:{duration:dur});sp._a=a;
+  const a=anim(sp,f,{duration:dur,easing:ez});sp._a=a;
   const done=()=>{sp.classList.remove('walking');sp.classList.add('arrived');
    if(s.mode==='onsen'){sp.style.opacity='0';pool.classList.add('soak');}
    timers.push(setTimeout(()=>bub.classList.add('show'),RM?0:120));if(!RM)timers.push(setTimeout(()=>bub.classList.remove('show'),3200));};

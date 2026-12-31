@@ -791,3 +791,17 @@ html body .stage-sprite.s-parade.arrived .pw{animation:pgIdle 1.5s ease-in-out v
 @keyframes pgLeg{from{transform:translate(-4px,0)}to{transform:translate(5px,-5px)}}
 @keyframes pgIdle{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){html body .stage-sprite.s-parade .pw,html body .stage-sprite.s-parade .leg-a,html body .stage-sprite.s-parade .leg-b{animation:none!important}}
+/* 每日動畫：腳會走、輪子會轉、飛機輕輕飄 */
+html body .stage-sprite.s-walk.walking svg{animation:stBob .22s ease-in-out infinite alternate!important}
+html body .stage-sprite.s-walk.walking .leg-a{animation:sbLegA .44s ease-in-out infinite alternate!important}
+html body .stage-sprite.s-walk.walking .leg-b{animation:sbLegA .44s ease-in-out infinite alternate-reverse!important}
+html body .stage-sprite.s-drive svg,html body .stage-sprite.s-onsen svg{animation:none!important}
+html body .stage-sprite.s-drive.walking .cbody{animation:stBob .16s ease-in-out infinite alternate}
+html body .stage-sprite.s-drive.walking .wheel{animation:sbSpin .55s linear infinite}
+html body .stage-sprite.s-cable svg{transform-origin:50% 10%!important;animation:stSway 1.7s ease-in-out infinite alternate!important}
+html body .stage-sprite.s-land svg,html body .stage-sprite.s-takeoff svg{animation:none!important}
+html body .stage-sprite.s-land svg,html body .stage-sprite.s-takeoff.arrived svg{animation:stFloat 1.5s ease-in-out infinite alternate!important}
+@keyframes stBob{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes stSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes stFloat{from{transform:translateY(-1.5px)}to{transform:translateY(2.5px)}}
+@media(prefers-reduced-motion:reduce){html body .stage-sprite svg,html body .stage-sprite svg *{animation:none!important}}
