@@ -805,3 +805,10 @@ html body .stage-sprite.s-land svg,html body .stage-sprite.s-takeoff.arrived svg
 @keyframes stSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes stFloat{from{transform:translateY(-1.5px)}to{transform:translateY(2.5px)}}
 @media(prefers-reduced-motion:reduce){html body .stage-sprite svg,html body .stage-sprite svg *{animation:none!important}}
+/* 小鳥的愛心、腳下雪地、勾選星星、小花：手繪 */
+html body .footer .ft-h{background:url(@@b-heart@@) center/contain no-repeat!important;width:22px;height:22px}
+html body .footer .h2{width:17px;height:17px}html body .footer .h3{width:14px;height:14px}
+html body .footer .ft-ground{background:url(@@b-snowp@@) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;width:136px;height:26px;margin-left:-68px;top:86px}
+html body .checkrow input[type=checkbox]:checked:after{background:url(@@b-starc@@) center/contain no-repeat!important}
+html body .lg-opt .lg-seg button.on::before,html body .lg-seg button.on::before{background:url(@@b-flower@@) center/contain no-repeat!important}
+html body #dayCard .time-col .time.must::after{background:url(@@b-star@@) center/contain no-repeat!important}

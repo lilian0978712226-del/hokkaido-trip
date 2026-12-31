@@ -391,6 +391,11 @@ def day(n):
  return s
 for _k,_n in zip('abcdefghi',range(1,10)):BG['b-dy-'+_k]=((lambda n=_n:day(n)),(300,98),'hero')
 for _k in('b-st-d','b-st-n','b-st-l'):del BG[_k]
+# 小鳥旁邊的愛心、腳下雪地、小花、珊瑚色小星星
+BG['b-heart']=(lambda:pa('M50 90Q10 62 9 35Q10 12 30 11Q44 11 50 26Q57 11 71 11Q91 13 91 35Q89 62 50 90Z','#EE8CA0')+li('M24 36Q25 25 34 22','#FBD3DB',6),(100,100),'ic')
+BG['b-snowp']=(lambda:pa('M6 24Q14 12 40 11Q80 3 122 11Q152 13 158 24Q146 35 112 33Q80 38 48 34Q16 35 6 24Z','#CFE0EE')+pa('M10 21Q20 11 42 10Q80 3 120 10Q146 12 154 21Q120 28 80 27Q40 28 10 21Z','#E9F2F9'),(164,40),'hero')
+BG['b-flower']=(lambda:''.join(el(50+27*__import__('math').cos(a),50+27*__import__('math').sin(a),21,21,'#EE9DB2') for a in(-1.571,-.314,.942,2.199,3.456))+el(50,50,13,13,Y),(100,100),'ic')
+BG['b-starc']=(lambda:pa(STAR,'#E58F6E','stroke="#E58F6E" stroke-width="7" stroke-linejoin="round"'),(100,100),'ic')
 FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="900" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%s" xChannelSelector="R" yChannelSelector="G" result="a"/>
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="9" result="f"/><feDisplacementMap in="a" in2="f" scale="%s" xChannelSelector="G" yChannelSelector="R" result="b"/>
