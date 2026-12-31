@@ -140,7 +140,7 @@ def deco(x,base,h,big=True):
  return at(x-50*k,base-100*k,k,o+pa('M50 -9L53.500 -2.500L61 -1.500L55.500 3.500L57 11L50 7.200L43 11L44.500 3.500L39 -1.500L46.500 -2.500Z',Y))
 def h_back(night=False):
  if not night:sky,m1,m2,f1,f2,path,shade,sn='#8CC0E2','#B5D6EB','#CFE5F2','#DCEBF5','#F3F8FB','#DCE9F3','#C3D8E8',W
- else:sky,m1,m2,f1,f2,path,shade,sn='#2C4167','#3C5680','#506C97','#8FA5C5','#AEC0DA','#93A9C9','#7F96BA','#DCE6F2'
+ else:sky,m1,m2,f1,f2,path,shade,sn='#2C4167','#526F9F','#6481AE','#8FA5C5','#AEC0DA','#93A9C9','#7F96BA','#DCE6F2'
  lit='#F8C64E' if night else '#F6D27A';G2='#4F8A6A' if not night else '#3B6B5C'
  s=f'<rect x="-9" y="-9" width="378" height="290" fill="{sky}"/>'
  if night:s+=pa('M52 24Q36 28 38 43Q42 56 56 53Q46 47 47 38Q48 29 52 24Z',Y)
