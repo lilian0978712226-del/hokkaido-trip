@@ -812,3 +812,5 @@ html body .footer .ft-ground{background:url(@@b-snowp@@) center/100% 100% no-rep
 html body .checkrow input[type=checkbox]:checked:after{background:url(@@b-starc@@) center/contain no-repeat!important}
 html body .lg-opt .lg-seg button.on::before,html body .lg-seg button.on::before{background:url(@@b-flower@@) center/contain no-repeat!important}
 html body #dayCard .time-col .time.must::after{background:url(@@b-star@@) center/contain no-repeat!important}
+/* 對話泡泡：尖角墊在字後面，不蓋到字 */
+html body .stage-bubble:after{z-index:-1!important}
