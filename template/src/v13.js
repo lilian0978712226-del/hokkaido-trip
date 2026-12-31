@@ -178,7 +178,7 @@
  function omikuji(){
   const f=fortune(),drawn=!!get(OK,{})[f.t];
   open(`<div class="cs-panel g-panel" role="dialog" aria-modal="true" aria-label="今日御神籤"><h3>今日御神籤</h3>
-   <div class="omi-stage">${drawn?'':`<div class="omi-box" id="omiBox"><svg viewBox="0 0 120 150" aria-hidden="true"><path d="M48 30V8M60 30V4M72 30V10" stroke="#C9A97A" stroke-width="5" stroke-linecap="round"/><path d="M30 34h60l-6 104H36Z" fill="#F3B6A8" stroke="#5B4B43" stroke-width="3" stroke-linejoin="round"/><path d="M30 34h60" stroke="#5B4B43" stroke-width="3"/><rect x="44" y="62" width="32" height="44" rx="4" fill="#FFF8EF" stroke="#5B4B43" stroke-width="2"/><text x="60" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">御</text><text x="60" y="97" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">神籤</text><path d="M36 124h48" stroke="#E7A391" stroke-width="3"/></svg><i class="omi-stick" hidden></i></div>
+   <div class="omi-stage">${drawn?'':`<div class="omi-box" id="omiBox"><svg viewBox="0 0 120 150" aria-hidden="true"><image href="@@b-omi@@" width="120" height="150"/><text x="60" y="80" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">御</text><text x="60" y="97" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">神籤</text></svg><i class="omi-stick" hidden></i></div>
    <p class="g-hint">點下面按鈕抽籤</p><button type="button" class="cs-save g-go" id="omiGo">抽籤</button>`}</div>
    <div class="cs-btns"><button type="button" class="g-close g-x">關閉</button></div></div>`);
   if(drawn){show(f,false);return;}
@@ -235,32 +235,19 @@
   bear:'<circle cx="-4.2" cy="-4.5" r="2" fill="#B98A5A"/><circle cx="4.2" cy="-4.5" r="2" fill="#B98A5A"/><circle cx="0" cy="0" r="6" fill="#B98A5A"/><ellipse cx="0" cy="2" rx="2.6" ry="2" fill="#EBD3B5"/><circle cx="-2" cy="-1.2" r=".8" fill="#5B4B43"/><circle cx="2" cy="-1.2" r=".8" fill="#5B4B43"/>',
   bird:'<ellipse cx="0" cy="1" rx="6" ry="5.2" fill="#fff" stroke="#C9BDB2" stroke-width=".6"/><path d="M5 2l6 1-6 1.4" fill="#8E7A6C"/><circle cx="-1.5" cy="0" r=".7" fill="#5B4B43"/><circle cx="1.5" cy="0" r=".7" fill="#5B4B43"/><ellipse cx="-3" cy="1.8" rx="1" ry=".6" fill="#F6B9C4"/>'};
  const ITK=Object.keys(IT);
- const capSVG=(x,y,c,it,r=15,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><circle r="${r}" fill="#FFFFFF" fill-opacity=".72"/><path d="M${-r} 0a${r} ${r} 0 0 1 ${2*r} 0Z" fill="${c}"/><g transform="scale(${(r/17).toFixed(2)})">${IT[it]}</g><path d="M${-r} 0h${2*r}" stroke="#5B4B43" stroke-width="1" opacity=".35"/><circle r="${r}" fill="none" stroke="#5B4B43" stroke-width="1.5"/><path d="M${(-r*.6).toFixed(1)} ${(-r*.5).toFixed(1)}a${(r*.75).toFixed(1)} ${(r*.75).toFixed(1)} 0 0 1 ${(r*.45).toFixed(1)} ${(-r*.32).toFixed(1)}" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></g>`;
+ const ICP={penguin:'i-penguin',crab:'f-crab',snowman:'i-snowcap',fox:'s-fox',icecream:'f-softcream',ramen:'f-ramen',melon:'p-berry',daruma:'d-daruma',tower:'i-clock',corn:'d-onigiri',bear:'w-bearfish',bird:'i-enaga'};
+ const capSVG=(x,y,c,it,r=15,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><use href="#p-cap-${'abcdef'[Math.max(0,COL.indexOf(c))%6]}" x="${-r}" y="${-r}" width="${2*r}" height="${2*r}"/><use href="#${ICP[it]}" x="${-r*.62}" y="${-r*.5}" width="${r*1.24}" height="${r*1.24}"/></g>`;
  function machine(){
   const rows=[[134,[34,61,88,115,142,169,192]],[111,[47,74,101,128,155,182]],[88,[60,87,114,141,168]],[66,[86,113,140]]];
   let j=0;const caps=rows.map(([y,xs])=>xs.map(x=>{const k=j++;return capSVG(x+(k%3-1)*1.5,y+(k%2)*1.5,COL[(k*5)%6],ITK[(k*7)%ITK.length],13,(k*37)%50-25);}).join('')).join('');
   const bowl='M20 38h180c6 0 10 18 10 52s-6 56-14 58H24c-8-2-14-24-14-58s4-52 10-52Z';
   return `<div class="gm" id="gaMachine"><svg class="gm-svg" viewBox="0 0 220 256" aria-hidden="true">
-   <defs><clipPath id="gmBowl"><path d="${bowl}"/></clipPath>
-    <linearGradient id="gmGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#BFD9F2" stop-opacity=".35"/></linearGradient>
-    <linearGradient id="gmBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B3C2"/><stop offset="1" stop-color="#E496AA"/></linearGradient></defs>
-   <ellipse cx="110" cy="250" rx="96" ry="5" fill="#E8DCD0" opacity=".7"/>
-   <path d="${bowl}" fill="#EEF6FC"/>
-   <g clip-path="url(#gmBowl)"><g class="ga-caps">${caps}</g>
-    <g fill="#fff" opacity=".9"><circle cx="40" cy="58" r="1.8"/><circle cx="182" cy="52" r="1.4"/><circle cx="160" cy="70" r="1.1"/></g>
-    <path d="M190 46v7M186.5 49.5h7M187.5 47l5 5M192.5 47l-5 5" stroke="#9BB3C8" stroke-width="1.1" stroke-linecap="round"/>
-    <rect x="0" y="30" width="220" height="130" fill="url(#gmGlass)"/></g>
-   <path d="M28 52c-6 14-7 44-1 66" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/><path d="M38 48c-2 4-3 8-3 12" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
-   <path d="${bowl}" fill="none" stroke="#5B4B43" stroke-width="2.4"/>
-   <rect x="14" y="22" width="192" height="18" rx="9" fill="url(#gmBody)" stroke="#5B4B43" stroke-width="2.4"/><path d="M148 28h44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-   <rect x="26" y="146" width="168" height="98" rx="12" fill="url(#gmBody)" stroke="#5B4B43" stroke-width="2.4"/>
-   <path d="M34 152h152" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-   <rect x="38" y="158" width="48" height="26" rx="5" fill="#A9CBE6" stroke="#5B4B43" stroke-width="1.6"/><text x="62" y="169" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">ほっかい</text><text x="62" y="179.5" text-anchor="middle" font-size="8" font-weight="900" fill="#fff">ガチャ</text>
-   <g class="gm-knob"><circle cx="110" cy="198" r="24" fill="#A9CBE6" stroke="#5B4B43" stroke-width="2.4"/><path d="M92 188a20 20 0 0 1 10-10M128 208a20 20 0 0 1-10 10" stroke="#F6D98B" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="110" cy="198" r="15" fill="#E58FA6" stroke="#5B4B43" stroke-width="2"/><rect x="104" y="184" width="12" height="28" rx="5" fill="#F3BCCA" stroke="#5B4B43" stroke-width="1.6"/></g>
-   <circle cx="168" cy="168" r="10" fill="#E4E4E8" stroke="#5B4B43" stroke-width="1.8"/><rect x="163" y="166.5" width="10" height="3" rx="1.5" fill="#5B4B43"/>
-   <rect x="160" y="184" width="16" height="40" rx="8" fill="#F6D98B" stroke="#5B4B43" stroke-width="1.6"/><text x="168" y="198" text-anchor="middle" font-size="7.5" font-weight="900" fill="#8A6A2E">¥</text><text x="168" y="208" text-anchor="middle" font-size="6.5" font-weight="900" fill="#8A6A2E">100</text><path d="M165 215l3-3 3 3" stroke="#8A6A2E" stroke-width="1.2" fill="none"/>
-   <path d="M44 244v-14a20 20 0 0 1 40 0v14Z" fill="#C9677F" stroke="#5B4B43" stroke-width="2.2"/><rect x="40" y="240" width="48" height="6" rx="3" fill="#F6D98B" stroke="#5B4B43" stroke-width="1.4"/>
-   <path d="M30 240v10M190 240v10" stroke="#5B4B43" stroke-width="5" stroke-linecap="round"/>
+   <image href="@@b-gmb@@" width="220" height="256"/>
+   <g class="ga-caps">${caps}</g>
+   <image href="@@b-gmf@@" width="220" height="256"/>
+   <text x="62" y="169" text-anchor="middle" font-size="8" font-weight="900" fill="#FFFDF7">ほっかい</text><text x="62" y="179.5" text-anchor="middle" font-size="8" font-weight="900" fill="#FFFDF7">ガチャ</text>
+   <g class="gm-knob"><image href="@@b-gmk@@" width="220" height="256"/></g>
+   <text x="168" y="199" text-anchor="middle" font-size="8" font-weight="900" fill="#5B4B43">¥</text><text x="168" y="210" text-anchor="middle" font-size="7" font-weight="900" fill="#5B4B43">100</text>
   </svg>
   <button type="button" class="gm-coin" id="gmCoin" aria-label="撿起 100 日圓投進去"><span>¥100</span></button>
   <button type="button" class="gm-knob-hit" id="gmKnob" aria-label="轉轉鈕"></button>
@@ -359,8 +346,8 @@
  function curDay(){const tabs=[...document.querySelectorAll('.daytab')];const a=tabs.findIndex(t=>t.classList.contains('active'));return a;}
  function celebrate(i){const r=REG[i]||REG[0];
   const ov=document.createElement('div');ov.className='ac-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',`D${i+1} 今日全破`);
-  ov.innerHTML=`<div class="ac-fw">${Array.from({length:3},(_,k)=>`<span class="fw f${k}">${Array.from({length:12},(_,j)=>`<i style="--a:${j*30}deg"></i>`).join('')}</span>`).join('')}</div>
-   <div class="ac-card"><svg class="ac-bird" viewBox="0 0 100 100" aria-hidden="true"><use href="#${sym('i-enaga')}"/></svg><p class="ac-t">D${i+1} 今日全破！</p><div class="ac-stamp">${stampSVG(i,true)}</div><p class="ac-s">今天的行程全部完成，蓋上「${r[1]}」地區章</p><button type="button" class="cs-save ac-ok">好耶！</button></div>`;
+  ov.innerHTML=`<div class="ac-fw">${Array.from({length:14},(_,k)=>`<i class="cb-fall${k%4===0?' st':k%4===2?' fi':''}" style="left:${(k*37+5)%94}%;--z:${16+(k*7)%14}px;animation-delay:${-(k*.83%6).toFixed(2)}s;animation-duration:${5+(k%4)}s"></i>`).join('')}</div>
+   <div class="ac-card"><svg class="ac-bird" viewBox="0 0 100 100" aria-hidden="true"><use href="#w-bearfish"/></svg><p class="ac-t">D${i+1} 今日全破！</p><div class="ac-stamp">${stampSVG(i,true)}</div><p class="ac-s">今天的行程全部完成，蓋上「${r[1]}」地區章</p><button type="button" class="cs-save ac-ok">好耶！</button></div>`;
   document.body.appendChild(ov);ov.querySelector('.ac-ok').addEventListener('click',()=>ov.remove());ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});ding();}
  function checkAll(){const dc=document.getElementById('dayCard');if(!dc)return;const i=curDay();if(i<0||i>=REG.length)return;
   const box=[...dc.querySelectorAll('input[data-check],input[data-ccheck],[data-ccheck] input')];if(!box.length)return;

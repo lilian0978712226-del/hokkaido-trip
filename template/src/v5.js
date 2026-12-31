@@ -29,26 +29,19 @@
  const full={};
  const isFull=id=>{const ins=[...document.querySelectorAll('#'+id+' input[type=checkbox]')];return ins.length>0&&ins.every(x=>x.checked);};
  Object.keys(LISTS).forEach(id=>full[id]=isFull(id));
- function celebrate(name){
-  const o=document.createElement('div');o.className='dream';o.setAttribute('role','status');
-  const msg=name+'全部完成';
-  const orbit=Array.from({length:12},(_,k)=>`<i class="dr-orb ${k%3===0?'dr-star':k%3===1?'dr-flake':'dr-heart'}" style="--a:${k*30}deg;--d:${(k%2?92:112)}px"></i>`).join('');
-  o.innerHTML=`<div class="dr-aurora"></div><div class="dr-rays"></div><div class="dr-halo"></div>
-   <div class="dr-stage"><div class="dr-ring">${orbit}</div><div class="dr-bird"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-enaga"></use></svg></div></div>
-   <div class="dr-text"><b>${[...msg].map((c,i)=>`<span style="animation-delay:${(1+i*.07).toFixed(2)}s">${c}</span>`).join('')}</b><small>辛苦了～一起去北海道吧 ❄</small></div>`;
-  if(!RM){
-   for(let k=0;k<18;k++){const t=document.createElement('i');t.className='dr-twinkle';t.style.left=(4+Math.random()*92)+'%';t.style.top=(4+Math.random()*80)+'%';t.style.setProperty('--s',(.5+Math.random()*.9).toFixed(2));t.style.animationDelay=(Math.random()*1.8)+'s';o.appendChild(t);}
-   for(let k=0;k<14;k++){const b=document.createElement('i');b.className='dr-bokeh';b.style.left=Math.random()*100+'%';const z=20+Math.random()*60;b.style.width=b.style.height=z+'px';b.style.animationDelay=(Math.random()*1.5)+'s';b.style.animationDuration=(4+Math.random()*3)+'s';b.style.setProperty('--c',['#F6D3D8','#DCE8F2','#E6DDF3','#FCEDC0'][k%4]);o.appendChild(b);}
-   for(let k=0;k<36;k++){const s=document.createElement('i');s.className='dr-bit '+['dr-star','dr-flake','dr-heart','dr-dot'][k%4];
-    const ang=Math.random()*Math.PI*2,dist=110+Math.random()*170;
-    s.style.setProperty('--x',Math.cos(ang)*dist+'px');s.style.setProperty('--y',Math.sin(ang)*dist+'px');
-    s.style.setProperty('--s',(.6+Math.random()*.8).toFixed(2));s.style.animationDelay=(.7+Math.random()*.5)+'s';o.appendChild(s);}
-   for(let k=0;k<24;k++){const f=document.createElement('i');f.className='dr-fall '+(k%3?'dr-flake':'dr-star');f.style.left=Math.random()*100+'%';f.style.setProperty('--s',(.4+Math.random()*.7).toFixed(2));f.style.setProperty('--w',(Math.random()*60-30)+'px');f.style.animationDelay=(Math.random()*3)+'s';f.style.animationDuration=(4+Math.random()*3)+'s';o.appendChild(f);}
-  }
-  document.body.appendChild(o);
-  const close=()=>{if(o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.remove(),1100);};
-  o.addEventListener('click',close);setTimeout(close,RM?2800:5600);
- }
+ /* 手繪慶祝畫面：熊叼魚從雪堆後面蹦出來，鮭魚跳過去（清單完成、出發囉共用） */
+ window.hkCheer=function(o){
+  const ov=document.createElement('div');ov.className='cb'+(RM?' still':'')+(o.plane?' fly':'');ov.setAttribute('role','dialog');ov.setAttribute('aria-label',o.title.replace('<br>',''));
+  const fall=RM?'':Array.from({length:16},(_,k)=>`<i class="cb-fall${k%4===0?' st':''}" style="left:${(k*37+5)%96}%;--z:${14+(k*7)%14}px;animation-delay:${-(k*.83%6).toFixed(2)}s;animation-duration:${5+(k%4)}s"></i>`).join('');
+  ov.innerHTML=`${fall}${o.plane?'<svg class="cb-plane" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg>':''}
+   <div class="cb-sign"><b>${o.title}</b><span>${o.sub}</span></div>
+   <div class="cb-low"><i class="cb-fish f1"></i><i class="cb-fish f2"></i><i class="cb-bear"></i><i class="cb-mound"></i><i class="cb-paws"></i>${o.tap?`<p class="cb-tap">${o.tap}</p>`:''}</div>`;
+  document.body.appendChild(ov);document.body.classList.add('cs-open');
+  const close=()=>{if(ov.classList.contains('out'))return;ov.classList.add('out');setTimeout(()=>{ov.remove();document.body.classList.remove('cs-open');o.done&&o.done();},400);};
+  ov.addEventListener('click',close);setTimeout(close,RM?2800:o.ms||5200);
+ };
+ function celebrate(name){window.hkCheer({title:name+'<br>全部完成！',sub:'辛苦了，一起去北海道吧'});}
+ window.hkPreviewList=()=>celebrate('行李清單');
  document.addEventListener('change',e=>{
   const id=Object.keys(LISTS).find(k=>e.target.closest&&e.target.closest('#'+k));if(!id)return;
   setTimeout(()=>{const f=isFull(id);if(f&&!full[id])celebrate(LISTS[id]);full[id]=f;},30);

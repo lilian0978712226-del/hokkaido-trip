@@ -19,7 +19,7 @@ A = lambda n: (TD/'assets'/n) if (TD/'assets'/n).exists() else (HERE/'assets'/n)
 b64 = lambda n: base64.b64encode(A(n).read_bytes()).decode()
 old = '<link href="apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link href="favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>'
 if old in h:
-    h = h.replace(old, f'<link href="data:image/png;base64,{b64("apple-touch-icon.png")}" rel="apple-touch-icon" sizes="180x180"/><link href="data:image/png;base64,{b64("favicon-32.png")}" rel="icon" sizes="32x32" type="image/png"/>')
+    h = h.replace(old, f'<link href="apple-touch-icon.png?v=bear" rel="apple-touch-icon" sizes="180x180"/><link href="data:image/png;base64,{b64("favicon-32.png")}" rel="icon" sizes="32x32" type="image/png"/>')
 p = cfg.get('storage_prefix', '')
 if p:  # 同一個 github.io 網址下的每趟旅行各自存資料，不互相干擾
     shim = ("<script>(function(){var P=%s,S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;"

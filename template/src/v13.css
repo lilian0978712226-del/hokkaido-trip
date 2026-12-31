@@ -692,3 +692,80 @@ html body .departure-countdown .flip .fl-h{background:#FBEBCB!important}
 html body .hero .hero-dates span{border:0!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:0!important}
 html body .ns-ic svg{width:38px;height:38px;display:block}
 html body .departure-countdown{padding-bottom:22px!important}
+
+/* 每日小動畫：手繪背景 */
+html body .day-stage .stage-band{background:url(@@b-st-d@@) 50% 100%/cover no-repeat!important}
+html body .day-stage.m-night .stage-band{background-image:url(@@b-st-n@@)!important}
+html body .day-stage.m-boat .stage-band{background-image:url(@@b-st-l@@)!important}
+html body .day-stage.m-night .stage-band:before{display:none!important}
+html body .stage-cable{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html body .stage-map{background:#A9D0EA!important}
+html body .stage-bubble{z-index:4!important}
+/* 機票：乾淨票卡＋手繪風景 */
+html body .pass,html body .pass.back{background:#FFFDF9!important;border-radius:20px!important}
+html body .pass .pass-top,html body .pass.back .pass-top{height:86px!important;box-sizing:border-box!important;padding:9px 10px!important;align-items:flex-start!important;border-bottom:2px solid #5B4B43!important;background:url(@@b-tk@@) 50% 100%/cover no-repeat!important}
+html body .pass.back .pass-top{background-image:url(@@b-tkb@@)!important}
+html body .pass .pass-top .sx,html body .pass .pass-top small{background:#FFFDF7!important;color:#5B4B43!important;border-radius:999px!important;padding:3px 10px!important;font-size:12px!important;line-height:1.4!important;font-weight:800!important;letter-spacing:.3px!important}
+html body .pass .pass-top .sx svg{display:none!important}
+html body .pass .pass-top .sx .fn{background:none!important;padding:0!important;margin:0!important;letter-spacing:.5px!important}
+html body .pass .bp-plane svg{display:none!important}
+html body .pass .bp-plane{min-width:58px!important}
+html body .pass .bp-plane:before{top:auto!important;bottom:0!important;border-top:2px dashed #CDBBAB!important}
+html body .pass .bp-plane i{font-size:12px!important;color:#8E7A6C!important;margin:0 0 5px!important}
+html body .pass .bp-code{opacity:.6!important}
+html body .pass .pass-tag{border:0!important;box-shadow:none!important;border-radius:999px!important;background:#F8E3A6!important;color:#5B4B43!important;transform:none!important;padding:4px 11px!important}
+html body .pass:before,html body .pass:after{background:#FBF3E6!important}
+html body .departure-countdown-units>div:nth-of-type(3)>small{color:#FFFDF7!important}
+html body .daytab.active:before{width:26px!important;height:26px!important;margin-left:-13px!important;top:-15px!important;background:url(@@b-star@@) center/contain no-repeat!important}
+/* 美食街：手繪小屋 */
+html body .food-card.shop .shop-roof img{display:block!important;width:100%!important;height:100%!important}
+html body .food-card.shop .shop-top,html body .food-card.shop .shop-face{border:0!important;background-size:100% 100%!important}
+html body .food-card.shop .shop-sign{border:0!important;border-radius:0!important;background:url(@@b-sg@@) 0 0/100% 100% no-repeat!important;padding:5px 6px!important}
+html body .food-card.shop .shop-awning{border:0!important;border-radius:0!important;height:20px!important;margin:-2px 1px -4px!important;position:relative!important;z-index:1!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
+html body .food-card.shop .shop-win{border:0!important;border-radius:0!important;background:url(@@b-win@@) 0 0/100% 100% no-repeat!important}
+html body .food-card.shop .shop-door{border:0!important;border-radius:0!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
+html body .food-card.shop .shop-door:after{display:none!important}
+html body .food-card.shop .shop-walk{border-top:0!important}
+html body .food-card.shop .shop-road{border:0!important;background:url(@@b-road@@) 0 0/300px 100% repeat-x!important}
+html body .food-card.shop .shop-road:after{display:none!important}
+html body .food-card.shop.c0 .shop-top,html body .food-card.shop.c0 .shop-face{background-image:url(@@b-wl-a@@)!important}html body .food-card.shop.c0 .shop-awning{background-image:url(@@b-aw-c@@)!important}html body .food-card.shop.c0 .shop-door{background-image:url(@@b-dr-c@@)!important}
+html body .food-card.shop.c1 .shop-top,html body .food-card.shop.c1 .shop-face{background-image:url(@@b-wl-b@@)!important}html body .food-card.shop.c1 .shop-awning{background-image:url(@@b-aw-b@@)!important}html body .food-card.shop.c1 .shop-door{background-image:url(@@b-dr-b@@)!important}
+html body .food-card.shop.c2 .shop-top,html body .food-card.shop.c2 .shop-face{background-image:url(@@b-wl-c@@)!important}html body .food-card.shop.c2 .shop-awning{background-image:url(@@b-aw-a@@)!important}html body .food-card.shop.c2 .shop-door{background-image:url(@@b-dr-a@@)!important}
+html body .food-card.shop.c3 .shop-top,html body .food-card.shop.c3 .shop-face{background-image:url(@@b-wl-d@@)!important}html body .food-card.shop.c3 .shop-awning{background-image:url(@@b-aw-c@@)!important}html body .food-card.shop.c3 .shop-door{background-image:url(@@b-dr-c@@)!important}
+html body .food-card.shop.c4 .shop-top,html body .food-card.shop.c4 .shop-face{background-image:url(@@b-wl-e@@)!important}html body .food-card.shop.c4 .shop-awning{background-image:url(@@b-aw-a@@)!important}html body .food-card.shop.c4 .shop-door{background-image:url(@@b-dr-a@@)!important}
+html body .pass .pass-top{border-radius:17px 17px 0 0!important}
+
+/* 慶祝畫面：手繪熊叼魚 */
+html body .cb{position:fixed!important;inset:0!important;z-index:9999!important;overflow:hidden!important;cursor:pointer!important;background:#97C7E6 url(@@b-cel@@) 50% 100%/cover no-repeat!important;animation:cbIn .3s ease-out both}
+html body .cb.out{animation:cbOut .4s ease-in both}
+html body .cb-sign{position:absolute;left:50%;top:21%;width:min(84vw,340px);box-sizing:border-box;margin-left:calc(min(84vw,340px)/-2);padding:26px 22px 24px;text-align:center;background:url(@@b-card@@) 0 0/100% 100% no-repeat;animation:cbSign .6s cubic-bezier(.3,1.5,.5,1) .15s both}
+html body .cb-sign b{display:block;font-size:30px;line-height:1.3;font-weight:900;color:#5B4B43;letter-spacing:1px}
+html body .cb-sign span{display:block;margin-top:8px;font-size:15px;line-height:1.4;font-weight:700;color:#8E7A6C}
+html body .cb-low{position:absolute;left:50%;bottom:0;width:max(100%,390px);height:430px;transform:translateX(-50%)}
+html body .cb-bear{position:absolute;left:50%;bottom:138px;width:224px;height:252px;margin-left:-112px;background:url(@@b-bear@@) center/contain no-repeat;transform-origin:50% 100%;animation:cbUp .8s cubic-bezier(.3,1.5,.5,1) .45s both,cbHop 1.3s ease-in-out 1.4s infinite}
+html body .cb-paws{position:absolute;left:50%;bottom:172px;width:224px;height:59px;margin-left:-112px;background:url(@@b-paws@@) center/contain no-repeat;animation:cbPaws .35s cubic-bezier(.3,1.6,.5,1) .95s both}
+html body .cb-mound{position:absolute;left:0;right:0;bottom:0;height:212px;background:url(@@b-mound@@) 50% 0/100% 100% no-repeat}
+html body .cb-fish{position:absolute;bottom:130px;width:84px;height:41px;background:url(@@b-fish@@) center/contain no-repeat;opacity:0}
+html body .cb-fish.f1{left:2%;animation:cbFishL 2.2s ease-in-out 1.1s infinite}
+html body .cb-fish.f2{right:2%;animation:cbFishR 2.2s ease-in-out 2.1s infinite}
+html body .cb-tap{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);margin:0;white-space:nowrap;font-size:15px;font-weight:800;color:#5B4B43;background:#F8E3A6;border-radius:999px;padding:8px 20px}
+html body .cb-plane{position:absolute;left:0;top:7%;width:92px;height:92px;animation:cbFly 4.5s ease-in-out .3s both}
+html body .cb-fall{position:absolute;top:-40px;width:var(--z);height:var(--z);background:url(@@b-flake@@) center/contain no-repeat;animation:cbFall 6s linear infinite}
+html body .cb-fall.st{background-image:url(@@b-star@@)}
+html body .cb-fall.fi{background-image:url(@@b-fish@@);width:34px}
+html body .cb.still *{animation:none!important}
+html body .cb.still .cb-fish{opacity:1}
+html body .cb.still .cb-plane{left:60%}
+html body .sb-star{background:url(@@b-star@@) center/contain no-repeat!important}
+@keyframes cbIn{from{opacity:0}}
+@keyframes cbOut{to{opacity:0}}
+@keyframes cbSign{from{opacity:0;transform:translateY(-60px) rotate(-3deg)}}
+@keyframes cbUp{from{transform:translateY(240px)}}
+@keyframes cbHop{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-9px)}50%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-9px)}}
+@keyframes cbPaws{from{opacity:0;transform:translateY(24px)}}
+@keyframes cbFishL{0%{opacity:0;transform:translate(-10px,40px) scaleX(-1) rotate(50deg)}12%{opacity:1}50%{opacity:1;transform:translate(26px,-120px) scaleX(-1) rotate(0)}88%{opacity:1}100%{opacity:0;transform:translate(66px,40px) scaleX(-1) rotate(-55deg)}}
+@keyframes cbFishR{0%{opacity:0;transform:translate(10px,40px) rotate(50deg)}12%{opacity:1}50%{opacity:1;transform:translate(-26px,-120px) rotate(0)}88%{opacity:1}100%{opacity:0;transform:translate(-66px,40px) rotate(-55deg)}}
+@keyframes cbFly{from{transform:translate(-110px,60px)}to{transform:translate(calc(100vw + 20px),-30px)}}
+@keyframes cbFall{to{transform:translate(18px,108vh) rotate(200deg)}}
+@media (prefers-reduced-motion:reduce){html body .ac-fw{display:none!important}}
+@media (max-height:700px){html body .cb-sign{top:13%}html body .cb-low{transform:translateX(-50%) scale(.82);transform-origin:50% 100%}html body .cb-mound{left:-14%;right:-14%}}

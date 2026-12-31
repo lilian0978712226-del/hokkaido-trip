@@ -274,21 +274,7 @@
     const a=box.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0,marginTop:'0px',marginBottom:'0px',paddingTop:'0px',paddingBottom:'0px'}],{duration:700,easing:'ease-in-out'});
     a.onfinish=()=>box.remove();}else box.remove();
   };
-  function party(){
-   const ov=document.createElement('div');ov.className='go-party';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','出發囉');
-   const word='出發囉！'.split('').map((c,k)=>`<span style="animation-delay:${(1.1+k*.12).toFixed(2)}s">${c}</span>`).join('');
-   const stars=Array.from({length:26},(_,k)=>`<i class="gp-star" style="left:${(k*37)%100}%;top:${(k*53)%70}%;animation-delay:${(k%9)*.25}s;transform:scale(${.5+(k%4)*.25})"></i>`).join('');
-   const snow=Array.from({length:22},(_,k)=>`<i class="gp-snow" style="left:${(k*29)%100}%;animation-delay:${(k%11)*.35}s;animation-duration:${5+(k%5)}s"></i>`).join('');
-   ov.innerHTML=`<div class="gp-sky"></div><div class="gp-glow"></div>${stars}${snow}
-    <div class="gp-cloud c1"></div><div class="gp-cloud c2"></div><div class="gp-cloud c3"></div>
-    <svg class="gp-path" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 360 C 90 330, 140 250, 210 200 S 330 90, 430 40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-    <div class="gp-plane"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane"></use></svg></div>
-    <div class="gp-center"><div class="gp-ring"></div><div class="gp-bird"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-enaga"></use></svg></div>
-     <h2 class="gp-title">${word}</h2><p class="gp-sub">${dest}，我們來了 ✈️</p><p class="gp-tap">點一下開始旅程</p></div>`;
-   document.body.appendChild(ov);document.body.classList.add('cs-open');
-   const close=()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();document.body.classList.remove('cs-open');hide(true);},600);};
-   ov.addEventListener('click',close);setTimeout(()=>{if(ov.isConnected)close();},RMv?2500:9000);
-  }
+  function party(){window.hkCheer({title:'出發囉！',sub:dest+'，我們來了',tap:'點一下開始旅程',plane:1,ms:9000,done:()=>hide(true)});}
   let fired=false;
   const check=()=>{
    if(fired||!done())return;fired=true;

@@ -20,6 +20,14 @@ with sync_playwright() as p:
         shot('h-back-'+t,art.h_back(n),'0 0 360 270',360*K,270*K,86,'hero')
     for k,(v,f) in art.ACT.items():shot('h-'+k,f(),' '.join(map(str,v)),v[2]*K,v[3]*K,90,'hero')
     for k,(f,(w,h),kind) in art.BG.items():
-        z=1.4 if kind=='hero' else 1;shot(k,f(),f'0 0 {w} {h}',w*z,h*z,84,kind)
+        z=1.4 if kind=='hero' else .6 if kind=='map' else 1
+        if w==120:z=2
+        if w==160:z=3
+        if w==390:z=1.2
+        shot(k,f(),f'0 0 {w} {h}',w*z,h*z,84,kind)
+    # App 圖示
+    pg.set_viewport_size({'width':512,'height':512});pg.set_content(f"<style>body{{margin:0}}svg{{display:block}}</style>{art.svg(art.appicon(),'0 0 100 100',512,512,'hero')}")
+    ic=Image.open(io.BytesIO(pg.screenshot())).convert('RGB')
+    for n,f in((180,'apple-touch-icon'),(192,'icon-192'),(512,'icon-512'),(32,'favicon-32')):ic.resize((n,n),Image.LANCZOS).quantize(256,dither=0).save(HERE.parent/'trips'/'hokkaido-2027'/'assets'/f'{f}.png',optimize=True)
     b.close()
 print(sum(f.stat().st_size for f in OUT.glob('*.webp'))//1024,'KB',len(list(OUT.glob('*.webp'))))

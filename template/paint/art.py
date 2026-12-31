@@ -113,23 +113,31 @@ bear=li('M22 60V88M38 64V90M66 64V90M80 58V88',N,13)+pa('M14 50Q18 30 48 31Q84 2
 fish=pa('M4 50Q26 28 66 44L88 30Q84 50 90 68L66 57Q28 72 4 50Z',R)+el(18,48,4,4,W)+el(18,48,1.8,1.8,K)+li('M34 42Q39 50 34 58M46 41Q51 50 46 59M58 43Q62 50 58 57',CR,2.6)
 def tree(c):return pa('M45 78h11v18h-11Z',N)+pa('M50 6Q64 36 86 80Q50 88 14 80Q38 34 50 6Z',c)+li('M38 40Q50 46 60 38M28 62Q48 72 72 60',W,5)
 # 倒數上面的熊：正面，嘴裡橫咬一條鮭魚
-IC['w-bearfish']=(el(20,22,12,12,N)+el(80,22,12,12,N)+el(18,20,6,6,P)+el(82,20,6,6,P)
- +pa('M50 9Q76 9 87 32Q96 52 88 70Q76 91 50 91Q24 91 12 70Q4 52 13 32Q24 9 50 9Z',N)
- +el(50,57,25,20,S)+eyes(50,37,19,5.4,'#2B2224')+el(32.500,35,1.9,1.9,W)+el(70.500,35,1.9,1.9,W)+el(23,51,6.5,4.5,P)+el(77,51,6.5,4.5,P)+el(50,46,8,5.600,'#2B2224')
- +pa('M3 66Q16 51 44 54Q66 55 80 63L96 51Q92 65 98 80L80 71Q60 83 34 81Q12 79 3 66Z','#EE8468')
- +pa('M7 69Q24 79 46 77Q64 76 76 70Q60 83 34 81Q14 79 7 69Z',CR)
- +pa('M42 55Q50 45 60 57Z',R)+li('M25 57Q31 67 25 77',R,3)+el(15,64,3.6,3.6,W)+el(15,64,1.9,1.9,K)
- +li('M42 62L47 65M54 62L59 65M66 64L70 67',R,2.6)
- +pa('M37 53L42 63L46 53Z',W)+pa('M54 53L58 63L63 53Z',W))
+def bearhead(fish=True):
+ h=el(19,25,13,13,N)+el(81,25,13,13,N)+el(19,26,7,7,'#D9A27C')+el(81,26,7,7,'#D9A27C')
+ h+=pa('M50 13Q80 13 91 38Q99 62 82 78Q68 90 50 90Q32 90 18 78Q1 62 9 38Q20 13 50 13Z',N)
+ h+=el(50,61,20,14,S)+el(18,59,6.5,4.500,'#E9A08E')+el(82,59,6.5,4.500,'#E9A08E')
+ h+=el(29,47,4,4.800,'#2B2224')+el(71,47,4,4.800,'#2B2224')+el(30.300,45.300,1.4,1.4,W)+el(72.300,45.300,1.4,1.4,W)
+ if fish:
+  h+=pa('M7 74Q20 62 46 63Q68 64 80 70L95 60Q91 71 95 84L80 77Q62 87 38 85Q16 83 7 74Z','#EE8468')+pa('M11 77Q30 83 52 81Q68 80 78 76Q60 87 38 85Q19 83 11 77Z',CR)
+  h+=li('M27 65Q32 74 27 83',R,2.6)+el(17.500,72,2.8,2.8,W)+el(17.500,72,1.5,1.5,K)+li('M58 70L62 73M67 71L71 74',R,2.4)
+ return h+el(42.500,62,9.5,7,S)+el(57.500,62,9.5,7,S)+li('M50 56V63',N,2)+el(50,53.500,6.5,4.600,'#2B2224')+el(48,52,1.7,1.1,'#8A7A78')
+IC['w-bearfish']=bearhead()
 # ---- 版面用的底圖：倒數卡片、四個積雪小方塊、日期條 ----
 def b_card():return pa('M10 14Q90 7 171 11T332 13Q337 60 333 100T332 186Q250 192 170 189T10 187Q5 140 8 98T10 14Z',W,'stroke="#D9C8B1" stroke-width="4"')
 def b_tile(c):return pa('M7 16Q50 12 93 16Q96 66 93 116Q50 121 7 116Q4 66 7 16Z',c)+pa('M5 24Q3 7 22 8Q34 2 48 6Q64 1 76 8Q97 6 95 24Q90 33 82 25Q74 34 66 26Q56 37 46 27Q36 35 28 26Q14 35 5 24Z',W,'stroke="#D9C8B1" stroke-width="2.4"')+pa('M13 37Q50 34 87 37Q89 60 87 86Q50 89 13 86Q11 60 13 37Z',CR)
 def b_chip():return pa('M8 7Q130 3 252 7Q256 16 251 26Q130 31 9 26Q4 16 8 7Z','#F8DC92')
-BG={'b-card':(b_card,(342,198),'hero'),'b-t1':(lambda:b_tile(R),(100,124),'ic'),'b-t2':(lambda:b_tile(DB),(100,124),'ic'),'b-t3':(lambda:b_tile(Y),(100,124),'ic'),'b-t4':(lambda:b_tile('#4F8A5E'),(100,124),'ic'),'b-chip':(b_chip,(260,33),'hero')}
+BG={'b-card':(b_card,(342,198),'hero'),'b-t1':(lambda:b_tile(R),(100,124),'ic'),'b-t2':(lambda:b_tile(DB),(100,124),'ic'),'b-t3':(lambda:b_tile('#DD962B'),(100,124),'ic'),'b-t4':(lambda:b_tile('#4F8A5E'),(100,124),'ic'),'b-chip':(b_chip,(260,33),'hero')}
 # ---- 大畫面：雪丸走向拉麵店（遠小近大，視線從左下的腳印一路帶到店門口） ----
 def sh(x,y,a,b,c):return el(x,y,a,b,c)
 def pine(x,base,h,c,snow=W):
  k=h/100;return at(x-50*k,base-100*k,k,pa('M45 84h10v16h-10Z',N)+pa('M50 0Q56 16 70 34L61 33Q70 50 84 62L72 61Q80 76 94 90Q50 98 6 90Q20 76 28 61L16 62Q30 50 39 33L30 34Q44 16 50 0Z',c)+pa('M50 0Q55 14 63 25Q56 22 51 28Q45 22 37 26Q46 14 50 0Z',snow)+li('M33 57Q42 64 50 58T69 58M17 87Q34 92 50 86T84 87',snow,5))
+def deco(x,base,h,big=True):
+ """在 pine 上掛彩色吊飾；大樹多幾顆加一顆星星"""
+ k=h/100;pts=[(56,40,R),(66,56,Y),(50,64,R),(76,80,R),(56,84,Y)]
+ r=4
+ o=''.join(el(a,b,r,r,c)+el(a-1.2,b-1.3,1.1,1.1,W) for a,b,c in pts)
+ return at(x-50*k,base-100*k,k,o+pa('M50 -9L53.500 -2.500L61 -1.500L55.500 3.500L57 11L50 7.200L43 11L44.500 3.500L39 -1.500L46.500 -2.500Z',Y))
 def h_back(night=False):
  if not night:sky,m1,m2,f1,f2,path,shade,sn='#8CC0E2','#B5D6EB','#CFE5F2','#DCEBF5','#F3F8FB','#DCE9F3','#C3D8E8',W
  else:sky,m1,m2,f1,f2,path,shade,sn='#2C4167','#3C5680','#506C97','#8FA5C5','#AEC0DA','#93A9C9','#7F96BA','#DCE6F2'
@@ -170,7 +178,7 @@ def h_back(night=False):
  # 煙
  s+=li('M332 50Q324 40 332 32T330 12',sn if not night else '#8FA5C5',6)
  # 左前方的大樹當框
- s+=sh(8,234,42,7,shade)+pine(6,236,128,G,sn)
+ s+=sh(12,234,42,7,shade)+pine(10,236,128,G,sn)+deco(10,236,128)
  # 腳印
  for x,y in((12,268),(26,262),(38,268),(52,259),(64,265),(78,256),(88,262)):s+=el(x,y,4,2.1,'#A9C4D9' if not night else '#6C86AE')
  for x,y,k in((22,30,2.2),(98,34,2.4),(120,60,1.8),(152,24,2.6),(176,58,2),(204,34,2.4),(236,52,1.8),(262,24,2.4),(300,42,2),(352,34,2.4),(196,84,1.8),(150,82,1.8),(70,64,1.6)):s+=el(x,y,k,k,'#fff')
@@ -185,12 +193,124 @@ ACT={
  'bear':((262,154,64,72),lambda:el(294,219,21,3.6,'#6F8CAE','opacity=".45"')+at(265,159,.60,boss)),
  'maru':((84,162,104,96),lambda:el(143,251,32,4.6,'#6F8CAE','opacity=".4"')+el(105,252,17,3.4,'#6F8CAE','opacity=".4"')+at(90,196,.56,bagv)+at(108,172,.80,marugo)),
  'man':((306,196,54,66),lambda:el(334,254,21,3.8,'#6F8CAE','opacity=".4"')+at(307,197,.58,IC['i-snowcap']))}
-FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="420" height="330" color-interpolation-filters="sRGB">
+# ---- 每天行程上面的小動畫背景（300x98） ----
+def st(kind):
+ n=kind=='n';sky,m1,m2,f1,f2=('#2F4771','#3F5A87','#54709B','#93A9C9','#B4C5DD') if n else ('#97C7E6','#BCDAED','#D3E7F3','#E2EEF6','#FAFCFC')
+ sn='#DCE6F2' if n else W;g='#3B6B5C' if n else '#4F8A6A'
+ s=f'<rect x="-9" y="-9" width="320" height="120" fill="{sky}"/>'
+ if n:s+=pa('M262 12Q248 15 250 28Q254 39 266 36Q258 31 258 23Q258 16 262 12Z',Y)+''.join(el(x,y,1.5,1.5,W) for x,y in((20,14),(52,30),(84,12),(118,24),(150,10),(182,28),(214,14),(236,36),(286,30),(36,44)))
+ else:s+=pa('M34 25Q32 17 42 18Q47 10 56 14Q68 12 69 21Q72 27 64 27L40 28Q34 28 34 25Z',W)+pa('M210 18Q209 12 217 13Q221 7 228 11Q237 10 237 16Q239 21 233 21L215 21Q210 21 210 18Z',W)
+ s+=pa('M-9 62Q22 34 46 40Q70 20 98 42Q126 34 148 52Q190 36 226 50Q262 32 311 54V110H-9Z',m1)+pa('M56 34Q72 20 88 35Q83 40 78 36Q72 42 67 36Q62 40 56 34Z',sn)
+ if kind=='l':
+  s+=pa('M-9 60Q70 50 150 57T311 54V110H-9Z',m2)+pine(16,64,24,g,sn)+pine(32,62,18,g,sn)+pine(286,62,22,g,sn)
+  s+=pa('M-9 66Q40 61 90 66T190 65T311 66V110H-9Z','#6FA6D2')+li('M20 78Q32 74 42 78T64 78M116 74Q126 70 136 74T156 74M196 84Q208 80 218 84T240 84M66 92Q78 88 88 92M258 75Q268 71 278 75',W,2.6)
+  return s
+ s+=pa('M-9 62Q70 50 150 58T311 54V110H-9Z',m2)+pine(18,66,30,g,sn)+pine(38,64,21,g,sn)+pine(293,64,23,g,sn)
+ s+=pa('M-9 70Q60 62 150 67T311 66V110H-9Z',f1)+pa('M-9 80Q80 72 170 78T311 76V110H-9Z',f2)
+ return s
+def isl():return pa('M152 24 136 33 141 73 134 149 120 200 96 208 64 194 66 225 27 267 44 313 42 349 80 321 105 319 70 295 94 278 132 253 186 287 231 309 236 281 299 225 371 198 336 176 356 117 292 143 237 117 191 71Z',W,'stroke="#C9B79E" stroke-width="7" stroke-linejoin="round"')+pa('M176 130Q214 118 226 150Q230 190 206 206Q180 200 176 170Z','#CFE3C4')+pa('M262 170Q296 156 316 176Q300 202 270 202Z','#CFE3C4')
+def pool():
+ r='stroke="#7C716C" stroke-width="1.4"'
+ return el(60,52,55,15,'#9A8F89')+el(12,47,9.5,8.5,'#B7ADA6',r)+el(30,40,9,6,'#A89D96',r)+el(90,40,9.5,6,'#B7ADA6',r)+el(108,47,10,9,'#A89D96',r)+el(60,51,45,11.500,'#8CC0DE')
+def poolf():
+ r='stroke="#7C716C" stroke-width="1.4"'
+ return pa('M15 51Q38 47 60 50Q84 47 105 51Q102 62 60 63Q18 62 15 51Z','#8CC0DE')+li('M24 55Q30 52 36 55T48 55M74 56Q80 53 86 56T96 55',W,2.2)+el(27,61,10,6.500,'#B7ADA6',r)+el(52,65,9,4.800,'#A89D96',r)+el(74,65,10,5,'#B7ADA6',r)+el(95,60,10,7,'#A89D96',r)
+def soak():return wh('M40 56Q38 26 60 26Q82 26 80 56Z')+eyes(60,42,8,2.3)+pa('M57 45h6l-3 4Z',O)+el(48,47,3.800,2.600,P)+el(72,47,3.800,2.600,P)+pa('M45 29Q60 18 76 29L74 34Q60 28 47 34Z',R)
+def pole(y,c):return pa(f'M5 6Q90 2 170 5T295 5Q297 {y//2} 294 {y-4}Q200 {y+1} 120 {y-3}T6 {y-3}Q3 {y//2} 5 6Z',c)
+def ticket():return pa('M9 9Q80 5 150 8Q220 5 291 9Q294 50 292 97Q295 140 291 184Q220 189 150 185Q80 189 9 184Q5 140 8 97Q5 50 9 9Z',W,'stroke="#D9C8B1" stroke-width="4"')
+def omib():return li('M44 40L38 8M60 40V4M76 40L82 9M52 40L50 12M68 40L71 13','#D3A565',5)+pa('M28 34Q60 30 92 34L88 138Q60 143 33 138Z',R)+pa('M26 33Q60 27 94 33L93 45Q60 39 27 45Z','#B5392B')+pa('M43 58Q60 55 77 58L76 112Q60 115 44 112Z',CR)+li('M36 126Q60 130 86 126',Y,4)
+BG.update({'b-st-d':(lambda:st('d'),(300,98),'hero'),'b-st-n':(lambda:st('n'),(300,98),'hero'),'b-st-l':(lambda:st('l'),(300,98),'hero'),
+ 'b-cable':(lambda:li('M-4 7.300L304 58.700',K,2.6),(300,90),'hero'),
+ 'b-pool':(pool,(120,70),'hero'),'b-poolf':(poolf,(120,70),'hero'),'b-soak':(soak,(120,70),'hero'),
+ 'b-isl':(isl,(380,355),'map'),'b-tk':(ticket,(300,193),'hero'),'b-tka':(lambda:pole(38,'#F3B7B0'),(300,38),'hero'),'b-tkb':(lambda:pole(38,'#A9CDE6'),(300,38),'hero'),
+ 'b-omi':(omib,(120,150),'hero')})
+STAR='M50 7L62 36L94 39L69 59L78 91L50 73L22 91L31 59L6 39L38 36Z'
+BG['b-star']=(lambda:pa(STAR,Y,f'stroke="{Y}" stroke-width="7" stroke-linejoin="round"')+li('M34 46Q42 42 45 32','#FBE08F',5),(100,100),'ic')
+# ---- 扭蛋殼（變成 symbol：p-cap-a～f） ----
+def cap(c):return el(50,50,45,45,W,'stroke="#C9B79E" stroke-width="4"')+pa('M5 51Q5 5 50 5Q95 5 95 51Q50 45 5 51Z',c)+li('M22 32Q28 20 40 17',W,5)
+for _k,_c in zip('abcdef',('#E98F9F',B,Y,LG,'#B79BD2',O)):IC['p-cap-'+_k]=cap(_c)
+BOWL='M20 38h180c6 0 10 18 10 52s-6 56-14 58H24c-8-2-14-24-14-58s4-52 10-52Z'
+def gmb():return el(110,249,98,5,'#E3D5C4')+li('M34 238V250M186 238V250',N,8)+pa(BOWL,'#DDEEF8')+pa('M26 146Q110 142 194 146Q197 195 194 244Q110 248 26 244Q23 195 26 146Z','#E27F92')+pa('M26 150Q110 146 194 150L194 158Q110 153 26 158Z','#F2B3C2')+pa('M37 158Q62 155 87 158L86 185Q62 187 38 185Z',DB)+el(168,168,11,11,'#D9D4CF')+li('M163 168H173',K,3.4)+pa('M159 184Q168 181 177 184L176 224Q168 227 160 224Z',Y)+pa('M44 243V230Q45 210 64 210Q83 210 84 230V243Z','#8E3B4C')+pa('M39 239Q64 236 89 239L88 247Q64 249 40 247Z',Y)
+def gmf():return li(BOWL,'#A9CDE0',4)+li('M27 54Q21 84 27 116',W,6)+li('M38 50Q35 56 35 62',W,4)+pa('M14 23Q110 18 206 23Q210 31 206 41Q110 45 14 41Q10 31 14 23Z',R)+li('M146 28Q170 26 194 28','#F2A79A',3.6)
+def gmk():return el(110,198,25,25,DB)+li('M92 188A20 20 0 0 1 102 178M128 208A20 20 0 0 1 118 218',Y,4)+el(110,198,16,16,R)+pa('M104 183Q110 181 116 183L116 213Q110 215 104 213Z',CR)
+BG.update({'b-gmb':(gmb,(220,256),'hero'),'b-gmf':(gmf,(220,256),'hero'),'b-gmk':(gmk,(220,256),'hero')})
+# ---- 美食街 ----
+SN='stroke="#D9C8B1" stroke-width="1.6"'
+def rf(k):
+ if k=='a':return pa('M3 27Q68 24 133 27Q135 35 133 42Q68 44 3 42Q1 35 3 27Z',R)+pa('M4 29Q3 12 18 12Q68 8 120 12Q134 13 132 29Q124 35 117 28Q109 36 102 28Q94 35 88 28Q80 36 73 28Q65 35 58 28Q50 36 43 28Q35 35 28 28Q20 36 14 29Q8 34 4 29Z',W,SN)
+ if k=='b':return pa('M3 30Q68 28 133 30L132 42Q68 44 4 42Z','#4F8A5E')+pa('M3 32Q8 16 22 16Q68 13 116 16Q129 17 133 32Q124 38 116 31Q107 38 98 31Q90 38 80 31Q70 38 62 31Q52 38 44 31Q35 38 26 31Q16 38 3 32Z',W,SN)
+ if k=='c':return pa('M2 42L2 32L134 14L134 25L8 42Z',DB)+pa('M3 34L134 16Q133 8 124 9L8 25Q1 27 3 34Z',W,SN)
+ if k=='d':return pa('M134 42L134 32L2 14L2 25L128 42Z',O)+pa('M133 34L2 16Q3 8 12 9L128 25Q135 27 133 34Z',W,SN)
+ if k=='e':return pa('M68 3L134 40L131 43H5L2 40Z',R)+pa('M68 2L102 21Q94 27 87 20Q78 28 70 20Q60 28 51 20Q42 27 34 21Z',W,SN)+pa('M60 43V31H76V43Z',CR)
+ return pa('M3 42Q3 10 68 9Q133 10 133 42Z','#8A5A3C')+pa('M12 26Q30 8 68 8Q106 8 124 26Q114 32 106 25Q97 33 88 25Q79 33 70 25Q61 33 52 25Q43 33 34 25Q24 32 12 26Z',W,SN)
+for _k in 'abcdef':BG['b-rf-'+_k]=((lambda k=_k:rf(k)),(136,44),'hero')
+def wall(c,d):return f'<rect x="-9" y="-9" width="140" height="120" fill="{c}"/>'+li('M-4 22Q60 20 130 23M-4 48Q60 51 130 47M-4 74Q60 72 130 75',d,1.6)
+for _k,_c,_d in (('a','#F4CFC8','#E5B3A9'),('b','#C3DBEB','#A4C5DB'),('c','#F6DD99','#E3C274'),('d','#CFE0BF','#B2CBA0'),('e','#E9C79B','#D2A871')):BG['b-wl-'+_k]=((lambda c=_c,d=_d:wall(c,d)),(120,90),'hero')
+def awn(c):
+ o=pa('M1 1H127V8H1Z',c)
+ for i in range(9):o+=pa(f'M{1+i*14} 1h14v11q-7 8 -14 0Z',c if i%2==0 else W)
+ return o
+for _k,_c in (('a',R),('b',DB),('c','#4F8A5E')):BG['b-aw-'+_k]=((lambda c=_c:awn(c)),(128,20),'hero')
+for _k,_c in (('a',R),('b',DB),('c','#8A5A3C')):BG['b-dr-'+_k]=((lambda c=_c:pa('M2 50V14Q3 2 14 2Q25 2 26 14V50Z',c)+pa('M7 14Q7 8 14 8Q21 8 21 14V22H7Z','#F6D27A')+el(21,31,1.9,1.9,Y)),(28,50),'hero')
+BG['b-win']=(lambda:pa('M3 3Q38 1 73 3Q75 28 73 53Q38 55 3 53Q1 28 3 3Z','#8A5A3C')+pa('M7 7Q38 5 69 7L69 49Q38 51 7 49Z','#FFF3D2'),(76,56),'hero')
+BG['b-sg']=(lambda:pa('M3 4Q60 1 117 4Q119 20 117 37Q60 40 3 37Q1 20 3 4Z',W,'stroke="#8A5A3C" stroke-width="3"'),(120,41),'hero')
+BG['b-road']=(lambda:pa('M-9 -9H320V60H-9Z','#A3AEB9')+li('M6 15H30M56 15H80M106 15H130M156 15H180M206 15H230M256 15H280',W,3.4),(300,30),'hero')
+# ---- 點亮北海道地圖底 ----
+def smooth(P):
+ P=[P[-1],*P,P[0],P[1]];d=f'M{P[1][0]} {P[1][1]}'
+ for i in range(1,len(P)-2):
+  a,b,c,e=P[i-1:i+3];d+=f' C{b[0]+(c[0]-a[0])/6:.1f} {b[1]+(c[1]-a[1])/6:.1f} {c[0]-(e[0]-b[0])/6:.1f} {c[1]-(e[1]-b[1])/6:.1f} {c[0]} {c[1]}'
+ return d+'Z'
+def fpm():
+ L=smooth([(222,-30),(380,-30),(380,300),(330,318),(288,334),(248,352),(214,384),(170,392),(120,388),(90,398),(72,420),(50,392),(28,360),(-30,330),(-30,110),(22,104),(66,100),(104,112),(136,124),(176,116),(198,92),(210,46)])
+ mt=lambda x,y,k:f'<g transform="translate({x} {y}) scale({k})">'+pa('M-23 0Q-10 -14 -4 -25Q0 -29 4 -25Q10 -14 23 0Z','#9DBBD6')+pa('M-10 -15L-4 -25Q0 -29 4 -25L10 -15Q6 -12 3 -15Q0 -10 -3 -14Q-6 -11 -10 -15Z',W)+'</g>'
+ s='<rect x="-20" y="-20" width="420" height="440" fill="#8FC3E3"/>'+li('M16 40Q24 36 32 40T48 40M70 66Q78 62 86 66T102 66M124 34Q132 30 140 34T156 34M20 392Q28 388 36 392M296 382Q304 378 312 382T328 382M338 350Q346 346 354 350',W,2.4)
+ s+=pa(L,'#FDF8EC','stroke="#D9C8B1" stroke-width="5"')
+ for x,y,a,b,c in((92,226,38,17,'#D9E8CB'),(238,176,42,19,'#D9E8CB'),(318,262,38,20,'#D9E8CB'),(250,42,32,15,'#D9E8CB'),(252,258,26,11,'#EFE3CB'),(170,345,46,16,'#D9E8CB')):s+=el(x,y,a,b,c)
+ s+=mt(102,240,1.05)+mt(326,112,1.2)+mt(350,118,.8)+mt(303,120,.75)+mt(336,238,.75)
+ for x,y,h in((226,268,22),(240,272,17),(40,206,22),(52,208,16),(322,232,17),(200,130,17),(268,232,16),(88,336,17),(152,316,16),(290,300,20),(282,60,20),(296,64,15),(60,262,14)):s+=pine(x,y,h,'#5C9A72')
+ s+=pa('M30 286C26 270 40 258 56 260C70 262 84 270 84 286C84 302 72 314 56 314C40 314 33 302 30 286Z','#6FA6D2')+el(58,289,7,5.5,'#7FB08A')+li('M38 302Q42 299 46 302M66 304Q70 301 74 304M40 276Q46 268 54 268',W,2)
+ s+=pa('M114 266C118 254 136 252 146 258C158 265 160 280 152 290C143 300 124 298 116 290C110 283 111 274 114 266Z','#6FA6D2')+li('M122 288Q126 285 130 288M140 284Q144 281 148 284M121 266Q126 259 134 258',W,2)
+ return s
+BG['b-map']=(fpm,(360,400),'hero')
+# ---- 機票上半部的小風景（300x84）：去程雪山、回程夕陽 ----
+def tkt(home):
+ cl=lambda x,y,k,c:f'<g transform="translate({x} {y}) scale({k})">'+pa('M2 22Q-2 12 10 12Q14 0 28 5Q42 0 45 12Q56 12 54 22Q30 25 2 22Z',c)+'</g>'
+ if home:
+  s='<rect x="-9" y="-9" width="320" height="110" fill="#F9D3B0"/>'+pa('M-9 40Q80 32 160 38T311 34V60H-9Z','#F7C09A')+el(236,58,17,17,'#F2A05A')+cl(16,40,.6,'#FFF1DE')+cl(258,34,.5,'#FFF1DE')
+  s+=pa('M-9 72Q24 52 62 60Q104 44 146 62Q196 50 236 64Q272 54 311 62V110H-9Z','#8DB48F')+pa('M-9 80Q70 68 150 75T311 72V110H-9Z','#5E9470')
+  c1,c2='#7FB2DA',DB
+ else:
+  s='<rect x="-9" y="-9" width="320" height="110" fill="#9CCBE8"/>'+cl(14,38,.6,W)+cl(256,36,.55,W)
+  s+=pa('M-9 74Q20 56 52 62Q78 40 104 60Q150 52 184 64Q214 42 244 62Q276 54 311 64V110H-9Z','#C3DDEE')+pa('M66 54Q78 42 91 53Q85 57 79 53Q72 58 66 54ZM202 54Q214 43 227 53Q221 57 215 53Q208 58 202 54Z',W)
+  s+=pa('M-9 78Q70 68 150 74T311 71V110H-9Z',W)+pine(24,80,19,'#4F8A6A')+pine(37,79,13,'#4F8A6A')+pine(272,78,18,'#4F8A6A')+pine(285,77,13,'#4F8A6A')
+  c1,c2=P,R
+ s+=li('M62 58Q92 62 116 53',W,2.4,'stroke-dasharray="5 6"') if False else ''.join(el(62+k*11,60-k*k*.35,2.2,1.5,W) for k in range(5))
+ return s+f'<g transform="translate(122 26) scale(.5)">'+plane(c1,c2)+'</g>'
+BG['b-tk']=(lambda:tkt(False),(300,84),'hero');BG['b-tkb']=(lambda:tkt(True),(300,84),'hero');del BG['b-tka']
+# ---- 完成動畫：雪地、雪堆、舉手的熊、鮭魚 ----
+def cel():
+ s='<rect x="-9" y="-9" width="420" height="870" fill="#97C7E6"/>'
+ for x,y,k in((30,96,1),(270,60,1.1),(210,250,.7),(-14,300,.9),(322,330,.8)):s+=f'<g transform="translate({x} {y}) scale({k})">'+pa('M2 34Q-4 16 16 17Q24 -2 46 7Q68 0 74 17Q94 18 90 34Q48 39 2 34Z',W)+'</g>'
+ s+=pa('M-9 560Q40 470 90 500Q150 410 214 492Q270 440 330 500Q370 480 411 520V870H-9Z','#BCDAED')+pa('M118 462Q150 418 186 460Q174 470 162 460Q150 472 138 461Q128 470 118 462Z',W)
+ s+=pa('M-9 600Q100 550 200 580T411 566V870H-9Z','#D9EAF5')
+ return s+pine(40,640,130,'#4F8A6A')+pine(98,630,82,'#5C9A72')+pine(352,640,140,'#4F8A6A')+pine(298,628,84,'#5C9A72')+pa('M-9 640Q110 606 210 622T411 618V870H-9Z','#EAF3F9')
+def mound():return pa('M-9 60Q60 34 120 30Q195 -2 270 30Q330 34 399 58V230H-9Z',W)+li('M120 44Q195 14 268 44M40 96Q80 84 116 94M270 100Q310 88 350 98M150 128Q196 118 240 128','#D3E4F0',4)
+def bearup():return pa('M80 96Q132 98 140 190H20Q28 98 80 96Z',N)+el(80,166,34,34,S)+at(12,0,1.36,bearhead())
+def paws():return ''.join(el(x,20,19,15,N)+li(f'M{x-7} 26V33M{x} 27V34M{x+7} 26V33','#5E3A22',2.4) for x in(24,136))
+def appicon():
+ s='<rect x="-9" y="-9" width="120" height="120" fill="#97C7E6"/>'+pa('M-9 62Q14 36 32 46Q50 26 70 46Q88 38 109 60V110H-9Z','#BCDAED')
+ s+=pine(9,78,34,'#4F8A6A')+pine(92,78,34,'#4F8A6A')+''.join(el(x,y,2,2,W) for x,y in((14,16),(34,9),(66,8),(87,17),(95,34),(5,34)))
+ return s+pa('M-9 74Q50 64 109 74V110H-9Z',W)+at(11,14,.78,bearhead())
+def fish():return pa('M4 28Q22 6 58 12Q82 16 96 27L116 10Q111 28 118 48L95 34Q72 52 42 48Q16 44 4 28Z','#EE8468')+pa('M9 32Q36 46 62 43Q82 41 92 34Q72 51 42 48Q18 44 9 32Z',CR)+li('M34 14Q42 28 34 44',R,3.4)+el(20,25,4.4,4.4,W)+el(20,25,2.3,2.3,K)+li('M54 22L60 26M68 22L74 26M80 27L85 30',R,3)
+BG.update({'b-cel':(cel,(390,844),'hero'),'b-mound':(mound,(390,220),'hero'),'b-bear':(bearup,(160,180),'hero'),'b-paws':(paws,(160,42),'hero'),'b-fish':(fish,(120,58),'hero'),
+ 'b-flake':(lambda:li('M20 4V36M6 12L34 28M34 12L6 28',W,4.6),(40,40),'ic')})
+FILTER='''<filter id="%s" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="900" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="%s" xChannelSelector="R" yChannelSelector="G" result="a"/>
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="2" seed="9" result="f"/><feDisplacementMap in="a" in2="f" scale="%s" xChannelSelector="G" yChannelSelector="R" result="b"/>
 <feTurbulence type="fractalNoise" baseFrequency="%s" numOctaves="3" seed="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.25" result="g1"/><feComposite in="g1" in2="b" operator="in" result="g2"/>
 <feComponentTransfer in="g2" result="g3"><feFuncA type="linear" slope="%s"/></feComponentTransfer>
 <feMerge><feMergeNode in="b"/><feMergeNode in="g3"/></feMerge></filter>'''
 def svg(body,vb,w,h,kind='ic'):
- f=FILTER%(('p',.04,2.4,.3,1.7,'.09 .5',.26) if kind=='hero' else ('p',.05,4,.3,2.6,'.12 .5',.32))
+ f=FILTER%(('p',.04,2.4,.3,1.7,'.09 .5',.26) if kind=='hero' else ('p',.012,8,.06,7,'.03 .14',.3) if kind=='map' else ('p',.05,4,.3,2.6,'.12 .5',.32))
  return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}"><defs>{f}</defs><g filter="url(#p)">{body}</g></svg>'
