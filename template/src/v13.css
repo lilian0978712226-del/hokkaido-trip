@@ -780,3 +780,14 @@ html body .day-stage[data-day="9"] .stage-band{background-image:url(@@b-dy-i@@)!
 /* 抵達章蓋在風景上，不擋時間 */
 html body .pass .pass-stamp{width:92px!important;height:92px!important;left:auto!important;right:30px!important;top:24px!important;margin:0!important;opacity:.88!important;mix-blend-mode:multiply!important}
 @media (max-width:389px){html body .pass .bp-port b{font-size:24px!important}html body .pass .bp-plane{min-width:48px!important}html body .pass .bp-route{gap:8px!important;padding:14px 12px 12px!important}html body .pass .pass-top .sx,html body .pass .pass-top small{font-size:11px!important;padding:3px 8px!important}}
+/* 企鵝散步：左右搖擺、兩腳輪流踩 */
+html body .stage-sprite.s-parade svg{animation:none!important}
+html body .stage-sprite.s-parade .pw{transform-box:view-box;transform-origin:50% 96%}
+html body .stage-sprite.s-parade.walking .pw{animation:pgWad .42s ease-in-out var(--d,0s) infinite alternate}
+html body .stage-sprite.s-parade.walking .leg-a{animation:pgLeg .42s ease-in-out var(--d,0s) infinite alternate!important}
+html body .stage-sprite.s-parade.walking .leg-b{animation:pgLeg .42s ease-in-out var(--d,0s) infinite alternate-reverse!important}
+html body .stage-sprite.s-parade.arrived .pw{animation:pgIdle 1.5s ease-in-out var(--d,0s) infinite alternate}
+@keyframes pgWad{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes pgLeg{from{transform:translate(-4px,0)}to{transform:translate(5px,-5px)}}
+@keyframes pgIdle{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){html body .stage-sprite.s-parade .pw,html body .stage-sprite.s-parade .leg-a,html body .stage-sprite.s-parade .leg-b{animation:none!important}}

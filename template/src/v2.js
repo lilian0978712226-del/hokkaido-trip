@@ -185,13 +185,18 @@
    f=[{transform:`translate(${sx}px,${gy}px)`},{transform:`translate(${W*0.4}px,${gy}px)`,offset:.35},{transform:`translate(${W*0.7}px,${gy*0.3}px) rotate(-18deg)`,offset:.75},{transform:`translate(${W+20}px,${-s.h}px) rotate(-22deg)`}];dur=2200;bx=W*0.4;by=H*0.2;
   }else if(s.mode==='boat'){
    f=[{transform:`translate(${-s.w-10}px,${H-s.h-6}px)`},{transform:`translate(${endX}px,${H-s.h-6}px)`}];dur=2400;by=H-s.h-24;
-  }else if(s.mode==='parade'){
-   f=[{transform:`translate(${-s.w-10}px,${gy}px)`},{transform:`translate(${endX+28}px,${gy}px)`}];dur=2300;bx=endX+28+s.w*0.7;by=gy-16;
-   [[30,30,260],[24,24,520]].forEach(([w,h,delay],k)=>{
-    const kid=document.createElement('div');kid.className='stage-sprite s-parade kid';kid.style.width=w+'px';kid.style.height=h+'px';kid.innerHTML=art(s.id,s.vb);extra.appendChild(kid);
-    const kx=endX+28-(k+1)*(w+8);
-    const ky=G-h*ft+1;const a=anim(kid,[{transform:`translate(${-w-60}px,${ky}px)`},{transform:`translate(${kx}px,${ky}px)`}],{duration:dur,delay});
-    kid.classList.add('walking');if(a)a.onfinish=()=>kid.classList.remove('walking');
+  }else if(s.mode==='parade'){ /* 三隻排好隊，同速度、同時停 */
+   const peng=id=>`<svg viewBox="0 0 100 100"><g class="pw"><g class="leg-a"><use href="#w-pfoot" x="36" y="82" width="22" height="22"/></g><g class="leg-b"><use href="#w-pfoot" x="53" y="82" width="22" height="22"/></g><use href="#${id}" x="0" y="0" width="100" height="100"/></g></svg>`;
+   const Z=[[50,'w-pbody'],[37,'w-pchick'],[37,'w-pchick']],gap=1,all=50+37*2+gap*2,right=W*0.5+all/2;let x=right;
+   dur=3600;
+   Z.forEach(([z,id],k)=>{
+    x-=z;const y=G-z*.97+2,el=k?document.createElement('div'):sp;
+    if(k){el.className='stage-sprite s-parade kid';extra.appendChild(el);}
+    el.style.width=el.style.height=z+'px';el.innerHTML=peng(id);el.style.setProperty('--d',(-k*.21)+'s');
+    const fr=[{transform:`translate(${x-right-10}px,${y}px)`},{transform:`translate(${x}px,${y}px)`}];
+    if(!k){f=fr;bx=x+z*.92;by=y-8;}
+    else{el.classList.add('walking');const a=anim(el,fr,{duration:dur,easing:'cubic-bezier(.35,.35,.6,1)'});const end=()=>{el.classList.remove('walking');el.classList.add('arrived');};if(a)a.onfinish=end;else end();}
+    x-=gap;
    });
   }else if(s.mode==='onsen'){
    const px=W-68;pool.style.left=(px-60)+'px';
@@ -203,7 +208,7 @@
   }
   bub.style.left=Math.min(W-70,Math.max(6,bx))+'px';bub.style.top=Math.max(2,by)+'px';
   sp.classList.add('walking');
-  const a=anim(sp,f,{duration:dur});sp._a=a;
+  const a=anim(sp,f,s.mode==='parade'?{duration:dur,easing:'cubic-bezier(.35,.35,.6,1)'}:{duration:dur});sp._a=a;
   const done=()=>{sp.classList.remove('walking');sp.classList.add('arrived');
    if(s.mode==='onsen'){sp.style.opacity='0';pool.classList.add('soak');}
    timers.push(setTimeout(()=>bub.classList.add('show'),RM?0:120));if(!RM)timers.push(setTimeout(()=>bub.classList.remove('show'),3200));};
