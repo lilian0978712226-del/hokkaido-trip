@@ -100,18 +100,25 @@
  const nx=document.createElement('div');nx.className='next-stop';nx.id='whereNow';
  if(hero)hero.insertAdjacentElement('afterend',nx);
  const EV=d=>window.hkEvents?window.hkEvents(d):days[d].events;
+ const FLY={0:toMin('11:20'),8:toMin('16:00')};/* 起飛時間（日本時間）：去程台灣 10:20、回程 16:00 */
  function renderNext(){
   const st=tripState(),n=nowJP();let d,j,head,sub='';
+  const home=()=>{nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;};
+  /* 早上在飯店是「出發」，不是「抵達」 */
+  const verb=(dd,jj)=>dd>0&&jj===0&&/^(🏨|♨️)/.test(EV(dd)[jj][3]||'')?'出發':'抵達';
   if(st==='before'){d=0;j=0;head='出發第一站';sub=`${days[0].date.slice(5).replace('-','/')} ${(EV(0)[0]||[''])[0]}`;}
-  else if(st==='after'){nx.innerHTML=`<div class="ns-in"><span class="ns-ic">🏠</span><div><small>旅程結束</small><b>平安回家囉，北海道下次見！</b></div></div>`;return;}
+  else if(st==='after'){home();return;}
   else{
    d=todayDayIndex();const ev=EV(d);
    j=nowIdx(ev,n.min);
-   if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{nx.innerHTML=`<div class="ns-in"><span class="ns-ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg></span><div><small>最後一天</small><b>準備回台灣，一路平安！</b></div></div>`;return;}}
-   else{const t=evMin(ev[j]);head=n.min>=t?'現在在':'下一站';sub=n.min>=t?`${ev[j][0]} 抵達・下一站 ${ev[j+1]?ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`:`${ev[j][0]} 抵達・還有 ${fmt(t-n.min)}`;}
+   if(j<0){if(d<8){d=d+1;j=0;head='今天行程結束 🌙 明天第一站';}else{home();return;}}
+   else{const t=evMin(ev[j]),v=verb(d,j),fl=/機場/.test(ev[j][1])&&ev[j+1]&&/機場/.test(ev[j+1][1]),tk=fl&&FLY[d]?FLY[d]:null;
+    if(tk&&n.min>=tk){j++;head='飛行中 ✈️ 下一站';sub=`${ev[j][0]} 抵達`;}
+    else if(n.min>=t){head=d===8&&!ev[j+1]?'':'現在在';if(!head){home();return;}sub=`${ev[j][0]} ${v}・${ev[j+1]?'下一站 '+ev[j+1][0]+' '+ev[j+1][1]:'今天最後一站'}`;}
+    else{head=v==='出發'?'今天從這裡出發':'下一站';sub=`${ev[j][0]} ${v}・還有 ${fmt(t-n.min)}`;}}
   }
   const e=EV(d)[j];
-  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]==='✈️'?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg>':e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' 抵達'}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}" data-nsj="${j}">看行程</button></div>`;
+  nx.innerHTML=`<div class="ns-in"><span class="ns-ic">${e[3]==='✈️'?'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-plane-b"></use></svg>':e[3]||'📍'}</span><div><small>${head}・D${d+1}</small><b>${esc2(e[1])}</b><span class="ns-sub">${sub||e[0]+' '+verb(d,j)}</span></div></div><div class="ns-btns"><button type="button" class="ns-go" data-nsmap="${esc2(e[1])}" data-nsday="${d}">📍 導航</button><button type="button" class="ns-see" data-nsday2="${d}" data-nsj="${j}">看行程</button></div>`;
  }
  nx.addEventListener('click',ev=>{
   const a=ev.target.closest('[data-nsmap]');if(a){maps(a.dataset.nsmap,+a.dataset.nsday);return;}

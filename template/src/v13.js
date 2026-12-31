@@ -190,7 +190,7 @@
  }
  async function shareOmi(f){
   try{const svg=slipSVG(f).replace('<svg ','<svg width="1080" height="2160" ');const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();img.src=url;await img.decode();
-   const c=document.createElement('canvas');c.width=1080;c.height=2160;const x=c.getContext('2d');x.drawImage(img,0,0,1080,2160);URL.revokeObjectURL(url);
+   const c=document.createElement('canvas');c.width=1080;c.height=2160;const x=c.getContext('2d');x.drawImage(img,0,0,1080,2160);await new Promise(r=>setTimeout(r,250));x.clearRect(0,0,1080,2160);x.drawImage(img,0,0,1080,2160);URL.revokeObjectURL(url);
    const blob=await new Promise(r=>c.toBlob(r,'image/png'));const file=new File([blob],`omikuji-${f.t}.png`,{type:'image/png'});
    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'今日御神籤',text:`我今天抽到「${f.lv}」！`});return;}}catch(e){return;}
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('已存成圖片');

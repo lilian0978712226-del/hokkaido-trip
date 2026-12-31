@@ -238,7 +238,7 @@
    ${rows}
    <text x="360" y="${H-46}" text-anchor="middle" font-size="18" fill="#9A8A7E">我 &amp; ${esc5(partner())} ・ 北海道雪日記</text></svg>`;
   try{const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const img=new Image();img.src=url;await img.decode();await new Promise(r=>setTimeout(r,250));/* iPhone 要等圖裡的手繪圖載入 */
-   const W=1080,HH=Math.round(H*1.5),cv=document.createElement('canvas');cv.width=W;cv.height=HH;cv.getContext('2d').drawImage(img,0,0,W,HH);URL.revokeObjectURL(url);
+   const W=1080,HH=Math.round(H*1.5),cv=document.createElement('canvas');cv.width=W;cv.height=HH;{const x=cv.getContext('2d');x.drawImage(img,0,0,W,HH);await new Promise(r=>setTimeout(r,250));x.clearRect(0,0,W,HH);x.drawImage(img,0,0,W,HH);}URL.revokeObjectURL(url);
    const png=await new Promise(r=>cv.toBlob(r,'image/png'));await share(new File([png],'hokkaido-memory.png',{type:'image/png'}),'北海道回憶卡','hokkaido-memory.png');
   }catch(err){toast('這支手機無法直接存圖，請用截圖分享');}
  });

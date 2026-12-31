@@ -279,7 +279,7 @@
   const check=()=>{
    if(fired||!done())return;fired=true;
    let seen=false;try{seen=localStorage.getItem(FK)==='1';localStorage.setItem(FK,'1');}catch(e){}
-   if(seen)hide(false);else party();
+   if(seen||(typeof japanDateKey==='function'&&japanDateKey()>days[0].date))hide(false);else party(); /* 出發隔天以後才打開就不再放 */
   };
   check();if(!fired){const t=setInterval(()=>{check();if(fired)clearInterval(t);},1000);}
   window.hkPreviewDeparture=party;

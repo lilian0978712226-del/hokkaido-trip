@@ -777,3 +777,7 @@ html body .day-stage[data-day="6"] .stage-band{background-image:url(@@b-dy-f@@)!
 html body .day-stage[data-day="7"] .stage-band{background-image:url(@@b-dy-g@@)!important}
 html body .day-stage[data-day="8"] .stage-band{background-image:url(@@b-dy-h@@)!important}
 html body .day-stage[data-day="9"] .stage-band{background-image:url(@@b-dy-i@@)!important}
+/* 抵達章蓋在風景上，不擋時間 */
+html body .pass .pass-stamp{width:92px!important;height:92px!important;left:50%!important;top:24px!important;margin:0 0 0 -46px!important;opacity:.92!important}
+@media (max-width:389px){html body .pass .bp-port b{font-size:24px!important}html body .pass .bp-plane{min-width:48px!important}html body .pass .bp-route{gap:8px!important;padding:14px 12px 12px!important}html body .pass .pass-top .sx,html body .pass .pass-top small{font-size:11px!important;padding:3px 8px!important}}
+html body .pass .pass-stamp{background:rgba(255,253,247,.92)!important;border-radius:50%!important;mix-blend-mode:normal!important;opacity:1!important}

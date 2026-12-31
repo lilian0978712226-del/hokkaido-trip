@@ -222,7 +222,7 @@
  {const fa=document.getElementById('fpAdd');if(fa)fa.addEventListener('click',()=>openSheet(typeof current==='number'?current:0));}
  $('#fpSave').addEventListener('click',async()=>{
   try{const blob=new Blob([svg(stops(),true)],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);
-   const img=new Image();img.src=url;await img.decode();await new Promise(r=>setTimeout(r,250));/* iPhone 要等圖裡的手繪圖載入 */const cv=document.createElement('canvas');cv.width=1080;cv.height=1598;cv.getContext('2d').drawImage(img,0,0,1080,1598);URL.revokeObjectURL(url);
+   const img=new Image();img.src=url;await img.decode();await new Promise(r=>setTimeout(r,250));/* iPhone 要等圖裡的手繪圖載入 */const cv=document.createElement('canvas');cv.width=1080;cv.height=1598;{const x=cv.getContext('2d');x.drawImage(img,0,0,1080,1598);await new Promise(r=>setTimeout(r,250));x.clearRect(0,0,1080,1598);x.drawImage(img,0,0,1080,1598);}/* iPhone 第一次會漏畫手繪圖，再畫一次 */URL.revokeObjectURL(url);
    const png=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([png],'hokkaido-map.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'點亮北海道'});
    else{const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download=file.name;a.click();}
