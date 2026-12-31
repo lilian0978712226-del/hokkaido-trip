@@ -674,7 +674,7 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   {d:0,r:/はなれ/,n:'天婦羅（風土.はなれ）'},{d:2,r:/運河遊船/,due:'15:45',n:'小樽遊船（16:00 開）'},{d:2,r:/Shinobure/,n:'爐端燒 Shinobure'},
   {d:3,r:/禪|禅/,n:'壽喜燒 禪'},{d:5,r:/ホースガーデン/,due:'12:50',n:'騎馬（帶現金 ¥22,000）'},
   {d:6,r:/白老牛/,n:'白老牛',if:()=>booked('amano')},
-  {d:7,r:/第一瀧本館/,due:'10:00',at:'09:45',n:'退房',fix:'10:00 前要退房'},{d:7,r:/Maruhira/,n:'海膽丼 Maruhira'},{d:7,r:/租車/,due:'19:00',n:'還車（先加滿油）',ex:20},
+  {d:7,r:/第一瀧本館/,due:'10:00',at:'09:45',n:'退房',fix:'10:00 前要退房'},{d:7,r:/Maruhira/,n:'海膽丼 Maruhira'},{d:7,r:/租車/,due:'19:00',n:'還車（先加滿油）',ex:20,cal:'還沒還車就要出發了：19:00 前還，先加滿油'},
   {d:8,r:/新千歲機場/,due:'14:00',at:'13:30',n:'機場報到',fix:'14:00 前要報到'}];
  function list(){
   const o=[];
@@ -682,14 +682,14 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
    const due=mm(h.due||ev[j][0]);let go,lg=0;
    if(h.at)go=mm(h.at);
    else{const a=j?ev[j-1][1]:'',b=ev[j][1],L=typeof legMin!=='undefined'?legMin:{};lg=a&&a!==b?(L[a+'→'+b]||L[b+'→'+a]||20):0;go=due-lg-(lg>=20?10:5)-(h.ex||0);} /* 多留 5～10 分：雪地走慢、停車 */
-   o.push({d:h.d,j,due,go,lg,n:h.n,fix:h.fix||'',tw:!!h.tw});});
+   o.push({d:h.d,j,at:mm(ev[j][0]),cal:h.cal||'',due,go,lg,n:h.n,fix:h.fix||'',tw:!!h.tw});});
   return o.sort((a,b)=>a.d-b.d||a.go-b.go);
  }
  window.hkLeave=list;
  window.hkLeaveIcs=function(){
   const ut=(date,m,off)=>{const [y,mo,dd]=date.split('-').map(Number),x=new Date(Date.UTC(y,mo-1,dd,0,m)-off*36e5);return x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');},f=s=>s.replace(/,/g,'\\,').replace(/;/g,'\\;');
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hk-trip//leave//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
-  list().forEach(x=>{const off=x.tw?8:9,t=x.fix?`⏰ ${x.fix}`:`⏰ 該出發了：${hm(x.due)} ${x.n}`;
+  list().forEach(x=>{const off=x.tw?8:9,t=x.cal?`⏰ ${x.cal}`:x.fix?`⏰ ${x.fix}`:`⏰ 該出發了：${hm(x.due)} ${x.n}`;
    L.push('BEGIN:VEVENT','UID:hk-leave-'+x.d+'-'+x.n.length+'-'+x.due+'@snowmaru','DTSTAMP:20270101T000000Z','DTSTART:'+ut(days[x.d].date,x.go,off),'DTEND:'+ut(days[x.d].date,x.go+15,off),'SUMMARY:'+f(t),
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(x.fix||'再 15 分鐘要出發：'+x.n),'TRIGGER:-PT15M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
   L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
@@ -701,7 +701,7 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   let el=nx.querySelector('.ns-leave');let html='',cls='';
   if(st==='before'){html='<button type="button" class="ns-bell">🔔 出發時間提醒，加到手機</button>';cls='bell';}
   else if(typeof todayDayIndex==='function'&&typeof japanDateKey==='function'){
-   const d=todayDayIndex();if(days[d]&&days[d].date===japanDateKey()){let n=nowMin();if(n<300)n+=1440;/* 半夜還算前一天 */const x=list().map(y=>y.tw?{...y,due:y.due+60,go:y.go+60}:y).filter(y=>y.d===d&&y.due>=n&&y.go-n<=300)[0];
+   const d=todayDayIndex();if(days[d]&&days[d].date===japanDateKey()){let n=nowMin();if(n<300)n+=1440;/* 半夜還算前一天 */const x=list().map(y=>y.tw?{...y,due:y.due+60,go:y.go+60}:y).filter(y=>y.d===d&&y.due>=n&&(y.fix||n<y.at)/* 行程上已經到了就不催 */&&y.go-n<=300)[0];
     if(x){const l=x.go-n;cls=l<=0?'late':l<=15?'soon':'';html=x.tw?`<span>最晚 07:20 出門</span><b>08:20 台中機場</b>`:x.fix?`<span>${x.fix}</span>`:`<span>${l<=0?'現在就要出發':'最晚 '+hm(x.go)+' 出發'}</span><b>${hm(x.due)} ${x.n}</b>`;}}
   }
   if(!html){if(el)el.remove();return;}
@@ -726,7 +726,7 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
  const card=document.createElement('div');card.className='mycar';card.id='myCar';
  function draw(){
   const p=C.p;
-  card.innerHTML=`<div class="mc-top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-car"></use></svg><div><b>我的車</b><span>${p?`${esc(p.t)} 停在${p.n?'「'+esc(p.n)+'」附近':'這裡'}`:'停好車按一下，回來不怕找不到'}</span></div><button type="button" class="mc-plate" aria-label="車牌">${plate()}</button></div>`
+  card.innerHTML=`<div class="mc-top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-car"></use></svg><div><b>我的車</b><span>${p?`${p.k&&p.k!==japanDateKey()?p.k.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/')+' ':''}${esc(p.t)} 停在${p.n?'「'+esc(p.n)+'」附近':'這裡'}`:'停好車按一下，回來不怕找不到'}</span></div><button type="button" class="mc-plate" aria-label="車牌">${plate()}</button></div>`
    +(p&&p.img?`<button type="button" class="mc-img" aria-label="放大照片"><img src="${p.img}" alt="停車位置照片"></button>`:'')
    +(p?`<div class="mc-btns"><button type="button" class="mc-go">🚶 帶我回車上</button><label class="mc-cam">📷 ${p.img?'重拍':'拍照'}<input type="file" accept="image/*" capture="environment" hidden></label><button type="button" class="mc-new">重記</button></div>`
      :`<div class="mc-btns one"><button type="button" class="mc-save">🅿️ 停好了，記住位置</button></div>`);
@@ -742,14 +742,14 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   const old=btn.textContent;btn.disabled=true;btn.textContent='定位中…';let best=null,id=0,done=false;
   const end=()=>{if(done)return;done=true;navigator.geolocation.clearWatch(id);
    if(!best){btn.disabled=false;btn.textContent=old;return say('抓不到位置，走到戶外再按一次');}
-   const t=new Date();C.p={la:+best.latitude.toFixed(6),lo:+best.longitude.toFixed(6),ac:Math.round(best.accuracy),t:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),n:near()};
+   const t=new Date();C.p={la:+best.latitude.toFixed(6),lo:+best.longitude.toFixed(6),ac:Math.round(best.accuracy),t:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),n:near(),k:japanDateKey()};
    save();draw();say(C.p.ac>50?`記住了，可能差 ${C.p.ac} 公尺，建議再拍張照`:'記住了！');};
-  id=navigator.geolocation.watchPosition(g=>{if(!best||g.coords.accuracy<best.accuracy)best=g.coords;if(best.accuracy<=12)end();},e=>{if(e.code===1){done=true;navigator.geolocation.clearWatch(id);btn.disabled=false;btn.textContent=old;say('請到「設定」打開這個網站的定位');}else if(!best)end();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});
-  setTimeout(end,8000);
+  id=navigator.geolocation.watchPosition(g=>{if(!best)setTimeout(end,7000);if(!best||g.coords.accuracy<best.accuracy)best=g.coords;if(best.accuracy<=12)end();},e=>{if(e.code===1){done=true;navigator.geolocation.clearWatch(id);btn.disabled=false;btn.textContent=old;say('請到「設定」打開這個網站的定位');}else if(!best)end();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+  setTimeout(end,60000); /* 第一次會跳權限詢問，等她按完才開始算時間 */
  }
  function sheet(html,label){const s=document.createElement('div');s.className='st-sheet';s.innerHTML=`<div class="st-panel mc-sheet" role="dialog" aria-label="${label}"><button type="button" class="mc-x" aria-label="關閉">✕</button>${html}</div>`;document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.mc-x'))s.remove();});return s;}
  function edit(){
-  const s=sheet(`<h3>車牌</h3><div class="mc-big">${plate(1)}</div><div class="mc-f"><label>地區<input name="area" value="${esc(C.area||'札幌')}" maxlength="4"></label><label>小字<input name="cls" inputmode="numeric" maxlength="3" placeholder="500" value="${esc(C.cls)}"></label><label>假名<input name="kana" maxlength="1" value="${esc(C.kana||'わ')}"></label><label class="w">大字<input name="no" inputmode="numeric" maxlength="5" placeholder="1234" value="${esc(C.no)}"></label></div><p class="mc-tip">自動儲存。停車場繳費機問車號，按大字那 4 碼</p>`,'車牌');
+  const s=sheet(`<h3>車牌</h3><div class="mc-big">${plate(1)}</div><div class="mc-f"><label>地區<input name="area" value="${esc(C.area||'札幌')}" maxlength="4"></label><label>小字<input name="cls" inputmode="numeric" maxlength="3" placeholder="500" value="${esc(C.cls)}"></label><label>假名<select name="kana">${['わ','れ'].map(k=>`<option${k===(C.kana||'わ')?' selected':''}>${k}</option>`).join('')}</select></label><label class="w">大字<input name="no" inputmode="numeric" maxlength="5" placeholder="1234" value="${esc(C.no)}"></label></div><p class="mc-tip">自動儲存。停車場繳費機問車號，按大字那 4 碼</p>`,'車牌');
   s.addEventListener('input',e=>{const i=e.target;if(!i.name)return;C[i.name]=i.name==='no'?i.value.replace(/\D/g,'').slice(0,4):i.name==='cls'?i.value.replace(/\D/g,''):i.value.trim();save();draw();s.querySelector('.mc-big').innerHTML=plate(1);});
   if(!C.no)setTimeout(()=>{const n=s.querySelector('[name=cls]');n&&n.focus()},60);
  }

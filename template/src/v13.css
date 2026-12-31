@@ -877,7 +877,7 @@ html body .mc-img{display:block;width:100%;height:96px;margin-top:10px;padding:0
 html body .mc-sheet{position:relative}html body .mc-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2px solid #5B4B43;background:#fff;color:#5B4B43;font-size:16px;font-weight:800;padding:0}
 html body .mc-big{display:flex;justify-content:center;margin:12px 0 14px}html body .mc-big .cp.none{min-width:180px;text-align:center;align-items:center;padding:22px;font-size:16px}
 html body .mc-f{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.5fr;gap:8px}html body .mc-f label{font-size:12.5px;font-weight:700;color:#8E7A6C;min-width:0}
-html body .mc-f input{display:block;width:100%;box-sizing:border-box;margin-top:4px;height:46px;border:2px solid #5B4B43;border-radius:12px;background:#fff;color:#5B4B43;font:inherit;font-size:18px;font-weight:700;text-align:center;padding:0 4px}
+html body .mc-f input,html body .mc-f select{-webkit-appearance:none;appearance:none;text-align-last:center;display:block;width:100%;box-sizing:border-box;margin-top:4px;height:46px;border:2px solid #5B4B43;border-radius:12px;background:#fff;color:#5B4B43;font:inherit;font-size:18px;font-weight:700;text-align:center;padding:0 4px}
 html body .mc-tip{margin:12px 0 0!important;font-size:13px!important;color:#8E7A6C!important}html body .mc-full{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;margin-top:10px}
 html body .mycar .mc-btns button,html body .mycar .mc-btns .mc-cam{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
 html body .mycar .mc-btns .mc-go,html body .mycar .mc-btns .mc-save{background:#F2D8CC!important}
