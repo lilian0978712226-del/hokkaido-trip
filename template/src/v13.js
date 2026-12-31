@@ -662,3 +662,106 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 
 /* 站序排好後再標「現在這站」 */
 (function(){if(typeof showDay!=='function'||!window.hkMarkNow)return;const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{hkMarkNow(i)}catch(e){}return r;};hkMarkNow(current);})();
+
+/* ===== 最晚幾點要走：有約的行程倒推出發時間；可一次加進手機行事曆，到時會跳通知 ===== */
+(function(){
+ if(typeof days==='undefined')return;
+ const EV=d=>window.hkEvents?window.hkEvents(d):days[d].events,pad=n=>String(n).padStart(2,'0'),mm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m;},hm=m=>pad(Math.floor((m%1440)/60))+':'+pad(m%60);
+ const booked=id=>{try{const o=JSON.parse(localStorage.getItem('hk-booked-v2')||'{}')[id];return !!(o&&!o.off);}catch(e){return false;}};
+ /* due：最晚要到的時間；不寫就用行程上的時間 */
+ const HARD=[
+  {d:0,r:/台中國際機場/,due:'08:20',at:'07:20',n:'台中機場',fix:'該出門去機場了',tw:1},
+  {d:0,r:/はなれ/,n:'天婦羅（風土.はなれ）'},{d:2,r:/運河遊船/,due:'15:45',n:'小樽遊船（16:00 開）'},{d:2,r:/Shinobure/,n:'爐端燒 Shinobure'},
+  {d:3,r:/禪|禅/,n:'壽喜燒 禪'},{d:5,r:/ホースガーデン/,due:'12:50',n:'騎馬（帶現金 ¥22,000）'},
+  {d:6,r:/白老牛/,n:'白老牛',if:()=>booked('amano')},
+  {d:7,r:/第一瀧本館/,due:'10:00',at:'09:45',n:'退房',fix:'10:00 前要退房'},{d:7,r:/Maruhira/,n:'海膽丼 Maruhira'},{d:7,r:/租車/,due:'19:00',n:'還車（先加滿油）',ex:20},
+  {d:8,r:/新千歲機場/,due:'14:00',at:'13:30',n:'機場報到',fix:'14:00 前要報到'}];
+ function list(){
+  const o=[];
+  HARD.forEach(h=>{if(h.if&&!h.if())return;const ev=EV(h.d),j=ev.findIndex(e=>h.r.test(e[1]));if(j<0)return;
+   const due=mm(h.due||ev[j][0]);let go,lg=0;
+   if(h.at)go=mm(h.at);
+   else{const a=j?ev[j-1][1]:'',b=ev[j][1],L=typeof legMin!=='undefined'?legMin:{};lg=a&&a!==b?(L[a+'→'+b]||L[b+'→'+a]||20):0;go=due-lg-(lg>=20?10:5)-(h.ex||0);} /* 多留 5～10 分：雪地走慢、停車 */
+   o.push({d:h.d,j,due,go,lg,n:h.n,fix:h.fix||'',tw:!!h.tw});});
+  return o.sort((a,b)=>a.d-b.d||a.go-b.go);
+ }
+ window.hkLeave=list;
+ window.hkLeaveIcs=function(){
+  const ut=(date,m,off)=>{const [y,mo,dd]=date.split('-').map(Number),x=new Date(Date.UTC(y,mo-1,dd,0,m)-off*36e5);return x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');},f=s=>s.replace(/,/g,'\\,').replace(/;/g,'\\;');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hk-trip//leave//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  list().forEach(x=>{const off=x.tw?8:9,t=x.fix?`⏰ ${x.fix}`:`⏰ 該出發了：${hm(x.due)} ${x.n}`;
+   L.push('BEGIN:VEVENT','UID:hk-leave-'+x.d+'-'+x.n.length+'-'+x.due+'@snowmaru','DTSTAMP:20270101T000000Z','DTSTART:'+ut(days[x.d].date,x.go,off),'DTEND:'+ut(days[x.d].date,x.go+15,off),'SUMMARY:'+f(t),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(x.fix||'再 15 分鐘要出發：'+x.n),'TRIGGER:-PT15M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
+ };
+ const nx=document.getElementById('whereNow');if(!nx)return;
+ const nowMin=()=>{const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false});const m=mm(s);return m>=1440?m-1440:m;};
+ function paint(){
+  const st=typeof japanDateKey==='function'&&japanDateKey()<days[0].date?'before':'',box=nx.querySelector('.ns-in');if(!box)return;
+  let el=nx.querySelector('.ns-leave');let html='',cls='';
+  if(st==='before'){html='<button type="button" class="ns-bell">🔔 出發時間提醒，加到手機</button>';cls='bell';}
+  else if(typeof todayDayIndex==='function'&&typeof japanDateKey==='function'){
+   const d=todayDayIndex();if(days[d]&&days[d].date===japanDateKey()){let n=nowMin();if(n<300)n+=1440;/* 半夜還算前一天 */const x=list().map(y=>y.tw?{...y,due:y.due+60,go:y.go+60}:y).filter(y=>y.d===d&&y.due>=n&&y.go-n<=300)[0];
+    if(x){const l=x.go-n;cls=l<=0?'late':l<=15?'soon':'';html=x.tw?`<span>最晚 07:20 出門</span><b>08:20 台中機場</b>`:x.fix?`<span>${x.fix}</span>`:`<span>${l<=0?'現在就要出發':'最晚 '+hm(x.go)+' 出發'}</span><b>${hm(x.due)} ${x.n}</b>`;}}
+  }
+  if(!html){if(el)el.remove();return;}
+  const sig=cls+html;if(el&&el.dataset.s===sig)return;
+  if(!el){el=document.createElement('div');box.insertAdjacentElement('afterend',el);}
+  el.className='ns-leave '+cls;el.dataset.s=sig;el.innerHTML=html;
+ }
+ nx.addEventListener('click',e=>{if(!e.target.closest('.ns-bell'))return;
+  const u=new URL('remind.ics',location.href.split(/[?#]/)[0]).href,app=navigator.standalone===true;
+  if(app)location.href='x-safari-'+u;else location.href=u;
+  if(window.toast)toast('在行事曆按「加入全部」');});
+ new MutationObserver(paint).observe(nx,{childList:true});paint();setInterval(paint,30000);
+})();
+
+/* ===== 我的車：車牌＋停在哪（只存在手機） ===== */
+(function(){
+ const K='hk-car-v1';let C={};try{C=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){C={}}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(C));return true}catch(e){return false}};
+ const say=m=>{if(window.toast)toast(m)},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const num=n=>{n=String(n||'').replace(/\D/g,'').slice(0,4);return n.length===4?n.slice(0,2)+'-'+n.slice(2):n.padStart(4,'・').replace(/^(..)(..)$/,'$1 $2');};
+ const plate=big=>C.no?`<span class="cp${big?' big':''}"><small>${esc(C.area||'札幌')} ${esc(C.cls||'')}</small><b><i>${esc(C.kana||'わ')}</i>${num(C.no)}</b></span>`:`<span class="cp none">＋ 輸入車牌</span>`;
+ const card=document.createElement('div');card.className='mycar';card.id='myCar';
+ function draw(){
+  const p=C.p;
+  card.innerHTML=`<div class="mc-top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-car"></use></svg><div><b>我的車</b><span>${p?`${esc(p.t)} 停在${p.n?'「'+esc(p.n)+'」附近':'這裡'}`:'停好車按一下，回來不怕找不到'}</span></div><button type="button" class="mc-plate" aria-label="車牌">${plate()}</button></div>`
+   +(p&&p.img?`<button type="button" class="mc-img" aria-label="放大照片"><img src="${p.img}" alt="停車位置照片"></button>`:'')
+   +(p?`<div class="mc-btns"><button type="button" class="mc-go">🚶 帶我回車上</button><label class="mc-cam">📷 ${p.img?'重拍':'拍照'}<input type="file" accept="image/*" capture="environment" hidden></label><button type="button" class="mc-new">重記</button></div>`
+     :`<div class="mc-btns one"><button type="button" class="mc-save">🅿️ 停好了，記住位置</button></div>`);
+ }
+ function place(){ /* 取車後到還車前放首頁；其他時候放在租車區 */
+  const k=typeof japanDateKey==='function'?japanDateKey():'',on=typeof days!=='undefined'&&k>=days[0].date&&k<=days[7].date;
+  const nx=document.getElementById('whereNow'),ess=document.querySelector('#essentials .info-grid');
+  if(on&&nx){if(nx.nextElementSibling!==card)nx.insertAdjacentElement('afterend',card);}else if(ess&&ess.nextElementSibling!==card)ess.insertAdjacentElement('afterend',card);
+ }
+ function near(){try{const d=todayDayIndex();if(days[d].date!==japanDateKey())return '';const n=document.querySelector('#whereNow small'),b=document.querySelector('#whereNow .ns-in b');return n&&b&&/現在在|下一站/.test(n.textContent)&&!/明天/.test(n.textContent)?b.textContent.replace(/（.*?）|\(.*?\)/g,'').trim().slice(0,14):'';}catch(e){return ''}}
+ function locate(btn){
+  if(!navigator.geolocation)return say('這支手機不能定位');
+  const old=btn.textContent;btn.disabled=true;btn.textContent='定位中…';let best=null,id=0,done=false;
+  const end=()=>{if(done)return;done=true;navigator.geolocation.clearWatch(id);
+   if(!best){btn.disabled=false;btn.textContent=old;return say('抓不到位置，走到戶外再按一次');}
+   const t=new Date();C.p={la:+best.latitude.toFixed(6),lo:+best.longitude.toFixed(6),ac:Math.round(best.accuracy),t:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),n:near()};
+   save();draw();say(C.p.ac>50?`記住了，可能差 ${C.p.ac} 公尺，建議再拍張照`:'記住了！');};
+  id=navigator.geolocation.watchPosition(g=>{if(!best||g.coords.accuracy<best.accuracy)best=g.coords;if(best.accuracy<=12)end();},e=>{if(e.code===1){done=true;navigator.geolocation.clearWatch(id);btn.disabled=false;btn.textContent=old;say('請到「設定」打開這個網站的定位');}else if(!best)end();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+  setTimeout(end,8000);
+ }
+ function sheet(html,label){const s=document.createElement('div');s.className='st-sheet';s.innerHTML=`<div class="st-panel mc-sheet" role="dialog" aria-label="${label}"><button type="button" class="mc-x" aria-label="關閉">✕</button>${html}</div>`;document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.mc-x'))s.remove();});return s;}
+ function edit(){
+  const s=sheet(`<h3>車牌</h3><div class="mc-big">${plate(1)}</div><div class="mc-f"><label>地區<input name="area" value="${esc(C.area||'札幌')}" maxlength="4"></label><label>小字<input name="cls" inputmode="numeric" maxlength="3" placeholder="500" value="${esc(C.cls)}"></label><label>假名<input name="kana" maxlength="1" value="${esc(C.kana||'わ')}"></label><label class="w">大字<input name="no" inputmode="numeric" maxlength="5" placeholder="1234" value="${esc(C.no)}"></label></div><p class="mc-tip">自動儲存。停車場繳費機問車號，按大字那 4 碼</p>`,'車牌');
+  s.addEventListener('input',e=>{const i=e.target;if(!i.name)return;C[i.name]=i.name==='no'?i.value.replace(/\D/g,'').slice(0,4):i.name==='cls'?i.value.replace(/\D/g,''):i.value.trim();save();draw();s.querySelector('.mc-big').innerHTML=plate(1);});
+  if(!C.no)setTimeout(()=>{const n=s.querySelector('[name=cls]');n&&n.focus()},60);
+ }
+ card.addEventListener('click',e=>{const q=x=>e.target.closest(x);
+  if(q('.mc-plate'))return edit();
+  if(q('.mc-save'))return locate(q('.mc-save'));
+  if(q('.mc-new'))return locate(q('.mc-new')); /* 抓到新位置才取代舊的 */
+  if(q('.mc-go'))return window.hkOpen(`https://www.google.com/maps/dir/?api=1&destination=${C.p.la},${C.p.lo}&travelmode=walking`);
+  if(q('.mc-img')){sheet(`<h3>停車位置</h3><img class="mc-full" src="${C.p.img}" alt="停車位置照片">`,'停車位置照片');}
+ });
+ card.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f||!C.p)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);C.p.img=c.toDataURL('image/jpeg',.6);if(!save()){delete C.p.img;save();say('手機空間不夠，照片沒存到');}else say('照片存好了');draw();};
+  im.onerror=()=>say('這張照片讀不到');im.src=u;});
+ draw();place();setInterval(place,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)place();});
+})();

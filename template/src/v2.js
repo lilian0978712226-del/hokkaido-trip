@@ -248,7 +248,7 @@ const y=gy+H*(s.mode==='drive'?.09:.07);f=[{transform:`translate(${-s.w-10}px,${
   el.parentNode.insertBefore(d,el);d.appendChild(el);
  }
  fold($q('#prepList'),'看全部確認項目');{const ir=$q('#importantReminders');if(ir)fold(ir,'今天的重要事項');}fold($q('#bagList'),'看全部行李');fold($q('#entryTaxList'),'看全部項目');
- [['#rental-pickup-route','看 1～6 步取車路線'],['#rental-insurance','保險・萬一出事怎麼辦'],['#arrival-tax .tax-route-card','看退稅 4 步驟＋機台位置']].forEach(([sel,lab])=>{
+ [['#rental-pickup-route','取車 4 步驟'],['#rental-insurance','萬一出事怎麼辦'],['#arrival-tax .tax-route-card','退稅 4 步驟']].forEach(([sel,lab])=>{
   const card=$q(sel);if(!card)return;const kids=[...card.children].slice(card.firstElementChild&&card.firstElementChild.classList.contains('dayhead')?1:0);if(!kids.length)return;
   const wrap=document.createElement('div');kids.forEach(k=>wrap.appendChild(k));card.appendChild(wrap);fold(wrap,lab);
  });

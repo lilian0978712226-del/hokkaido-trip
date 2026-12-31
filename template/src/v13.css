@@ -814,3 +814,75 @@ html body .lg-opt .lg-seg button.on::before,html body .lg-seg button.on::before{
 html body #dayCard .time-col .time.must::after{background:url(@@b-star@@) center/contain no-repeat!important}
 /* 對話泡泡：尖角墊在字後面，不蓋到字 */
 html body .stage-bubble:after{z-index:-1!important}
+
+/* 一眼看懂的步驟（取車、退稅、出事） */
+html body .q-flow{margin:12px 0!important}
+html body .q-st{position:relative;display:grid!important;grid-template-columns:50px minmax(0,1fr);gap:12px;padding:0 0 18px}
+html body .q-st>i{width:46px;height:46px;border:2px solid #5B4B43;border-radius:50%;background:#FFFDF9;display:flex;align-items:center;justify-content:center;font-size:23px;font-style:normal;position:relative;z-index:1;box-sizing:border-box}
+html body .q-st:not(.end):before{content:'';position:absolute;left:22px;top:46px;bottom:0;border-left:3px dotted #CDBBAB}
+html body .q-st>div{padding-top:3px;min-width:0}
+html body .q-st>div>b{display:block;font-size:17px;line-height:1.4;font-weight:800;color:#5B4B43}
+html body .q-st em{font-style:normal;color:#C4684F}
+html body .q-st>div>span{display:block;font-size:14px;line-height:1.5;color:#8E7A6C;margin-top:1px}
+html body .q-st .q-tip{font-size:13px!important}
+html body .q-chips,html body .q-light,html body .q-path{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px!important}
+html body .q-chips u,html body .q-light u,html body .q-path u{text-decoration:none;font-size:14px;font-weight:700;line-height:1.3;padding:6px 11px;border-radius:12px;background:#F8E9C6;color:#5B4B43}
+html body .q-light u.g{background:#E3EFDD}html body .q-light u.r{background:#FBE0DA}
+html body .q-path{align-items:center}
+html body .q-path u{background:#fff;border:1.5px solid #D9C8B1}
+html body .q-path u.on{background:#F2D8CC;border-color:#5B4B43}
+html body .q-path u+u:before{content:none}
+html body .q-path u:not(:last-child){position:relative;margin-right:14px}
+html body .q-path u:not(:last-child):after{content:'›';position:absolute;right:-15px;top:50%;transform:translateY(-54%);font-size:18px;color:#C4684F}
+html body .q-wifi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;margin:6px 0 4px!important;padding:8px 11px;border-radius:12px;background:#EEF5FB}
+html body .q-wifi span{font-size:12.5px;color:#6A7F91}html body .q-wifi b{font-size:14.5px;color:#3E5466;line-height:1.35;user-select:all;-webkit-user-select:all}
+html body details.q-say{margin:7px 0 4px!important;border:1.5px solid #D9C8B1!important;border-radius:12px!important;background:#FFFDF9!important;padding:0!important;box-shadow:none!important}
+html body details.q-say>summary{list-style:none;cursor:pointer;padding:9px 30px 9px 12px;font-size:13.5px;font-weight:700;color:#5B4B43;position:relative;line-height:1.35}
+html body details.q-say>summary::-webkit-details-marker{display:none}
+html body details.q-say>summary:after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#C4684F}
+html body details.q-say[open]>summary:after{content:'▴'}
+html body details.q-say>p{margin:0!important;padding:2px 12px 12px!important;font-size:20px!important;line-height:1.5!important;font-weight:800!important;color:#3E5466!important}
+html body details.q-say>ul{margin:0!important;padding:0 12px 10px 28px!important;font-size:13.5px;line-height:1.6;color:#5B4B43}
+html body .q-warn{margin:2px 0 10px;padding:11px 13px;border-radius:14px;background:#FBE0DA;color:#5B4B43;font-size:15.5px;line-height:1.45}
+html body .q-warn b{color:#B5392B}
+html body .q-tel{display:grid;gap:8px}
+html body .q-tel a.smallbtn{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px;align-items:center;width:100%;box-sizing:border-box;margin:0!important;min-height:50px;text-align:left;padding:8px 16px 8px 10px!important}
+html body .q-tel a i{width:28px;height:28px;border-radius:50%;background:#F2D8CC;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+html body .q-tel a b{font-size:15.5px}html body .q-tel a span{font-size:17px;font-weight:800;color:#C4684F}
+html body .q-mini{margin:7px 2px 10px!important;font-size:13px!important;color:#8E7A6C!important}html body .q-mini a{color:#C4684F!important;font-weight:700}
+html body .q-ok,html body .q-no{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px;padding:9px 12px;border-radius:14px;background:#EAF3E6}
+html body .q-no{background:#F4EDE6}
+html body .q-ok b,html body .q-no b{font-size:14px;color:#5B4B43}html body .q-ok p,html body .q-no p{margin:0!important;font-size:14px!important;line-height:1.5!important;color:#5B4B43!important}
+/* 最晚幾點走 */
+html body .ns-leave{margin:10px 0 0;padding:9px 12px;border-radius:13px;background:#EAF3E6;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;color:#5B4B43}
+html body .ns-leave span{font-size:16.5px;font-weight:800}html body .ns-leave b{font-size:14px;font-weight:600}
+html body .ns-leave.soon{background:#F8E3A6}html body .ns-leave.late{background:#F6C9BF}html body .ns-leave.late span{color:#A5291A}
+html body .ns-leave.bell{padding:0;background:none}
+html body .ns-bell{width:100%;min-height:44px;border:2px solid #5B4B43;border-radius:999px;background:#F8E3A6;color:#5B4B43;font:inherit;font-size:15px;font-weight:700;box-shadow:0 2px 0 #5B4B43}
+/* 我的車 */
+html body .mycar{margin:12px 0 0;padding:12px;background:#fff;border:2px solid #5B4B43;border-radius:20px;box-shadow:0 3px 0 rgba(91,75,67,.18);color:#5B4B43}
+html body #essentials .mycar{margin:12px 0!important}
+html body .mc-top{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center}
+html body .mc-top>svg{width:46px;height:46px}
+html body .mc-top div b{display:block;font-size:17px;line-height:1.3}html body .mc-top div span{display:block;font-size:13px;line-height:1.4;color:#8E7A6C}
+html body .mc-plate{padding:0;border:0;background:none;font:inherit;color:inherit}
+html body .cp{display:inline-flex;flex-direction:column;align-items:center;min-width:84px;padding:3px 9px 4px;border:2px solid #4F8A5E;border-radius:8px;background:#fff;color:#2F6B45;line-height:1.1}
+html body .cp small{font-size:10.5px;font-weight:700}html body .cp b{font-size:18px;font-weight:800;white-space:nowrap}html body .cp i{font-style:normal;font-size:11px;margin-right:4px}
+html body .cp.none{border:1.5px dashed #B79C88;color:#5B4B43;font-size:13px;font-weight:700;padding:11px 9px;background:#FFF9F4}
+html body .cp.big{min-width:210px;padding:9px 16px 11px;border-width:4px;border-radius:14px}html body .cp.big small{font-size:20px}html body .cp.big b{font-size:46px}html body .cp.big i{font-size:22px;margin-right:10px}
+html body .mc-btns{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:8px;margin-top:10px}html body .mc-btns.one{grid-template-columns:1fr}
+html body .mc-btns button,html body .mc-btns .mc-cam{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid #5B4B43;border-radius:999px;background:#fff;color:#5B4B43;font:inherit;font-size:14.5px;font-weight:700;box-shadow:0 2px 0 #5B4B43;padding:0 6px;white-space:nowrap}
+html body .mc-btns .mc-go,html body .mc-btns .mc-save{background:#F2D8CC}
+html body .mc-img{display:block;width:100%;height:96px;margin-top:10px;padding:0;border:2px solid #5B4B43;border-radius:14px;overflow:hidden;background:#EEE}html body .mc-img img{width:100%;height:100%;object-fit:cover;display:block}
+html body .mc-sheet{position:relative}html body .mc-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2px solid #5B4B43;background:#fff;color:#5B4B43;font-size:16px;font-weight:800;padding:0}
+html body .mc-big{display:flex;justify-content:center;margin:12px 0 14px}html body .mc-big .cp.none{min-width:180px;text-align:center;align-items:center;padding:22px;font-size:16px}
+html body .mc-f{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.5fr;gap:8px}html body .mc-f label{font-size:12.5px;font-weight:700;color:#8E7A6C;min-width:0}
+html body .mc-f input{display:block;width:100%;box-sizing:border-box;margin-top:4px;height:46px;border:2px solid #5B4B43;border-radius:12px;background:#fff;color:#5B4B43;font:inherit;font-size:18px;font-weight:700;text-align:center;padding:0 4px}
+html body .mc-tip{margin:12px 0 0!important;font-size:13px!important;color:#8E7A6C!important}html body .mc-full{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;margin-top:10px}
+html body .mycar .mc-btns button,html body .mycar .mc-btns .mc-cam{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .mycar .mc-btns .mc-go,html body .mycar .mc-btns .mc-save{background:#F2D8CC!important}
+html body .mycar .mc-img{border:2px solid #5B4B43!important;box-shadow:none!important}
+html body .mycar .mc-plate{border:0!important;background:none!important;box-shadow:none!important}
+html body .mc-sheet .mc-x{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important}
+html body .next-stop .ns-bell{border:2px solid #5B4B43!important;background:#F8E3A6!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .q-path u{padding:6px 9px!important}

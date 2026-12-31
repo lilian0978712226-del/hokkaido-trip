@@ -383,7 +383,7 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <a href="#weather"><span>🌤️</span><b>天氣／雪況</b><small>預報與官方道路資訊</small></a>
 <a href="#itinerary"><span>🗓️</span><b>每日行程</b><small>查看及切換 D1～D9</small></a>
 <a href="#stay"><span>🏨</span><b>住宿資訊</b><small>飯店日期與導航</small></a>
-<a href="#rental-pickup-route"><span>🚗</span><b>租車取車</b><small>新千歲機場 1～6 步驟</small></a>
+<a href="#rental-pickup-route"><span>🚗</span><b>租車取車</b><small>新千歲機場 4 步驟</small></a>
 <a href="#checklists"><span>☑️</span><b>出國前確認</b><small>確認準備進度</small></a>
 <a class="shortcut-entry" href="#arrival-tax"><span>🛂</span><b>入境卡／退稅</b><small>官方網站與重要步驟</small></a>
 </div></section>
@@ -397,27 +397,14 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <div class="card lodging"><div><h3>第一瀧本館（Dai-ichi Takimotokan）</h3><p class="muted">登別溫泉｜2/16–2/17（依目前行程推定，請以訂房確認單為準）</p><details class="ld-addr"><summary>📍 地址・電話</summary><p class="ld-jp">第一滝本館</p><p class="ld-line">〒059-0595 北海道登別市登別温泉町55</p><p class="ld-tel">☎ 0143-84-2111<span>（租車導航輸入電話就能找到）</span></p><button class="smallbtn" onclick="copyText('第一滝本館 〒059-0595 北海道登別市登別温泉町55')">複製地址</button></details></div><span class="pill">登別</span><button class="smallbtn" onclick="maps('第一滝本館 北海道登別市登別温泉町55')">導航 ↗</button></div>
 <div class="card lodging"><div><h3>KOKO STAY 千歲</h3><p class="muted">千歲｜2/17–2/18</p><details class="ld-addr"><summary>📍 地址・電話</summary><p class="ld-jp">KOKO STAY 千歳</p><p class="ld-line">〒066-0062 北海道千歳市千代田町2丁目2-10</p><p class="ld-tel">☎ 0123-24-2111<span>（租車導航輸入電話就能找到）</span></p><button class="smallbtn" onclick="copyText('KOKO STAY 千歳 〒066-0062 北海道千歳市千代田町2丁目2-10')">複製地址</button></details></div><span class="pill">千歲</span><button class="smallbtn" onclick="maps('KOKO STAY 千歳 北海道千歳市千代田町2丁目2-10')">導航 ↗</button></div></section>
 <section class="section" id="essentials"><h2>📌 重要資訊</h2><div class="card"><div class="info-grid"><div class="mini"><small>租車公司</small><strong>Nippon Rent-A-Car</strong><p>新千歲空港營業所</p></div><div class="mini rent-no"><small>預約編號</small><input id="rentNo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="點這裡輸入" aria-label="租車預約編號"></div><div class="mini"><small>取車時間</small><strong>2/10 17:30</strong></div><div class="mini"><small>還車時間</small><strong>2/17 19:00 前</strong></div></div><div class="rental-btns"><button class="smallbtn" onclick="maps('Nippon Rent-A-Car New Chitose Airport, Hokkaido, Japan')">地圖導航</button> <a class="smallbtn" href="tel:+815017122970">打給租車公司</a></div>
-<div class="ins-box" id="rental-insurance"><p class="ins-head"><b>保險已經全保</b><span>安心方案＋CDW＋ECO・已線上付清 83,490 円</span></p>
-<ul class="ins-list"><li><b>CDW</b>：出事時的免責額（最多 15 萬円）不用付</li><li><b>ECO</b>：車子送修的營業損失 NOC（2 萬／5 萬円）不用付</li><li><b>安心方案</b>：爆胎換胎、電瓶沒電、沒油送 10L、鑰匙反鎖、車輪卡溝拉出來（後兩項各限一次）都免費；塞車晚還車，<b>還車前 1 小時</b>打電話，超時 3 小時內半價</li><li><b>ETC 卡</b>已租，高速公路走 ETC 車道（時速 20 公里以下通過）</li></ul>
-<p class="ins-sub"><b>萬一出事（不管多小都要做，不然保險不賠）</b></p>
-<ol class="ins-steps"><li>有人受傷先叫救護車</li><li>報警，拿事故證明</li><li>打給 Nippon 事故受理中心</li></ol>
-<div class="ins-tel"><a class="smallbtn" href="tel:119">打給救護車 119</a> <a class="smallbtn" href="tel:110">打給警察 110</a> <a class="smallbtn" href="tel:0120220865">打給事故中心</a> <a class="smallbtn" href="tel:0188889194">事故中心（打不通時）</a></div>
-<p class="ins-note">違規（例如酒駕）、沒登記的人開車、沒報警的事故，保險和 CDW／ECO 都不適用。</p></div>
-<div class="tax-route-card rental-route" id="rental-pickup-route">
-<div class="alert-panel" style="margin:8px 0 12px"><b>施工提醒｜2027 年 2 月</b><p>路線圖標示：3 樓通道封閉，請改走 2 樓連絡通道。施工期間為 2026/09/02 起，預計至 2027 年 6 月底，以現場公告為準。</p></div>
-<div class="tax-route">
-<article class="tax-step"><div class="tax-num">1</div><div class="tax-step-body"><b>抵達國際線航廈 2F・入境</b><p>搭乘 JX318 抵達新千歲機場後，在國際線航廈 2 樓完成入境、領取行李。</p><p class="rt-tip"><b>兩人都排人工櫃檯</b>，讓海關在護照貼「入境貼紙」（上陸許可シール）；租車櫃檯要看入境日期。不小心走了自動閘門，就跟旁邊工作人員說「入国スタンプを押していただけますか？」補蓋。登機證先留著，忘了蓋時可以證明入境日。</p></div><div class="tax-visual">🛬<small>國際線 2F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">2</div><div class="tax-step-body"><b>走 2F 連絡通道前往國內線</b><p>依「國內線航廈」指標前進，走 2 樓室內連絡通道，約 240 公尺、步行 3～5 分鐘；路線圖標示有自動步道。</p></div><div class="tax-visual">🚶<small>約 240 公尺</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>抵達國內線航廈</b><p>沿連絡通道依指標進入國內線航廈。</p></div><div class="tax-visual">✈️<small>國內線</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">4</div><div class="tax-step-body"><b>下樓至 1F</b><p>抵達國內線航廈後，搭乘電梯或手扶梯下樓至 1 樓。</p></div><div class="tax-visual">⬇️<small>1F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">5</div><div class="tax-step-body"><b>找 1F「抵達出口 3」附近的 Nippon 櫃檯</b><p>在國內線航廈 1 樓抵達出口 3 附近尋找 Nippon Rent-A-Car 櫃檯，出示預約資料辦理報到。</p><p class="rt-tip"><b>兩人各自拿出</b>：台灣駕照正本＋日文譯本＋護照，再加預約編號（Gmail 確認信）。陳肥肥要開車，跟店員說「この人も運転しますので、追加運転者の登録をお願いします」登記成追加駕駛；保險已經全加了，被問到就說「已經加了」。</p></div><div class="tax-visual">🚗<small>出口 3 附近</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step final-step"><div class="tax-num">6</div><div class="tax-step-body"><b>搭免費接駁車前往租車營業所</b><p>完成櫃檯報到後，搭乘 Nippon 免費接駁車前往租車營業所，車程約 10～15 分鐘；旺季可能更久，抵達後再辦理取車手續。</p></div><div class="tax-visual">🚌<small>接駁 10–15 分</small></div></article>
-</div>
+<div class="ins-box" id="rental-insurance">
+<div class="q-warn">再小的擦撞也<b>一定要報警</b>，不然保險不賠</div>
+<div class="q-tel"><a class="smallbtn" href="tel:119"><i>1</i><b>有人受傷</b><span>119</span></a><a class="smallbtn" href="tel:110"><i>2</i><b>報警，拿事故證明</b><span>110</span></a><a class="smallbtn" href="tel:0120220865"><i>3</i><b>Nippon 事故中心</b><span>撥打</span></a></div>
+<p class="q-mini">第 3 個打不通，改打 <a href="tel:0188889194">018-888-9194</a></p>
+<div class="q-ok"><b>免費處理</b><p>爆胎・沒電・沒油（送 10L）<br>鑰匙鎖車內・輪子卡溝（各限 1 次）</p></div>
+<div class="q-no"><b>不賠</b><p>沒報警・違規（如酒駕）・沒登記的人開車</p></div>
+<details class="q-say"><summary>保險內容</summary><ul><li>全保，已付清 ¥83,490</li><li>CDW：免責額不用付（最多 15 萬円）</li><li>ECO：車送修的營業損失不用付（2 萬／5 萬円）</li><li>塞車會晚還：<b>還車前 1 小時</b>打電話，超時 3 小時內半價</li><li>ETC 卡已租：走 ETC 車道，時速 20 以下通過</li></ul></details></div>
+<div class="tax-route-card rental-route" id="rental-pickup-route"><div class="q-flow"><div class="q-st"><i>🛂</i><div><b>入境排<em>人工櫃檯</em></b><span>護照要貼到「入境貼紙」，租車要看</span><details class="q-say"><summary>走到自動閘門了，給工作人員看</summary><p lang="ja">入国スタンプを押していただけますか？</p></details><span class="q-tip">登機證先留著，可證明入境日</span></div></div><div class="q-st"><i>🚶</i><div><b>走 <em>2F 通道</em>到國內線</b><span>約 5 分鐘（3F 封閉施工中）</span></div></div><div class="q-st"><i>🚗</i><div><b>下到 1F，找<em>出口 3</em> Nippon 櫃檯</b><span>兩人都要拿出來：</span><p class="q-chips"><u>台灣駕照</u><u>日文譯本</u><u>護照</u></p><span class="q-tip">再給預約編號</span><details class="q-say"><summary>登記陳肥肥也要開車，給店員看</summary><p lang="ja">この人も運転しますので、追加運転者の登録をお願いします。</p></details></div></div><div class="q-st end"><i>🚌</i><div><b>搭<em>免費接駁車</em>去取車</b><span>10～15 分鐘，人多會更久</span></div></div></div>
 
 </div></div>
 </section>
@@ -428,19 +415,9 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <p class="muted" style="margin:6px 0 0">入境前打開，兩人各自出示（先開好網路）。</p>
 </div>
 <div class="card tax-route-card">
-<div class="dayhead"><div><b>② 日本購物退稅</b><div class="muted">先付含稅價，出境時退。記住：<b>先海關確認、再託運</b></div></div><span class="pill">4 步驟</span></div>
-<div class="tax-route">
-<article class="tax-step"><div class="tax-num">1</div><div class="tax-step-body"><b>結帳｜付含稅價</b><p>出示護照，退款方式選<b>信用卡</b>（領現金要扣手續費）。</p><p class="rt-tip">藥妝、零食不能在日本拆；衣服、鞋子可以先穿。</p></div><div class="tax-visual">🛍️<small>商店</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">2</div><div class="tax-step-body"><b>到機場｜免稅品先別託運</b><p>帶在身上，上<b>國際線 3F 出發大廳</b>。</p></div><div class="tax-visual">✈️<small>國際線 3F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>海關確認｜手機最快</b><p>連 Wi‑Fi 開 Visit Japan Web 按確認，或到機台掃護照。</p><p class="rt-tip wifi-tip">Wi‑Fi 名稱<br><b>Customs_<wbr>WiFi_<wbr>For_<wbr>TaxRefund</b><br>密碼　<b>jcustoms</b><br>VJW 的護照和入境貼紙照片，入境後先在飯店上傳好。</p><p class="rt-tip">🟢 綠燈：收進行李去託運<br>🔴 紅燈：帶<b>全部</b>免稅品去海關查驗區</p></div><div class="tax-visual">📱<small>VJW</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step final-step"><div class="tax-num">4</div><div class="tax-step-body"><b>託運、安檢，回家等退款</b><p>退款會自動回到你登記的信用卡。</p></div><div class="tax-visual">🧳<small>託運</small></div></article>
-</div>
-<div class="alert-panel tax-location"><b>📍 機台在哪？國際線 3F，共 10 台</b>
-<ol class="kg-route"><li>JR 站（B1）搭手扶梯上 <b>2F</b></li><li>走 2F <b>連絡通道</b>到國際線（約 10 分鐘；3F 通道施工中）</li><li>上 <b>3F 出發大廳</b>，找藍白色「TAX REFUND」機台</li></ol>
-<div class="kiosk-map" role="img" aria-label="國際線 3F 出發大廳簡圖"><svg viewBox="0 0 340 236">
+<div class="dayhead"><div><b>② 日本購物退稅</b><div class="muted"><b>先海關確認，再託運</b></div></div><span class="pill">4 步驟</span></div>
+<div class="q-flow"><div class="q-st"><i>🛍️</i><div><b>結帳給護照，退到<em>信用卡</em></b><span>領現金要扣手續費</span><span class="q-tip">藥妝、零食別在日本拆；衣服鞋子可以穿</span></div></div><div class="q-st"><i>✈️</i><div><b>免稅品<em>先別託運</em></b><span>帶去國際線 3F</span></div></div><div class="q-st"><i>📱</i><div><b>打開 VJW <em>按確認</em></b><span>Visit Japan Web，或到機台掃護照</span><p class="q-light"><u class="g">🟢 可以去託運</u><u class="r">🔴 全部免稅品帶去海關</u></p><p class="q-wifi"><span>Wi‑Fi</span><b>Customs_<wbr>WiFi_<wbr>For_<wbr>TaxRefund</b><span>密碼</span><b>jcustoms</b></p><span class="q-tip">在飯店先上傳：護照、入境貼紙照片</span></div></div><div class="q-st end"><i>🧳</i><div><b>託運，回家等退款</b></div></div></div>
+<div class="alert-panel tax-location"><b>📍 機台怎麼走</b><p class="q-path"><u>JR B1</u><u>2F 通道</u><u class="on">國際線 3F</u></p><div class="kiosk-map" role="img" aria-label="國際線 3F 出發大廳簡圖"><svg viewBox="0 0 340 236">
 <text x="170" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#6E5A3A">國際線航廈 3F 出發大廳</text>
 <rect x="8" y="26" width="324" height="150" rx="20" fill="#FFF8F1" stroke="#E6D8CB" stroke-width="1.6"/>
 <rect x="18" y="36" width="304" height="20" rx="7" fill="#EDE3F3"/><text x="170" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#7E6A92">出國審查・安檢（機台要在進去之前辦）</text>
@@ -448,16 +425,14 @@ body{background:linear-gradient(180deg,#EAF4F8 0,#F7FAFC 290px,#FBFAF6 100%)!imp
 <rect x="222" y="74" width="96" height="28" rx="9" fill="#F1E7DD"/><text x="270" y="92" text-anchor="middle" font-size="11.5" font-weight="900" fill="#8E7A6C">C・D 櫃檯</text>
 <rect x="130" y="112" width="34" height="22" rx="6" fill="#DCE8F3"/><text x="147" y="127" text-anchor="middle" font-size="9" font-weight="900" fill="#5D7488">電梯</text>
 <rect x="128" y="140" width="42" height="18" rx="6" fill="#F6E6C8"/><text x="149" y="152.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#9A7A3E">三木咖啡</text>
-<path d="M232 152l18-18" stroke="#B9CBDB" stroke-width="6" stroke-linecap="round"/><text x="256" y="152" font-size="8.5" font-weight="900" fill="#5D7488">手扶梯</text>
-<circle cx="296" cy="124" r="9" fill="#5D7488"/><text x="296" y="128" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">i</text><text x="296" y="146" text-anchor="middle" font-size="8" font-weight="800" fill="#5D7488">服務台</text>
+<path d="M224 160l18-16" stroke="#B9CBDB" stroke-width="6" stroke-linecap="round"/><text x="250" y="164" font-size="9" font-weight="900" fill="#5D7488">手扶梯</text>
+<circle cx="302" cy="120" r="9" fill="#5D7488"/><text x="302" y="124" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">i</text><text x="302" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#5D7488">服務台</text>
 <g transform="translate(182 98)"><path d="M0 0c-10 0-16.5 7.5-16.5 16.5 0 11 16.5 25 16.5 25s16.5-14 16.5-25C16.5 7.5 10 0 0 0Z" fill="#F2A7B5" stroke="#D9837A" stroke-width="1.6"/><circle cx="0" cy="16" r="9" fill="#fff"/><text x="0" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">1</text></g><g transform="translate(232 98)"><path d="M0 0c-10 0-16.5 7.5-16.5 16.5 0 11 16.5 25 16.5 25s16.5-14 16.5-25C16.5 7.5 10 0 0 0Z" fill="#F2A7B5" stroke="#D9837A" stroke-width="1.6"/><circle cx="0" cy="16" r="9" fill="#fff"/><text x="0" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">2</text></g>
 <path d="M170 196v-16" stroke="#C9BDB2" stroke-width="2" stroke-dasharray="3 3"/><text x="170" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8E7A6C">↑ 從 2F 搭電梯／手扶梯上來</text>
-<text x="170" y="228" text-anchor="middle" font-size="8.5" fill="#9A8B80">示意圖・相對位置參考，以現場標示為準</text>
+<text x="170" y="228" text-anchor="middle" font-size="8.5" fill="#9A8B80">示意圖，以現場為準</text>
 </svg></div>
-<ul class="kg-legend"><li><i>1</i><span>AB、CD 區中間 5 台，被電梯擋住，繞過去才看得到</span></li><li><i>2</i><span>靠 CD 區 5 台，手扶梯旁</span></li></ul>
-<div class="kg-ask"><b>找不到就給工作人員看</b><span class="kg-jp">すみません、免税手続きの機械はどこにありますか？</span></div>
-<a class="text-link" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/service/money/customs-tax-refund-kiosk/" rel="noopener" target="_blank">官方機台位置圖 ↗</a></div>
-<div class="tax-links"><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">Visit Japan Web 線上辦理 ↗</a><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" rel="noopener" target="_blank">日本海關說明 ↗</a></div>
+<ul class="kg-legend"><li><i>1</i><span>5 台，躲在電梯後面</span></li><li><i>2</i><span>5 台，手扶梯旁邊</span></li></ul><details class="q-say"><summary>找不到，給工作人員看</summary><p lang="ja">すみません、免税手続きの機械はどこにありますか？</p></details></div>
+<div class="tax-links"><a class="smallbtn" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/service/money/customs-tax-refund-kiosk/" rel="noopener" target="_blank">官方機台圖 ↗</a><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">VJW 教學 ↗</a></div>
 </div>
 
 </section>

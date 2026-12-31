@@ -43,4 +43,6 @@ sw = re.sub(r"const V='[^']*';", f"const V='{cfg['id']}-{ver}';", sw)
 for n in ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'favicon-32.png']:
     if not (out/n).exists() or (TD/'assets'/n).exists():
         shutil.copy(A(n), out/n)
+if (TD/'remind.ics').exists():  # 出發提醒（手機行事曆）
+    shutil.copy(TD/'remind.ics', out/'remind.ics')
 print('OK', out/'index.html', len(h), 'bytes')

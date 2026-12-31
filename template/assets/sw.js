@@ -13,6 +13,7 @@ const timeout=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Err
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url);
+ if(/\.ics$/.test(u.pathname))return; // 行事曆檔直接下載，不當成網頁
  if(/open-meteo|api\./.test(u.hostname))return; // 天氣即時資料不快取
  const isPage=r.mode==='navigate'||(u.origin===location.origin&&/\.html?$|\/$/.test(u.pathname));
  if(isPage){ // 先用網路拿最新版，沒網路就用上次存的

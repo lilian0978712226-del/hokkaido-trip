@@ -2594,6 +2594,78 @@ html body #dayCard .time-col .time.must::after{background:url(data:image/webp;ba
 /* 對話泡泡：尖角墊在字後面，不蓋到字 */
 html body .stage-bubble:after{z-index:-1!important}
 
+/* 一眼看懂的步驟（取車、退稅、出事） */
+html body .q-flow{margin:12px 0!important}
+html body .q-st{position:relative;display:grid!important;grid-template-columns:50px minmax(0,1fr);gap:12px;padding:0 0 18px}
+html body .q-st>i{width:46px;height:46px;border:2px solid #5B4B43;border-radius:50%;background:#FFFDF9;display:flex;align-items:center;justify-content:center;font-size:23px;font-style:normal;position:relative;z-index:1;box-sizing:border-box}
+html body .q-st:not(.end):before{content:'';position:absolute;left:22px;top:46px;bottom:0;border-left:3px dotted #CDBBAB}
+html body .q-st>div{padding-top:3px;min-width:0}
+html body .q-st>div>b{display:block;font-size:17px;line-height:1.4;font-weight:800;color:#5B4B43}
+html body .q-st em{font-style:normal;color:#C4684F}
+html body .q-st>div>span{display:block;font-size:14px;line-height:1.5;color:#8E7A6C;margin-top:1px}
+html body .q-st .q-tip{font-size:13px!important}
+html body .q-chips,html body .q-light,html body .q-path{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px!important}
+html body .q-chips u,html body .q-light u,html body .q-path u{text-decoration:none;font-size:14px;font-weight:700;line-height:1.3;padding:6px 11px;border-radius:12px;background:#F8E9C6;color:#5B4B43}
+html body .q-light u.g{background:#E3EFDD}html body .q-light u.r{background:#FBE0DA}
+html body .q-path{align-items:center}
+html body .q-path u{background:#fff;border:1.5px solid #D9C8B1}
+html body .q-path u.on{background:#F2D8CC;border-color:#5B4B43}
+html body .q-path u+u:before{content:none}
+html body .q-path u:not(:last-child){position:relative;margin-right:14px}
+html body .q-path u:not(:last-child):after{content:'›';position:absolute;right:-15px;top:50%;transform:translateY(-54%);font-size:18px;color:#C4684F}
+html body .q-wifi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:baseline;margin:6px 0 4px!important;padding:8px 11px;border-radius:12px;background:#EEF5FB}
+html body .q-wifi span{font-size:12.5px;color:#6A7F91}html body .q-wifi b{font-size:14.5px;color:#3E5466;line-height:1.35;user-select:all;-webkit-user-select:all}
+html body details.q-say{margin:7px 0 4px!important;border:1.5px solid #D9C8B1!important;border-radius:12px!important;background:#FFFDF9!important;padding:0!important;box-shadow:none!important}
+html body details.q-say>summary{list-style:none;cursor:pointer;padding:9px 30px 9px 12px;font-size:13.5px;font-weight:700;color:#5B4B43;position:relative;line-height:1.35}
+html body details.q-say>summary::-webkit-details-marker{display:none}
+html body details.q-say>summary:after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#C4684F}
+html body details.q-say[open]>summary:after{content:'▴'}
+html body details.q-say>p{margin:0!important;padding:2px 12px 12px!important;font-size:20px!important;line-height:1.5!important;font-weight:800!important;color:#3E5466!important}
+html body details.q-say>ul{margin:0!important;padding:0 12px 10px 28px!important;font-size:13.5px;line-height:1.6;color:#5B4B43}
+html body .q-warn{margin:2px 0 10px;padding:11px 13px;border-radius:14px;background:#FBE0DA;color:#5B4B43;font-size:15.5px;line-height:1.45}
+html body .q-warn b{color:#B5392B}
+html body .q-tel{display:grid;gap:8px}
+html body .q-tel a.smallbtn{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;gap:10px;align-items:center;width:100%;box-sizing:border-box;margin:0!important;min-height:50px;text-align:left;padding:8px 16px 8px 10px!important}
+html body .q-tel a i{width:28px;height:28px;border-radius:50%;background:#F2D8CC;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+html body .q-tel a b{font-size:15.5px}html body .q-tel a span{font-size:17px;font-weight:800;color:#C4684F}
+html body .q-mini{margin:7px 2px 10px!important;font-size:13px!important;color:#8E7A6C!important}html body .q-mini a{color:#C4684F!important;font-weight:700}
+html body .q-ok,html body .q-no{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 8px;padding:9px 12px;border-radius:14px;background:#EAF3E6}
+html body .q-no{background:#F4EDE6}
+html body .q-ok b,html body .q-no b{font-size:14px;color:#5B4B43}html body .q-ok p,html body .q-no p{margin:0!important;font-size:14px!important;line-height:1.5!important;color:#5B4B43!important}
+/* 最晚幾點走 */
+html body .ns-leave{margin:10px 0 0;padding:9px 12px;border-radius:13px;background:#EAF3E6;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;color:#5B4B43}
+html body .ns-leave span{font-size:16.5px;font-weight:800}html body .ns-leave b{font-size:14px;font-weight:600}
+html body .ns-leave.soon{background:#F8E3A6}html body .ns-leave.late{background:#F6C9BF}html body .ns-leave.late span{color:#A5291A}
+html body .ns-leave.bell{padding:0;background:none}
+html body .ns-bell{width:100%;min-height:44px;border:2px solid #5B4B43;border-radius:999px;background:#F8E3A6;color:#5B4B43;font:inherit;font-size:15px;font-weight:700;box-shadow:0 2px 0 #5B4B43}
+/* 我的車 */
+html body .mycar{margin:12px 0 0;padding:12px;background:#fff;border:2px solid #5B4B43;border-radius:20px;box-shadow:0 3px 0 rgba(91,75,67,.18);color:#5B4B43}
+html body #essentials .mycar{margin:12px 0!important}
+html body .mc-top{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center}
+html body .mc-top>svg{width:46px;height:46px}
+html body .mc-top div b{display:block;font-size:17px;line-height:1.3}html body .mc-top div span{display:block;font-size:13px;line-height:1.4;color:#8E7A6C}
+html body .mc-plate{padding:0;border:0;background:none;font:inherit;color:inherit}
+html body .cp{display:inline-flex;flex-direction:column;align-items:center;min-width:84px;padding:3px 9px 4px;border:2px solid #4F8A5E;border-radius:8px;background:#fff;color:#2F6B45;line-height:1.1}
+html body .cp small{font-size:10.5px;font-weight:700}html body .cp b{font-size:18px;font-weight:800;white-space:nowrap}html body .cp i{font-style:normal;font-size:11px;margin-right:4px}
+html body .cp.none{border:1.5px dashed #B79C88;color:#5B4B43;font-size:13px;font-weight:700;padding:11px 9px;background:#FFF9F4}
+html body .cp.big{min-width:210px;padding:9px 16px 11px;border-width:4px;border-radius:14px}html body .cp.big small{font-size:20px}html body .cp.big b{font-size:46px}html body .cp.big i{font-size:22px;margin-right:10px}
+html body .mc-btns{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:8px;margin-top:10px}html body .mc-btns.one{grid-template-columns:1fr}
+html body .mc-btns button,html body .mc-btns .mc-cam{min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:2px solid #5B4B43;border-radius:999px;background:#fff;color:#5B4B43;font:inherit;font-size:14.5px;font-weight:700;box-shadow:0 2px 0 #5B4B43;padding:0 6px;white-space:nowrap}
+html body .mc-btns .mc-go,html body .mc-btns .mc-save{background:#F2D8CC}
+html body .mc-img{display:block;width:100%;height:96px;margin-top:10px;padding:0;border:2px solid #5B4B43;border-radius:14px;overflow:hidden;background:#EEE}html body .mc-img img{width:100%;height:100%;object-fit:cover;display:block}
+html body .mc-sheet{position:relative}html body .mc-x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2px solid #5B4B43;background:#fff;color:#5B4B43;font-size:16px;font-weight:800;padding:0}
+html body .mc-big{display:flex;justify-content:center;margin:12px 0 14px}html body .mc-big .cp.none{min-width:180px;text-align:center;align-items:center;padding:22px;font-size:16px}
+html body .mc-f{display:grid;grid-template-columns:1.1fr 1fr .8fr 1.5fr;gap:8px}html body .mc-f label{font-size:12.5px;font-weight:700;color:#8E7A6C;min-width:0}
+html body .mc-f input{display:block;width:100%;box-sizing:border-box;margin-top:4px;height:46px;border:2px solid #5B4B43;border-radius:12px;background:#fff;color:#5B4B43;font:inherit;font-size:18px;font-weight:700;text-align:center;padding:0 4px}
+html body .mc-tip{margin:12px 0 0!important;font-size:13px!important;color:#8E7A6C!important}html body .mc-full{width:100%;max-height:62vh;object-fit:contain;border-radius:14px;margin-top:10px}
+html body .mycar .mc-btns button,html body .mycar .mc-btns .mc-cam{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .mycar .mc-btns .mc-go,html body .mycar .mc-btns .mc-save{background:#F2D8CC!important}
+html body .mycar .mc-img{border:2px solid #5B4B43!important;box-shadow:none!important}
+html body .mycar .mc-plate{border:0!important;background:none!important;box-shadow:none!important}
+html body .mc-sheet .mc-x{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important}
+html body .next-stop .ns-bell{border:2px solid #5B4B43!important;background:#F8E3A6!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
+html body .q-path u{padding:6px 9px!important}
+
 /* ===== 記帳搬家到帳單偵探 ===== */
 html body #ledgerApp{display:none!important}
 html body #hkMove{display:block!important;padding:18px 16px!important}
@@ -2726,7 +2798,7 @@ html body #hkMove{display:block!important;padding:18px 16px!important}
 
 <a href="#itinerary"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-train"></use></svg></span><b>每日行程</b><small>查看及切換 D1～D9</small></a>
 <a href="#stay"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-house"></use></svg></span><b>住宿資訊</b><small>飯店日期與導航</small></a>
-<a href="#rental-pickup-route"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-car"></use></svg></span><b>租車取車</b><small>新千歲機場 1～6 步驟</small></a>
+<a href="#rental-pickup-route"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-car"></use></svg></span><b>租車取車</b><small>新千歲機場 4 步驟</small></a>
 <a href="#checklists"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-check"></use></svg></span><b>出國前確認</b><small>確認準備進度</small></a>
 <a class="shortcut-entry" href="#arrival-tax"><span><svg class="" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-passport"></use></svg></span><b>入境卡／退稅</b><small>官方網站與重要步驟</small></a>
 </div></section>
@@ -2748,27 +2820,14 @@ html body #hkMove{display:block!important;padding:18px 16px!important}
 <div class="card lodging stay-card"><svg class="stay-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-onsen"></use></svg><div><h3>第一瀧本館（Dai-ichi Takimotokan）</h3><p class="muted">登別溫泉｜2/16–2/17</p><details class="ld-addr"><summary>📍 地址・電話</summary><p class="ld-jp">第一滝本館</p><p class="ld-line">〒059-0595 北海道登別市登別温泉町55</p><p class="ld-tel">☎ 0143-84-2111<span>（租車導航輸入電話就能找到）</span></p><button class="smallbtn" onclick="copyText('第一滝本館 〒059-0595 北海道登別市登別温泉町55')">複製地址</button></details></div><span class="pill">登別</span><button class="smallbtn" onclick="maps('第一滝本館 北海道登別市登別温泉町55')">導航 ↗</button></div>
 <div class="card lodging stay-card"><svg class="stay-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-house"></use></svg><div><h3>KOKO STAY 千歲</h3><p class="muted">千歲｜2/17–2/18</p><details class="ld-addr"><summary>📍 地址・電話</summary><p class="ld-jp">KOKO STAY 千歳</p><p class="ld-line">〒066-0062 北海道千歳市千代田町2丁目2-10</p><p class="ld-tel">☎ 0123-24-2111<span>（租車導航輸入電話就能找到）</span></p><button class="smallbtn" onclick="copyText('KOKO STAY 千歳 〒066-0062 北海道千歳市千代田町2丁目2-10')">複製地址</button></details></div><span class="pill">千歲</span><button class="smallbtn" onclick="maps('KOKO STAY 千歳 北海道千歳市千代田町2丁目2-10')">導航 ↗</button></div></section>
 <section class="section" id="essentials"><h2><svg class="h-ic" aria-hidden="true" viewBox="0 0 64 64"><use href="#i-car"></use></svg>重要資訊・租車</h2><div class="card"><div class="info-grid"><div class="mini"><small>租車公司</small><strong>Nippon Rent-A-Car</strong><p>新千歲空港營業所</p></div><div class="mini rent-no"><small>預約編號</small><input id="rentNo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="點這裡輸入" aria-label="租車預約編號"></div><div class="mini"><small>取車時間</small><strong>2/10 17:30</strong></div><div class="mini"><small>還車時間</small><strong>2/17 19:00 前</strong></div></div><div class="rental-btns"><button class="smallbtn" onclick="maps('Nippon Rent-A-Car New Chitose Airport, Hokkaido, Japan')">地圖導航</button> <a class="smallbtn" href="tel:+815017122970">打給租車公司</a></div>
-<div class="ins-box" id="rental-insurance"><p class="ins-head"><b>保險已經全保</b><span>安心方案＋CDW＋ECO・已線上付清 83,490 円</span></p>
-<ul class="ins-list"><li><b>CDW</b>：出事時的免責額（最多 15 萬円）不用付</li><li><b>ECO</b>：車子送修的營業損失 NOC（2 萬／5 萬円）不用付</li><li><b>安心方案</b>：爆胎換胎、電瓶沒電、沒油送 10L、鑰匙反鎖、車輪卡溝拉出來（後兩項各限一次）都免費；塞車晚還車，<b>還車前 1 小時</b>打電話，超時 3 小時內半價</li><li><b>ETC 卡</b>已租，高速公路走 ETC 車道（時速 20 公里以下通過）</li></ul>
-<p class="ins-sub"><b>萬一出事（不管多小都要做，不然保險不賠）</b></p>
-<ol class="ins-steps"><li>有人受傷先叫救護車</li><li>報警，拿事故證明</li><li>打給 Nippon 事故受理中心</li></ol>
-<div class="ins-tel"><a class="smallbtn" href="tel:119">打給救護車 119</a> <a class="smallbtn" href="tel:110">打給警察 110</a> <a class="smallbtn" href="tel:0120220865">打給事故中心</a> <a class="smallbtn" href="tel:0188889194">事故中心（打不通時）</a></div>
-<p class="ins-note">違規（例如酒駕）、沒登記的人開車、沒報警的事故，保險和 CDW／ECO 都不適用。</p></div>
-<div class="tax-route-card rental-route" id="rental-pickup-route">
-<div class="alert-panel" style="margin:8px 0 12px"><b>施工提醒｜2027 年 2 月</b><p>路線圖標示：3 樓通道封閉，請改走 2 樓連絡通道。施工期間為 2026/09/02 起，預計至 2027 年 6 月底，以現場公告為準。</p></div>
-<div class="tax-route">
-<article class="tax-step"><div class="tax-num">1</div><div class="tax-step-body"><b>抵達國際線航廈 2F・入境</b><p>搭乘 JX318 抵達新千歲機場後，在國際線航廈 2 樓完成入境、領取行李。</p><p class="rt-tip"><b>兩人都排人工櫃檯</b>，讓海關在護照貼「入境貼紙」（上陸許可シール）；租車櫃檯要看入境日期。不小心走了自動閘門，就跟旁邊工作人員說「入国スタンプを押していただけますか？」補蓋。登機證先留著，忘了蓋時可以證明入境日。</p></div><div class="tax-visual">🛬<small>國際線 2F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">2</div><div class="tax-step-body"><b>走 2F 連絡通道前往國內線</b><p>依「國內線航廈」指標前進，走 2 樓室內連絡通道，約 240 公尺、步行 3～5 分鐘；路線圖標示有自動步道。</p></div><div class="tax-visual">🚶<small>約 240 公尺</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>抵達國內線航廈</b><p>沿連絡通道依指標進入國內線航廈。</p></div><div class="tax-visual">✈️<small>國內線</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">4</div><div class="tax-step-body"><b>下樓至 1F</b><p>抵達國內線航廈後，搭乘電梯或手扶梯下樓至 1 樓。</p></div><div class="tax-visual">⬇️<small>1F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">5</div><div class="tax-step-body"><b>找 1F「抵達出口 3」附近的 Nippon 櫃檯</b><p>在國內線航廈 1 樓抵達出口 3 附近尋找 Nippon Rent-A-Car 櫃檯，出示預約資料辦理報到。</p><p class="rt-tip"><b>兩人各自拿出</b>：台灣駕照正本＋日文譯本＋護照，再加預約編號（Gmail 確認信）。陳肥肥要開車，跟店員說「この人も運転しますので、追加運転者の登録をお願いします」登記成追加駕駛；保險已經全加了，被問到就說「已經加了」。</p></div><div class="tax-visual">🚗<small>出口 3 附近</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step final-step"><div class="tax-num">6</div><div class="tax-step-body"><b>搭免費接駁車前往租車營業所</b><p>完成櫃檯報到後，搭乘 Nippon 免費接駁車前往租車營業所，車程約 10～15 分鐘；旺季可能更久，抵達後再辦理取車手續。</p></div><div class="tax-visual">🚌<small>接駁 10–15 分</small></div></article>
-</div>
+<div class="ins-box" id="rental-insurance">
+<div class="q-warn">再小的擦撞也<b>一定要報警</b>，不然保險不賠</div>
+<div class="q-tel"><a class="smallbtn" href="tel:119"><i>1</i><b>有人受傷</b><span>119</span></a><a class="smallbtn" href="tel:110"><i>2</i><b>報警，拿事故證明</b><span>110</span></a><a class="smallbtn" href="tel:0120220865"><i>3</i><b>Nippon 事故中心</b><span>撥打</span></a></div>
+<p class="q-mini">第 3 個打不通，改打 <a href="tel:0188889194">018-888-9194</a></p>
+<div class="q-ok"><b>免費處理</b><p>爆胎・沒電・沒油（送 10L）<br>鑰匙鎖車內・輪子卡溝（各限 1 次）</p></div>
+<div class="q-no"><b>不賠</b><p>沒報警・違規（如酒駕）・沒登記的人開車</p></div>
+<details class="q-say"><summary>保險內容</summary><ul><li>全保，已付清 ¥83,490</li><li>CDW：免責額不用付（最多 15 萬円）</li><li>ECO：車送修的營業損失不用付（2 萬／5 萬円）</li><li>塞車會晚還：<b>還車前 1 小時</b>打電話，超時 3 小時內半價</li><li>ETC 卡已租：走 ETC 車道，時速 20 以下通過</li></ul></details></div>
+<div class="tax-route-card rental-route" id="rental-pickup-route"><div class="q-flow"><div class="q-st"><i>🛂</i><div><b>入境排<em>人工櫃檯</em></b><span>護照要貼到「入境貼紙」，租車要看</span><details class="q-say"><summary>走到自動閘門了，給工作人員看</summary><p lang="ja">入国スタンプを押していただけますか？</p></details><span class="q-tip">登機證先留著，可證明入境日</span></div></div><div class="q-st"><i>🚶</i><div><b>走 <em>2F 通道</em>到國內線</b><span>約 5 分鐘（3F 封閉施工中）</span></div></div><div class="q-st"><i>🚗</i><div><b>下到 1F，找<em>出口 3</em> Nippon 櫃檯</b><span>兩人都要拿出來：</span><p class="q-chips"><u>台灣駕照</u><u>日文譯本</u><u>護照</u></p><span class="q-tip">再給預約編號</span><details class="q-say"><summary>登記陳肥肥也要開車，給店員看</summary><p lang="ja">この人も運転しますので、追加運転者の登録をお願いします。</p></details></div></div><div class="q-st end"><i>🚌</i><div><b>搭<em>免費接駁車</em>去取車</b><span>10～15 分鐘，人多會更久</span></div></div></div>
 
 </div></div>
 </section>
@@ -2779,19 +2838,9 @@ html body #hkMove{display:block!important;padding:18px 16px!important}
 <p class="muted" style="margin:6px 0 0">入境前打開，兩人各自出示（先開好網路）。</p>
 </div>
 <div class="card tax-route-card">
-<div class="dayhead"><div><b>② 日本購物退稅</b><div class="muted">先付含稅價，出境時退。記住：<b>先海關確認、再託運</b></div></div><span class="pill">4 步驟</span></div>
-<div class="tax-route">
-<article class="tax-step"><div class="tax-num">1</div><div class="tax-step-body"><b>結帳｜付含稅價</b><p>出示護照，退款方式選<b>信用卡</b>（領現金要扣手續費）。</p><p class="rt-tip">藥妝、零食不能在日本拆；衣服、鞋子可以先穿。</p></div><div class="tax-visual">🛍️<small>商店</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">2</div><div class="tax-step-body"><b>到機場｜免稅品先別託運</b><p>帶在身上，上<b>國際線 3F 出發大廳</b>。</p></div><div class="tax-visual">✈️<small>國際線 3F</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step"><div class="tax-num">3</div><div class="tax-step-body"><b>海關確認｜手機最快</b><p>連 Wi‑Fi 開 Visit Japan Web 按確認，或到機台掃護照。</p><p class="rt-tip wifi-tip">Wi‑Fi 名稱<br><b>Customs_<wbr>WiFi_<wbr>For_<wbr>TaxRefund</b><br>密碼　<b>jcustoms</b><br>VJW 的護照和入境貼紙照片，入境後先在飯店上傳好。</p><p class="rt-tip">🟢 綠燈：收進行李去託運<br>🔴 紅燈：帶<b>全部</b>免稅品去海關查驗區</p></div><div class="tax-visual">📱<small>VJW</small></div></article>
-<div class="tax-arrow">↓</div>
-<article class="tax-step final-step"><div class="tax-num">4</div><div class="tax-step-body"><b>託運、安檢，回家等退款</b><p>退款會自動回到你登記的信用卡。</p></div><div class="tax-visual">🧳<small>託運</small></div></article>
-</div>
-<div class="alert-panel tax-location"><b>📍 機台在哪？國際線 3F，共 10 台</b>
-<ol class="kg-route"><li>JR 站（B1）搭手扶梯上 <b>2F</b></li><li>走 2F <b>連絡通道</b>到國際線（約 10 分鐘；3F 通道施工中）</li><li>上 <b>3F 出發大廳</b>，找藍白色「TAX REFUND」機台</li></ol>
-<div class="kiosk-map" role="img" aria-label="國際線 3F 出發大廳簡圖"><svg viewBox="0 0 340 236">
+<div class="dayhead"><div><b>② 日本購物退稅</b><div class="muted"><b>先海關確認，再託運</b></div></div><span class="pill">4 步驟</span></div>
+<div class="q-flow"><div class="q-st"><i>🛍️</i><div><b>結帳給護照，退到<em>信用卡</em></b><span>領現金要扣手續費</span><span class="q-tip">藥妝、零食別在日本拆；衣服鞋子可以穿</span></div></div><div class="q-st"><i>✈️</i><div><b>免稅品<em>先別託運</em></b><span>帶去國際線 3F</span></div></div><div class="q-st"><i>📱</i><div><b>打開 VJW <em>按確認</em></b><span>Visit Japan Web，或到機台掃護照</span><p class="q-light"><u class="g">🟢 可以去託運</u><u class="r">🔴 全部免稅品帶去海關</u></p><p class="q-wifi"><span>Wi‑Fi</span><b>Customs_<wbr>WiFi_<wbr>For_<wbr>TaxRefund</b><span>密碼</span><b>jcustoms</b></p><span class="q-tip">在飯店先上傳：護照、入境貼紙照片</span></div></div><div class="q-st end"><i>🧳</i><div><b>託運，回家等退款</b></div></div></div>
+<div class="alert-panel tax-location"><b>📍 機台怎麼走</b><p class="q-path"><u>JR B1</u><u>2F 通道</u><u class="on">國際線 3F</u></p><div class="kiosk-map" role="img" aria-label="國際線 3F 出發大廳簡圖"><svg viewBox="0 0 340 236">
 <text x="170" y="16" text-anchor="middle" font-size="12" font-weight="900" fill="#6E5A3A">國際線航廈 3F 出發大廳</text>
 <rect x="8" y="26" width="324" height="150" rx="20" fill="#FFF8F1" stroke="#E6D8CB" stroke-width="1.6"/>
 <rect x="18" y="36" width="304" height="20" rx="7" fill="#EDE3F3"/><text x="170" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#7E6A92">出國審查・安檢（機台要在進去之前辦）</text>
@@ -2799,16 +2848,14 @@ html body #hkMove{display:block!important;padding:18px 16px!important}
 <rect x="222" y="74" width="96" height="28" rx="9" fill="#F1E7DD"/><text x="270" y="92" text-anchor="middle" font-size="11.5" font-weight="900" fill="#8E7A6C">C・D 櫃檯</text>
 <rect x="130" y="112" width="34" height="22" rx="6" fill="#DCE8F3"/><text x="147" y="127" text-anchor="middle" font-size="9" font-weight="900" fill="#5D7488">電梯</text>
 <rect x="128" y="140" width="42" height="18" rx="6" fill="#F6E6C8"/><text x="149" y="152.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#9A7A3E">三木咖啡</text>
-<path d="M232 152l18-18" stroke="#B9CBDB" stroke-width="6" stroke-linecap="round"/><text x="256" y="152" font-size="8.5" font-weight="900" fill="#5D7488">手扶梯</text>
-<circle cx="296" cy="124" r="9" fill="#5D7488"/><text x="296" y="128" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">i</text><text x="296" y="146" text-anchor="middle" font-size="8" font-weight="800" fill="#5D7488">服務台</text>
+<path d="M224 160l18-16" stroke="#B9CBDB" stroke-width="6" stroke-linecap="round"/><text x="250" y="164" font-size="9" font-weight="900" fill="#5D7488">手扶梯</text>
+<circle cx="302" cy="120" r="9" fill="#5D7488"/><text x="302" y="124" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">i</text><text x="302" y="141" text-anchor="middle" font-size="8" font-weight="800" fill="#5D7488">服務台</text>
 <g transform="translate(182 98)"><path d="M0 0c-10 0-16.5 7.5-16.5 16.5 0 11 16.5 25 16.5 25s16.5-14 16.5-25C16.5 7.5 10 0 0 0Z" fill="#F2A7B5" stroke="#D9837A" stroke-width="1.6"/><circle cx="0" cy="16" r="9" fill="#fff"/><text x="0" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">1</text></g><g transform="translate(232 98)"><path d="M0 0c-10 0-16.5 7.5-16.5 16.5 0 11 16.5 25 16.5 25s16.5-14 16.5-25C16.5 7.5 10 0 0 0Z" fill="#F2A7B5" stroke="#D9837A" stroke-width="1.6"/><circle cx="0" cy="16" r="9" fill="#fff"/><text x="0" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#C0675B">2</text></g>
 <path d="M170 196v-16" stroke="#C9BDB2" stroke-width="2" stroke-dasharray="3 3"/><text x="170" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8E7A6C">↑ 從 2F 搭電梯／手扶梯上來</text>
-<text x="170" y="228" text-anchor="middle" font-size="8.5" fill="#9A8B80">示意圖・相對位置參考，以現場標示為準</text>
+<text x="170" y="228" text-anchor="middle" font-size="8.5" fill="#9A8B80">示意圖，以現場為準</text>
 </svg></div>
-<ul class="kg-legend"><li><i>1</i><span>AB、CD 區中間 5 台，被電梯擋住，繞過去才看得到</span></li><li><i>2</i><span>靠 CD 區 5 台，手扶梯旁</span></li></ul>
-<div class="kg-ask"><b>找不到就給工作人員看</b><span class="kg-jp">すみません、免税手続きの機械はどこにありますか？</span></div>
-<a class="text-link" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/service/money/customs-tax-refund-kiosk/" rel="noopener" target="_blank">官方機台位置圖 ↗</a></div>
-<div class="tax-links"><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">Visit Japan Web 線上辦理 ↗</a><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" rel="noopener" target="_blank">日本海關說明 ↗</a></div>
+<ul class="kg-legend"><li><i>1</i><span>5 台，躲在電梯後面</span></li><li><i>2</i><span>5 台，手扶梯旁邊</span></li></ul><details class="q-say"><summary>找不到，給工作人員看</summary><p lang="ja">すみません、免税手続きの機械はどこにありますか？</p></details></div>
+<div class="tax-links"><a class="smallbtn" href="https://www.hokkaido-airports.com/zh-CHT/new-chitose/service/money/customs-tax-refund-kiosk/" rel="noopener" target="_blank">官方機台圖 ↗</a><a class="smallbtn" href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html" rel="noopener" target="_blank">VJW 教學 ↗</a></div>
 </div>
 
 </section>
@@ -3477,7 +3524,7 @@ const y=gy+H*(s.mode==='drive'?.09:.07);f=[{transform:`translate(${-s.w-10}px,${
   el.parentNode.insertBefore(d,el);d.appendChild(el);
  }
  fold($q('#prepList'),'看全部確認項目');{const ir=$q('#importantReminders');if(ir)fold(ir,'今天的重要事項');}fold($q('#bagList'),'看全部行李');fold($q('#entryTaxList'),'看全部項目');
- [['#rental-pickup-route','看 1～6 步取車路線'],['#rental-insurance','保險・萬一出事怎麼辦'],['#arrival-tax .tax-route-card','看退稅 4 步驟＋機台位置']].forEach(([sel,lab])=>{
+ [['#rental-pickup-route','取車 4 步驟'],['#rental-insurance','萬一出事怎麼辦'],['#arrival-tax .tax-route-card','退稅 4 步驟']].forEach(([sel,lab])=>{
   const card=$q(sel);if(!card)return;const kids=[...card.children].slice(card.firstElementChild&&card.firstElementChild.classList.contains('dayhead')?1:0);if(!kids.length)return;
   const wrap=document.createElement('div');kids.forEach(k=>wrap.appendChild(k));card.appendChild(wrap);fold(wrap,lab);
  });
@@ -4658,7 +4705,7 @@ const y=gy+H*(s.mode==='drive'?.09:.07);f=[{transform:`translate(${-s.w-10}px,${
  const RULES=[
   [/^複製/,'copy'],[/^看行程$|^行程$/,'cal'],[/^導航$|^地圖導航$/,'pin'],[/重新查詢/,'snow'],
   [/^儲存設定$/,'check'],[/^清除全部紀錄$/,'trash'],[/今天的重要事項/,'bell'],[/看全部待辦|看全部確認項目/,'list'],
-  [/看全部行李/,'bag'],[/取車路線/,'car'],[/雪地自駕提醒/,'snow'],[/退稅.*步/,'coin'],[/^傳送|^📤/,'share'],[/^打給|^事故中心/,'phone'],[/^保險・/,'heart']
+  [/看全部行李/,'bag'],[/取車路線|^取車 4/,'car'],[/雪地自駕提醒/,'snow'],[/退稅.*步/,'coin'],[/^傳送|^📤/,'share'],[/^打給/,'phone'],[/^保險・|^萬一出事/,'heart']
  ];
  function deco(root){
   (root||document).querySelectorAll('button, a.smallbtn, summary').forEach(el=>{
@@ -5950,6 +5997,109 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
 
 /* 站序排好後再標「現在這站」 */
 (function(){if(typeof showDay!=='function'||!window.hkMarkNow)return;const p=showDay;window.showDay=showDay=function(i){const r=p.apply(this,arguments);try{hkMarkNow(i)}catch(e){}return r;};hkMarkNow(current);})();
+
+/* ===== 最晚幾點要走：有約的行程倒推出發時間；可一次加進手機行事曆，到時會跳通知 ===== */
+(function(){
+ if(typeof days==='undefined')return;
+ const EV=d=>window.hkEvents?window.hkEvents(d):days[d].events,pad=n=>String(n).padStart(2,'0'),mm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m;},hm=m=>pad(Math.floor((m%1440)/60))+':'+pad(m%60);
+ const booked=id=>{try{const o=JSON.parse(localStorage.getItem('hk-booked-v2')||'{}')[id];return !!(o&&!o.off);}catch(e){return false;}};
+ /* due：最晚要到的時間；不寫就用行程上的時間 */
+ const HARD=[
+  {d:0,r:/台中國際機場/,due:'08:20',at:'07:20',n:'台中機場',fix:'該出門去機場了',tw:1},
+  {d:0,r:/はなれ/,n:'天婦羅（風土.はなれ）'},{d:2,r:/運河遊船/,due:'15:45',n:'小樽遊船（16:00 開）'},{d:2,r:/Shinobure/,n:'爐端燒 Shinobure'},
+  {d:3,r:/禪|禅/,n:'壽喜燒 禪'},{d:5,r:/ホースガーデン/,due:'12:50',n:'騎馬（帶現金 ¥22,000）'},
+  {d:6,r:/白老牛/,n:'白老牛',if:()=>booked('amano')},
+  {d:7,r:/第一瀧本館/,due:'10:00',at:'09:45',n:'退房',fix:'10:00 前要退房'},{d:7,r:/Maruhira/,n:'海膽丼 Maruhira'},{d:7,r:/租車/,due:'19:00',n:'還車（先加滿油）',ex:20},
+  {d:8,r:/新千歲機場/,due:'14:00',at:'13:30',n:'機場報到',fix:'14:00 前要報到'}];
+ function list(){
+  const o=[];
+  HARD.forEach(h=>{if(h.if&&!h.if())return;const ev=EV(h.d),j=ev.findIndex(e=>h.r.test(e[1]));if(j<0)return;
+   const due=mm(h.due||ev[j][0]);let go,lg=0;
+   if(h.at)go=mm(h.at);
+   else{const a=j?ev[j-1][1]:'',b=ev[j][1],L=typeof legMin!=='undefined'?legMin:{};lg=a&&a!==b?(L[a+'→'+b]||L[b+'→'+a]||20):0;go=due-lg-(lg>=20?10:5)-(h.ex||0);} /* 多留 5～10 分：雪地走慢、停車 */
+   o.push({d:h.d,j,due,go,lg,n:h.n,fix:h.fix||'',tw:!!h.tw});});
+  return o.sort((a,b)=>a.d-b.d||a.go-b.go);
+ }
+ window.hkLeave=list;
+ window.hkLeaveIcs=function(){
+  const ut=(date,m,off)=>{const [y,mo,dd]=date.split('-').map(Number),x=new Date(Date.UTC(y,mo-1,dd,0,m)-off*36e5);return x.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');},f=s=>s.replace(/,/g,'\\,').replace(/;/g,'\\;');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hk-trip//leave//ZH','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  list().forEach(x=>{const off=x.tw?8:9,t=x.fix?`⏰ ${x.fix}`:`⏰ 該出發了：${hm(x.due)} ${x.n}`;
+   L.push('BEGIN:VEVENT','UID:hk-leave-'+x.d+'-'+x.n.length+'-'+x.due+'@snowmaru','DTSTAMP:20270101T000000Z','DTSTART:'+ut(days[x.d].date,x.go,off),'DTEND:'+ut(days[x.d].date,x.go+15,off),'SUMMARY:'+f(t),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(x.fix||'再 15 分鐘要出發：'+x.n),'TRIGGER:-PT15M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
+  L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
+ };
+ const nx=document.getElementById('whereNow');if(!nx)return;
+ const nowMin=()=>{const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false});const m=mm(s);return m>=1440?m-1440:m;};
+ function paint(){
+  const st=typeof japanDateKey==='function'&&japanDateKey()<days[0].date?'before':'',box=nx.querySelector('.ns-in');if(!box)return;
+  let el=nx.querySelector('.ns-leave');let html='',cls='';
+  if(st==='before'){html='<button type="button" class="ns-bell">🔔 出發時間提醒，加到手機</button>';cls='bell';}
+  else if(typeof todayDayIndex==='function'&&typeof japanDateKey==='function'){
+   const d=todayDayIndex();if(days[d]&&days[d].date===japanDateKey()){let n=nowMin();if(n<300)n+=1440;/* 半夜還算前一天 */const x=list().map(y=>y.tw?{...y,due:y.due+60,go:y.go+60}:y).filter(y=>y.d===d&&y.due>=n&&y.go-n<=300)[0];
+    if(x){const l=x.go-n;cls=l<=0?'late':l<=15?'soon':'';html=x.tw?`<span>最晚 07:20 出門</span><b>08:20 台中機場</b>`:x.fix?`<span>${x.fix}</span>`:`<span>${l<=0?'現在就要出發':'最晚 '+hm(x.go)+' 出發'}</span><b>${hm(x.due)} ${x.n}</b>`;}}
+  }
+  if(!html){if(el)el.remove();return;}
+  const sig=cls+html;if(el&&el.dataset.s===sig)return;
+  if(!el){el=document.createElement('div');box.insertAdjacentElement('afterend',el);}
+  el.className='ns-leave '+cls;el.dataset.s=sig;el.innerHTML=html;
+ }
+ nx.addEventListener('click',e=>{if(!e.target.closest('.ns-bell'))return;
+  const u=new URL('remind.ics',location.href.split(/[?#]/)[0]).href,app=navigator.standalone===true;
+  if(app)location.href='x-safari-'+u;else location.href=u;
+  if(window.toast)toast('在行事曆按「加入全部」');});
+ new MutationObserver(paint).observe(nx,{childList:true});paint();setInterval(paint,30000);
+})();
+
+/* ===== 我的車：車牌＋停在哪（只存在手機） ===== */
+(function(){
+ const K='hk-car-v1';let C={};try{C=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){C={}}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(C));return true}catch(e){return false}};
+ const say=m=>{if(window.toast)toast(m)},esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const num=n=>{n=String(n||'').replace(/\D/g,'').slice(0,4);return n.length===4?n.slice(0,2)+'-'+n.slice(2):n.padStart(4,'・').replace(/^(..)(..)$/,'$1 $2');};
+ const plate=big=>C.no?`<span class="cp${big?' big':''}"><small>${esc(C.area||'札幌')} ${esc(C.cls||'')}</small><b><i>${esc(C.kana||'わ')}</i>${num(C.no)}</b></span>`:`<span class="cp none">＋ 輸入車牌</span>`;
+ const card=document.createElement('div');card.className='mycar';card.id='myCar';
+ function draw(){
+  const p=C.p;
+  card.innerHTML=`<div class="mc-top"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-car"></use></svg><div><b>我的車</b><span>${p?`${esc(p.t)} 停在${p.n?'「'+esc(p.n)+'」附近':'這裡'}`:'停好車按一下，回來不怕找不到'}</span></div><button type="button" class="mc-plate" aria-label="車牌">${plate()}</button></div>`
+   +(p&&p.img?`<button type="button" class="mc-img" aria-label="放大照片"><img src="${p.img}" alt="停車位置照片"></button>`:'')
+   +(p?`<div class="mc-btns"><button type="button" class="mc-go">🚶 帶我回車上</button><label class="mc-cam">📷 ${p.img?'重拍':'拍照'}<input type="file" accept="image/*" capture="environment" hidden></label><button type="button" class="mc-new">重記</button></div>`
+     :`<div class="mc-btns one"><button type="button" class="mc-save">🅿️ 停好了，記住位置</button></div>`);
+ }
+ function place(){ /* 取車後到還車前放首頁；其他時候放在租車區 */
+  const k=typeof japanDateKey==='function'?japanDateKey():'',on=typeof days!=='undefined'&&k>=days[0].date&&k<=days[7].date;
+  const nx=document.getElementById('whereNow'),ess=document.querySelector('#essentials .info-grid');
+  if(on&&nx){if(nx.nextElementSibling!==card)nx.insertAdjacentElement('afterend',card);}else if(ess&&ess.nextElementSibling!==card)ess.insertAdjacentElement('afterend',card);
+ }
+ function near(){try{const d=todayDayIndex();if(days[d].date!==japanDateKey())return '';const n=document.querySelector('#whereNow small'),b=document.querySelector('#whereNow .ns-in b');return n&&b&&/現在在|下一站/.test(n.textContent)&&!/明天/.test(n.textContent)?b.textContent.replace(/（.*?）|\(.*?\)/g,'').trim().slice(0,14):'';}catch(e){return ''}}
+ function locate(btn){
+  if(!navigator.geolocation)return say('這支手機不能定位');
+  const old=btn.textContent;btn.disabled=true;btn.textContent='定位中…';let best=null,id=0,done=false;
+  const end=()=>{if(done)return;done=true;navigator.geolocation.clearWatch(id);
+   if(!best){btn.disabled=false;btn.textContent=old;return say('抓不到位置，走到戶外再按一次');}
+   const t=new Date();C.p={la:+best.latitude.toFixed(6),lo:+best.longitude.toFixed(6),ac:Math.round(best.accuracy),t:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),n:near()};
+   save();draw();say(C.p.ac>50?`記住了，可能差 ${C.p.ac} 公尺，建議再拍張照`:'記住了！');};
+  id=navigator.geolocation.watchPosition(g=>{if(!best||g.coords.accuracy<best.accuracy)best=g.coords;if(best.accuracy<=12)end();},e=>{if(e.code===1){done=true;navigator.geolocation.clearWatch(id);btn.disabled=false;btn.textContent=old;say('請到「設定」打開這個網站的定位');}else if(!best)end();},{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+  setTimeout(end,8000);
+ }
+ function sheet(html,label){const s=document.createElement('div');s.className='st-sheet';s.innerHTML=`<div class="st-panel mc-sheet" role="dialog" aria-label="${label}"><button type="button" class="mc-x" aria-label="關閉">✕</button>${html}</div>`;document.body.appendChild(s);s.addEventListener('click',e=>{if(e.target===s||e.target.closest('.mc-x'))s.remove();});return s;}
+ function edit(){
+  const s=sheet(`<h3>車牌</h3><div class="mc-big">${plate(1)}</div><div class="mc-f"><label>地區<input name="area" value="${esc(C.area||'札幌')}" maxlength="4"></label><label>小字<input name="cls" inputmode="numeric" maxlength="3" placeholder="500" value="${esc(C.cls)}"></label><label>假名<input name="kana" maxlength="1" value="${esc(C.kana||'わ')}"></label><label class="w">大字<input name="no" inputmode="numeric" maxlength="5" placeholder="1234" value="${esc(C.no)}"></label></div><p class="mc-tip">自動儲存。停車場繳費機問車號，按大字那 4 碼</p>`,'車牌');
+  s.addEventListener('input',e=>{const i=e.target;if(!i.name)return;C[i.name]=i.name==='no'?i.value.replace(/\D/g,'').slice(0,4):i.name==='cls'?i.value.replace(/\D/g,''):i.value.trim();save();draw();s.querySelector('.mc-big').innerHTML=plate(1);});
+  if(!C.no)setTimeout(()=>{const n=s.querySelector('[name=cls]');n&&n.focus()},60);
+ }
+ card.addEventListener('click',e=>{const q=x=>e.target.closest(x);
+  if(q('.mc-plate'))return edit();
+  if(q('.mc-save'))return locate(q('.mc-save'));
+  if(q('.mc-new'))return locate(q('.mc-new')); /* 抓到新位置才取代舊的 */
+  if(q('.mc-go'))return window.hkOpen(`https://www.google.com/maps/dir/?api=1&destination=${C.p.la},${C.p.lo}&travelmode=walking`);
+  if(q('.mc-img')){sheet(`<h3>停車位置</h3><img class="mc-full" src="${C.p.img}" alt="停車位置照片">`,'停車位置照片');}
+ });
+ card.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f||!C.p)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);C.p.img=c.toDataURL('image/jpeg',.6);if(!save()){delete C.p.img;save();say('手機空間不夠，照片沒存到');}else say('照片存好了');draw();};
+  im.onerror=()=>say('這張照片讀不到');im.src=u;});
+ draw();place();setInterval(place,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)place();});
+})();
 </script><script>/* ===== 記帳總額（讀帳單偵探） ===== */
 (function(){const el=document.getElementById('hkTot');if(!el)return;
  const n=v=>{const x=typeof v==='number'?v:parseFloat(String(v??'').replace(/[^\d.\-]/g,''));return isFinite(x)?x:null};
