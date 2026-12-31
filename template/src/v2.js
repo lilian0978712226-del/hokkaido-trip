@@ -163,7 +163,7 @@
  function playStage(i){
   if(!stage)return;
   timers.forEach(clearTimeout);timers=[];
-  const s=SCENES[i]||SCENES[0];
+  const s=SCENES[i]||SCENES[0];stage.dataset.day=i+1;
   const band=$q('.stage-band',stage),sp=$q('.stage-band>.stage-sprite',stage),cap=$q('.stage-cap',stage),bub=$q('.stage-bubble',stage),extra=$q('.stage-extra',stage),pool=$q('.stage-onsen',stage);
   ['cable','boat','onsen','night'].forEach(m=>stage.classList.remove('m-'+m));
   if(s.mode==='cable')stage.classList.add('m-cable');if(s.mode==='boat')stage.classList.add('m-boat');if(s.mode==='onsen')stage.classList.add('m-onsen');if(s.night)stage.classList.add('m-night');

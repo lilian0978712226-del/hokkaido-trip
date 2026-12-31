@@ -694,9 +694,6 @@ html body .ns-ic svg{width:38px;height:38px;display:block}
 html body .departure-countdown{padding-bottom:22px!important}
 
 /* 每日小動畫：手繪背景 */
-html body .day-stage .stage-band{background:url(@@b-st-d@@) 50% 100%/cover no-repeat!important}
-html body .day-stage.m-night .stage-band{background-image:url(@@b-st-n@@)!important}
-html body .day-stage.m-boat .stage-band{background-image:url(@@b-st-l@@)!important}
 html body .day-stage.m-night .stage-band:before{display:none!important}
 html body .stage-cable{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
 html body .stage-map{background:#A9D0EA!important}
@@ -769,3 +766,14 @@ html body .sb-star{background:url(@@b-star@@) center/contain no-repeat!important
 @keyframes cbFall{to{transform:translate(18px,108vh) rotate(200deg)}}
 @media (prefers-reduced-motion:reduce){html body .ac-fw{display:none!important}}
 @media (max-height:700px){html body .cb-sign{top:13%}html body .cb-low{transform:translateX(-50%) scale(.82);transform-origin:50% 100%}html body .cb-mound{left:-14%;right:-14%}}
+
+html body .day-stage .stage-band{background:#97C7E6 50% 100%/cover no-repeat!important}
+html body .day-stage[data-day="1"] .stage-band{background-image:url(@@b-dy-a@@)!important}
+html body .day-stage[data-day="2"] .stage-band{background-image:url(@@b-dy-b@@)!important}
+html body .day-stage[data-day="3"] .stage-band{background-image:url(@@b-dy-c@@)!important}
+html body .day-stage[data-day="4"] .stage-band{background-image:url(@@b-dy-d@@)!important}
+html body .day-stage[data-day="5"] .stage-band{background-image:url(@@b-dy-e@@)!important}
+html body .day-stage[data-day="6"] .stage-band{background-image:url(@@b-dy-f@@)!important}
+html body .day-stage[data-day="7"] .stage-band{background-image:url(@@b-dy-g@@)!important}
+html body .day-stage[data-day="8"] .stage-band{background-image:url(@@b-dy-h@@)!important}
+html body .day-stage[data-day="9"] .stage-band{background-image:url(@@b-dy-i@@)!important}
