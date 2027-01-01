@@ -886,3 +886,6 @@ html body .mycar .mc-plate{border:0!important;background:none!important;box-shad
 html body .mc-sheet .mc-x{border:2px solid #5B4B43!important;background:#fff!important;color:#5B4B43!important}
 html body .next-stop .ns-bell{border:2px solid #5B4B43!important;background:#F8E3A6!important;color:#5B4B43!important;box-shadow:0 2px 0 #5B4B43!important}
 html body .q-path u{padding:6px 9px!important}
+
+/* 晚餐後買早餐提醒 */
+html body .ns-leave.shop{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#F8E3A3}html body .ns-leave.shop a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border:2px solid #5B4B43;border-radius:999px;background:#fff;color:#5B4B43;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}

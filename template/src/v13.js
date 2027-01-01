@@ -676,6 +676,9 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   {d:6,r:/白老牛/,n:'白老牛',if:()=>booked('amano')},
   {d:7,r:/第一瀧本館/,due:'10:00',at:'09:45',n:'退房',fix:'10:00 前要退房'},{d:7,r:/Maruhira/,n:'海膽丼 Maruhira'},{d:7,r:/租車/,due:'19:00',n:'還車（先加滿油）',ex:20,cal:'還沒還車就要出發了：19:00 前還，先加滿油'},
   {d:8,r:/新千歲機場/,due:'14:00',at:'13:30',n:'機場報到',fix:'14:00 前要報到'}];
+ /* 隔天一早要開遠路或附近沒東西吃：吃完晚餐先買早餐。從晚餐開始顯示，到回飯店後 1 小時 */
+ const SHOP=[{d:3,r:/Hotel Vista/,cal:'22:30'},{d:4,r:/Amanek/,cal:'19:20'}];
+ const shopNow=(d,n)=>SHOP.some(h=>{if(h.d!==d)return false;const ev=EV(d);let j=-1;ev.forEach((e,i)=>{if(h.r.test(e[1]))j=i;});return j>0&&n>=mm(ev[j-1][0])&&n<mm(ev[j][0])+60;});
  function list(){
   const o=[];
   HARD.forEach(h=>{if(h.if&&!h.if())return;const ev=EV(h.d),j=ev.findIndex(e=>h.r.test(e[1]));if(j<0)return;
@@ -692,6 +695,7 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   list().forEach(x=>{const off=x.tw?8:9,t=x.cal?`⏰ ${x.cal}`:x.fix?`⏰ ${x.fix}`:`⏰ 該出發了：${hm(x.due)} ${x.n}`;
    L.push('BEGIN:VEVENT','UID:hk-leave-'+x.d+'-'+x.n.length+'-'+x.due+'@snowmaru','DTSTAMP:20270101T000000Z','DTSTART:'+ut(days[x.d].date,x.go,off),'DTEND:'+ut(days[x.d].date,x.go+15,off),'SUMMARY:'+f(t),
     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(x.fix||'再 15 分鐘要出發：'+x.n),'TRIGGER:-PT15M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
+  SHOP.forEach(h=>{const t='🍙 先去便利商店買明天早餐，再回飯店';L.push('BEGIN:VEVENT','UID:hk-shop-'+h.d+'@snowmaru','DTSTAMP:20270101T000000Z','DTSTART:'+ut(days[h.d].date,mm(h.cal),9),'DTEND:'+ut(days[h.d].date,mm(h.cal)+15,9),'SUMMARY:'+f(t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+f(t),'TRIGGER:PT0M','END:VALARM','END:VEVENT');});
   L.push('END:VCALENDAR');return L.join('\r\n')+'\r\n';
  };
  const nx=document.getElementById('whereNow');if(!nx)return;
@@ -702,7 +706,8 @@ el.addEventListener('input',()=>{try{localStorage.setItem(K,el.value.trim())}cat
   if(st==='before'){html='<button type="button" class="ns-bell">🔔 出發時間提醒，加到手機</button>';cls='bell';}
   else if(typeof todayDayIndex==='function'&&typeof japanDateKey==='function'){
    const d=todayDayIndex();if(days[d]&&days[d].date===japanDateKey()){let n=nowMin();if(n<300)n+=1440;/* 半夜還算前一天 */const x=list().map(y=>y.tw?{...y,due:y.due+60,go:y.go+60}:y).filter(y=>y.d===d&&y.due>=n&&(y.fix||n<y.at)/* 行程上已經到了就不催 */&&y.go-n<=300)[0];
-    if(x){const l=x.go-n;cls=l<=0?'late':l<=15?'soon':'';html=x.tw?`<span>最晚 07:20 出門</span><b>08:20 台中機場</b>`:x.fix?`<span>${x.fix}</span>`:`<span>${l<=0?'現在就要出發':'最晚 '+hm(x.go)+' 出發'}</span><b>${hm(x.due)} ${x.n}</b>`;}}
+    if(x){const l=x.go-n;cls=l<=0?'late':l<=15?'soon':'';html=x.tw?`<span>最晚 07:20 出門</span><b>08:20 台中機場</b>`:x.fix?`<span>${x.fix}</span>`:`<span>${l<=0?'現在就要出發':'最晚 '+hm(x.go)+' 出發'}</span><b>${hm(x.due)} ${x.n}</b>`;}
+    else if(shopNow(d,n)){cls='shop';html='<span>🍙 先買明天早餐</span><a href="https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%83%B3%E3%83%93%E3%83%8B" target="_blank" rel="noopener">找便利商店</a>';}}
   }
   if(!html){if(el)el.remove();return;}
   const sig=cls+html;if(el&&el.dataset.s===sig)return;
