@@ -609,12 +609,12 @@ function migrate(v){
  (v.receipts||[]).forEach(r=>{r.cur=r.cur||'JPY'});
 }
 const KNOWN=c=>{const n=String(c||'');return/unicard/i.test(n)||/^玉山(銀行)?(信用卡|卡)?$/.test(n)?'es':/richart/i.test(n)||/^台新(銀行)?(信用卡|卡)?$/.test(n)?'ts':/eco|永續/i.test(n)||/^星展(銀行)?(信用卡|卡)?$/.test(n)?'db':''};
-/* 官網核對過的回饋（2026/12/30）。台新要設自動扣繳才有 3.3% */
-const CARD_OK={es:()=>({name:'玉山 Unicard',locked:1,pct:3.5,base:1,cap:1000,capP:'每月',fee:1.5,cond:'任意選・已選日本',period:'2026/07/01～2027/06/30'}),
+/* 官網核對過的回饋（2027/1/2）。台新、玉山要設各自銀行的自動扣繳才有最高回饋 */
+const CARD_OK={es:c=>({name:'玉山 Unicard',locked:1,pct:c.auto?3.5:2.8,base:c.auto?1:.3,cap:1000,capP:'每月',fee:1.5,cond:'任意選・已選日本',period:'2026/07/01～2027/06/30'}),
  ts:c=>({name:'台新 Richart 卡',locked:1,pct:c.auto?3.3:1.3,base:c.auto?3.3:1.3,cap:null,capP:'',fee:1.5,cond:'刷之前切「玩旅刷」',period:'2026/07/01～2027/12/31'}),
- db:()=>({name:'星展 eco 永續卡',pct:5,base:1,cap:600,capP:'每期',fee:1.5,cond:'Apple Pay・日圓結帳',period:'2026/01/01～2026/12/31'})};
+ db:()=>({name:'星展 eco 永續卡',locked:1,pct:5,base:1,cap:600,capP:'每期',fee:1.5,cond:'在店裡刷・日圓結帳',period:'2026/01/01～2027/12/31'})};
 function fixCards(){let ch=0;S.cards.forEach(c=>{const k=KNOWN(c.name);if(!k){const n=niceCard(c.name);if(n&&n!==c.name){c.name=n;ch=1}return}
- const ok=CARD_OK[k](c);if(k==='db'&&expOf(c)>'2026-12-31'&&num(c.pct)>0){if(c.base==null){c.base=1;ch=1}return}
+ const ok=CARD_OK[k](c);if(today()>expOf(ok)&&expOf(c)>expOf(ok)&&num(c.pct)>0)return;
  for(const x in ok)if(c[x]!==ok[x]){c[x]=ok[x];ch=1}});return ch}
 function seedCards(push){if(fixCards())push?saveSettings():lsSave()}
 function shortCard(n){n=String(n||'');const s=n.toLowerCase();if(!n)return'';
@@ -776,7 +776,7 @@ const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 function drawCards(){
  const by=rewards();
  $('#cardList').innerHTML=S.cards.map(k=>{const u={back:(by[k.id]?.use||{})[capKey(k)]||0};const id=esc(k.id),ex=expOf(k),exS=ex?`${+ex.slice(5,7)}/${+ex.slice(8)}`:'';const exW=ex&&(expired(k)?`⚠️ ${esc(String(k.pct))}% 只到 ${exS}`:(Date.parse(ex)-Date.now())<45*864e5?`⚠️ ${ex.slice(0,4)}/${exS} 到期`:'');return`<div class="ccard"><div class="ccard-top"><b>${esc(shortCard(k.name))}</b><span class="ccard-pct">${esc(String(ex&&expired(k)?num(k.base)||0:k.pct))}%</span><span class="ccard-act">${sample&&!k.locked?`<button class="ibtn" data-crf="${id}" aria-label="重新查回饋">↻</button>`:''}<button class="ibtn" data-cdel="${id}" aria-label="刪除${esc(shortCard(k.name))}">✕</button></span></div>
-  ${k.cond?`<div class="ccard-cond">${esc(shortCond(k.cond))}</div>`:''}${exW?`<div class="ccard-cond" style="color:#B0563F;font-weight:700">${esc(exW)}</div>`:''}${KNOWN(k.name)==='ts'?`<label class="sw" style="margin-top:6px;font-size:15px"><input type="checkbox" data-tsauto="${id}"${k.auto?' checked':''}>自動扣繳已生效（3.3%）</label>`:''}
+  ${k.cond?`<div class="ccard-cond">${esc(shortCond(k.cond))}</div>`:''}${exW?`<div class="ccard-cond" style="color:#B0563F;font-weight:700">${esc(exW)}</div>`:''}${['ts','es'].includes(KNOWN(k.name))?`<label class="sw" style="margin-top:6px;font-size:15px"><input type="checkbox" data-tsauto="${id}"${k.auto?' checked':''}>自動扣繳已生效（${KNOWN(k.name)==='ts'?'3.3':'3.5'}%）</label>`:''}
   ${k.cap&&!(ex&&expired(k))?`<div class="ccard-cap"><div class="ccard-bar"><i style="width:${Math.min(100,(u.back||0)/k.cap*100)}%"></i></div><small>${u.back?nt(u.back)+' / ':''}上限 ${nt(k.cap)}${k.capP==='每月'?'/月':''}</small></div>`:''}</div>`}).join('');
 }
 const CARD_Q=name=>`查詢台灣信用卡「${name}」目前（${today()}）在日本／海外實體店消費的回饋。若現行活動快到期，也說明下一期是否已公布。只回 JSON：{"name":正式卡名,"pct":在日本實體店消費可拿到的總回饋%（含需登錄的加碼）數字,"cap":回饋上限新台幣數字或null,"capP":"每月"|"每期"|"活動期間"|null,"fee":海外交易手續費%數字,"cond":用白話說要拿到這個回饋要做什麼，15 字以內、不要用「…」（例如「要先登錄」「用 Apple Pay 刷」「日圓結帳」）,"period":活動期間,"source":來源網站,"url":來源網址}`;
@@ -1382,7 +1382,7 @@ const VIEWS=['book','set'];
 function route(){const raw=location.hash.slice(1);if(raw==='refund')seg='refund';const v=curView();
  document.body.dataset.sec=v;VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v||(v==='set'&&x==='book')));{let bk=$('#setBack');if(!bk){bk=document.createElement('div');bk.id='setBack';bk.onclick=()=>location.hash='book';document.body.appendChild(bk)}bk.classList.toggle('on',v==='set');document.body.style.overflow=v==='set'?'hidden':''}$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));$('#curBtn')?.classList.toggle('on',v==='set');
  if(v==='book'||!route.did){drawList('food');drawList('shop');drawBook();route.did=1}if(v==='set'){drawSet();$('#v-set').scrollTop=0}drawPay();if(v!=='set'&&raw!=='book')window.scrollTo(0,0)}
-document.addEventListener('change',e=>{const a=e.target.dataset?.tsauto;if(!a)return;const k=S.cards.find(x=>x.id===a);if(!k)return;k.auto=e.target.checked?1:0;fixCards();saveSettings();drawCards();drawSummary();toast('台新改成 '+k.pct+'%')});
+document.addEventListener('change',e=>{const a=e.target.dataset?.tsauto;if(!a)return;const k=S.cards.find(x=>x.id===a);if(!k)return;k.auto=e.target.checked?1:0;fixCards();saveSettings();drawCards();drawSummary();toast(shortCard(k.name)+'改成 '+k.pct+'%')});
 document.addEventListener('change',e=>{const s=e.target.dataset?.setp;if(!s)return;const[sec,id]=s.split('|'),x=S.lists[sec]?.items.find(i=>i.id===id),p=num(e.target.value);if(!x||!(p>0))return;x.price=p;saveSettings();e.target.blur();drawList(sec)});
 addEventListener('hashchange',route);
 let seenDay=today(),rateTry=Date.now();function wake(){if(document.visibilityState==='hidden')return;if(Date.now()-rateTry>36e5){rateTry=Date.now();refreshRates()}if(seenDay===today())return;seenDay=today();drawSummary();drawBook()}
