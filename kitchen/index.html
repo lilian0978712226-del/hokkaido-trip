@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>兩人小廚房點菜</title>
-<meta name="claude:search" content="兩個人在家用的點菜網頁。從有立體餐點圖的家常菜單挑菜、隨機配一餐、送出訂單，用 LINE 把訂單連結傳給另一個人，點開就看到要煮什麼，煮完拍照存進訂單，也能許願新菜、換上自己拍的照片。馬卡龍粉彩、圓潤可愛。私人廚房點餐、家庭菜單、couple menu ordering app。">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="兩人小廚房點菜"><meta property="og:description" content="今天想吃什麼？"><meta property="og:image" content="https://lilian0978712226-del.github.io/hokkaido-trip/kitchen/icon-512.png">
-<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="點菜"><meta name="theme-color" content="#ffd5e0">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="小廚房"><meta name="theme-color" content="#ffd5e0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 :root{--bg:#fff5f8;--ink:#46344c;--soft:#7a6680;--pink:#ffd5e0;--hot:#c7376b;--line:#b79dbd;--lemon:#fff0b3;--mint:#cbeedd;--lav:#e4dcfb;--sky:#d2e8fb}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}html,body,dialog{touch-action:pan-y;overscroll-behavior-x:none}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:light;font:16px/1.5 Huninn,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;padding-bottom:110px;-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
@@ -21,39 +20,56 @@ button:active{transform:translateY(2px)}
 input{height:48px;border:2px solid var(--line);border-radius:16px;padding:0 14px;background:#fff;width:100%}
 input::placeholder{color:var(--soft)}
 .w{max-width:1000px;margin:auto;padding-inline:16px}
+.ic{width:24px;height:24px;flex:none;object-fit:contain;pointer-events:none}
 .x{width:30px;height:30px;min-height:0;padding:0;border-width:1.5px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;position:relative}
 .x::after{content:"";position:absolute;inset:-9px}
 .x svg{width:11px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;fill:none}
 .sh .x{width:36px;height:36px}.sh .x svg{width:13px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-a.go{display:grid;place-items:center;text-decoration:none;border-radius:99px;font-size:19px;min-height:54px}
-.guest #tools,.guest [data-t=wish]{display:none}.guest nav .w{grid-template-columns:1fr 1fr}
+@media (prefers-reduced-motion:reduce){.cf{display:none!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+#line{display:grid;place-items:center;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:99px;font-size:19px;min-height:54px}
+.guest [data-t=shop]{display:none}.guest nav .w{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body class="guest">
 <style>
 header{background:var(--pink)}
 header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:24px 14px}
+header .hi{width:62px;height:62px;margin:-8px 0 -8px auto}@media(max-width:375px){header .hi{display:none}}
 h1{font-size:clamp(26px,7.4vw,42px);line-height:1.1;margin:0;font-weight:400;white-space:nowrap}
 #dice{background:var(--lemon);flex:none}
 nav{position:sticky;top:0;z-index:5;background:var(--pink);border-radius:0 0 26px 26px}
-nav .w{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-block:6px 16px}
-nav button{padding:6px;border-color:var(--line)}
+nav .w{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding-block:6px 16px}
+nav button{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border-color:var(--line)}
 nav button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--hot);color:#fff;font-size:14px;line-height:22px}
+.n{position:absolute;top:-12px;right:-5px;border:2px solid var(--pink);box-sizing:content-box;text-align:center;min-width:10px;padding:0 5px;border-radius:99px;background:var(--hot);color:#fff;font-size:14px;line-height:20px}
 </style>
-<header><div class="w"><h1 id="title">今天想吃什麼？</h1><button id="dice">幫我選</button></div></header>
+<header><div class="w"><h1 id="title">今天想吃什麼？</h1><img class="ic hi" src="img/i-chef.webp" alt=""><button id="dice">幫我選</button></div></header>
 <nav><div class="w" role="tablist">
-<button role="tab" data-t="menu" aria-selected="true">點菜</button>
-<button role="tab" data-t="orders" aria-selected="false">訂單<span class="n" id="cnt" hidden></span></button>
-<button role="tab" data-t="wish" aria-selected="false">許願</button>
+<button role="tab" data-t="menu" aria-selected="true"><img class="ic" src="img/i-menu.webp" alt="">點菜</button>
+<button role="tab" data-t="orders" aria-selected="false"><img class="ic" src="img/i-order.webp" alt="">訂單<span class="n" id="cnt" hidden></span></button>
+<button role="tab" data-t="shop" aria-selected="false"><img class="ic" src="img/i-shop.webp" alt="">買菜</button>
+<button role="tab" data-t="cal" aria-selected="false"><img class="ic" src="img/i-cal.webp" alt="">月曆</button>
 </div></nav>
 
 <style>
-#cats{display:flex;gap:6px;padding-block:16px 2px;max-width:560px}
-#cats button{padding:0;flex:1 0 auto;min-width:38px;font-size:15px;border-color:var(--line)}
-#cats button[aria-pressed=true]{border-color:var(--ink);background:var(--lemon)}
-h2{font-size:22px;font-weight:400;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}h2 small{color:var(--soft);font-size:15px}
+#stick{position:sticky;top:64px;z-index:4;margin:12px -8px 0;padding:8px;background:#fff;border-radius:22px;box-shadow:0 3px 12px #46344c26}
+#cats{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:600px}
+#cats button{border:0;border-radius:13px;padding:5px 0 4px;min-height:52px;font-size:13px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:2px;background:var(--c,#f1ebf4)}
+#cats .ic{width:27px;height:27px}
+#cats button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.sec{scroll-margin-top:182px}#stick:has(#newf:not([hidden]))+#grid .sec{scroll-margin-top:234px}.none{color:var(--soft);margin:0 4px}
+.guest #edit{display:none}
+#bar2{display:flex;gap:6px;margin-top:7px}#sq{flex:1;position:relative;display:flex;align-items:center}#sq>svg{position:absolute;left:14px;width:18px;fill:none;stroke:var(--soft);stroke-width:2.4;stroke-linecap:round}
+#q{height:42px;border-radius:99px;padding:0 44px 0 40px}#qx{position:absolute;right:9px;width:28px;height:28px}
+#edit{flex:none;min-height:42px;display:flex;align-items:center;gap:4px;padding:2px 14px 2px 10px;font-size:15px;border-color:var(--line)}
+#gz{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;border-color:var(--line);display:grid;place-items:center}#gz svg{width:19px;fill:var(--ink)}
+.small .g{grid-template-columns:repeat(3,1fr);gap:12px 8px}.small .pic,.small .im,.small .see{border-radius:18px}.small .nm{padding:5px 2px 0}.small .nm small{display:none}.small .d b{font-size:14px;text-align:center}.small .add{width:31px;height:31px;right:5px;bottom:5px}.small .add svg{width:12px}@media(min-width:700px){.small .g{grid-template-columns:repeat(6,1fr)}}
+.li{flex-wrap:wrap}.o li small{color:var(--soft);font-size:15px;margin-left:6px}#p-orders h2{font-size:20px;margin:20px 0 0}#p-orders h2:first-child{margin-top:16px}
+.o.mini{padding:0;margin-top:10px}.mini>button{width:100%;min-height:60px;border:0;border-radius:26px;background:none;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 16px;font-size:16px}.mini .wh{flex:1;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch{width:13px;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.fold{min-height:32px;width:32px;height:32px;padding:0;border-width:1.5px;border-radius:50%;display:grid;place-items:center;border-color:var(--line)}.fold .ch{transform:rotate(180deg)}
+#pc button{min-height:46px;border-color:var(--line);font-size:16px}#pc .ic{width:28px;height:28px}
+#redo{min-height:44px;border-color:var(--line);font-size:16px}
+#no{text-align:center;padding:36px 0;color:var(--soft)}#no img{width:120px;display:block;margin:0 auto 8px}#no button{margin-top:14px;color:var(--ink)}
+h2{font-size:22px;font-weight:400;margin:22px 0 10px;display:flex;align-items:center;gap:8px}h2 .ic{width:32px;height:32px}h2 small{color:var(--soft);font-size:15px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px 14px}
 .d{position:relative}
 .im{position:relative;border-radius:24px;background:var(--c);box-shadow:0 3px 12px #46344c1f}
@@ -66,56 +82,116 @@ h2{font-size:22px;font-weight:400;margin:22px 0 10px;display:flex;align-items:ba
 .on .add{background:var(--hot);color:#fff}
 .ph{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:2px solid var(--ink);border-radius:99px;background:#fff;cursor:pointer;position:relative;overflow:hidden;padding:0 16px}
 .ph svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
-.ph input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer;font-size:0}
-.ph:focus-within{outline:3px solid #7d5fd3;outline-offset:2px}
 .ph.go{border-color:var(--hot);background:var(--hot)}
 .im .x{position:absolute;top:8px;right:8px;width:26px;height:26px}.im .x svg{width:9px}
 .nm{display:flex;align-items:center;gap:6px;padding:8px 2px 0 4px}
 .nm .ph{flex:none;width:30px;height:30px;min-height:0;padding:0;border:1.5px solid var(--line);color:var(--soft);overflow:visible}
-.nm .ph svg{width:16px}.nm .ph input{inset:-7px;width:44px;height:44px;padding:0}
+.nm .ph svg{width:16px}.nm .ph::after{content:"";position:absolute;inset:-7px}
 .ed{display:grid;gap:8px;padding-top:8px}
 .ed select{height:44px;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 10px;width:100%}
 .ed button{padding:4px}
+#newf select{flex:none;width:86px;border:2px solid var(--line);border-radius:16px;background:#fff;padding:0 6px}
 .row{display:flex;gap:8px}.row button{flex:none}
-#newf{margin-top:14px}
-#tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding-top:30px}
+#newf{margin-top:7px;gap:6px}#newf input,#newf select{height:42px}#newf button{min-height:42px;padding:2px 16px}
+.g+.empty,#grid>.empty{clear:both}#end{display:flex;justify-content:center;gap:12px;padding-top:36px}#end img{width:74px}#end img:nth-child(2){margin-top:-12px}
 </style>
 <main class="w">
 <section id="p-menu">
-  <div id="cats"></div>
-  <form class="row" id="newf" hidden><input id="newd" maxlength="20" placeholder="新菜名" aria-label="新菜名" autocomplete="off"><button class="go">新增</button></form>
+  <div id="stick"><div id="cats"></div>
+  <div id="bar2"><label id="sq"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M13 13l5 5"/></svg><input id="q" type="text" enterkeyhint="search" maxlength="20" placeholder="找菜名或材料" aria-label="找菜名或材料" autocomplete="off"><button class="x" id="qx" type="button" aria-label="清除搜尋" hidden><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></label><button id="gz" aria-label="切換大圖小圖"></button><button id="edit"><img class="ic" src="img/i-edit.webp" alt="">編輯菜單</button></div><form class="row" id="newf" hidden><input id="newd" maxlength="20" placeholder="新菜名" aria-label="新菜名" autocomplete="off"><select id="newc" aria-label="分類"></select><button class="go">新增</button></form></div>
   <div id="grid"></div>
-  <div id="tools"><button id="edit">編輯菜單</button><button id="back" hidden>還原刪掉的菜</button></div>
+  <div id="end"><img src="img/pig-shop.webp" alt=""><img src="img/pig-cook.webp" alt=""><img src="img/pig-wish.webp" alt=""></div>
 </section>
 
 <style>
 #p-orders{max-width:620px;margin:auto}
 .o{background:#fff;border-radius:26px;padding:14px 16px 16px;margin-top:16px;box-shadow:0 3px 14px #46344c1f}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--soft)}
+.top>span{flex:1}.top .by{gap:4px}.top span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.day{background:#eee5f3;color:var(--ink);border-radius:99px;padding:3px 12px}.day.now{background:var(--lemon)}
 .o ul{list-style:none;margin:10px 0 14px;padding:0;font-size:19px;display:grid;gap:10px}
-.o li{display:flex;align-items:center;gap:12px}.o li img{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none}
-.done ul{font-size:17px;grid-template-columns:1fr 1fr;gap:8px}.done li img{width:44px;height:44px;border-radius:14px}
+.o li{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.o li span{flex:1;overflow-wrap:anywhere}
+.mi{flex:none;display:flex;align-items:center;gap:4px;min-height:38px;padding:2px 12px;font-size:15px;border-color:var(--line)}.mi svg{width:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.mi[aria-expanded=true]{background:var(--lemon);border-color:var(--ink)}.mi[aria-expanded=true] svg{transform:rotate(180deg)}
+.mt{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;font-size:16px;margin-bottom:4px}.mt i{font-style:normal;background:var(--lav);border-radius:99px;padding:4px 12px}.o li img{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none}
+.done ul{font-size:17px;gap:8px}.done li img{width:44px;height:44px;border-radius:14px}
 .o .shot{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;margin-top:10px}
 .o .names{margin:12px 2px 14px;font-size:18px;padding:0;background:none}
 .o p{margin:0 0 12px;padding:8px 14px;background:var(--lemon);border-radius:14px;overflow-wrap:anywhere}
 .top .x{color:var(--ink)}
+.act .shoot{background:var(--pink);border-color:var(--hot);color:var(--ink);font-size:19px;min-height:58px;border-radius:20px}.shoot .ic{width:36px;height:36px}
+button.day{display:flex;align-items:center;gap:6px;min-height:38px;padding:3px 13px;border:2px solid var(--line);font-size:16px}button.day.now{background:var(--lemon)}button.day .ch{width:11px}button.day[aria-expanded=true]{border-color:var(--ink)}button.day[aria-expanded=true] .ch{transform:rotate(180deg)}.wk{margin:10px 0 4px}
+.o li s{text-decoration:none}.cut s{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M1 7C15 3 24 9 38 6S62 4 74 7 90 4 99 6' fill='none' stroke='%23c8376a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") 0 55%/100% 11px no-repeat;color:var(--soft)}.cut>img{opacity:.55}
+.o .ck{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:2.5px solid var(--line);background:#fff;display:grid;place-items:center;flex:none}.o .ck svg{width:26px;height:26px;fill:none;stroke:var(--line);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.o .cut .ck{background:var(--lemon);border-color:var(--ink)}.o .cut .ck svg{stroke:var(--hot)}
+.jt s{animation:cut .5s var(--t) ease-out backwards}.jt .ck{animation:pop .5s var(--t)}.jt>img{animation:wig .6s var(--t)}
+@keyframes cut{from{background-size:0 11px}}@keyframes pop{40%{transform:scale(1.35) rotate(-12deg)}}@keyframes wig{25%{transform:rotate(-9deg) scale(1.08)}60%{transform:rotate(8deg) scale(1.08)}}
+#pt{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;background:#fff4f7d9;display:grid;place-items:center;animation:fade 3.2s both}
+.pp{display:grid;justify-items:center;margin-top:-60px}.pg{width:190px;margin-top:-6px;transform-origin:50% 100%;animation:up .6s cubic-bezier(.3,1.6,.5,1) backwards,hop .55s .6s ease-in-out 4 alternate}
+.pf{display:flex;gap:10px}.pf img{width:84px;height:84px;object-fit:cover;border-radius:26px;border:4px solid #fff;box-shadow:0 4px 14px #46344c30;animation:up .5s .45s cubic-bezier(.3,1.7,.5,1) backwards}.pf img:nth-child(2){animation-delay:.6s}.pf img:nth-child(3){animation-delay:.75s}
+.pp b{font-weight:400;font-size:26px;background:var(--lemon);border:2.5px solid var(--ink);border-radius:99px;padding:8px 26px;margin-top:-6px;position:relative;animation:up .5s .3s cubic-bezier(.3,1.7,.5,1) backwards}
+.cf{position:absolute;top:0;width:11px;height:22px;border-radius:6px;background:var(--c);transform:translateY(-60px);animation:fall 2.3s var(--d) linear both}.cf:has(img){background:none}.cf .ic{width:32px;height:32px}
+@keyframes fade{0%,100%{opacity:0}8%,86%{opacity:1}}@keyframes up{from{transform:translateY(90px) scale(.3);opacity:0}}@keyframes hop{to{transform:translateY(-14px) rotate(4deg)}}@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
 .act{display:flex;gap:10px}.act .ph{flex:1;min-height:52px;font-size:18px}.act button{flex:none;min-height:52px}
-.done .act{gap:8px}.done .act>*{flex:1 1 auto;min-height:46px;font-size:15px;padding-inline:8px;white-space:nowrap}
-.empty{text-align:center;padding:36px 0;color:var(--soft)}.empty img{width:130px;display:block;margin:0 auto 4px}
-#p-wish{padding-top:16px}
-.wi{display:flex;align-items:center;gap:8px;background:var(--lav);border-radius:20px;padding:10px 10px 10px 16px;margin-top:10px}
-.wi b{flex:1;font-weight:400;font-size:18px;overflow-wrap:anywhere}.wi button:not(.x){flex:none}
+.done .act .ic{width:26px;height:26px}.done .act>*{flex:1;min-height:46px;font-size:16px}
+.empty{text-align:center;padding:36px 0;color:var(--soft)}.empty img{width:136px;display:block;margin:0 auto 4px}
 </style>
 <section id="p-orders" hidden></section>
-<section id="p-wish" hidden>
-  <form class="row" id="wf"><input id="wi" maxlength="20" placeholder="想吃什麼新菜？" aria-label="想吃的新菜" autocomplete="off"><button class="go">許願</button></form>
-  <div id="wl"></div>
+<style>
+#p-shop{padding-top:16px;max-width:620px;margin:auto}
+#sl h2{font-size:19px;margin:20px 0 8px}#sl h2 .ic{width:28px;height:28px}
+.sh1{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:9px 12px 9px 10px;margin-top:8px;box-shadow:0 2px 8px #46344c14}
+.sh1 .ck{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;border-radius:14px;text-align:left}
+.sh1 .ck>i{width:28px;height:28px;flex:none;border:2px solid var(--hot);border-radius:50%;display:grid;place-items:center;color:#fff}
+.sh1 .ck svg{width:14px;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sh1 b{display:block;font-weight:400;font-size:18px;line-height:1.35;overflow-wrap:anywhere}.sh1 small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.sh1.dn{background:#f4eaf1;box-shadow:none}.dn .ck>i{background:var(--hot)}.dn b{text-decoration:line-through;color:var(--soft)}
+.sh1 form{flex:1;display:flex;gap:8px}.sh1 form input{height:44px}.sh1 form button{flex:none;padding:6px 14px}
+#il{display:flex;flex-wrap:wrap;gap:8px}.ig{display:flex;align-items:center;gap:8px;background:var(--lav);border-radius:99px;padding:6px 7px 6px 16px;font-size:17px;overflow-wrap:anywhere}
+#fo,#dr{display:grid;gap:10px}.cp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cp button{min-height:48px;padding:4px;font-size:17px;border-color:var(--line)}.cp button[aria-pressed=true]{background:var(--lemon);border-color:var(--ink)}#dr{padding-bottom:6px}
+.li b{flex:1 0 calc(100% - 118px)!important}.tb{margin-left:72px;margin-top:-4px;min-height:38px;padding:2px 14px;font-size:15px;border-color:var(--line)}
+#idlg h3{font-size:17px;font-weight:400;margin:4px 0 -2px;color:var(--soft)}#ip{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none}
+#im{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font:inherit;color:inherit;background:#fff;resize:vertical;min-height:96px}
+.lk{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:6px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--lemon);color:inherit;text-decoration:none;font-size:16px}.lk span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lk .ic{width:24px}
+.see{display:block;width:100%;padding:0;border:0;border-radius:24px;background:none}.see:active{transform:none}
+.nm>span{flex:1;cursor:pointer}.nm small{display:block;color:var(--soft);font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nm small:empty{display:none}
+.mm{flex-basis:100%;margin:0;white-space:pre-wrap}.guest #if,.guest #il .x{display:none}
+#clr{display:block;margin:20px auto 0}
+</style>
+<section id="p-shop" hidden>
+  <form class="row" id="sf"><input id="si" maxlength="24" placeholder="加別的東西" aria-label="要加買的東西" autocomplete="off"><button class="go">加入</button></form>
+  <div id="sl"></div>
+  <button id="clr" hidden>清掉買好的</button>
 </section>
+<style>
+#p-cal{max-width:620px;margin:auto;padding-top:16px}
+#cv.nx{animation:cn .32s ease-out}#cv.pv{animation:cp .32s ease-out}@keyframes cn{from{transform:translateX(46px);opacity:0}}@keyframes cp{from{transform:translateX(-46px);opacity:0}}
+.bn{position:relative;height:176px;border-radius:28px 28px 0 0;background:var(--m);overflow:hidden;padding:16px 0 0 20px}
+.bn>img{position:absolute;right:2px;bottom:0;height:168px;width:auto;max-width:58%;object-fit:contain;object-position:bottom right}
+.bn small{display:block;font-size:17px;line-height:1.2}.bn b{display:block;font-weight:400;font-size:62px;line-height:1.08;letter-spacing:-.02em;white-space:nowrap}.bn b i{font-style:normal;font-size:30px;margin-left:3px}
+.mv{display:flex;gap:8px;margin-top:8px}.mv button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}.mv button:disabled{opacity:.35;cursor:default}.mv svg{width:15px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.mv .ch{transform:rotate(90deg)}.mv .rt{transform:rotate(-90deg)}
+.cb{background:#fff;border-radius:0 0 28px 28px;padding:12px 10px 14px;box-shadow:0 6px 18px #46344c1f}
+.wd,.gd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 5px}.wd{text-align:center;font-size:14px;color:var(--soft);margin-bottom:6px}.wd span:first-child,.wd span:last-child{color:var(--hot)}
+.dy{position:relative;aspect-ratio:1/1.16;min-height:0;padding:0;border:0;border-radius:13px;background:#faf4f8;display:block;font-size:14px;line-height:1;color:var(--soft)}
+.dy>u{position:absolute;left:6px;top:6px;text-decoration:none;z-index:2}.dy.td>u{left:3px;top:3px;min-width:21px;height:21px;border-radius:99px;background:var(--hot);color:#fff;display:grid;place-items:center;font-size:13px}
+.dy.has{background:none}.dy.has>u{left:50%;top:auto;bottom:-3px;transform:translateX(-50%);min-width:24px;height:19px;padding:0 5px;border-radius:99px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:12.500px;box-shadow:0 1px 4px #46344c40}.dy.has.td>u{background:var(--hot);color:#fff}
+.dy .st{position:absolute;inset:0 0 6px;border:3px solid #fff;border-radius:12px;background:var(--m);box-shadow:0 2px 7px #46344c45;overflow:hidden;transform:rotate(var(--r))}.dy .st+.st{transform:rotate(calc(var(--r) * -1.8)) scale(.96);z-index:-1}.dy{z-index:0}
+.dy .st img{display:block;width:100%;height:100%;object-fit:cover}
+.dy.wt .st{border:2px dashed var(--line);box-shadow:none;background:#fff}.dy.wt .st img{opacity:.6;padding:3px;border-radius:12px}
+.sk{display:grid;place-items:center}.sk img{width:42px;max-width:94%;transform:rotate(-7deg)}.dy~.sk img,.sk+.sk img{transform:rotate(8deg)}
+.sm{display:flex;align-items:center;justify-content:space-around;gap:6px;margin-top:14px;background:#fff;border-radius:22px;padding:12px 10px;box-shadow:0 3px 12px #46344c14;text-align:center;font-size:14px;color:var(--soft);line-height:1.35}.sm b{display:block;font-weight:400;font-size:24px;color:var(--ink)}.sm div{flex:1}.sm div+div{border-left:2px dotted var(--line)}.sm .mo{display:flex;align-items:center;justify-content:center;gap:8px;flex:1.7;text-align:left;padding-left:6px}.sm .mo img{width:44px;height:44px;border-radius:14px;object-fit:cover}.sm .mo b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.po{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;padding:22px 2px 0}
+.po button{position:relative;display:block;width:100%;margin:0 0 24px;padding:8px 8px 11px;border:0;border-radius:6px;background:#fff;box-shadow:0 4px 14px #46344c2e;transform:rotate(var(--r));text-align:left;font-size:16px;line-height:1.35}
+.po button:active{transform:rotate(var(--r)) translateY(2px)}.po button>img{display:block;width:100%;aspect-ratio:var(--a);object-fit:cover;border-radius:4px;margin-bottom:8px}.po small{display:block;color:var(--soft);font-size:14px}
+.po button::before{content:"";position:absolute;top:-10px;left:50%;width:66px;height:21px;margin-left:-33px;transform:rotate(calc(var(--r) * -2));background:repeating-linear-gradient(90deg,#ffffff8c 0 5px,#fff0 5px 11px),var(--m);border-radius:2px;box-shadow:0 1px 3px #46344c26;opacity:.95}
+.em{text-align:center;color:var(--soft);margin:22px 0 0}
+#cd .sb{gap:16px}.cdo+.cdo{border-top:2px dotted var(--line);padding-top:16px}.cdo{display:grid;gap:12px}.cdo>.big{display:block;width:100%;border-radius:20px;max-height:62vh;object-fit:cover;min-height:0}.cdo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px}.cdo li{display:flex;align-items:center;gap:11px}.cdo li img{width:46px;height:46px;border-radius:14px;object-fit:cover;flex:none}.cdo li small{color:var(--soft);margin-left:6px}.cdo p{margin:0;padding:8px 14px;background:var(--lemon);border-radius:14px;overflow-wrap:anywhere}.cdo .by{display:flex;align-items:center;gap:6px;color:var(--soft)}.cdo .shoot{background:var(--pink);border-color:var(--hot);min-height:54px;font-size:18px}.cdo .shoot .ic{width:32px;height:32px}
+#mr{display:flex;align-items:center;justify-content:center;gap:6px;margin:18px auto 0;border-color:var(--line)}
+</style>
+<section id="p-cal" hidden><div id="cv"></div></section>
 </main>
 
 <style>
 #bar{position:fixed;inset:auto 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));z-index:6;pointer-events:none}
-#bar button{display:block;width:100%;max-width:520px;margin:auto;min-height:56px;font-size:19px;box-shadow:0 6px 18px #46344c40;pointer-events:auto}
+#bar img{display:block;width:62px;height:62px;margin:0 auto -5px max(18px,calc(50% - 242px))}
+#bar button{position:relative;display:block;width:100%;max-width:520px;margin:auto;min-height:56px;font-size:19px;box-shadow:0 6px 18px #46344c40;pointer-events:auto}
 dialog{border:0;padding:0;color:inherit;background:#fff;width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;max-height:88%;overflow:auto}
 @media(min-width:600px){dialog{margin:auto;border-radius:28px}}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
@@ -128,35 +204,62 @@ dialog{border:0;padding:0;color:inherit;background:#fff;width:100%;max-width:520
 #more{border-style:dashed;border-color:var(--hot);color:var(--hot)}
 .two{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.two>:only-child,.two>[hidden]+*{grid-column:1/-1}
 .pick .two{position:sticky;bottom:0;background:#fff;padding:10px 0;margin-bottom:-10px}
+#when,.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:4px}
+#when button,.wk button{padding:4px 0;min-height:54px;border-radius:16px;border-color:var(--line);font-size:15px;line-height:1.25}
+#when small,.wk small{display:block;font-size:13px;color:var(--soft)}
+#when [aria-pressed=true],.wk [aria-pressed=true]{background:var(--lemon);border-color:var(--ink)}#when [aria-pressed=true] small,.wk [aria-pressed=true] small{color:var(--ink)}
+#who{justify-self:start;min-height:38px;padding:2px 14px;font-size:15px;border-color:var(--line)}
+#fin{position:sticky;bottom:0;background:#fff;padding-block:8px;margin-bottom:-8px}
 dialog:focus{outline:0}
 dialog::backdrop{background:#46344c80}
 .sh{position:sticky;top:0;background:var(--pink);display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;font-size:22px;z-index:1}
+.tt{display:flex;align-items:center;gap:8px}.tt .ic{width:36px;height:36px}
 .sb{padding:14px 16px calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
 .li{display:flex;align-items:center;gap:10px;font-size:18px}.li img{width:62px;height:62px;object-fit:cover;border-radius:18px;flex:none}.li b{flex:1;font-weight:400}
 .sb .big{min-height:54px;font-size:19px}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:12px;z-index:9;white-space:nowrap;max-width:94vw}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:9px;z-index:9;white-space:nowrap;max-width:94vw}
 #toast button{min-height:40px;padding:4px 14px;color:var(--ink);background:var(--lemon);border-color:var(--lemon)}
-#toast span{padding-right:10px}
+#toast .ic{width:28px;height:28px}#toast span{padding-right:10px}
 </style>
-<div id="bar" hidden><button class="go" id="open"></button></div>
-<dialog id="dlg" aria-labelledby="dt" tabindex="-1" autofocus><div class="sh"><span id="dt"></span><button class="x" id="dx" aria-label="關閉"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div class="sb">
+<div id="bar" hidden><img src="img/i-peek.webp" alt=""><button class="go" id="open"></button></div>
+<dialog id="dlg" aria-labelledby="dt" tabindex="-1" autofocus><div class="sh"><span class="tt"><img class="ic" id="di" src="img/i-soup.webp" alt=""><span id="dt"></span></span><button class="x" id="dx" aria-label="關閉"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div class="sb">
   <div id="dl" style="display:grid;gap:10px"></div>
+  <div id="when" role="group" aria-label="哪天吃"></div>
+  <input id="me" maxlength="8" placeholder="你的暱稱（只要填一次）" aria-label="你的暱稱" autocomplete="off">
+  <button id="who"></button>
   <input id="note" maxlength="80" placeholder="備註，例如：不要太辣" aria-label="備註" autocomplete="off">
   <button id="more" class="big">＋ 加點別的菜</button>
   <div class="two"><button id="again" class="big">換一組</button><button id="send" class="go big">就吃這些</button></div>
-  <a id="line" class="go" target="_blank" rel="noopener">用 LINE 傳訂單</a>
-</div></dialog>
-<div id="toast" role="status" hidden><span></span><button></button></div>
+  <div class="two" id="fin"><a id="line" target="_blank" rel="noopener">傳 LINE</a><button id="okay" class="go big">確認訂單</button></div>
 
-<script src="local.js"></script>
+</div></dialog>
+<dialog id="idlg" aria-labelledby="it" tabindex="-1" autofocus><div class="sh"><span class="tt"><img id="ip" alt=""><span id="it"></span></span><button class="x" id="ix" aria-label="關閉"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div class="sb">
+  <div id="dr" hidden><h3>甜度</h3><div class="cp" id="d-s"></div><h3>冰塊</h3><div class="cp" id="d-i"></div></div>
+  <div id="fo"><h3>材料</h3>
+  <div id="il"></div>
+  <form class="row" id="if"><input id="ii" maxlength="40" placeholder="加材料，例如：番茄 3顆" aria-label="加材料" autocomplete="off"><button class="go">加入</button></form>
+  <h3>備註</h3>
+  <textarea id="im" rows="3" maxlength="1000" placeholder="貼食譜連結，或寫做法、醬汁比例" aria-label="備註"></textarea>
+  <div id="ia"></div></div>
+  <button id="io" class="big"></button>
+  <button id="redo" hidden>重畫這張圖</button>
+  <div class="act" id="pc" hidden><button type="button" class="ph" id="pp"></button><button type="button" id="pn">換回插圖</button></div>
+</div></dialog>
+<dialog id="cd" aria-labelledby="ct" tabindex="-1" autofocus><div class="sh"><span class="tt"><img class="ic" src="img/i-cal.webp" alt=""><span id="ct"></span></span><button class="x" id="cx" aria-label="關閉"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div class="sb" id="cl"></div></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast" role="status" hidden><img class="ic" src="img/i-face.webp" alt=""><span></span><button></button></div>
+
+<script src="config.js"></script><script src="fire.js"></script>
+<script src="art.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('kitchen-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kitchen-'+k,JSON.stringify(v))}catch{}}};
 const X='<svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg>',PLUS='<svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>',OK='<svg viewBox="0 0 20 20"><path d="M3 11l5 5 9-12"/></svg>';
-const CATS={肉:'#ffdbe0',海鮮:'#d2e8fb',蛋:'#fff0b3',青菜:'#d3f0d6',湯品:'#e4dcfb',飯麵:'#ffe2c9'};
+const CATS={肉:'#ffdbe0',海鮮:'#d2e8fb',蛋:'#fff0b3',青菜:'#d3f0d6',小菜:'#eaf0c6',湯品:'#e4dcfb',飯麵:'#ffe2c9',點心:'#ffdcec',飲料:'#cdeeea'};
 
-/* 菜單：名稱|分類，第 n 行的圖是 img/dn.webp */
+const CIC={肉:'meat',海鮮:'fish',蛋:'egg',青菜:'veg',湯品:'soup',飯麵:'noodle',小菜:'side',點心:'sweet',飲料:'drink'};
+/* 菜單：名稱|分類，第 n 行的圖是 img/cn.webp */
 const M=`馬鈴薯燉牛肉|肉
 黑胡椒豬柳|肉
 滷肉|肉
@@ -183,7 +286,7 @@ const M=`馬鈴薯燉牛肉|肉
 燉蘿蔔|青菜
 炒大陸妹|青菜
 炒水蓮|青菜
-涼拌小黃瓜|青菜
+涼拌小黃瓜|小菜
 蘿蔔貢丸湯|湯品
 大頭菜湯|湯品
 香菇雞湯|湯品
@@ -198,131 +301,286 @@ const M=`馬鈴薯燉牛肉|肉
 炒飯|飯麵
 咖喱|飯麵
 炒泡麵|飯麵
-炒烏龍麵|飯麵`.split('\n').map((l,i)=>{const[name,cat]=l.split('|');return{id:'d'+(i+1),name,cat}});
-const DEF={};for(const c in CATS)DEF[c]=M.find(d=>d.cat===c).id;
+炒烏龍麵|飯麵
+水煎包|點心
+紅豆餅|點心
+甜甜圈|點心
+肉包|點心
+碗粿|點心`.split('\n').map((l,i)=>{const[name,cat]=l.split('|');return{id:'d'+(i+1),name,cat}});
+/* 依菜名配圖：自己新增的菜 */
+const ART={涼拌小黃瓜:127,三杯兔肉:101,午仔魚:102,炒花椰菜:103,呱呱貢丸湯:104,鱸魚薑絲湯:147,高麗菜炒豬梅花:106,花椰菜炒豬梅花:107,炒豆芽菜:108,燉高麗菜:109,炒茭白筍:110,茭白筍滷肉:111,日式滷肉:112,番茄醬炒蛋:113,甜甜酸酸吳郭魚:114,蚵仔炒蛋:139,烤香腸:116,烤蝦捲:117,炒菠菜:118,蒜頭蛤蜊雞湯:119,竹筍排骨湯:120,'白飯一碗！':151,鵝油乾拌麵:122,菜市場油飯:152,蒜頭雞湯:124,蔥蛋:125,九層塔蛋:126,烏魚子:128,糖醋雞丁:129,麻辣兔頭:130,肉絲醬油炒飯:132,香腸炒飯:133,蝦仁炒飯:134,飛魚卵炒飯:135,番茄醬炒飯:136,白醬義大利麵:137,清茶無糖少冰:138,清茶:138,珍奶:162,波霸蜂蜜烏龍:161,檸檬桂花青:163,蘋果玉露青:164,芒果青:165,燕麥烏龍拿鐵:166,白菜滷:140,甜甜圈:141,蔥燒五花肉:142,叉燒:143,台式泡菜:144,虱目魚湯:145,日式燒肉丼:154};
 
-const CAM='<svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg>';
-let db=null,assets=null,live=false,over={},orders=[],wishes=[],cart=ls.get('cart',[]),cat='全部',edit=false,tab='menu',mode='cart',picks=[],extra=[];
-const dishes=()=>[...M.map(d=>({...d,...over[d.id]})),...Object.entries(over).filter(([,o])=>o.custom).map(([id,o])=>({id,...o})).sort((a,b)=>(a.at||0)-(b.at||0))].map(d=>({...d,cat:CATS[d.cat]?d.cat:d.cat==='湯\u934b'?'湯品':'肉'}));
+let db=null,assets=null,live=false,over={},orders=[],cart=ls.get('cart',[]),edit=false,tab='menu',mode='cart',picks=[],extra=[];
+const dishes=()=>[...M.map(d=>({...d,...over[d.id]})),...Object.entries(over).filter(([,o])=>o.custom).map(([id,o])=>({id,...o})).sort((a,b)=>(a.at||0)-(b.at||0))].map(d=>({...d,cat:CATS[d.cat]?d.cat:d.cat==='湯\u934b'?'湯品':'肉'})).map(d=>{if(d.cat!=='飲料')return d;const c=cutDrink(d.name);return{...d,raw:d.name,name:c.name,sug:c.sug,ice:c.ice}});
+const SUGAR=['無糖','一分糖','微糖','半糖','少糖','全糖'],ICE=['去冰','微冰','少冰','正常冰','溫','熱'],SR=/(無糖|一分糖|二分糖|兩分糖|三分糖|微糖|半糖|七分糖|八分糖|少糖|全糖|正常糖|無蜜|微蜜|半蜜|全蜜)/,IR=/(完全去冰|去冰|微冰|少冰|正常冰|常溫|溫|熱)$/;
+const trimP=t=>t.replace(/[\s/／、，,・·+-]+$/,'').trim();
+const cutDrink=n=>{let b=n.trim().replace(/[（(]([^（）()]*)[)）]$/,(m,t)=>SR.test(t)||IR.test(t)?' '+t:m),ice='',sug='';const i=IR.exec(b);if(i){ice=i[1];b=trimP(b.slice(0,i.index))}const q=SR.exec(b);if(q){sug=q[1];b=trimP(b.slice(0,q.index)+b.slice(q.index+q[1].length))}return b?{name:b.replace(/\s+/g,' '),sug,ice}:{name:n,sug:'',ice:''}};
+const bare=(n,c)=>c==='飲料'?cutDrink(n).name:n;
 const shown=()=>dishes().filter(d=>!d.hidden);
-const src=p=>/^[\w-]+$/.test(p||'')?(window.PHOTOS[p]||''):/^data:image\/jpeg;base64,[\w+/=]+$/.test(p||'')?p:'';
-const own=d=>'img/'+(d.custom?DEF[d.cat]:d.id)+'.webp';
-const pic=d=>`<img class="pic" src="${src(d.photo)||own(d)}" alt="" data-f="${own(d)}" loading="lazy">`;
-addEventListener("error",e=>{const f=e.target.dataset?.f;if(f){delete e.target.dataset.f;e.target.src=f}},true);
-const cam=(t,l,c='')=>`<label class="ph ${c}">${CAM}${t}<input type="file" accept="image/*" aria-label="${esc(l)}"></label>`;
-const byName=n=>dishes().find(d=>d.name===n);
+const src=p=>/^[\w-]+$/.test(p||'')?kPhoto(p):/^data:image\/jpeg;base64,[\w+/=]+$/.test(p||'')?p:'';
+const file=d=>{const n=d.name==='菜市場油飯'&&d.cat==='點心'?153:ART[d.name]||(d.custom?0:d.id.slice(1));return n?'img/c'+n+'.webp':''};
+/* 沒有現成圖的菜：照配方當場畫，畫好放進畫面 */
+const seedOf=t=>{let x=7;for(const c of String(t))x=Math.imul(x,31)+c.charCodeAt(0)|0;return x>>>0},BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',drawn=new Map(),todoArt=[];let painting=false;
+const recipe=d=>Art.clean(d.art)||Art.guess(d.name,[],d.cat,seedOf(d.name));
+const artKey=d=>seedOf(d.name+d.cat+JSON.stringify(d.art||''))+'';
+const own=d=>{const f=file(d);if(f)return f;const k=artKey(d);if(drawn.has(k))return drawn.get(k)||BLANK;drawn.set(k,'');todoArt.push([k,recipe(d),CATS[d.cat],seedOf(d.name)]);if(!painting)paintAll();return BLANK};
+async function paintAll(){painting=true;await 0;while(todoArt.length){const[k,sp,bg,sd]=todoArt.shift();try{const u=await Art.paint(sp,bg,sd);drawn.set(k,u);for(const e of document.querySelectorAll(`img[data-k="${k}"]`))e.src=u}catch(e){console.error(e)}}painting=false}
+const mine=d=>src(d.photo);
+const pic=d=>mine(d)?`<img class="pic" src="${mine(d)}" alt="" data-f="${own(d)}" data-g="${file(d)?'':artKey(d)}" loading="lazy">`:`<img class="pic" src="${own(d)}" alt=""${file(d)?' loading="lazy"':` data-k="${artKey(d)}"`}>`;
+addEventListener('error',e=>{const f=e.target.dataset?.f;if(f){const g=e.target.dataset.g;delete e.target.dataset.f;if(g)e.target.dataset.k=g;e.target.src=drawn.get(g)||f}},true);
+const cam=(t,l,c='')=>`<button type="button" class="ph ${c}" data-cam aria-label="${esc(l)}">${ic('cam')}${t}</button>`;
+const byName=n=>{const l=dishes();return l.find(d=>d.name===n&&!d.hidden)||l.find(d=>d.name===n||d.raw===n)};
+/* 每支手機記住每杯上次選的甜度冰塊 */
+const tasteOf=d=>{const t=ls.get('taste',{})[d.id]||{};return{s:t.s??d.sug??'',i:t.i??d.ice??''}},tasteText=d=>{const t=tasteOf(d);return[t.s,t.i].filter(Boolean).join('・')},optFor=(o,n)=>(Array.isArray(o.opts)?o.opts:[]).find(x=>x&&x.n===n)?.o||'';
 
-let tt;function toast(m,label,fn){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{t.hidden=true;fn&&fn()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,label?7000:2600)}
-async function write(fn){if(!db||!live){toast('還沒連上，等一下再試');return false}try{await fn();return true}catch(e){toast('存不進去，需要編輯權限');return false}}
-const setDish=(id,p)=>write(()=>db.doc('dishes/'+id).set({...over[id],...p}));
+let tt;function toast(m,label,fn){const t=$('toast'),b=t.lastElementChild;t.querySelector('span').textContent=m;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{t.hidden=true;fn&&fn()};([...document.querySelectorAll('dialog[open]')].at(-1)||document.body).append(t);t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,label?7000:2600)}
+async function write(fn){if(!db||!live){toast('還沒連上，等一下再試');return false}try{await again(fn);return true}catch(e){why(e);return false}}
+const setDish=(id,p)=>write(()=>over[id]&&!p.art?db.doc('dishes/'+id).update(p):db.doc('dishes/'+id).set({...over[id],...p}));
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('已複製，貼到 LINE 就好')}catch{toast('複製失敗')}}
 
 function drawMenu(){
- $('cats').innerHTML=['全部',...Object.keys(CATS)].map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- const card=d=>`<article class="d" data-id="${esc(d.id)}" style="--c:${CATS[d.cat]}"><div class="im">${pic(d)}${edit?`<button class="x" data-del aria-label="刪除 ${esc(d.name)}">${X}</button>`:'<button class="add"></button>'}</div><div class="nm"><b>${esc(d.name)}</b>${!edit&&assets&&live?cam('','換 '+d.name+' 的照片'):''}</div>${edit?`<div class="ed"><select aria-label="${esc(d.name)} 的分類">${Object.keys(CATS).map(c=>`<option${c===d.cat?' selected':''}>${c}</option>`).join('')}</select>${d.photo?'<button data-orig>換回原圖</button>':''}</div>`:''}</article>`;
- $('grid').innerHTML=Object.keys(CATS).filter(c=>cat==='全部'||c===cat).map(c=>{const l=shown().filter(d=>d.cat===c);return l.length?`<h2>${c}<small>${l.length} 道</small></h2><div class="g">${l.map(card).join('')}</div>`:''}).join('');
- $('newf').hidden=!edit;$('edit').textContent=edit?'編輯完成':'編輯菜單';$('edit').className=edit?'go':'';
- $('back').hidden=!(edit&&dishes().some(d=>d.hidden));marks()}
+ if(!$('cats').innerHTML){$('cats').innerHTML=Object.keys(CATS).map(c=>`<button data-c="${c}" style="--c:${CATS[c]}">${ic(CIC[c])}${c}</button>`).join('');$('newc').innerHTML=['自動',...Object.keys(CATS)].map(c=>`<option>${c}</option>`).join('')}
+ $('edit').hidden=edit;
+ const card=d=>`<article class="d" data-id="${esc(d.id)}" style="--c:${CATS[d.cat]}"><div class="im"><button class="see" aria-label="看 ${esc(d.name)} 的材料和備註">${pic(d)}</button>${edit?`<button class="x" data-del aria-label="刪除 ${esc(d.name)}">${X}</button>`:'<button class="add"></button>'}</div><div class="nm"><span><b>${esc(d.name)}</b><small>${esc(need(d.name).join('、'))}</small></span></div>${edit?`<div class="ed"><select aria-label="${esc(d.name)} 的分類">${Object.keys(CATS).map(c=>`<option${c===d.cat?' selected':''}>${c}</option>`).join('')}</select>${d.cat==='飲料'?'':'<button data-ing>材料</button>'}</div>`:''}</article>`;
+ $('grid').innerHTML=Object.keys(CATS).map(c=>{const l=shown().filter(d=>d.cat===c&&hit(d));if(find&&!l.length)return'';return`<section class="sec" data-s="${c}"><h2>${ic(CIC[c])}${c}<small>${l.length} 道</small></h2>${l.length?`<div class="g">${l.map(card).join('')}</div>`:'<p class="none">還沒有，按上面的「編輯菜單」新增</p>'}</section>`}).join('')||`<div id="no"><img src="img/pig-cook.webp" alt="">找不到「${esc(find)}」${live?'<br><button id="addit">加到菜單</button>':''}</div>`;spy();
+
+ $('newf').hidden=!edit;$('gz').hidden=edit;const sm=ls.get('small',false);$('grid').classList.toggle('small',sm&&!edit);$('gz').setAttribute('aria-pressed',sm);$('gz').innerHTML=sm?'<svg viewBox="0 0 20 20"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z"/></svg>';
+ marks()}
+/* 滑到哪一區就標示哪一區 */
+let at='肉';function spy(){let c='肉';for(const e of document.querySelectorAll('.sec'))if(e.getBoundingClientRect().top<(edit?280:230))c=e.dataset.s;if(tab==='menu'&&innerHeight+scrollY>=document.documentElement.scrollHeight-4&&scrollY>200)c=want||c;at=c;for(const b of document.querySelectorAll('#cats [data-c]'))b.setAttribute('aria-pressed',b.dataset.c===c)}
+let want=null,tick=0;addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;if(tab==='menu')spy()})},{passive:true});
+/* 搜尋：菜名、材料、備註、分類都找；空格隔開要全部符合 */
+let find='';const hit=d=>{if(!find)return true;const t=[d.name,d.raw||'',d.cat,...need(d.name),...need(d.name).map(base),d.memo||''].join(' ').toLowerCase();return find.toLowerCase().split(/\s+/).every(k=>t.includes(k)||t.includes(base(k)))};
+const search=v=>{v=v.trim();$('qx').hidden=!$('q').value;if(v===find)return;find=v;drawMenu();const y=$('grid').getBoundingClientRect().top+scrollY-(edit?240:190);if(scrollY>y)scrollTo(0,Math.max(0,y))};
+const jump=c=>{want=c;if(find){$('q').value='';search('')}document.querySelector(`.sec[data-s="${c}"]`).scrollIntoView({block:'start'});spy()};
 function marks(){
  const ok=new Set(shown().map(d=>d.id));const n=cart.filter(i=>ok.has(i)).length;
- for(const el of document.querySelectorAll('.d')){const on=cart.includes(el.dataset.id),b=el.querySelector('.add');el.classList.toggle('on',on&&!edit);if(b){b.innerHTML=on?OK:PLUS;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'取消 ':'點 ')+el.querySelector('b').textContent)}}
- $('bar').hidden=!n||tab!=='menu'||edit;$('open').textContent=`選好了，共 ${n} 道`}
-const when=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} 週${'日一二三四五六'[d.getDay()]} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+ for(const el of document.querySelectorAll('.d')){const on=cart.includes(el.dataset.id),b=el.querySelector('.add');el.classList.toggle('on',on&&!edit);if(b){b.innerHTML=on?OK:PLUS;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'取消 ':'點 ')+el.querySelector('.nm b').textContent)}}
+ $('bar').hidden=tab!=='menu'||!(n||edit);$('open').textContent=edit?'編輯完成':`選好了，共 ${n} 道`}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const dayOf=o=>/^\d{4}-\d\d-\d\d$/.test(o.day||'')?o.day:iso(new Date(+o.at||0));
+const fin=o=>!!o.done||dayOf(o)<iso(plus(0));
+const near=k=>k===iso(plus(0))?'今天':k===iso(plus(1))?'明天':k===iso(plus(-1))?'昨天':'';
+const dayName=k=>{const[y,m,d]=k.split('-').map(Number);return`${near(k)} ${m}/${d} 週${'日一二三四五六'[new Date(y,m-1,d).getDay()]}`.trim()};
+let day=null;const theDay=()=>day&&day>=iso(plus(0))?day:iso(plus(0));
+const week=sel=>[0,1,2,3,4,5,6].map(n=>{const d=plus(n),k=iso(d);return`<button type="button" data-k="${k}" aria-pressed="${k===sel}">${near(k)||'週'+'日一二三四五六'[d.getDay()]}<small>${d.getMonth()+1}/${d.getDate()}</small></button>`}).join('');
+function drawWhen(){$('when').innerHTML=week(theDay())}
+let dayO=null;const cutAt={},seen=new Set();let pt;
+const dishOf=n=>byName(n)||{custom:true,name:n,cat:guess(n)};
+function party(o){seen.add(o.id);$('pt')?.remove();const l=items(o),c=['heart','wish','heart','wish'],el=document.createElement('div');el.id='pt';el.setAttribute('aria-hidden','true');
+ el.innerHTML=Array.from({length:22},(_,i)=>`<i class="cf" style="left:${(i*37+6)%96}%;--d:${(i*67)%600}ms;--r:${(i%2?1:-1)*(120+i*17)}deg;--c:var(--${['hot','lemon','lav','mint','line'][i%5]})">${i%3?'':ic(c[i%4])}</i>`).join('')+`<div class="pp"><div class="pf">${l.slice(0,3).map(n=>pic(dishOf(n)).replace('class="pic" ','')).join('')}</div><img class="pg" src="img/pig-cook.webp" alt=""><b>煮好了，開動！</b></div>`;
+ ([...document.querySelectorAll('dialog[open]')].at(-1)||document.body).append(el);clearTimeout(pt);pt=setTimeout(()=>el.remove(),3200)}
+/* 暱稱：每支手機填一次 */
+let me=ls.get('me',''),editMe=!me;
+function drawMe(show){$('me').hidden=!show||!editMe;$('who').hidden=!show||editMe;$('who').textContent=me+' 點的（改）'}
 const items=o=>Array.isArray(o.items)?o.items:[];
-/* 先把照片準備好，按下去才能馬上叫出分享 */
-const files={};async function prep(){for(const o of orders)if(o.photo&&window.PHOTOS[o.photo]&&!files[o.photo])try{files[o.photo]=new File([await(await fetch(window.PHOTOS[o.photo])).blob()],'dinner.jpg',{type:'image/jpeg'})}catch{}}
-function drawOrders(){prep();
- const todo=orders.filter(o=>!o.done),done=orders.filter(o=>o.done);$('cnt').hidden=!todo.length;$('cnt').textContent=todo.length;
- const dl=n=>byName(n)||{custom:true,cat:guess(n)};
- const card=o=>{const p=src(o.photo),l=items(o);return`<article class="o${o.done?' done':''}" data-id="${esc(o.id)}"><div class="top"><span>${when(o.at)}</span><button class="x" data-a="del" aria-label="刪除訂單">${X}</button></div>${p?`<img class="shot" src="${p}" alt="成品照片" loading="lazy"><p class="names">${l.map(esc).join('、')}</p>`:`<ul>${l.map(n=>`<li>${pic(dl(n)).replace('class="pic" ','')}<span>${esc(n)}</span></li>`).join('')}</ul>`}${o.note?`<p>${esc(o.note)}</p>`:''}<div class="act">${o.done?`${cam(p?'換照片':'補照片','成品照片')}${p&&navigator.canShare?'<button data-a="sh">傳照片</button>':''}<button data-a="re">再點一次</button>`:`${cam('煮好了，拍照','拍成品照片','go')}<button data-a="ok">不拍照</button>`}</div></article>`};
- $('p-orders').innerHTML=orders.length?[...todo,...done].map(card).join(''):`<div class="empty"><img src="img/pig-rice.svg" alt="">還沒有訂單</div>`}
-function drawWish(){$('wl').innerHTML=wishes.length?wishes.map(w=>`<div class="wi" data-id="${esc(w.id)}"><b>${esc(w.name)}</b><button data-a="add">加入菜單</button><button class="x" data-a="del" aria-label="刪除 ${esc(w.name)}">${X}</button></div>`).join(''):`<div class="empty"><img src="img/pig-star.svg" alt="">還沒有許願</div>`}
+const seeIng=new Set(),openO=new Set();
+function drawOrders(){drawShop();
+ const todo=orders.filter(o=>!fin(o)).sort((a,b)=>dayOf(a)<dayOf(b)?-1:dayOf(a)>dayOf(b)?1:a.at-b.at),done=orders.filter(fin).sort((a,b)=>dayOf(a)>dayOf(b)?-1:dayOf(a)<dayOf(b)?1:b.at-a.at);$('cnt').hidden=!todo.length;$('cnt').textContent=todo.length;
+ const dl=n=>byName(n)||{custom:true,name:n,cat:guess(n)};
+ const T=iso(plus(0)),CH='<svg class="ch" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg>',later=o=>!fin(o)&&dayOf(o)>T;
+ const mini=o=>`<article class="o mini" data-id="${esc(o.id)}"><button data-a="open" aria-expanded="false"><i class="day" style="font-style:normal">${dayName(dayOf(o))}</i><span class="wh">${items(o).length} 道　${items(o).map(esc).join('、')}</span>${CH}</button></article>`;
+ const card=o=>{if(later(o)&&!openO.has(o.id))return mini(o);const p=src(o.photo),l=items(o);return`<article class="o${fin(o)?' done':''}" data-id="${esc(o.id)}"><div class="top"><span>${fin(o)?`<i class="day" style="font-style:normal">${dayName(dayOf(o))}</i>`:`<button class="day${dayOf(o)===T?' now':''}" data-a="day" aria-expanded="${dayO===o.id}" aria-label="改日期，現在是${dayName(dayOf(o))}">${dayName(dayOf(o))}${CH}</button>`}${o.by?`<span class="by">${ic('face')}${esc(o.by)} 點的</span>`:''}${fin(o)?ic('heart'):''}</span>${later(o)?`<button class="fold" data-a="open" aria-label="收起">${CH}</button>`:''}<button class="x" data-a="del" aria-label="刪除訂單">${X}</button></div>${dayO===o.id&&!fin(o)?`<div class="wk">${week(dayOf(o))}</div>`:''}${p?`<img class="shot" src="${p}" alt="成品照片" loading="lazy"><p class="names">${l.map(n=>esc(n)+(optFor(o,n)?'（'+esc(optFor(o,n))+'）':'')).join('、')}</p>`:`<ul>${l.map(n=>{const k=o.id+'|'+n,on=seeIng.has(k);const c=!fin(o)&&cutOf(o,n),at=cutAt[k],go=c&&Date.now()-at<700;return`<li class="${c?'cut':''}${go?' jt':''}"${go?` style="--t:${at-Date.now()}ms"`:''}>${pic(dl(n)).replace('class="pic" ','')}<span><s>${esc(n)}</s>${optFor(o,n)?`<small>${esc(optFor(o,n))}</small>`:''}</span>${byName(n)?.cat==='飲料'?'':`<button class="mi" data-ing="${esc(k)}" aria-expanded="${on}" aria-label="${esc(n)}的材料">材料<svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>`}${fin(o)?'':`<button class="ck" data-ck="${esc(n)}" aria-pressed="${c}" aria-label="${esc(n)}煮好了"><svg viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></svg></button>`}${on?`<div class="mt">${ings(n).filter(g=>g!==n+'的食材').map(g=>`<i>${esc(g)}</i>`).join('')||'還沒有填材料'}${byName(n)?.memo?`<p class="mm">${esc(byName(n).memo)}</p>${links(byName(n).memo)}`:''}</div>`:''}</li>`}).join('')}</ul>`}${o.note?`<p>${esc(o.note)}</p>`:''}<div class="act">${fin(o)?`${cam(p?'換照片':'補照片','成品照片')}<button data-a="re">再點一次</button>`:cam('煮好拍照','拍成品照片','shoot')}</div></article>`};
+ $('p-orders').innerHTML=orders.length?[['order','今天',todo.filter(o=>!later(o))],['wish','之後',todo.filter(later)],['heart','吃過的',done.slice(0,8)]].map(([i,t,l])=>l.length?`<h2>${ic(i)}${t}</h2>${l.map(card).join('')}`:'').join('')+(done.length>8?`<button id="mr">${ic('cal')}更早的在月曆</button>`:''):`<div class="empty"><img src="img/pig-cook.webp" alt="">還沒有訂單</div>`;if(tab==='cal')drawCal();if($('cd').open)drawDay()}
+/* 買菜清單：由還沒煮的訂單自動算出來，勾選和修改存在 shop */
+const ING=`牛腩 馬鈴薯 紅蘿蔔 洋蔥|豬里肌 洋蔥 青椒 甜椒 黑胡椒醬|五花肉 雞蛋 滷包 蔥 薑|五花肉 蒜頭 蔥 辣椒|豬肉片 蔥 蒜頭 辣椒|松阪豬 檸檬|雞胸肉 小黃瓜 紅蘿蔔 蔥 蒜頭|牛肉片 洋蔥 蔥 壽喜燒醬|虱目魚 薑 蔥 辣椒|鮮魚 薑 蔥 辣椒|鯖魚 檸檬|鮭魚 檸檬|虱目魚 檸檬|吳郭魚 薑 蔥|蛤蠣 九層塔 蒜頭 辣椒 薑|雞蛋 玉米粒 蔥|雞蛋 洋蔥|雞蛋 蝦仁 蔥|雞蛋 番茄 蔥|雞蛋 菠菜 蒜頭|雞蛋|雞蛋 香菇 蝦仁|高麗菜 蒜頭 紅蘿蔔|白蘿蔔 薑 蔥|大陸妹 蒜頭|水蓮 香菇 蒜頭 紅蘿蔔|小黃瓜 蒜頭 辣椒|白蘿蔔 貢丸 芹菜|大頭菜 排骨 薑|雞腿肉 香菇 薑 紅棗|雞腿肉 剝皮辣椒 薑|蛤蠣 冬瓜 薑|竹筍 排骨|雞腿肉 薑 麻油 米酒 枸杞|雞腿肉 燉補藥材包 紅棗 枸杞|玉米醬 玉米粒 雞蛋 火腿|蛤蠣 薑 蔥|牛肉片 豆腐 大白菜 香菇 紅蘿蔔 蔥 雞蛋 壽喜燒醬|白米 雞蛋 火腿 蔥 三色豆|咖哩塊 雞腿肉 馬鈴薯 紅蘿蔔 洋蔥|泡麵 雞蛋 高麗菜|烏龍麵 豬肉片 高麗菜 紅蘿蔔 洋蔥|水煎包|紅豆餅|甜甜圈|肉包|碗粿`.split('|').map(l=>l.split(' '));
+const ic=n=>`<img class="ic" src="img/i-${n}.webp" alt="">`,AIC=['meat','fish','egg','veg','jar','drink'];
+const ING2=Object.fromEntries(`三杯兔肉:兔肉 九層塔 蒜頭 薑 米酒|午仔魚:午仔魚 薑 蔥|炒花椰菜:花椰菜 蒜頭 紅蘿蔔|呱呱貢丸湯:貢丸 芹菜|鱸魚薑絲湯:鱸魚 薑 蔥|高麗菜炒豬梅花:高麗菜 梅花肉 蒜頭|花椰菜炒豬梅花:花椰菜 梅花肉 蒜頭|炒豆芽菜:豆芽菜 蒜頭 蔥|燉高麗菜:高麗菜 香菇 紅蘿蔔|炒茭白筍:茭白筍 蒜頭 紅蘿蔔|茭白筍滷肉:茭白筍 五花肉 滷包 蔥 薑|日式滷肉:五花肉 雞蛋 薑 蔥|番茄醬炒蛋:雞蛋 番茄醬|甜甜酸酸吳郭魚:吳郭魚 番茄醬 洋蔥 甜椒|蚵仔炒蛋:蚵仔 雞蛋 蔥|烤香腸:香腸 蒜頭|烤蝦捲:蝦捲|炒菠菜:菠菜 蒜頭|蒜頭蛤蜊雞湯:雞腿肉 蛤蠣 蒜頭|竹筍排骨湯:竹筍 排骨|白飯一碗！:白米|鵝油乾拌麵:麵條 鵝油 蔥|菜市場油飯:油飯|蒜頭雞湯:雞腿肉 蒜頭|蔥蛋:雞蛋 蔥|九層塔蛋:雞蛋 九層塔|烏魚子:烏魚子 蒜苗|糖醋雞丁:雞胸肉 甜椒 洋蔥 番茄醬|肉絲醬油炒飯:白米 豬肉絲 雞蛋 蔥|香腸炒飯:白米 香腸 雞蛋 蔥|蝦仁炒飯:白米 蝦仁 雞蛋 蔥|飛魚卵炒飯:白米 飛魚卵 雞蛋 蔥|番茄醬炒飯:白米 番茄醬 雞蛋 火腿|清茶無糖少冰:清茶|蔥燒五花肉:五花肉 蔥|叉燒:叉燒|台式泡菜:高麗菜 紅蘿蔔 辣椒|虱目魚湯:虱目魚 薑 蔥|日式燒肉丼:白米 豬肉片 洋蔥 雞蛋`.split('|').map(l=>{const[n,g]=l.split(':');return[n,g.split(' ')]}));
+const AISLE=['肉類','海鮮','蛋和豆腐','蔬菜','其他','飲料'];
+const aisle=n=>/青$|烏龍|珍奶|奶茶|拿鐵|鮮奶|牛奶|醬|包$|餅|甜甜圈|碗粿|油飯|鵝油|糯米|藥材|麻油|米酒|白米|麵|咖哩|紅棗|枸杞|剝皮|三色豆|玉米粒|清茶|的食材/.test(n)?4:/蛋|豆腐|豆干/.test(n)?2:/魚|蝦|蛤|蚵|透抽|干貝|花枝|小卷|魷|蟹|鮭|鯖/.test(n)?1:/肉|羊|鴨|鵝|牛腩|牛肋|牛排|培根|叉燒|豬|雞|排骨|火腿|貢丸|香腸/.test(n)?0:/菜|蔥|薑|蒜|椒|蘿蔔|薯|茄|瓜|菇|筍|九層塔|檸檬|水蓮|大陸妹|玉米|椰|四季豆|毛豆|豌豆|香草|香菜|藕|山藥|秋葵|木耳|芋|海帶|蘆筍|生菜/.test(n)?3:4;
+let shop={},shopEdit=null,ingOf=null;
+/* 每道菜的材料：改過的存在 dishes 的 ing，沒改過用預設 */
+const ings=n=>{const d=byName(n);if(d?.cat==='飲料')return[d.name];if(Array.isArray(d?.ing))return d.ing.map(String).filter(Boolean);const k=M.findIndex(m=>m.name===n);return k<0?ING2[n]||[n+'的食材']:ING[k]};
+const qty=g=>{const m=/^(.+?)(?:\s+(\S.*)|\s*(\d.*))$/.exec(g);return m?[m[1],m[2]||m[3]]:[g,'']};
+const SAME={水煮蛋:'雞蛋',鮮香菇:'香菇',薑絲:'薑',虱目魚肚:'虱目魚',白菜:'大白菜',蛤蜊:'蛤蠣',蛋:'雞蛋',豬梅花:'梅花肉',豬五花:'五花肉',胡蘿蔔:'紅蘿蔔',大蒜:'蒜頭',蒜:'蒜頭',青蔥:'蔥',老薑:'薑',綠色花椰菜:'花椰菜'};
+const base=g=>{const b=qty(g)[0];return SAME[b]||b};
+const split=v=>v.split(/[、，,]/).map(t=>t.trim().slice(0,24)).filter(Boolean);
+const need=n=>ings(n).filter(g=>g!==n+'的食材'&&g!==n);
+/* 備註裡的網址變成可以按的按鈕 */
+const links=t=>[...new Set(String(t||'').match(/https:\/\/[^\s，。、）)」』】>"']+/g)||[])].slice(0,5).map(u=>{let h='';try{h=new URL(u).hostname.replace(/^www\./,'')}catch{return''}return`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${ic('order')}<span>打開食譜　${esc(h)}</span></a>`}).join('');
+let memoT=0,typed=false;const saveMemo=()=>{clearTimeout(memoT);memoT=0;const v=$('im').value.trim(),id=ingOf;if(!typed||!id)return;typed=false;if(v!==(over[id]?.memo||''))setDish(id,{memo:v}).then(ok=>{if(!ok&&ingOf===id)typed=true})};
+const drawOrderBtn=()=>{const on=cart.includes(ingOf);$('io').hidden=edit;const dk=dishes().find(d=>d.id===ingOf)?.cat==='飲料';$('io').textContent=on?dk?'好了':'已經點了，取消':dk?'點這杯':'點這道';$('io').className='big'+(on&&!dk?'':' go')};
+const openDish=id=>{ingOf=id;typed=false;$('ii').value='';$('im').value=over[id]?.memo||'';drawIng();$('idlg').showModal();$('idlg').scrollTop=0};
+function drawIng(){const d=dishes().find(d=>d.id===ingOf);if(!d)return;$('it').textContent=d.name;$('ip').src=mine(d)||own(d);$('ip').dataset.k=file(d)||mine(d)?'':artKey(d);$('redo').hidden=!sampler||!!file(d)||!!mine(d);$('pc').hidden=!window.kPhoto||document.body.classList.contains('guest');$('pp').innerHTML=ic('cam')+'換照片';$('pn').hidden=!mine(d);const memo=over[ingOf]?.memo||'';if(document.activeElement!==$('im')&&!typed)$('im').value=memo;$('ia').innerHTML=links($('im').value);$('im').readOnly=document.body.classList.contains('guest');drawOrderBtn();const dk=d.cat==='飲料';$('dr').hidden=!dk;$('fo').hidden=dk;if(dk){const t=tasteOf(d);for(const[k,L]of[['s',SUGAR],['i',ICE]])$('d-'+k).innerHTML=(t[k]&&!L.includes(t[k])?[t[k],...L]:L).map(x=>`<button type="button" data-k="${k}" aria-pressed="${x===t[k]}">${esc(x)}</button>`).join('');return}const l=need(d.name);$('il').innerHTML=l.map((g,i)=>`<span class="ig">${esc(g)}<button class="x" data-i="${i}" aria-label="拿掉 ${esc(g)}">${X}</button></span>`).join('')||'還沒有材料'}
 
-function show(t){tab=t;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===t);for(const k of['menu','orders','wish'])$('p-'+k).hidden=k!==t;marks();scrollTo(0,0)}
+function shopList(){
+ const need=new Map();
+ for(const o of orders)if(!fin(o))for(const n of items(o))for(const g of ings(n)){const dk=byName(n)?.cat==='飲料',q=dk?'':qty(g)[1],b=dk?g:base(g),e=need.get(b)||{for:new Set(),ids:new Set(),q:new Set()};e.for.add(n);e.ids.add(o.id);if(q)e.q.add(q);if(dk){e.drink=true;if(optFor(o,n))e.q.add(optFor(o,n))}need.set(b,e)}
+ const l=[...need].map(([g,e])=>{const id='g'+hex(g),ids=[...e.ids],s=shop[id],ok=s&&ids.every(i=>(s.seen||[]).includes(i)),label=ok&&s.label&&s.label!==g?s.label:null;return{id,base:g,label,name:label||[g,[...e.q].join('＋')].filter(Boolean).join(' '),done:!!(ok&&s.done),hidden:!!(ok&&s.hidden),sub:e.drink?'':[...e.for].join('、'),dishes:[...e.for],drink:e.drink,ids}});
+ for(const[id,s]of Object.entries(shop))if(s.custom)l.push({id,base:s.name,name:s.label||s.name,done:!!s.done,hidden:false,custom:true,at:s.at||0});
+ return l.filter(x=>!x.hidden)}
+/* 同一樣食材之後又被點到，會重新變成沒買 */
+const setShop=(x,p)=>write(()=>x.custom?db.doc('shop/'+x.id).update(p):db.doc('shop/'+x.id).set({name:x.base,label:x.label,done:x.done,hidden:false,seen:x.ids,...p}));
+function drawShop(){if(shopEdit&&document.activeElement?.id==='se')return;
+ const l=shopList(),row=x=>`<div class="sh1${x.done?' dn':''}" data-id="${esc(x.id)}">${shopEdit===x.id?`<form><input id="se" maxlength="60" value="${esc(x.name)}" aria-label="修改 ${esc(x.name)}" autocomplete="off"><button class="go">好</button></form>`:`<button class="ck" aria-pressed="${x.done}"><i>${x.done?OK:''}</i><span><b>${esc(x.name)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button><button class="x" data-a="ed" aria-label="修改 ${esc(x.name)}"><svg viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z" stroke-linejoin="round"/></svg></button><button class="x" data-a="del" aria-label="刪除 ${esc(x.name)}">${X}</button>`}</div>`;
+ const todo=l.filter(x=>!x.done),done=l.filter(x=>x.done);
+ $('sl').innerHTML=l.length?AISLE.map((a,i)=>{const g=todo.filter(x=>(x.drink?5:aisle(x.base))===i);return g.length?`<h2>${ic(AIC[i])}${a}</h2>${g.map(row).join('')}`:''}).join('')+(done.length?`<h2>${ic('heart')}買好了</h2>${done.map(row).join('')}`:''):'<div class="empty"><img src="img/pig-shop.webp" alt="">點了菜，要買的會自動列在這裡</div>';
+ $('clr').hidden=!done.length}
+/* 月曆：成品照貼在那一天，沒拍照就貼菜的插圖 */
+const MC=['#ffd3cb','#ffcfe0','#ffdbe7','#cbe3f9','#d3edc8','#deecb9','#ffeaa3','#c1e8ec','#ddd3f9','#ffd6b3','#f3d8bf','#c6e4d0'];
+let ym='',calH='',dayK='';
+const im1=o=>{const l=items(o),d=dishOf(l[0]||''),p=src(o.photo);return p?`<img src="${p}" alt="" data-f="${own(d)}" data-g="${file(d)?'':artKey(d)}" loading="lazy">`:pic(d).replace('class="pic" ','')};
+const tilt=k=>((seedOf(k)%7)-3)*.8||1.6;
+const CV='<svg class="CC" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg>';
+const shift=n=>{const[y,m]=ym.split('-').map(Number),d=new Date(y,m-1+n,1,12);return iso(d).slice(0,7)};
+const lim=()=>{const l=[iso(plus(0)),...orders.map(dayOf)].map(k=>k.slice(0,7)).sort();return[l[0],l.at(-1)]};
+function drawCal(way){
+ const[y,m]=ym.split('-').map(Number),T=iso(plus(0)),by={};for(const o of orders){const k=dayOf(o);if(k.startsWith(ym)&&items(o).length)(by[k]??=[]).push(o)}
+ for(const k in by)by[k].sort((a,b)=>!!b.photo-!!a.photo||a.at-b.at);
+ const[lo,hi]=lim(),n=new Date(y,m,0).getDate(),f=new Date(y,m-1,1).getDay(),tail=(7-(f+n)%7)%7,sk=(c,w)=>`<i class="sk" style="grid-column:span ${w}"><img src="img/s${m}${c}.webp" alt=""></i>`,cells=[];
+ /* 空白格放當月小貼紙，前後各一個；只有一邊有空就都放那邊 */
+ const blank=(w,l)=>{if(!w||!l)return'';if(l.length>1&&w>1){const a=w>>1;return sk(l[0],a)+sk(l[1],w-a)}return sk(l[0],w)};
+ cells.push(blank(f,tail?'a':'ab'));
+ for(let i=1;i<=n;i++){const k=ym+'-'+String(i).padStart(2,'0'),l=by[k],t=k===T?' td':'';cells.push(l?`<button class="dy has${t}${l.some(fin)?'':' wt'}" data-d="${k}" style="--r:${tilt(k)}deg" aria-label="${dayName(k)}，${l.flatMap(items).map(esc).join('、')}">${l.slice(0,2).map(o=>`<span class="st">${im1(o)}</span>`).join('')}<u>${i}</u></button>`:`<div class="dy${t}"><u>${i}</u></div>`)}
+ cells.push(blank(tail,f?'b':'ab'));
+ const eat=Object.values(by).flat().filter(fin),cnt={};for(const o of eat)for(const i of new Set(items(o)))cnt[i]=(cnt[i]||0)+1;
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],ph=eat.filter(o=>src(o.photo)).sort((a,b)=>dayOf(a)<dayOf(b)?1:dayOf(a)>dayOf(b)?-1:b.at-a.at);
+ const h=`<div class="bn"><small>${y}</small><b>${m}<i>月</i></b><div class="mv"><button data-mv="-1" aria-label="上個月"${ym<=lo?' disabled':''}>${CV.replace('CC','ch')}</button><button data-mv="1" aria-label="下個月"${ym>=hi?' disabled':''}>${CV.replace('CC','ch rt')}</button></div><img src="img/m${m}.webp" alt=""></div><div class="cb"><div class="wd">${[...'日一二三四五六'].map(c=>`<span>${c}</span>`).join('')}</div><div class="gd">${cells.join('')}</div></div>`
+ +(eat.length?`<div class="sm"><div><b>${new Set(eat.map(dayOf)).size}</b>天開伙</div><div><b>${eat.reduce((a,o)=>a+items(o).length,0)}</b>道菜</div><div class="mo">${pic(dishOf(top[0])).replace('class="pic" ','')}<span>最常吃<b>${esc(top[0])}</b></span></div></div>`:'')
+ +(ph.length?`<div class="po">${[0,1].map(c=>`<div>${ph.map((o,i)=>i%2!==c?'':`<button data-d="${dayOf(o)}" style="--r:${tilt(o.id)*.7}deg;--a:${i%3===1?'4/5':i%3?'4/3':'1/1'}">${im1(o)}<small>${dayName(dayOf(o))}</small>${items(o).slice(0,3).map(esc).join('、')}${items(o).length>3?'…':''}</button>`).join('')}</div>`).join('')}</div>`:`<p class="em">煮好拍張照，就會貼在這裡</p>`);
+ if(h===calH&&!way)return;calH=h;const v=$('cv');v.style.setProperty('--m',MC[m-1]);v.className='';v.innerHTML=h;if(way){void v.offsetWidth;v.className=way>0?'nx':'pv'}}
+const go=n=>{const t=shift(n),[lo,hi]=lim();if(t<lo||t>hi)return;ym=t;drawCal(n)};
+function drawDay(){const l=orders.filter(o=>dayOf(o)===dayK&&items(o).length).sort((a,b)=>!!b.photo-!!a.photo||a.at-b.at);if(!l.length){$('cd').close();return}
+ $('ct').textContent=dayName(dayK);const h=l.map(o=>{const p=src(o.photo);return`<div class="cdo" data-id="${esc(o.id)}">${p?`<img class="big" src="${p}" alt="成品照片">`:''}<ul>${items(o).map(n=>`<li>${pic(dishOf(n)).replace('class="pic" ','')}<span>${esc(n)}${optFor(o,n)?`<small>${esc(optFor(o,n))}</small>`:''}</span></li>`).join('')}</ul>${o.note?`<p>${esc(o.note)}</p>`:''}${o.by?`<span class="by">${ic('face')}${esc(o.by)} 點的</span>`:''}${!p&&dayK<=iso(plus(0))?cam(fin(o)?'補照片':'煮好拍照','拍成品照片','shoot'):''}</div>`}).join('');
+ if($('cl').dataset.h!==h){$('cl').dataset.h=h;$('cl').innerHTML=h}}
+function show(t){tab=t;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.t===t);if(t==='cal'){ym=iso(plus(0)).slice(0,7);const l=orders.filter(o=>items(o).length).map(dayOf).sort();if(l.length&&!l.some(k=>k.startsWith(ym)))ym=l.at(-1).slice(0,7);drawCal()}for(const k of['menu','orders','shop','cal'])$('p-'+k).hidden=k!==t;marks();scrollTo(0,0)}
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-function roll(){const s=shown(),old=picks,p=(...c)=>{const a=s.filter(d=>c.includes(d.cat)&&!extra.includes(d.id));return rnd(a.filter(d=>!old.includes(d.id)).length?a.filter(d=>!old.includes(d.id)):a)?.id};picks=[p('肉','海鮮'),p('青菜','蛋'),p('湯品')].filter(Boolean)}
+function roll(){const s=shown(),old=picks,p=(...c)=>{const a=s.filter(d=>c.includes(d.cat)&&!extra.includes(d.id));return rnd(a.filter(d=>!old.includes(d.id)).length?a.filter(d=>!old.includes(d.id)):a)?.id};picks=[p('肉','海鮮'),p('青菜','蛋','小菜'),p('湯品')].filter(Boolean)}
 function sheet(){
  const pk=mode==='pick';$('dlg').classList.toggle('pick',pk);$('more').hidden=mode!=='roll';
- if(pk){$('dt').textContent='加點別的菜';$('again').hidden=$('note').hidden=$('line').hidden=true;$('send').hidden=false;$('send').textContent='加好了';
-  $('dl').innerHTML=Object.keys(CATS).map(c=>{const l=shown().filter(d=>d.cat===c&&!picks.includes(d.id));return l.length?`<h2>${c}</h2><div class="pk">${l.map(d=>`<button data-id="${esc(d.id)}" aria-pressed="${extra.includes(d.id)}">${pic(d).replace('class="pic" ','')}<i>${extra.includes(d.id)?OK:PLUS}</i>${esc(d.name)}</button>`).join('')}</div>`:''}).join('');$('dlg').scrollTop=0;return}
+ if(pk){$('dt').textContent='加點別的菜';$('di').src='img/i-menu.webp';$('when').hidden=true;drawMe(false);$('again').hidden=$('note').hidden=$('fin').hidden=true;$('send').hidden=false;$('send').textContent='加好了';
+  $('dl').innerHTML=Object.keys(CATS).map(c=>{const l=shown().filter(d=>d.cat===c&&!picks.includes(d.id));return l.length?`<h2>${ic(CIC[c])}${c}</h2><div class="pk">${l.map(d=>`<button data-id="${esc(d.id)}" aria-pressed="${extra.includes(d.id)}">${pic(d).replace('class="pic" ','')}<i>${extra.includes(d.id)?OK:PLUS}</i>${esc(d.name)}</button>`).join('')}</div>`:''}).join('');$('dlg').scrollTop=0;return}
  const r=mode==='roll',ids=r?[...picks,...extra]:cart,l=ids.map(i=>shown().find(d=>d.id===i)).filter(Boolean);
  if(!l.length){$('dlg').close();return}
- $('dt').textContent=r?'這樣吃好嗎？':'確認菜單';$('again').hidden=!r;$('note').hidden=r;$('send').hidden=!r;$('send').textContent='就吃這些';$('line').hidden=r;
- $('dl').innerHTML=l.map(d=>`<div class="li" data-id="${esc(d.id)}">${pic(d).replace('class="pic" ','')}<b>${esc(d.name)}</b><button class="x" aria-label="拿掉 ${esc(d.name)}">${X}</button></div>`).join('');
+ $('dt').textContent=r?'這樣吃好嗎？':'確認菜單';$('di').src=r?'img/i-face.webp':'img/i-soup.webp';$('again').hidden=!r;$('note').hidden=$('when').hidden=r;drawWhen();drawMe(!r);$('send').hidden=!r;$('send').textContent='就吃這些';$('fin').hidden=r;
+ $('dl').innerHTML=l.map(d=>`<div class="li" data-id="${esc(d.id)}">${pic(d).replace('class="pic" ','')}<b>${esc(d.name)}</b><button class="x" aria-label="拿掉 ${esc(d.name)}">${X}</button>${!r&&d.cat==='飲料'?`<button class="tb" data-tb>${esc(tasteText(d)||'選甜度冰塊')}（改）</button>`:''}</div>`).join('');
  if(!r)link();if(!$('dlg').open)$('dlg').showModal()}
-const setCart=c=>{cart=c;ls.set('cart',c);marks()};
-const URL0=location.origin+location.pathname+'?openExternalBrowser=1';
-const hex=n=>[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join(''),unhex=t=>new TextDecoder().decode(Uint8Array.from(t.match(/../g)||[],h=>parseInt(h,16)));
+const setCart=c=>{cart=c;rolled=rolled.filter(i=>c.includes(i));ls.set('cart',c);marks()};
+const URL0='https://lilian0978712226-del.github.io/hokkaido-trip/kitchen/';
 /* 訂單連結：#o-時間-菜-菜；自訂菜名用 x+十六進位 */
 const enc=n=>{const m=M.find(d=>d.name===n);return m?m.id.slice(1):'x'+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join('')};
 const dec=t=>{if(t[0]!=='x')return M.find(d=>d.id==='d'+t)?.name;try{return new TextDecoder().decode(Uint8Array.from(t.slice(1).match(/../g)||[],h=>parseInt(h,16))).slice(0,20)}catch{}};
-const text=o=>'我想吃：\n'+o.items.map(n=>'・'+n).join('\n')+(o.note?'\n備註：'+o.note:'')+'\n\n點開看訂單 '+URL0+'#o-'+o.at.toString(36)+'-'+o.items.map(enc).join('-')+(o.note?'-n'+hex(o.note):'');
-let cur=null;function link(){cur={items:cart.map(i=>shown().find(d=>d.id===i)?.name).filter(Boolean),note:$('note').value.trim(),at:Date.now(),done:false};$('line').href='https://line.me/R/share?text='+encodeURIComponent(text(cur))}
-let remote=[],local=ls.get('orders',[]);
-function merge(){const ids=new Set(remote.map(o=>o.id));orders=[...remote,...local.filter(o=>!ids.has(o.id))].sort((a,b)=>b.at-a.at);drawOrders()}
+const hex=n=>[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const text=o=>`${o.by||'我'}想吃（${dayName(o.day)}）：\n`+o.items.map(n=>'・'+n+(optFor(o,n)?'（'+optFor(o,n)+'）':'')).join('\n')+(o.note?'\n備註：'+o.note:'')+'\n\n點開看訂單 '+URL0+'#o-'+o.at.toString(36)+'-'+o.items.map(enc).join('-')+'-t'+o.day.replace(/-/g,'')+(o.by?'-w'+hex(o.by):'');
+let cur=null;function link(){const l=cart.map(i=>shown().find(d=>d.id===i)).filter(Boolean),opts=l.filter(d=>d.cat==='飲料'&&tasteText(d)).map(d=>({n:d.name,o:tasteText(d)}));cur={items:l.map(d=>d.name),...(opts.length?{opts}:{}),note:$('note').value.trim(),day:theDay(),...(me?{by:me}:{}),at:Date.now(),done:false};$('line').href='https://line.me/R/share?text='+encodeURIComponent(text(cur))}
+let fresh=false,remote=[],local=ls.get('orders',[]);
+function merge(){const ids=new Set(remote.map(o=>o.id));orders=[...remote.map(o=>(wait[o.id]||[]).reduce(mix,o)),...local.filter(o=>!ids.has(o.id))].sort((a,b)=>b.at-a.at);drawOrders()}
 const putLocal=(id,o)=>{local=local.filter(x=>x.id!==id);if(o)local.push({...o,id});local=local.slice(-60);ls.set('orders',local);merge()};
 /* 有資料庫就存資料庫，沒登入的人存在自己手機 */
-async function putOrder(id,o){if(db&&live){try{await(o?db.doc('orders/'+id).set(o):db.doc('orders/'+id).delete());if(local.some(x=>x.id===id))putLocal(id,null);return}catch{}}putLocal(id,o)}
-function incoming(){
- const w=/^#w-([0-9a-z]{6,10})-([0-9a-f]+)$/.exec(location.hash);
- if(w){const id='w'+w[1],seen=ls.get('seen',[]);let name='';try{name=unhex(w[2]).slice(0,20)}catch{}if(name&&!seen.includes(id)){ls.set('seen',[...seen,id].slice(-200));db.doc('wishes/'+id).set({name,at:parseInt(w[1],36)})}show('wish');return}
- const m=/^#o-([0-9a-z]{6,10})-([0-9a-fnx-]+)$/.exec(location.hash);if(!m)return;const at=parseInt(m[1],36),id='o'+m[1],tk=m[2].split('-'),nt=tk.find(t=>t[0]==='n'),its=tk.filter(t=>t[0]!=='n').map(dec).filter(Boolean).slice(0,60),seen=ls.get('seen',[]);if(!its.length)return;
- if(!seen.includes(id)){ls.set('seen',[...seen,id].slice(-200));let note='';try{note=nt?unhex(nt.slice(1)).slice(0,80):''}catch{}putOrder(id,{items:its,note,at,done:false})}show('orders')}
+async function putOrder(id,o){if(db&&live){try{await again(()=>o?db.doc('orders/'+id).set(o):db.doc('orders/'+id).delete());if(local.some(x=>x.id===id))putLocal(id,null);return true}catch{}}putLocal(id,o);return false}
+const wait={},line={},pause=ms=>new Promise(f=>setTimeout(f,ms));
+const xs=o=>Array.isArray(o.x)?Object.fromEntries(o.x.map(n=>[xk(n),true])):o.x&&typeof o.x==='object'?o.x:{},xk=n=>'g'+hex(n),cutOf=(o,n)=>xs(o)[xk(n)]===true,allCut=o=>items(o).length>0&&items(o).every(n=>cutOf(o,n));
+const mix=(o,p)=>({...o,...p,...(p.x?{x:{...xs(o),...p.x}}:{})});
+const again=async f=>{try{return await f()}catch(e){if(e?.code!=='unavailable'&&e?.code!=='resource_exhausted')throw e;await pause(500+Math.random()*700);return f()}};
+const why=e=>toast(e?.code==='invalid_argument'?'存不進去，重新打開再試':'沒連上，再按一次');
+async function patchOrder(id,p){const o=remote.find(x=>x.id===id);
+ if(!o){const l=local.find(x=>x.id===id);if(!l)return false;const{id:_,...raw}=mix(l,p);putLocal(id,raw);return true}
+ if(!db||!live){toast('還沒連上，等一下再試');return false}
+ if(p.x&&Array.isArray(o.x))p={...p,x:{...xs(o),...p.x}};
+ (wait[id]??=[]).push(p);merge();
+ return line[id]=(line[id]||Promise.resolve()).then(async()=>{try{await again(()=>db.doc('orders/'+id).update(p));return true}catch(e){why(e);return false}finally{wait[id]=wait[id].filter(v=>v!==p);merge()}})}
+const saved=(ok,msg,undo)=>ok?toast(msg,undo&&'復原',undo):toast('只存在這支手機，請傳 LINE 給對方');
+let synced=false;async function sync(){if(synced)return;synced=true;for(const{id,...o}of[...local])if(remote.some(x=>x.id===id))putLocal(id,null);else await putOrder(id,o)}
+function incoming(){const m=/^#o-([0-9a-z]{6,10})-([0-9a-ftwx-]+)$/.exec(location.hash);if(!m)return;const at=parseInt(m[1],36),id='o'+m[1],tk=m[2].split('-'),dt=/^t(\d{4})(\d\d)(\d\d)$/.exec(tk.find(t=>t[0]==='t')||''),wt=tk.find(t=>t[0]==='w'),its=tk.filter(t=>t[0]!=='t'&&t[0]!=='w').map(dec).filter(Boolean).slice(0,60),seen=ls.get('seen',[]);if(!its.length)return;
+ if(!seen.includes(id)){ls.set('seen',[...seen,id].slice(-200));putLocal(id,{items:its,note:'',at,done:false,...(dt?{day:dt.slice(1).join('-')}:{}),...(wt?{by:(dec('x'+wt.slice(1))||'').slice(0,8)}:{})})}show('orders')}
 
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
-$('cats').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;drawMenu()}};
-$('dice').onclick=()=>{mode='roll';extra=[];roll();sheet()};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c){jump(b.dataset.c)}};
+$('q').oninput=e=>{$('qx').hidden=!$('q').value;if(!e.isComposing)search($('q').value)};$('q').addEventListener('compositionend',()=>search($('q').value));$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('q').blur()};
+$('qx').onclick=()=>{$('q').value='';search('');$('q').focus()};
+$('gz').onclick=()=>{const c=at,top=scrollY<120;ls.set('small',!ls.get('small',false));drawMenu();if(!find&&!top)jump(c)};
+$('edit').onclick=()=>{const c=at,top=scrollY<120;edit=true;drawMenu();if(!find&&!top)jump(c)};
+const stopEdit=()=>{const c=at,top=scrollY<120;edit=false;drawMenu();if(!find&&!top)jump(c)};
+let rolled=[];$('dice').onclick=()=>{const ok=new Set(shown().map(d=>d.id));mode='roll';extra=cart.filter(i=>ok.has(i)&&!rolled.includes(i));roll();sheet()};
 $('again').onclick=()=>{roll();sheet()};
-$('open').onclick=()=>{mode='cart';sheet()};
+$('open').onclick=()=>{if(edit){stopEdit();return}mode='cart';sheet()};
 $('dx').onclick=()=>{if(mode==='pick'){mode='roll';sheet()}else $('dlg').close()};
 $('more').onclick=()=>{mode='pick';sheet()};
 $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
-$('dl').onclick=e=>{const k=e.target.closest('.pk button');
+$('dl').onclick=e=>{if(e.target.closest('[data-tb]')){openDish(e.target.closest('.li').dataset.id);return}const k=e.target.closest('.pk button');
  if(k){const id=k.dataset.id,on=!extra.includes(id);extra=on?[...extra,id]:extra.filter(i=>i!==id);k.setAttribute('aria-pressed',on);k.querySelector('i').innerHTML=on?OK:PLUS;return}
  if(e.target.closest('.x')){const id=e.target.closest('.li').dataset.id;if(mode==='roll'){picks=picks.filter(i=>i!==id);extra=extra.filter(i=>i!==id);sheet();return}setCart(cart.filter(i=>i!==id));sheet()}};
-$('grid').onclick=e=>{const c=e.target.closest('.d');if(!c)return;const id=c.dataset.id;
+$('grid').onclick=e=>{if(e.target.id==='addit'){const n=find;e.target.disabled=true;addDish(n).then(ok=>{if(ok)toast('加到菜單了');else drawMenu()});return}const c=e.target.closest('.d');if(!c)return;const id=c.dataset.id;
+ if(e.target.closest('.add')&&!cart.includes(id)&&dishes().find(d=>d.id===id)?.cat==='飲料'){openDish(id);return}
  if(e.target.closest('.add'))setCart(cart.includes(id)?cart.filter(i=>i!==id):[...cart,id]);
- if(e.target.closest('[data-orig]'))setDish(id,{photo:null});
+ if(e.target.closest('[data-ing]')){openDish(id);return}
+ if(e.target.closest('.see')||e.target.closest('.nm>span')){openDish(id);return}
  if(e.target.closest('[data-del]'))setDish(id,{hidden:true}).then(ok=>ok&&toast('刪掉了','復原',()=>setDish(id,{hidden:false})))};
 async function upload(f){ /* 縮圖；有登入就上傳，沒登入存在自己手機 */
  const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();const k=Math.min(1,(assets?1200:640)/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
  if(!assets)return cv.toDataURL('image/jpeg',.7);
  return(await assets.upload(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)))).id}
-$('grid').onchange=async e=>{const id=e.target.closest('.d').dataset.id;if(e.target.tagName==='SELECT'){setDish(id,{cat:e.target.value});return}
- const f=e.target.files?.[0];if(!f)return;toast('照片上傳中');try{if(await setDish(id,{photo:await upload(f)}))toast('換好了')}catch{toast('照片上傳失敗，再試一次')}};
-$('p-orders').onchange=async e=>{const f=e.target.files?.[0],id=e.target.closest('.o').dataset.id;if(!f)return;toast('照片上傳中');
- try{const photo=await upload(f),o=orders.find(o=>o.id===id);if(!o)return;const{id:_,...raw}=o;await putOrder(id,{...raw,photo,done:true});toast('照片存好了')}catch{toast('照片上傳失敗，再試一次')}};
-$('edit').onclick=()=>{edit=!edit;drawMenu();if(edit)scrollTo(0,0)};
-$('back').onclick=async()=>{for(const d of dishes().filter(d=>d.hidden))if(!await setDish(d.id,{hidden:false}))return;toast('都還原了')};
-const guess=n=>/湯|鍋|羹/.test(n)?'湯品':/飯|麵|粥|粉|餃|餅|pasta/i.test(n)?'飯麵':/魚|蝦|蛤|蚵|花枝|透抽|鮭|干貝|蟹/.test(n)?'海鮮':/蛋/.test(n)?'蛋':/菜|瓜|筍|菇|花椰|豆|茄|蓮|葉/.test(n)?'青菜':'肉';
-const addDish=name=>{const x=dishes().find(d=>d.name===name);return x?(x.hidden?setDish(x.id,{hidden:false}):Promise.resolve(true)):setDish('c'+Date.now().toString(36),{custom:true,name,cat:guess(name),at:Date.now()})};
-$('newf').onsubmit=async e=>{e.preventDefault();const n=$('newd').value.trim();if(n&&await addDish(n)){$('newd').value='';ls.set('newd','');toast('加到菜單了')}};
-$('wf').onsubmit=async e=>{e.preventDefault();const n=$('wi').value.trim();if(!n)return;const at=Date.now(),k=at.toString(36);ls.set('seen',[...ls.get('seen',[]),'w'+k].slice(-200));
- if(await write(()=>db.doc('wishes/w'+k).set({name:n,at}))){$('wi').value='';ls.set('wi','');location.href='https://line.me/R/share?text='+encodeURIComponent('我想吃新菜：'+n+'\n\n點開看許願 '+URL0+'#w-'+k+'-'+hex(n))}};
-$('wl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.wi').dataset.id,w=wishes.find(w=>w.id===id);if(!w)return;b.disabled=true;
- if(b.dataset.a==='add'&&!await addDish(w.name)){b.disabled=false;return}
- const ok=await write(()=>db.doc('wishes/'+id).delete());b.disabled=false;if(ok)b.dataset.a==='add'?toast('加到菜單了'):toast('刪掉了','復原',()=>write(()=>db.doc('wishes/'+id).set({name:w.name,at:w.at})))};
-$('p-orders').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.o').dataset.id,o=orders.find(o=>o.id===id);if(!o)return;const{id:_,...raw}=o;
- if(b.dataset.a==='re'){setCart(items(o).map(n=>shown().find(d=>d.name===n)?.id).filter(Boolean));show('menu');mode='cart';sheet();return}
- if(b.dataset.a==='sh'){const f=files[o.photo];if(f)navigator.share({files:[f],text:'煮好了，開飯囉'}).catch(()=>{});return}
+$('grid').onchange=e=>{if(e.target.tagName==='SELECT')setDish(e.target.closest('.d').dataset.id,{cat:e.target.value})};
+let job=null;const ask=(kind,id)=>{job={kind,id};$('file').value='';$('file').click()};
+$('file').onchange=async()=>{const f=$('file').files[0],j=job;if(!f||!j)return;toast('照片上傳中');
+ try{const photo=await upload(f);if(j.kind==='dish'){if(await setDish(j.id,{photo}))toast('照片換好了');return}const o=orders.find(o=>o.id===j.id);if(!o){toast('這筆訂單已經刪掉了');return}const cheer=!fin(o);if(cheer)seen.add(o.id);if(await patchOrder(j.id,{photo,done:true,...(cheer&&dayOf(o)>iso(plus(0))?{day:iso(plus(0))}:{})})){if(cheer)party(o);toast('照片存好了')}else if(cheer)seen.delete(o.id)}catch{toast('照片上傳失敗，再試一次')}};
+const guess=n=>/湯(?![圓麵包餃飯])|鍋(?![貼巴])|羹/.test(n)?'湯品':/無糖|微糖|半糖|少糖|全糖|一分糖|少冰|去冰|微冰|綠茶|紅茶|清茶|烏龍茶|奶茶|珍奶|拿鐵|果汁|檸檬汁|冰沙|(茶|奶|咖啡|可樂|汽水|豆漿|啤酒|烏龍)$|飲料/.test(n)?'飲料':/包$|餅|甜甜圈|碗粿|蛋糕|布丁|豆花|饅頭|湯圓|鬆餅|吐司|點心/.test(n)?'點心':/香腸|蝦捲|涼拌|泡菜|滷味|小菜|毛豆/.test(n)?'小菜':/飯|麵|粥|粉(?!蒸)|餃|餛飩|鍋貼|pasta/i.test(n)?'飯麵':/魚|蝦|蛤|蚵|花枝|透抽|鮭|干貝|蟹/.test(n)?'海鮮':/肉|豬|牛|雞|鴨|羊|排骨|培根/.test(n.replace(/雞蛋/g,''))?'肉':/蛋/.test(n)?'蛋':/菜|瓜|筍|菇|花椰|豆|茄|蓮|葉|玉米|薯|蘿蔔/.test(n)?'青菜':'肉';
+const here=()=>CATS[$('newc').value]?$('newc').value:undefined;
+/* 新菜請 Claude 設計配方；沒辦法用時就用內建規則畫的 */
+let sampler=null,artQ=Promise.resolve();
+const design=(id,name,cat,quiet)=>artQ=artQ.then(async()=>{if(!sampler)return false;try{const v=await sampler.json(Art.PROMPT(name,need(name),cat),{cache:false}),sp=Art.clean(v);if(!sp||!over[id])return false;if(await setDish(id,{art:sp})){toast('「'+name+'」畫好了');return true}}catch(e){if(e?.code==='not_granted')sampler=null;console.warn(e?.code||e)}if(!quiet)toast('現在畫不出來，等一下再試');return false});
+const same=(n,c)=>{const k=c||guess(n);return dishes().find(d=>d.name===n)||(k==='飲料'?dishes().find(d=>d.cat==='飲料'&&d.name===bare(n,k)):undefined)};
+const addDish=(name,c)=>{const x=same(name,c);return x?(x.hidden||c?setDish(x.id,{hidden:false,...(c?{cat:c}:{})}):Promise.resolve(true)):(async()=>{const id='c'+Date.now().toString(36),k=c||guess(name),ok=await setDish(id,{custom:true,name,cat:k,at:Date.now(),...(ART[name]?{}:{art:Art.guess(bare(name,k),[],k,seedOf(name))})});if(ok&&!ART[bare(name,k)])design(id,bare(name,k),k,true);return ok})()};
+$('sl').onclick=async e=>{const b=e.target.closest('button'),r=e.target.closest('.sh1');if(!b||!r||b.closest('form'))return;const x=shopList().find(x=>x.id===r.dataset.id);if(!x)return;
+ if(b.dataset.a==='ed'){shopEdit=x.id;document.activeElement?.blur();drawShop();const i=$('se');i.focus();i.setSelectionRange(99,99);return}
+ if(b.dataset.a==='del'){const old=shop[x.id],ok=await(x.custom?write(()=>db.doc('shop/'+x.id).delete()):setShop(x,{hidden:true}));if(ok)toast('刪掉了','復原',()=>x.custom?write(()=>db.doc('shop/'+x.id).set(old)):setShop(x,{hidden:false}));return}
+ setShop(x,{done:!x.done})};
+$('sl').onsubmit=async e=>{e.preventDefault();const x=shopList().find(x=>x.id===shopEdit),v=$('se').value.trim();$('se').blur();shopEdit=null;
+ if(x&&v&&v!==x.name){const d=!x.drink&&x.dishes?.length===1&&byName(x.dishes[0]);
+  if(d){if(x.label)await setShop(x,{label:null});if(await setDish(d.id,{ing:[...new Set(ings(d.name).flatMap(g=>base(g)===x.base?split(v):[g]))]}))toast('記住了，下次也會這樣')}
+  else if(await setShop(x,{label:v})&&!x.custom)toast(x.drink?'改好了':'好幾道菜共用，只改這一次')}drawShop()};
+$('idlg').addEventListener('close',()=>{saveMemo();if($('dlg').open&&mode==='cart')sheet()});$('im').oninput=()=>{typed=true;$('ia').innerHTML=links($('im').value);clearTimeout(memoT);memoT=setTimeout(saveMemo,900)};
+$('dr').onclick=e=>{const b=e.target.closest('button'),d=dishes().find(d=>d.id===ingOf);if(!b||!d)return;const t=tasteOf(d),k=b.dataset.k,v=b.textContent;ls.set('taste',{...ls.get('taste',{}),[ingOf]:{...t,[k]:t[k]===v?'':v}});drawIng()};
+$('io').onclick=()=>{const on=cart.includes(ingOf);if(!on||dishes().find(d=>d.id===ingOf)?.cat!=='飲料')setCart(on?cart.filter(i=>i!==ingOf):[...cart,ingOf]);$('idlg').close()};
+$('pp').onclick=()=>ask('dish',ingOf);$('pn').onclick=async()=>{if(await setDish(ingOf,{photo:''}))toast('換回插圖了')};
+$('redo').onclick=async()=>{const d=dishes().find(d=>d.id===ingOf);if(!d)return;$('redo').disabled=true;$('redo').textContent='畫圖中';await design(d.id,d.name,d.cat);$('redo').disabled=false;$('redo').textContent='重畫這張圖'};
+$('ix').onclick=()=>$('idlg').close();$('idlg').onclick=e=>{if(e.target===$('idlg'))$('idlg').close()};
+const curIng=()=>{const d=dishes().find(d=>d.id===ingOf);return ings(d.name).filter(g=>g!==d.name+'的食材')};
+$('il').onclick=e=>{const b=e.target.closest('.x');if(b)setDish(ingOf,{ing:curIng().filter((_,i)=>i!==+b.dataset.i)})};
+$('clr').onclick=async()=>{for(const x of shopList().filter(x=>x.done))if(!await(x.custom?write(()=>db.doc('shop/'+x.id).delete()):setShop(x,{hidden:true})))return;toast('清好了')};
+const once=f=>{let busy=false;return async e=>{e.preventDefault();if(busy)return;busy=true;try{await f()}finally{busy=false}}};
+$('newf').onsubmit=once(async()=>{const n=$('newd').value.trim();if(!n)return;const had=same(n,here());if(had&&!had.hidden){toast('菜單上已經有了');return}if(await addDish(n,here())){$('newd').value='';$('newc').selectedIndex=0;ls.set('newd','');toast('加到菜單了')}});
+$('if').onsubmit=once(async()=>{const v=split($('ii').value);if(v.length&&await setDish(ingOf,{ing:[...new Set([...curIng(),...v])]}))$('ii').value=''});
+$('sf').onsubmit=once(async()=>{const n=$('si').value.trim();if(!n)return;if(shopList().some(x=>x.name===n&&!x.done)){toast('清單上已經有了');return}if(await write(()=>db.collection('shop').add({custom:true,name:n,done:false,at:Date.now()}))){$('si').value='';ls.set('si','')}});
+$('p-orders').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='mr'){show('cal');return}const id=b.closest('.o').dataset.id,o=orders.find(o=>o.id===id);if(!o)return;const{id:_,...raw}=o;
+ if('cam'in b.dataset){ask('order',id);return}
+ if(b.dataset.ck){const n=b.dataset.ck,k=xk(n),on=!cutOf(o,n),t=cutAt[id]=Date.now()+Math.random();if(on)cutAt[id+'|'+n]=Date.now();
+  const[ok]=await Promise.all([patchOrder(id,{x:{[k]:on}}),pause(650)]);if(!ok||!on||cutAt[id]!==t)return;
+  const now=orders.find(i=>i.id===id);if(!now||now.done||!allCut(now))return;
+  const wd=dayOf(now),T=iso(plus(0));party(now);if(await patchOrder(id,{done:true,...(wd>T?{day:T}:{})}))toast('收到「吃過的」了','復原',()=>patchOrder(id,{done:false,day:wd,x:{[k]:false}}));return}
+ if(b.dataset.a==='day'){dayO=dayO===id?null:id;drawOrders();return}
+ if(b.dataset.k){dayO=null;if(b.dataset.k>iso(plus(0)))openO.add(id);const k=b.dataset.k,ok=await patchOrder(id,{day:k});drawOrders();if(ok)toast('改到'+dayName(k));return}
+ if(b.dataset.a==='open'){openO.has(id)?openO.delete(id):openO.add(id);drawOrders();return}
+ if(b.dataset.ing){seeIng.has(b.dataset.ing)?seeIng.delete(b.dataset.ing):seeIng.add(b.dataset.ing);drawOrders();return}
+ if(b.dataset.a==='re'){const l=items(o).map(byName).filter(d=>d&&!d.hidden).map(d=>d.id);if(!l.length){toast('這些菜已經不在菜單上了');return}const ts=ls.get('taste',{});for(const n of items(o)){const d=byName(n),v=optFor(o,n);if(d&&v){const p=v.split('・'),i=p.find(t=>IR.test(t))||'';ts[d.id]={s:p.find(t=>t!==i)||'',i}}}ls.set('taste',ts);setCart([...new Set([...cart,...l])]);show('menu');mode='cart';sheet();return}
  const undo=()=>putOrder(id,raw);
- if(b.dataset.a==='ok'){await putOrder(id,{...raw,done:true});toast('開飯囉','復原',undo)}
- else{await putOrder(id,null);toast('刪掉了','復原',undo)}};
-$('send').onclick=()=>{if(mode==='pick'){mode='roll';sheet();return}setCart([...new Set([...picks,...extra])]);mode='cart';sheet()};
-$('line').onclick=()=>{const o=cur;navigator.clipboard?.writeText(text(o)).catch(()=>{});
+ {const was=remote.some(x=>x.id===id),ok=await putOrder(id,null);was&&!ok?toast('刪不掉，重新打開再試'):toast('刪掉了','復原',undo)}};
+$('cv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mv){go(+b.dataset.mv);return}dayK=b.dataset.d;drawDay();$('cd').showModal();$('cd').scrollTop=0};
+let tx=null;$('cv').addEventListener('touchstart',e=>{tx=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});$('cv').addEventListener('touchend',e=>{if(!tx)return;const x=e.changedTouches[0].clientX-tx[0],y=e.changedTouches[0].clientY-tx[1];tx=null;if(Math.abs(x)>55&&Math.abs(x)>2*Math.abs(y))go(x<0?1:-1)},{passive:true});
+$('cx').onclick=()=>$('cd').close();$('cd').onclick=e=>{if(e.target===$('cd')){$('cd').close();return}if(e.target.closest('[data-cam]'))ask('order',e.target.closest('.cdo').dataset.id)};
+$('send').onclick=()=>{if(mode==='pick'){mode='roll';sheet();return}rolled=[...picks];setCart([...new Set([...picks,...extra])]);mode='cart';sheet()};
+let placing=false;const place=(o,msg,ms)=>{if(placing)return;placing=true;const p=putOrder('o'+o.at.toString(36),o);
  const id='o'+o.at.toString(36);ls.set('seen',[...ls.get('seen',[]),id].slice(-200));
- setTimeout(()=>{putOrder(id,o);setCart([]);$('note').value='';ls.set('note','');$('dlg').close();show('orders');toast('LINE 沒打開的話，直接貼上就好')},400)};
-for(const i of['note','wi','newd']){$(i).value=ls.get(i,'');$(i).oninput=()=>{ls.set(i,$(i).value);if(i==='note'&&cart.length)link()}}
+ setTimeout(async()=>{placing=false;setCart([]);$('note').value='';ls.set('note','');day=null;if(me)editMe=false;$('dlg').close();show('orders');const ok=await p;ms?toast(msg):saved(ok,msg)},ms)};
+$('line').onclick=e=>{if(placing){e.preventDefault();return}navigator.clipboard?.writeText(text(cur)).catch(()=>{});place(cur,'LINE 沒打開的話，直接貼上就好',400)};
+$('when').onclick=e=>{const b=e.target.closest('button');if(b){day=b.dataset.k;drawWhen();link()}};
+$('me').value=me;$('me').oninput=()=>{me=$('me').value.trim();ls.set('me',me);link()};
+$('who').onclick=()=>{editMe=true;drawMe(true);$('me').focus()};
+$('okay').onclick=()=>{if(placing)return;link();place(cur,cur.day===iso(plus(0))?'訂單成立':'訂好了，'+dayName(cur.day),0)};
+for(const i of['note','newd','si']){$(i).value=ls.get(i,'');$(i).oninput=()=>{ls.set(i,$(i).value);if(i==='note'&&cart.length)link()}}
 
-drawMenu();merge();drawWish();
+let today=iso(plus(0));const fresher=()=>{if(document.hidden||today===iso(plus(0)))return;today=iso(plus(0));merge();if($('dlg').open&&mode==='cart'){drawWhen();link()}};
+document.addEventListener('visibilitychange',fresher);setInterval(fresher,60000);
+drawMenu();merge();incoming();addEventListener('hashchange',incoming);
 (async()=>{const use=n=>window.claude?.use?claude.use(n).catch(()=>null):null;
+ use('sample')?.then(a=>{sampler=a;if($('idlg').open)drawIng()});
  use('assets')?.then(a=>{assets=a;drawMenu()});
  db=await use('db');if(!db){drawOrders();return}drawOrders();
- const bad=()=>{live=false;toast('連線中斷，重新打開看看')};
- db.collection('dishes').onSnapshot(s=>{over=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache){live=true;document.body.classList.remove('guest')}drawMenu();drawOrders()},bad);
- db.collection('orders').orderBy('at','desc').limit(60).onSnapshot(s=>{remote=s.docs.map(d=>({...d.data(),id:d.id}));merge()},bad);
- db.collection('wishes').orderBy('at','desc').onSnapshot(s=>{wishes=s.docs.map(d=>({...d.data(),id:d.id}));drawWish()},bad);
-incoming();addEventListener('hashchange',incoming);
+ let off=[],dead=false;const bad=()=>{live=false;dead=true;toast('連線中斷，等一下再試')};
+ const sub=()=>{off.forEach(f=>f?.());dead=false;off=[db.collection('dishes').onSnapshot(s=>{over=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata.fromCache){live=true;document.body.classList.remove('guest');if(fresh)sync()}drawMenu();drawOrders();if($('idlg').open)drawIng();},bad),
+ db.collection('orders').orderBy('at','desc').limit(1000).onSnapshot(s=>{const was=remote;remote=s.docs.map(d=>({...d.data(),id:d.id}));if(fresh&&local.some(l=>remote.some(o=>o.id===l.id))){local=local.filter(l=>!remote.some(o=>o.id===l.id));ls.set('orders',local)}for(const o of remote)if(!o.done&&was.some(w=>w.id===o.id&&w.done))seen.delete(o.id);merge();const nw=remote.find(o=>o.done&&!seen.has(o.id)&&was.some(w=>w.id===o.id&&!w.done));if(nw&&fresh)party(nw);if(!s.metadata.fromCache){fresh=true;if(live)sync()}},bad),
+ db.collection('shop').onSnapshot(s=>{shop=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));drawShop()},bad)]};sub();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dead)sub()});
  setTimeout(()=>{if(!live)toast('還連不上，先等一下')},10000);
 })();
 }
